@@ -2,6 +2,11 @@
 
 Read this first in a new session, then `CLAUDE.md`, `treatment.md` and the playbook parts it names.
 
+## Thumbnails r05 (29 NOV 2026)
+- Three thumbnails rebuilt as documentary photography from the RAW clips (owner's brief): `youtube/make_thumbnails.py`
+  → `release/` (and copies in `youtube/`), 168 px check `release/thumbs_168px_check.png`; uploaded over Drive
+  `lpt-goes-steel/release/thumb_*.jpg`. B's words are now `ONLY 1 MILL / STOPS AT 920 MM`. `package.md` updated.
+
 ## FINAL (29 NOV 2026)
 - **4K60 master** in Drive `lpt-goes-steel/renders/lpt-goes-steel_master_4k60.mp4` (picture gate: `review/picture_gate_4k.md`).
   Release package in `youtube/` and Drive `lpt-goes-steel/release/` (`package.md` has the plan). Fresh facts:
