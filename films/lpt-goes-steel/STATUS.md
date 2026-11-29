@@ -14,8 +14,9 @@ Read this first in a new session, then `CLAUDE.md`, `treatment.md` and the playb
   GAP" (the owner's thumbnail call, applied in the film).
 - Gates: tsc clean; ping-pong grep 0; `scripts/cam_monotone.py` 0; sync audit 0 fails (`review/sync_audit_r04.md`);
   text floor 0; claims gate passes; 4 fps pre-render stillness check on 8:48–9:08 and 11:45–12:05: no near-still run.
-- **Render:** GitHub `remotion-render.yml`, 720p, name `lpt-goes-steel_cut_r04_720p.mp4` → Drive `lpt-goes-steel/renders/`.
-  Then `stillness_audit.py`, `slide_audit.py`, frames, `review/picture_gate_r04.md`, owner. **No 4K.**
+- **Rendered and checked:** Drive `lpt-goes-steel/renders/lpt-goes-steel_cut_r04_720p.mp4` (runs 46214398497 +
+  46218255091). Stillness 0 runs, longest card run 8 s (`review/picture_gate_r04.md`). **Waiting: the owner's
+  full-motion review.** Then the Gemini `cut-audit`. **No 4K.**
 - Not done: SFX cues for the new cutaways (the mix is unchanged).
 
 ## Earlier (r03, 28 NOV 2026, ~11:30 PM IST)
