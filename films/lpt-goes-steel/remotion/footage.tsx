@@ -137,3 +137,13 @@ export const TitleCard: React.FC<{f: number; at: number; until: number; title: s
 		</div>
 	);
 };
+
+/**
+ * A short full-screen cutaway to real footage over the narration (r04 §3): it breaks a run of record pages, carries no
+ * claim of its own (its strip says what it is and where it is from), and dissolves back to the page beneath.
+ */
+export const Cutaway: React.FC<{f: number; start: number; end: number; clip: BrollId; from?: number; focus?: [number, number]; crop?: number; children?: React.ReactNode}> = ({f, start, end, clip, from = 0, focus, crop, children}) => (
+	<Footage f={f} start={start} end={end} clip={clip} from={from} focus={focus} crop={crop} push={[1.0, 1.05]}>
+		{children}
+	</Footage>
+);

@@ -23,6 +23,8 @@ colors:
   paper: "#f3f4f6"       # Audited Document Surface
   paper_ink: "#111827"   # text set on the paper (our own transcriptions only; real exhibits are scans)
   highlight: "rgba(250, 204, 21, 0.25)"   # authenticated translucent yellow highlight
+  archival: "#e8e6df"    # warm archival paper under the desk lamp (r04 document cameras: the scan multiplied onto it)
+  highlight_lamp: "rgba(250, 204, 21, 0.32)"   # the highlighter under the desk lamp (multiply), r04
 fonts:                   # vendored OFL fonts (fontsource 5.3.0), PLAYBOOK §6.2. DIN Pro is commercial: Inter it is.
   display: "Inter"             # structural titles: bold, tracked uppercase
   text: "Inter"                # labels, callouts

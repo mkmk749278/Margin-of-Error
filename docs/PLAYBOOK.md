@@ -492,9 +492,19 @@ kinetic accents (exhibit tag, readout, timeline bar) → atmosphere (grain, vign
   wobble; the owner read the film as one long zoom.
 - **A camera move has a minimum speed, not a fixed size** (2026-11-19). A move sized per shot (6.4° of orbit, 36 px of
   track) crawls in a long shot: Titan v10 had 24 still holds of 3–8 s. Orbit at a steady rate (about 1.3° a second,
-  capped at 75° a shot), add a slow circular float to every 2D shot (16 px, one turn in 20 s), and keep a document's
-  rostrum creeping (~11 px a second). Check a changed move with 4 fps stills and the stillness audit's own measure
+  capped at 75° a shot), give every one-way move a floor speed (ease-out blended with a constant rate, `glideOut`),
+  size a track by the shot's length, and keep a document's rostrum creeping (~9 px a second). (The 2026-11-19 circular
+  float is withdrawn: see the next rule.) Check a changed move with 4 fps stills and the stillness audit's own measure
   before the render.
+- **Zero ping-pong: every move goes one way** (owner's r04 spec, 2026-11-29). No camera, page, photo or 3D move ever
+  reverses: no `Math.sin`/`Math.cos` float, no left-right beat steps, no 3D key that turns back on any axis. A shot
+  that needs to go in and then out is two shots with a cut on a word. `camAt` forces each axis one way with monotone
+  (Fritsch–Carlson) tangents, and `scripts/cam_monotone.py` fails any key list that turns back, so the keys are
+  authored one-way, not clamped. Static pages rotate through four document cameras (`films/lpt-goes-steel/remotion/cams/`:
+  focus-pull, punch-in, loupe scan, desk lamp; never the same twice in a row) and photos get the 2.5D parallax push.
+  Fairness crops (`cropH`, `window`) bound every camera: nothing outside them is ever drawn, even dimmed. *Why:* the
+  r03 cut's per-shot circular float and alternating beat steps made every full-page record rock left and right, and
+  the viewer read it as robotic; a clamp alone parked one 3D camera inside the coil it was meant to approach.
 - **Render cost of materials:** a clearcoat (`meshPhysicalMaterial`) on the full-frame hull ran 70–240 min per 30 s
   shard under software GL and lost two blocks to the 350 min job limit. One specular lobe (`meshStandardMaterial`,
   lower roughness, studio reflections) gives the same resin look on screen.

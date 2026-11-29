@@ -16,6 +16,8 @@ export const colors = {
   paper: '#f3f4f6',
   paper_ink: '#111827',
   highlight: 'rgba(250, 204, 21, 0.25)',
+  archival: '#e8e6df',
+  highlight_lamp: 'rgba(250, 204, 21, 0.32)',
 } as const;
 
 export const fonts = {
