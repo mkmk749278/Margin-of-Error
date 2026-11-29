@@ -22,7 +22,7 @@ const Mill01: React.FC = () => {
 	const f = useCurrentFrame();
 	return (
 		<>
-			<Doc doc="cliffs_2026" start={sf(132) - 16} end={wf(133, 'furnaces') - 20} hl={[{key: 'c11', at: 0, ats: [wf(133, 'showcased') - 12, wf(133, 'project') - 12]}]} label="EXHIBIT" title="COMPANY RELEASE" />
+			<Doc cam="lamp" doc="cliffs_2026" start={sf(132) - 16} end={wf(133, 'furnaces') - 20} hl={[{key: 'c11', at: 0, ats: [wf(133, 'showcased') - 12, wf(133, 'project') - 12]}]} label="EXHIBIT" title="COMPANY RELEASE" />
 			<Pop f={f} at={wf(133, 'October')} until={wf(133, 'furnaces') - 20} style={{right: 110, top: 900}}>
 				<Chip text="OCT 2026" tone={colors.amber} size={40} />
 			</Pop>
@@ -31,21 +31,21 @@ const Mill01: React.FC = () => {
 					<Num f={f} keys={[{frame: wf(133, 'two-hundred-million-dollar') - 10, value: 0}, {frame: wf(133, 'project'), value: 200}]} fmt={(v) => `$${Math.round(v)}M`} size={72} tone={colors.amber} step />
 				</Box>
 			</Pop>
-			<Doc doc="cliffs_2026" start={wf(133, 'furnaces') - 24} end={ef(133) + 10} hl={[{key: 'c38', at: 0, ats: [wf(133, 'furnaces') - 12, wf(133, 'Warren') - 12, wf(133, 'twenty-five') - 12]}]} label="EXHIBIT" />
+			<Doc cam="focus" doc="cliffs_2026" start={wf(133, 'furnaces') - 24} end={ef(133) + 10} hl={[{key: 'c38', at: 0, ats: [wf(133, 'furnaces') - 12, wf(133, 'Warren') - 12, wf(133, 'twenty-five') - 12]}]} label="EXHIBIT" />
 			<Pop f={f} at={wf(133, 'twenty-five')} until={ef(133)} style={{right: 120, top: 860}}>
 				<Box>
 					<Num f={f} keys={[{frame: wf(133, 'twenty-five') - 10, value: 0}, {frame: wf(133, 'percent'), value: 25}]} fmt={(v) => `UP TO +${Math.round(v)}% GOES`} size={56} tone={colors.cyan} step />
 					<div style={{...T(26, {color: colors.ink, marginTop: 6}), opacity: lead(f, wf(133, 'early'), 8)}}>EXPECTED EARLY 2028 · COMPANY'S ESTIMATE</div>
 				</Box>
 			</Pop>
-			<Doc doc="doe_oced" start={ef(133)} end={ef(134) + 10} hl={[{key: 'c60', at: 0, ats: [wf(134, 'begun') - 12, wf(134, 'seventy-five') - 12]}]} label="EXHIBIT" />
+			<Doc cam="punch" doc="doe_oced" start={ef(133)} end={ef(134) + 10} hl={[{key: 'c60', at: 0, ats: [wf(134, 'begun') - 12, wf(134, 'seventy-five') - 12]}]} label="EXHIBIT" />
 			<Pop f={f} at={wf(134, 'seventy-five')} until={ef(134)} style={{right: 120, top: 860}}>
 				<Box>
 					<Num f={f} keys={[{frame: wf(134, 'seventy-five') - 10, value: 0}, {frame: wf(134, 'dollars'), value: 75}]} fmt={(v) => `UP TO $${Math.round(v)}M`} size={60} tone={colors.amber} step />
 					<div style={{...T(26, {color: colors.ink, marginTop: 6}), opacity: lead(f, wf(134, 'phases'), 8)}}>PHASE 1: $19.07M · AUG 2024</div>
 				</Box>
 			</Pop>
-			<Doc doc="cliffs_2026" start={ef(134)} end={ef(135) + 8} hl={[{key: 'quality', at: wf(135, 'quality')}]} label="EXHIBIT" title="THE COMPANY'S CLAIM" />
+			<Doc cam="loupe" doc="cliffs_2026" start={ef(134)} end={ef(135) + 8} hl={[{key: 'quality', at: wf(135, 'quality')}]} label="EXHIBIT" title="THE COMPANY'S CLAIM" />
 			<Release01b />
 		</>
 	);
@@ -149,7 +149,7 @@ const Dtr04: React.FC = () => {
 	const f = useCurrentFrame();
 	return (
 		<>
-			<Doc doc="jhu_paper" start={ef(143)} end={ef(144) + 20} hl={[{key: 'dtr', at: 0, ats: [wf(144, 'fourteen') - 12, wf(144, 'five', 1) - 12]}]} label="EXHIBIT" title="THE MODEL" />
+			<Doc cam="lamp" doc="jhu_paper" start={ef(143)} end={ef(144) + 20} hl={[{key: 'dtr', at: 0, ats: [wf(144, 'fourteen') - 12, wf(144, 'five', 1) - 12]}]} label="EXHIBIT" title="THE MODEL" />
 			<Pop f={f} at={wf(144, 'fourteen')} until={ef(144) + 12} style={{right: 120, top: 860}}>
 				<Box>
 					<Num f={f} keys={[{frame: wf(144, 'percent'), value: 14.5}, {frame: wf(144, 'five', 1) + 14, value: 5}]} fmt={(v) => `2030 GAP ${v.toFixed(1)}%`} size={60} tone={colors.amber} />
@@ -188,8 +188,8 @@ const Answer05: React.FC = () => {
 			<Pop f={f} at={wf(147, 'reason')} until={ef(147) + 10} style={{left: 0, right: 0, top: 940, textAlign: 'center'}}>
 				<Chip text="OUR READING OF THESE RECORDS" tone={colors.ink} size={32} />
 			</Pop>
-			<Doc doc="goes232" start={ef(147)} end={ef(148) + 12} hl={[{key: 'c88', at: 0, ats: [wf(148, 'profitability') - 12, wf(148, 'investment') - 12]}]} label="EXHIBIT" />
-			<Doc doc="breakthrough" start={ef(148)} end={h.from + h.frames + 16} hl={[{key: 'c79', at: wf(149, 'retrofit')}]} label="EXHIBIT" title="ITS ESTIMATE" />
+			<Doc cam="focus" doc="goes232" start={ef(147)} end={ef(148) + 12} hl={[{key: 'c88', at: 0, ats: [wf(148, 'profitability') - 12, wf(148, 'investment') - 12]}]} label="EXHIBIT" />
+			<Doc cam="punch" doc="breakthrough" start={ef(148)} end={h.from + h.frames + 16} hl={[{key: 'c79', at: wf(149, 'retrofit')}]} label="EXHIBIT" title="ITS ESTIMATE" />
 			<Pop f={f} at={wf(149, 'one', 1)} until={h.from + h.frames} style={{right: 120, top: 860}}>
 				<Box>
 					<Num f={f} keys={[{frame: wf(149, 'one', 1) - 10, value: 0}, {frame: wf(149, 'one', 1) + 6, value: 1}, {frame: wf(149, 'two'), value: 2}]} fmt={(v) => (v < 1.5 ? `$${Math.round(v)}B` : `$1–${Math.round(v)}B`)} size={72} tone={colors.amber} step />
@@ -203,13 +203,21 @@ const Answer05: React.FC = () => {
 // ── 6 · Sign-off (S150–S154): the coil, the two numbers, the gap ─────────────────────────────────────────────────
 const Signoff06: React.FC = () => {
 	const f = useCurrentFrame();
-	const cam = camAt(f, [
-		{f: sf(150) - 30, cam: {pos: [12, 7.2, 25], look: [0, 2.6, 0], fov: 36}},
-		{f: wf(151, 'millimeters'), cam: {pos: [4, 6.2, 24], look: [0, 3.2, 0], fov: 35}},
-		{f: wf(153, 'thirty-two'), cam: {pos: [1, 6.2, 23], look: [0, 3.6, 0], fov: 34}},
-		{f: wf(154, 'abroad'), cam: {pos: [0, 7.2, 26], look: [0, 3.4, 0], fov: 35}},
-		{f: FILM_FRAMES, cam: {pos: [-2, 8.2, 30], look: [0, 3.2, 0], fov: 36}},
-	]);
+	// r04: in to the two numbers, then a cut and one slow pull back to the end (never in-and-out in one move)
+	const back = wf(153, 'thirty-two') + 90;
+	const cam =
+		f < back
+			? camAt(f, [
+					{f: sf(150) - 30, cam: {pos: [12, 7.2, 25], look: [0, 2.6, 0], fov: 36}},
+					{f: wf(151, 'millimeters'), cam: {pos: [4, 6.2, 24], look: [0, 3.2, 0], fov: 35}},
+					{f: wf(153, 'thirty-two'), cam: {pos: [1, 6.2, 23], look: [0, 3.6, 0], fov: 34}},
+					{f: back, cam: {pos: [0.8, 6.2, 22.8], look: [0, 3.6, 0], fov: 34}},
+				])
+			: camAt(f, [
+					{f: back, cam: {pos: [0.5, 6.6, 24], look: [0, 3.5, 0], fov: 34.5}},
+					{f: wf(154, 'abroad'), cam: {pos: [0, 7.2, 26], look: [0, 3.4, 0], fov: 35}},
+					{f: FILM_FRAMES, cam: {pos: [-2, 8.2, 30], look: [0, 3.2, 0], fov: 36}},
+				]);
 	const cy = lead(f, wf(152, 'nine'), 12);
 	const am = lead(f, wf(153, 'thirty-two'), 12);
 	const dim = interpolate(f, [FILM_FRAMES - 420, FILM_FRAMES - 360], [1, 0], clamp);

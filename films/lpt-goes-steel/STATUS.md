@@ -2,7 +2,24 @@
 
 Read this first in a new session, then `CLAUDE.md`, `treatment.md` and the playbook parts it names.
 
-## NOW (r03, 28 NOV 2026, ~11:30 PM IST)
+## NOW (r04, 29 NOV 2026)
+- **r04 built** to the owner's Drive spec `lpt-goes-steel/handoff/r04_cinematic_camera_and_kill_pingpong_spec.md`:
+  zero ping-pong (Film.tsx shot camera one-way with beat steps in the same direction; `camAt` one-way per axis; seven
+  3D key lists re-authored, three of them split into two one-way shots with a cut on a word; trig hashes replaced);
+  five document/photo cameras in `remotion/cams/` assigned to all 54 record pages (spec's named shots, never the same
+  twice in a row); 02:27 grain HUD on the annealing furnace (r03's grey ovals gone); six cutaways (machining 5:55,
+  WECX 800 6:31, switchyard 7:14, core lift 9:41, substation 11:20, insulators 11:42; the DOE 2014 cover is replaced by
+  the insulators cutaway with the study named on screen). Fairness: Cliffs 02 NOV 2020 release cut at 1,400 px in
+  both shots (5:13 now too); Howard filing windowed to its one heading line. "12+ MM SHORT" on screen at 3:40 → "12+ MM
+  GAP" (the owner's thumbnail call, applied in the film).
+- Gates: tsc clean; ping-pong grep 0; `scripts/cam_monotone.py` 0; sync audit 0 fails (`review/sync_audit_r04.md`);
+  text floor 0; claims gate passes; 4 fps pre-render stillness check on 8:48–9:08 and 11:45–12:05: no near-still run.
+- **Rendered and checked:** Drive `lpt-goes-steel/renders/lpt-goes-steel_cut_r04_720p.mp4` (runs 46214398497 +
+  46218255091). Stillness 0 runs, longest card run 8 s (`review/picture_gate_r04.md`). **Waiting: the owner's
+  full-motion review.** Then the Gemini `cut-audit`. **No 4K.**
+- Not done: SFX cues for the new cutaways (the mix is unchanged).
+
+## Earlier (r03, 28 NOV 2026, ~11:30 PM IST)
 - **r03 built and merged** (PR #140): real footage per the owner's Drive spec `lpt-goes-steel/handoff/r03_cinematic_polish_spec.md`
   and `footage/broll/us_specific_footage_sources.md`. Components: `remotion/footage.tsx` (`Footage`, `Backdrop`,
   `TitleCard`, `BROLL` registry with every credit), `parts.tsx` `Excerpt` (cropped record lines over moving footage);

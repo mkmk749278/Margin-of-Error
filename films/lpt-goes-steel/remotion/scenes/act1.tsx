@@ -104,7 +104,7 @@ const Clip01: React.FC = () => <HearingClip f={useCurrentFrame()} id="clip01" />
 
 // ── 5 · The finding (S5) ───────────────────────────────────────────────────────────────────────────────────────────
 const Finding05: React.FC = () => (
-	<Doc doc="goes232" start={sf(5) - 16} end={ef(5) + 30} hl={[{key: 'dependence', at: wf(5, 'dependence')}, {key: 'finds', at: 0, ats: [wf(5, 'imported') - 15, wf(5, 'cores') - 12, wf(5, 'threatened') - 15, wf(5, 'security') - 12]}]} label="THE FINDING" />
+	<Doc cam="lamp" doc="goes232" start={sf(5) - 16} end={ef(5) + 30} hl={[{key: 'dependence', at: wf(5, 'dependence')}, {key: 'finds', at: 0, ats: [wf(5, 'imported') - 15, wf(5, 'cores') - 12, wf(5, 'threatened') - 15, wf(5, 'security') - 12]}]} label="THE FINDING" />
 );
 
 // ── 6 · The announcement, face down (S6) ──────────────────────────────────────────────────────────────────────────
@@ -205,7 +205,7 @@ const Wait09: React.FC = () => {
 	const f = useCurrentFrame();
 	return (
 		<>
-			<Doc doc="testimony" page={1} start={sf(9) - 14} end={wf(11, 'two') + 10} hl={[{key: 'c34', at: wf(11, 'Orders')}]} label="EXHIBIT" title={f >= wf(10, 'September') ? 'GENE RODRIGUES' : undefined} />
+			<Doc cam="focus" doc="testimony" page={1} start={sf(9) - 14} end={wf(11, 'two') + 10} hl={[{key: 'c34', at: wf(11, 'Orders')}]} label="EXHIBIT" title={f >= wf(10, 'September') ? 'GENE RODRIGUES' : undefined} />
 			<Pop f={f} at={wf(10, 'September')} until={wf(11, 'two')} style={{right: 110, top: 880}}>
 				<Chip text="13 SEP 2023" tone={colors.amber} size={36} />
 			</Pop>
@@ -228,7 +228,7 @@ const Wait09: React.FC = () => {
 					<span style={T(30, {color: colors.ink})}>2019 → 2023</span>
 				</Pop>
 			</BarChart>
-			<Doc doc="testimony" start={sf(13) - 8} end={ef(13) + 30} hl={[{key: 'c59', at: wf(13, 'three')}]} label="EXHIBIT" />
+			<Doc cam="punch" doc="testimony" start={sf(13) - 8} end={ef(13) + 30} hl={[{key: 'c59', at: wf(13, 'three')}]} label="EXHIBIT" />
 			<Pop f={f} at={wf(13, 'labor')} until={ef(13) + 20} style={{left: 150, top: 820}}><Chip text="1" tone={colors.amber} size={44} /></Pop>
 			<Pop f={f} at={wf(13, 'demand')} until={ef(13) + 20} style={{left: 230, top: 820}}><Chip text="2" tone={colors.amber} size={44} /></Pop>
 			<Pop f={f} at={wf(13, 'materials')} until={ef(13) + 20} style={{left: 310, top: 820}}><Chip text="3" tone={colors.amber} size={44} /></Pop>
@@ -322,8 +322,8 @@ const Question12: React.FC = () => {
 	const f = useCurrentFrame();
 	const cam = camAt(f, [
 		{f: sf(21) - 20, cam: {pos: [9, 6.2, 23], look: [0, 2.6, 0], fov: 36}},
-		{f: wf(21, 'margin'), cam: {pos: [5, 5.2, 21], look: [0, 2.8, 0], fov: 34}},
-		{f: wf(22, 'steel'), cam: {pos: [9.5, 3.7, 8.5], look: [W920, 2.5, 0], fov: 30}},
+		{f: wf(21, 'margin'), cam: {pos: [8.6, 5.4, 20.5], look: [0, 2.6, 0], fov: 34}},
+		{f: wf(22, 'steel'), cam: {pos: [8, 3.7, 8.5], look: [W920, 2.5, 0], fov: 30}},
 		{f: sf(23) - 10, cam: {pos: [7.2, 3.2, 6.4], look: [W920, 2.2, 0], fov: 26}},
 	]);
 	const k = lead(f, wf(21, 'margin'), 14);

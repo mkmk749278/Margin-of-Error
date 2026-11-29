@@ -9,6 +9,11 @@ import pages from './data/pages.json';
 import timing from '../vo/timing.json';
 import clipWords from './data/clip_words.json';
 import {Backdrop, backdropFor, BrollId} from './footage';
+import {Shot} from './cams/plate';
+import {FocusPullExhibit} from './cams/FocusPullExhibit';
+import {PunchInMacro} from './cams/PunchInMacro';
+import {OpticalLoupeScan} from './cams/OpticalLoupeScan';
+import {DeskLampPlate} from './cams/DeskLampPlate';
 
 // The transformer-steel film's shared parts. Scenes use ABSOLUTE film frames (timing.ts wf()); every component takes
 // `f` (the frame) or reads useCurrentFrame() directly: scenes are not wrapped in Sequences.
@@ -144,11 +149,16 @@ export const phraseOf = (doc: DocId, key: string): Phrase => {
 /** A highlighted phrase: its line rects draw in turn, completing on `at` (the word), or each line on its own frame in `ats`. */
 export type HL = {key: string; at: number; ats?: number[]};
 
+/** r04 document cameras (owner's spec, 29 NOV 2026): every page gets one of these, never the same twice in a row. */
+export type DocCam = 'focus' | 'punch' | 'loupe' | 'lamp';
+
 /**
- * A record page on the desk: slides on at `start`, a rostrum camera glides to the union of its highlighted phrases
- * (or `focus`), the highlights draw on their words. `page` overrides the page (a cover: page 1).
+ * A record page on the desk: arrives at `start`, the camera (`cam`, r04) reaches the union of its highlighted phrases
+ * (or `focus`), the highlights draw on their words. `page` overrides the page (a cover: page 1). Fairness crops:
+ * `cropH` cuts the page at that height, `window` shows only that band of the page; in every camera nothing outside
+ * them is ever drawn.
  */
-export const Doc: React.FC<{doc: DocId; start: number; end: number; hl?: HL[]; label?: string; title?: string; page?: number; pushTo?: number; focus?: Rect; move?: 'zoom' | 'rostrum'; cropH?: number; bg?: BrollId | null}> = ({doc, start, end, hl = [], label, title, page, pushTo, focus, move = 'rostrum', cropH, bg}) => {
+export const Doc: React.FC<{doc: DocId; start: number; end: number; hl?: HL[]; label?: string; title?: string; page?: number; pushTo?: number; focus?: Rect; cam?: DocCam; move?: 'zoom' | 'rostrum'; cropH?: number; window?: Rect; bg?: BrollId | null; bgOpacity?: number}> = ({doc, start, end, hl = [], label, title, page, pushTo, focus, cam, move = 'rostrum', cropH, window: win, bg, bgOpacity}) => {
 	const f = useCurrentFrame();
 	const o = Math.min(lead(f, start, 14), 1 - interpolate(f, [end - 14, end], [0, 1], clamp));
 	if (o <= 0) return null;
@@ -166,9 +176,39 @@ export const Doc: React.FC<{doc: DocId; start: number; end: number; hl?: HL[]; l
 		});
 	const fc = focus ?? {x: 150, w: 1570, y: u.y, h: Math.max(u.h, 420)};
 	const source = `${DOCS[doc].src} · P. ${pg}${title ? ` · ${title}` : ''}`;
+	const backdrop = bg !== null ? <Backdrop f={f} start={start} end={end} clip={bg ?? backdropFor(start).clip} from={bg ? 0 : backdropFor(start).from} opacity={bgOpacity} /> : null;
+	if (cam) {
+		const view: Rect = win ?? {x: 0, y: 0, w: size[0], h: Math.min(size[1], cropH ?? size[1])};
+		// the focus: the cited lines (tight) across the text column, or the given focus; never outside what may be seen
+		const t = rects.length && !focus ? union(rects, 60, 40) : null;
+		const want: Rect = t ? {x: Math.min(150, t.x), y: t.y, w: Math.max(1720, t.x + t.w) - Math.min(150, t.x), h: t.h} : fc;
+		const fx0 = Math.max(view.x, want.x);
+		const fy0 = Math.max(view.y, want.y);
+		const fx1 = Math.min(view.x + view.w, want.x + want.w);
+		const fy1 = Math.min(view.y + view.h, want.y + want.h);
+		const shot: Shot = {
+			src: media(`pages/${file}.jpg`),
+			size: [size[0], size[1]],
+			view,
+			focus: {x: fx0, y: fy0, w: Math.max(200, fx1 - fx0), h: Math.max(60, fy1 - fy0)},
+			lines: highlights.map((h) => ({r: {x: h.x, y: h.y, w: h.w, h: h.h}, from: h.start})),
+			start,
+			end,
+			cue: highlights.length ? Math.min(...highlights.map((h) => h.start)) : pushTo ?? start + 100,
+			label: label ?? 'RECORD',
+			source,
+		};
+		const C = {focus: FocusPullExhibit, punch: PunchInMacro, loupe: OpticalLoupeScan, lamp: DeskLampPlate}[cam];
+		return (
+			<div style={{position: 'absolute', inset: 0, opacity: o}}>
+				{backdrop}
+				<C shot={shot} />
+			</div>
+		);
+	}
 	return (
 		<div style={{position: 'absolute', inset: 0, opacity: o}}>
-			{bg !== null ? <Backdrop f={f} start={start} end={end} clip={bg ?? backdropFor(start).clip} from={bg ? 0 : backdropFor(start).from} /> : null}
+			{backdrop}
 			<Exhibit page={{w: size[0], h: cropH ?? size[1]}} start={start} push={{from: start + 10, to: pushTo ?? start + 100, focus: fc}} highlights={highlights} label={label ?? 'RECORD'} source={source} move={move}>
 				<Img src={media(`pages/${file}.jpg`)} style={{width: size[0], height: size[1]}} />
 			</Exhibit>
@@ -325,52 +365,6 @@ export const Calendar: React.FC<{f: number; start: number; end: number; pages: C
 					</div>
 				);
 			})}
-		</div>
-	);
-};
-
-// ── The steel's surface under magnification (H3, ILLUSTRATION): grains along the strip, laser lines across it ─────
-
-export const Surface: React.FC<{f: number; start: number; end: number; align: number; laser: number; heat: number; erase: number; second?: number}> = ({f, start, end, align, laser, heat, erase, second = 0}) => {
-	const o = Math.min(lead(f, start, 14), 1 - lead(f, end, 14));
-	if (o <= 0) return null;
-	const drift = (f - start) * 0.25;
-	// grains: irregular cells that line up with the rolling direction as `align` goes 0 → 1
-	const grains = Array.from({length: 60}, (_, i) => {
-		const r = (n: number) => {
-			const s = Math.sin(i * 91.7 + n * 13.3) * 43758.5453;
-			return s - Math.floor(s);
-		};
-		const ang = (1 - align) * (r(1) - 0.5) * 140;
-		return {x: r(2) * 1920, y: r(3) * 1080, w: 160 + r(4) * 260 + align * 180, h: 70 + r(5) * 120 - align * 30, ang, shade: 0.55 + r(6) * 0.35};
-	});
-	const lines = Array.from({length: 22}, (_, i) => 60 + i * 88);
-	const lineO = laser * (1 - erase);
-	const furnace = heat;
-	const panel = (w: number, offX: number, lo: number) => (
-		<div style={{position: 'absolute', left: offX, top: 0, width: w, height: 1080, overflow: 'hidden', background: '#7d8794'}}>
-			{grains.map((g, i) => (
-				<div key={i} style={{position: 'absolute', left: ((g.x + drift) % 2100) - 160 - offX, top: g.y - 60, width: g.w, height: g.h, background: `rgba(${Math.round(150 * g.shade)},${Math.round(160 * g.shade)},${Math.round(175 * g.shade)},0.9)`, borderRadius: '40% 55% 45% 50%', transform: `rotate(${g.ang}deg)`, border: '1px solid rgba(30,41,59,0.6)'}} />
-			))}
-			{lines.map((x, i) => (
-				<div key={i} style={{position: 'absolute', left: x - offX * 0, top: 0, width: 4, height: 1080, background: colors.cyan, opacity: lo * (0.55 + 0.25 * Math.sin(i)), boxShadow: `0 0 10px ${colors.cyan}`, transform: `scaleY(${Math.min(1, laser * 1.2)})`, transformOrigin: '50% 0%'}} />
-			))}
-			<div style={{position: 'absolute', inset: 0, background: `radial-gradient(ellipse at 50% 120%, rgba(245,158,11,${(0.55 * furnace).toFixed(3)}) 0%, rgba(239,68,68,${(0.25 * furnace).toFixed(3)}) 45%, rgba(0,0,0,0) 80%)`, mixBlendMode: 'screen'}} />
-		</div>
-	);
-	return (
-		<div style={{position: 'absolute', inset: 0, opacity: o}}>
-			{second > 0.01 ? (
-				<>
-					{panel(956, 0, lineO)}
-					<div style={{position: 'absolute', left: 958, top: 0, width: 962, height: 1080, overflow: 'hidden', opacity: second}}>
-						<div style={{position: 'absolute', left: -958, top: 0, width: 1920, height: 1080}}>{panel(1920, 0, laser)}</div>
-					</div>
-					<div style={{position: 'absolute', left: 955, top: 0, width: 4, height: 1080, background: colors.void}} />
-				</>
-			) : (
-				panel(1920, 0, lineO)
-			)}
 		</div>
 	);
 };

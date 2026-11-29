@@ -1,8 +1,8 @@
 import React from 'react';
-import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Easing, useCurrentFrame} from 'remotion';
 import {colors} from '../../../lib/remotion/brand';
 import {Desk} from '../../../lib/remotion/Desk';
-import {envelope, glide} from '../../../lib/remotion/motion';
+import {envelope} from '../../../lib/remotion/motion';
 import {SfxCue} from '../../../lib/remotion/sfx';
 import {mono} from './kit';
 import {Outro} from './scenes/outro';
@@ -47,34 +47,32 @@ const ActChip: React.FC = () => {
 const XF = 14;
 const timed = [...scenes].sort((a, b) => a.from - b.from).map((s, i, all) => ({...s, to: i + 1 < all.length ? Math.max(s.to, all[i + 1].from + XF) : s.to}));
 
-/** One camera move per shot (owner 19 NOV 2026: no zoom in and out, move like a real camera): a steady lateral track in
- * a direction that turns scene by scene, eased only at its ends, plus a slow circular float, at a fixed 3% overscan so no edge shows (travel stays inside the 29 px margin). */
+/** r04 (owner, 29 NOV 2026: zero ping-pong): one camera move per shot, strictly one way. The shot tracks along one
+ * direction that turns scene by scene (DIRS, so neighbours never share it) and pushes in a little; half of
+ * the travel decelerates across the shot (Easing.out(Easing.cubic)), half arrives in steps on the narration's beats
+ * (scenes/beats_gen.py), each step a 14-frame ease-out in the SAME direction. Nothing reverses, nothing floats.
+ * A 3% → 5% overscan so no edge shows (travel stays inside the margin). */
+const outCubic = Easing.out(Easing.cubic);
+/** Eight unit directions; stepping by 3 means two neighbouring shots never track the same way. */
+const DIRS: [number, number][] = [[1, 0], [0.7071, 0.7071], [0, 1], [-0.7071, 0.7071], [-1, 0], [-0.7071, -0.7071], [0, -1], [0.7071, -0.7071]];
+const beatsIn = (from: number, to: number): number[] => BEATS.filter((b) => b >= from && b < to);
 const shotCam = (f: number, s: {from: number; to: number}, i: number): string => {
-	const g = glide(f, s.from, s.to);
-	const ang = (i * 2.399963) % (2 * Math.PI);
-	const A = 24; // px across the whole shot
-	// and a slow circular float (16 px, one turn in 20 s, ~5 px/s): a long shot never holds still, never zooms
-	const t = (f - s.from) / 60;
-	const ph = (2 * Math.PI * t) / 20 + ang;
-	const dx = Math.cos(ang) * A * (g - 0.5) + 16 * Math.cos(ph);
-	const dy = Math.sin(ang) * A * 0.45 * (g - 0.5) + 10 * Math.sin(ph);
-	return `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px) scale(1.03)`;
+	const u = Math.min(1, Math.max(0, (f - s.from) / Math.max(1, s.to - s.from)));
+	const t = 0.55 * outCubic(u) + 0.45 * u; // decelerating, with a floor speed: a long shot never freezes
+	const bs = beatsIn(s.from, s.to);
+	let k = 0;
+	for (const b of bs) {
+		if (b > f) break;
+		k += outCubic(Math.min(1, (f - b) / 14));
+	}
+	const p = 0.5 * t + 0.5 * (bs.length ? k / bs.length : t); // 0 → 1, never decreasing
+	const [ux, uy] = DIRS[(i * 3) % DIRS.length];
+	const A = Math.min(56, Math.max(36, ((s.to - s.from) / 60) * 6)); // ~6 px a second; ±28 px stays inside the 3% overscan (29 px)
+	const dx = ux * A * (p - 0.5);
+	const dy = uy * A * 0.45 * (p - 0.5);
+	return `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px) scale(${(1.03 + 0.02 * p).toFixed(4)})`;
 };
 const CAM_ORIGIN = '50% 48%';
-
-/** The desk camera steps on the word (PLAYBOOK §10.6): each beat eases a 26 px lateral move over 14 frames, the
- * direction alternating, so the frame answers the narration where the scene's own cues leave a gap (scenes/beats_gen.py). */
-const beatCam = (f: number): string => {
-	let x = 0;
-	let y = 0;
-	for (let i = 0; i < BEATS.length && BEATS[i] <= f; i++) {
-		const t = Math.min(1, (f - BEATS[i]) / 14);
-		const e = t * t * (3 - 2 * t);
-		x += (i % 2 === 0 ? 1 : -1) * 26 * e;
-		y += (i % 4 < 2 ? 1 : -1) * 8 * e;
-	}
-	return `translate(${(x - 13).toFixed(2)}px, ${(y - 4).toFixed(2)}px) scale(1.02)`; // centred, inside a 2% overscan: no edge shows
-};
 
 const Scenes: React.FC = () => {
 	const f = useCurrentFrame();
@@ -99,9 +97,7 @@ const Scenes: React.FC = () => {
 export const LptSteel: React.FC = () => (
 	<AbsoluteFill style={{background: colors.void}}>
 		<Desk duration={FILM_FRAMES} coords>
-			<AbsoluteFill style={{transform: beatCam(useCurrentFrame())}}>
-				<Scenes />
-			</AbsoluteFill>
+			<Scenes />
 			<ActChip />
 			<Outro />
 		</Desk>

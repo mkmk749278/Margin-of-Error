@@ -1,15 +1,16 @@
 import React from 'react';
-import {Img, interpolate, useCurrentFrame} from 'remotion';
+import {interpolate, useCurrentFrame} from 'remotion';
 import {colors} from '../../../../lib/remotion/brand';
-import {lead} from '../../../../lib/remotion/Kinetic';
-import {ease} from '../../../../lib/remotion/motion';
-import {camAt, COIL, CORE_X, WOUND_X} from '../coil3d';
+import {flash, lead} from '../../../../lib/remotion/Kinetic';
+import {ease, tween} from '../../../../lib/remotion/motion';
+import {camAt, COIL, CORE_X, hash, WOUND_X} from '../coil3d';
 import {media} from '../kit';
-import {BarChart, Chip, clamp, Doc, Excerpt, Num, Pop, Strip, Surface, T} from '../parts';
+import {BarChart, Chip, clamp, Doc, Excerpt, Num, Pop, Strip, T} from '../parts';
 import {Backdrop, Footage} from '../footage';
 import {ef, hold, sf, wf} from '../timing';
 import {Caliper, HeroShot, P} from './hero';
 import {SceneDef} from './types';
+import {ParallaxPhoto} from '../cams/ParallaxPhoto';
 
 // ACT II · THE STEEL (S23–S55). What the core does, what the steel is, the width (signature 1), the heat (signature 3),
 // the grades and where they come from. Every cue a literal wf(sentence, 'word').
@@ -69,7 +70,7 @@ const Sheets02: React.FC = () => {
 	return (
 		<HeroShot f={f} start={sf(26) - 20} end={ef(26) + 30} cam={cam} props={{coil: 0, core: 1, peel, heat: 0.2 * (1 - peel)}}>
 			<Pop f={f} at={wf(26, 'thin')} style={{right: 96, top: 96, width: 820, background: colors.void, border: `1px solid ${colors.border}`}}>
-				<Img src={media('photos/us_core_interleaved_flux_4k_cc0.jpg')} style={{width: 820, display: 'block'}} />
+				<ParallaxPhoto src={media('photos/us_core_interleaved_flux_4k_cc0.jpg')} start={wf(26, 'thin') - 9} end={ef(26) + 30} w={820} h={303} focus={[0.5, 0.5]} />
 				<div style={T(26, {color: colors.ink, padding: '8px 12px'})}>REAL CORE LAMINATIONS, INTERLEAVED · WIKIMEDIA COMMONS · CC0</div>
 			</Pop>
 			<Pop f={f} at={wf(26, 'quarter')} style={{left: 120, top: 110}}>
@@ -95,7 +96,7 @@ const Grain03: React.FC = () => {
 	const align = interpolate(f, [wf(27, 'grain'), wf(27, 'lined'), wf(28, 'Rolled'), wf(28, 'annealed'), wf(28, 'strip')], [0, 0.45, 0.6, 0.8, 1], {...clamp, easing: ease.camera});
 	return (
 		<>
-			<Surface f={f} start={sf(27) - 20} end={ef(28) + 30} align={align} laser={0} heat={interpolate(f, [wf(28, 'annealed') - 10, wf(28, 'annealed') + 20, wf(28, 'crystals') + 20], [0, 0.6, 0], clamp)} erase={0} />
+			<GrainHud f={f} start={sf(27) - 20} end={ef(28) + 30} align={align} heat={interpolate(f, [wf(28, 'annealed') - 10, wf(28, 'annealed') + 20], [0, 1], {...clamp, easing: ease.camera})} flashAt={wf(28, 'crystals')} lockAt={wf(28, 'point')} />
 			<Pop f={f} at={wf(28, 'strip')} style={{left: 120, top: 110}}>
 				<Chip text="ROLLING DIRECTION →" tone={colors.cyan} size={36} />
 			</Pop>
@@ -107,11 +108,61 @@ const Grain03: React.FC = () => {
 	);
 };
 
+// ── The grain as a vector overlay on a real annealing furnace (r04, ILLUSTRATION; replaces r03's grey ovals, in the
+//    style of the domain HUD at 03:52): each grain an outlined cell with its orientation vector; as the narration rolls
+//    and anneals the strip, every vector turns ONE way to the rolling direction and the cells stretch along it. ───────
+const GRAINS = Array.from({length: 7 * 4}, (_, i) => ({col: i % 7, row: Math.floor(i / 7), ang: (hash(i, 3.1) - 0.5) * 150, dx: (hash(i, 5.7) - 0.5) * 50, dy: (hash(i, 8.3) - 0.5) * 36}));
+const GrainHud: React.FC<{f: number; start: number; end: number; align: number; heat: number; flashAt: number; lockAt: number}> = ({f, start, end, align, heat, flashAt, lockAt}) => {
+	const o = Math.min(lead(f, start, 14), 1 - interpolate(f, [end - 14, end], [0, 1], clamp));
+	if (o <= 0) return null;
+	const X0 = 200;
+	const X1 = 1720;
+	const Y0 = 220;
+	const Y1 = 860;
+	const cw = (X1 - X0) / 7;
+	const ch = (Y1 - Y0) / 4;
+	// the lattice travels with the strip, one way (rolling direction), decelerating
+	const travel = 46 * tween(f, start, end, 0, 1, ease.camera);
+	const stretch = 1 + 0.32 * align;
+	const glow = 0.18 + 0.55 * heat;
+	// the crystals light on their word; the readout locks on "point"
+	const fl = flash(f, flashAt, 0);
+	const locked = f >= lockAt;
+	return (
+		<div style={{position: 'absolute', inset: 0, opacity: o}}>
+			<Backdrop f={f} start={start} end={end} clip="anneal" from={2} opacity={0.35} blur={6} />
+			<div style={{position: 'absolute', inset: 0, background: `radial-gradient(ellipse 70% 60% at 50% 105%, rgba(245,158,11,${(0.55 * glow).toFixed(3)}) 0%, rgba(239,68,68,${(0.22 * glow).toFixed(3)}) 45%, rgba(10,13,18,0) 80%)`, mixBlendMode: 'screen'}} />
+			<svg width={1920} height={1080} style={{position: 'absolute', inset: 0, filter: `drop-shadow(0 0 ${(6 + 12 * fl).toFixed(1)}px ${colors.cyan})`}}>
+				<rect x={X0} y={Y0} width={X1 - X0} height={Y1 - Y0} fill="none" stroke={colors.cyan} strokeWidth={2} opacity={0.8} />
+				<g>
+					{GRAINS.map((g, i) => {
+						const cx = X0 + cw * (g.col + 0.5) + g.dx * (1 - align) + travel;
+						const cy = Y0 + ch * (g.row + 0.5) + g.dy * (1 - align);
+						if (cx > X1 - 40) return null;
+						const a = g.ang * (1 - align);
+						const rx = (cw * 0.42 * stretch) / 2 + 30;
+						const ry = (ch * 0.62) / (stretch * 2) + 8;
+						const k = Math.min(1, lead(f, start + 6 + (i % 7) * 3, 14));
+						return (
+							<g key={i} transform={`translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${a.toFixed(2)})`} opacity={k}>
+								<polygon points={`${-rx},0 ${-rx * 0.5},${-ry} ${rx * 0.5},${-ry} ${rx},0 ${rx * 0.5},${ry} ${-rx * 0.5},${ry}`} fill="rgba(56,189,248,0.07)" stroke={colors.cyan} strokeWidth={1.5} opacity={0.75} />
+								<line x1={-rx * 0.6} y1={0} x2={rx * 0.6} y2={0} stroke={colors.cyan} strokeWidth={2.5} />
+								<polyline points={`${rx * 0.6 - 13},-8 ${rx * 0.6},0 ${rx * 0.6 - 13},8`} fill="none" stroke={colors.cyan} strokeWidth={2.5} />
+							</g>
+						);
+					})}
+				</g>
+			</svg>
+			<div style={{position: 'absolute', right: 1920 - X1, top: Y1 + 16, ...T(28, {color: locked ? colors.cyan : colors.ink})}}>{locked ? 'GRAINS ALIGNED' : 'GRAIN ORIENTATION'}</div>
+		</div>
+	);
+};
+
 // ── 4 · Who can make it (S29–S30) ──────────────────────────────────────────────────────────────────────────────────
 const Make04: React.FC = () => (
 	<>
-		<Doc doc="goes232" start={sf(29) - 12} end={ef(29) + 14} hl={[{key: 'c68', at: 0, ats: [wf(29, 'dedicated') - 12, wf(29, 'know-how') - 12]}]} label="EXHIBIT" />
-		<Doc doc="doe2024" start={ef(29)} end={ef(30) + 40} hl={[{key: 'c69', at: 0, ats: [wf(30, 'capability') - 14, wf(30, 'different') - 14]}]} label="EXHIBIT" />
+		<Doc cam="loupe" doc="goes232" start={sf(29) - 12} end={ef(29) + 14} hl={[{key: 'c68', at: 0, ats: [wf(29, 'dedicated') - 12, wf(29, 'know-how') - 12]}]} label="EXHIBIT" />
+		<Doc cam="lamp" doc="doe2024" start={ef(29)} end={ef(30) + 40} hl={[{key: 'c69', at: 0, ats: [wf(30, 'capability') - 14, wf(30, 'different') - 14]}]} label="EXHIBIT" />
 		<Pop f={useCurrentFrame()} at={wf(30, 'twenty-four')} until={ef(30) + 30} style={{left: 96, top: 960}}>
 			<Chip text="DOE · JUL 2024" tone={colors.amber} size={30} />
 		</Pop>
@@ -126,7 +177,7 @@ const Width05: React.FC = () => {
 	const f = useCurrentFrame();
 	const cam = camAt(f, [
 		{f: sf(31) - 30, cam: {pos: [6, 7.2, 25], look: [0, 2.8, 0], fov: 36}},
-		{f: wf(31, 'width'), cam: {pos: [1, 6.2, 24.5], look: [0, 3.2, 0], fov: 36}},
+		{f: wf(31, 'width'), cam: {pos: [1, 6.9, 24.5], look: [0, 3.2, 0], fov: 36}},
 		{f: wf(32, 'limits'), cam: {pos: [-1, 6.7, 23], look: [0, 3.4, 0], fov: 35}},
 		{f: ef(32) + 40, cam: {pos: [-1.5, 6.7, 22.6], look: [0, 3.4, 0], fov: 35}},
 	]);
@@ -180,14 +231,19 @@ const Overhang07: React.FC = () => {
 	const f = useCurrentFrame();
 	const from = sf(35) - 20;
 	const h = hold(35);
-	const cam = camAt(f, [
-		{f: from, cam: {pos: [-1.5, 6.7, 22.6], look: [0, 3.4, 0], fov: 35}},
-		{f: wf(35, 'larger'), cam: {pos: [2, 7.2, 21], look: [2.5, 3.6, 0], fov: 33}},
-		{f: wf(35, 'thirty-two'), cam: {pos: [7, 7.5, 13], look: [W920, 4.6, 0], fov: 30}},
-		{f: h.from + h.frames, cam: {pos: [7.4, 7.4, 12], look: [W920, 4.6, 0], fov: 29}},
-		{f: wf(36, 'joined'), cam: {pos: [2, 8.2, 20], look: [0, 3.6, 0], fov: 34}},
-		{f: ef(36) + 30, cam: {pos: [1.5, 8.2, 20.2], look: [0, 3.6, 0], fov: 34}},
-	]);
+	// r04: two one-way moves with a cut on "joined" (in to the overhang, then a new shot easing back), never in-and-out
+	const cam =
+		f < wf(36, 'joined') - 8
+			? camAt(f, [
+					{f: from, cam: {pos: [-1.5, 6.7, 22.6], look: [0, 3.4, 0], fov: 35}},
+					{f: wf(35, 'larger'), cam: {pos: [2, 7.2, 21], look: [2.5, 3.6, 0], fov: 33}},
+					{f: wf(35, 'thirty-two'), cam: {pos: [7, 7.5, 13], look: [W920, 4.6, 0], fov: 30}},
+					{f: h.from + h.frames, cam: {pos: [7.4, 7.6, 12], look: [W920, 4.6, 0], fov: 29}},
+				])
+			: camAt(f, [
+					{f: wf(36, 'joined') - 8, cam: {pos: [2.6, 8.0, 19.4], look: [0, 3.6, 0], fov: 33.5}},
+					{f: ef(36) + 30, cam: {pos: [1.5, 8.2, 20.2], look: [0, 3.6, 0], fov: 34}},
+				]);
 	const pat = interpolate(f, [wf(35, 'larger') - 10, wf(35, 'cores') + 10], [0, 1], {...clamp, easing: ease.arrive});
 	const over = lead(f, wf(35, 'thirty-two'), 14);
 	const joined = lead(f, wf(36, 'joined'), 14);
@@ -216,7 +272,7 @@ const Overhang07: React.FC = () => {
 			) : null}
 			<Pop f={f} at={wf(35, 'thirty-two')} until={wf(36, 'Two')} style={{right: 120, top: 560}}>
 				<Box>
-					<span style={T(72, {color: colors.amber, fontWeight: 700})}>12+ MM SHORT</span>
+					<span style={T(72, {color: colors.amber, fontWeight: 700})}>12+ MM GAP</span>
 					<div style={T(26, {color: colors.ink, marginTop: 6})}>&gt;932 MM NEEDED · 920 MM MADE</div>
 				</Box>
 			</Pop>
@@ -238,7 +294,7 @@ const Question09: React.FC = () => {
 		{f: sf(38) - 20, cam: {pos: [5, 6.2, 23], look: [0, 3.2, 0], fov: 35}},
 		{f: wf(38, 'obvious'), cam: {pos: [2, 5.8, 22], look: [0, 3.2, 0], fov: 34}},
 		{f: wf(39, 'wider'), cam: {pos: [0, 5.6, 21], look: [0, 3.3, 0], fov: 33}},
-		{f: wf(40, 'record'), cam: {pos: [-2, 5.8, 21.5], look: [0, 3.2, 0], fov: 33}},
+		{f: wf(40, 'record'), cam: {pos: [-2, 5.5, 20.6], look: [0, 3.3, 0], fov: 33}},
 	]);
 	const reach = interpolate(f, [wf(39, 'roll') - 6, wf(39, 'wider'), wf(39, 'wider') + 30, wf(40, 'back')], [W920, W932, W932, W920], {...clamp, easing: ease.camera});
 	return (
@@ -257,15 +313,21 @@ const Question09: React.FC = () => {
 const Limits10: React.FC = () => {
 	const f = useCurrentFrame();
 	const from = sf(41) - 20;
-	const cam = camAt(f, [
-		{f: from, cam: {pos: [CORE_X + 6, 5, 24], look: [CORE_X, 0.8, 0], fov: 36}},
-		{f: wf(41, 'width'), cam: {pos: [CORE_X + 2, 4, 22], look: [CORE_X, 0.8, 0], fov: 36}},
-		{f: wf(42, 'wound'), cam: {pos: [(CORE_X + WOUND_X) / 2, 6, 34], look: [(CORE_X + WOUND_X) / 2, 0, 0], fov: 38}},
-		{f: wf(42, 'heat'), cam: {pos: [WOUND_X + 5, 4, 20], look: [WOUND_X, -0.5, 0], fov: 36}},
-		{f: wf(43, 'wrapped'), cam: {pos: [WOUND_X + 3, 3, 17], look: [WOUND_X, -0.5, 0], fov: 35}},
-		{f: wf(43, 'heated'), cam: {pos: [WOUND_X + 1, 2.6, 15], look: [WOUND_X, -0.5, 0], fov: 34}},
-		{f: ef(43) + 40, cam: {pos: [WOUND_X, 2.5, 14.5], look: [WOUND_X, -0.5, 0], fov: 34}},
-	]);
+	// r04: two one-way moves with a cut on "wound": in on the stacked core; then from the pair, in on the wound core
+	const cam =
+		f < wf(42, 'wound') - 6
+			? camAt(f, [
+					{f: from, cam: {pos: [CORE_X + 6, 5, 24], look: [CORE_X, 0.8, 0], fov: 36}},
+					{f: wf(41, 'width'), cam: {pos: [CORE_X + 2, 4, 22], look: [CORE_X, 0.8, 0], fov: 36}},
+					{f: wf(42, 'wound') - 6, cam: {pos: [CORE_X + 1.4, 3.8, 21.6], look: [CORE_X, 0.8, 0], fov: 36}},
+				])
+			: camAt(f, [
+					{f: wf(42, 'wound') - 6, cam: {pos: [(CORE_X + WOUND_X) / 2, 6, 34], look: [(CORE_X + WOUND_X) / 2, 0, 0], fov: 38}},
+					{f: wf(42, 'heat'), cam: {pos: [WOUND_X - 2, 4, 20], look: [WOUND_X - 0.5, -0.5, 0], fov: 36}},
+					{f: wf(43, 'wrapped'), cam: {pos: [WOUND_X - 0.8, 3, 17], look: [WOUND_X, -0.5, 0], fov: 35}},
+					{f: wf(43, 'heated'), cam: {pos: [WOUND_X - 0.2, 2.6, 15], look: [WOUND_X, -0.5, 0], fov: 34}},
+					{f: ef(43) + 40, cam: {pos: [WOUND_X, 2.5, 14.5], look: [WOUND_X, -0.5, 0], fov: 34}},
+				]);
 	const glowW = lead(f, wf(41, 'width'), 12) * (1 - lead(f, wf(42, 'wound'), 16));
 	const anneal = Math.max(lead(f, wf(42, 'heat'), 14) * 0.5, interpolate(f, [wf(43, 'annealed') - 10, wf(43, 'heated') + 10, ef(43) + 20], [0.3, 1, 0.4], clamp) * (f >= wf(43, 'annealed') - 10 ? 1 : 0));
 	return (
@@ -335,8 +397,10 @@ const DomainHud: React.FC<{f: number; start: number; end: number; laser: number;
 	return (
 		<div style={{position: 'absolute', inset: 0, opacity: o}}>
 			<Footage f={f} start={start} end={end} clip="anneal" from={from} strip={false} push={[1.04, 1.09]}>
-				<div style={{position: 'absolute', inset: 0, background: `rgba(10,13,18,${(0.65 - 0.4 * heat).toFixed(3)})`}} />
+				<div style={{position: 'absolute', inset: 0, background: `rgba(10,13,18,${(0.42 - 0.3 * heat).toFixed(3)})`}} />
 			</Footage>
+			{/* r04: the furnace's own glow, as in the grain HUD at 02:27 (the clip alone reads as a dark card) */}
+			<div style={{position: 'absolute', inset: 0, background: `radial-gradient(ellipse 95% 85% at 50% 100%, rgba(245,158,11,${(0.62 + 0.25 * heat).toFixed(3)}) 0%, rgba(239,68,68,${(0.3 + 0.15 * heat).toFixed(3)}) 50%, rgba(10,13,18,0) 92%)`, mixBlendMode: 'screen'}} />
 			<svg width={1920} height={1080} style={{position: 'absolute', inset: 0, filter: `drop-shadow(0 0 6px ${colors.cyan})`}}>
 				<rect x={X0} y={Y0} width={X1 - X0} height={Y1 - Y0} fill="none" stroke={colors.cyan} strokeWidth={2} opacity={0.8} />
 				{bands(4, 1 - refine)}
@@ -362,7 +426,7 @@ const Laser11: React.FC = () => {
 	return (
 		<>
 			<DomainHud f={f} start={sf(44) - 20} end={sf(46) + 4} laser={laser} heat={0} erase={0} from={2} />
-			<Doc doc="trancorh" start={sf(46) - 10} end={wf(47, 'six') - 10} bg="anneal" hl={[{key: 'erad', at: 0, ats: [wf(47, 'eradicated') - 14, wf(47, 'temperatures') - 14]}]} label="EXHIBIT" />
+			<Doc cam="focus" doc="trancorh" start={sf(46) - 10} end={wf(47, 'six') - 10} bg="anneal" hl={[{key: 'erad', at: 0, ats: [wf(47, 'eradicated') - 14, wf(47, 'temperatures') - 14]}]} label="EXHIBIT" />
 			<DomainHud f={f} start={wf(47, 'six') - 24} end={h.from + h.frames + 20} laser={1} heat={heat} erase={erase} from={9} />
 			<Pop f={f} at={wf(44, 'domains')} until={sf(46)} style={{left: 120, top: 120}}>
 				<Chip text="DOMAIN REFINEMENT" tone={colors.cyan} size={32} />
@@ -442,11 +506,11 @@ const Top14: React.FC = () => {
 	const f = useCurrentFrame();
 	return (
 		<>
-			<Doc doc="doe2024" start={sf(52) - 12} end={ef(52) + 12} hl={[{key: 'notmade', at: wf(52, 'manufactured')}]} label="EXHIBIT" />
+			<Doc cam="punch" doc="doe2024" start={sf(52) - 12} end={ef(52) + 12} hl={[{key: 'notmade', at: wf(52, 'manufactured')}]} label="EXHIBIT" />
 			<Pop f={f} at={wf(52, 'twenty-four')} until={ef(52)} style={{left: 96, top: 960}}>
 				<Chip text="DOE · JUL 2024 · HIGHEST GRADE: PDR" tone={colors.amber} size={30} />
 			</Pop>
-			<Doc doc="goes232" start={ef(52)} end={ef(53) + 30} hl={[{key: 'c39', at: 0, ats: [wf(53, 'limited') - 12, wf(53, 'Japan') - 12, wf(53, 'high-permeability') - 12]}]} label="EXHIBIT" />
+			<Doc cam="loupe" doc="goes232" start={ef(52)} end={ef(53) + 30} hl={[{key: 'c39', at: 0, ats: [wf(53, 'limited') - 12, wf(53, 'Japan') - 12, wf(53, 'high-permeability') - 12]}]} label="EXHIBIT" />
 			<Pop f={f} at={wf(53, 'Japan')} until={ef(53) + 20} style={{left: 96, top: 960}}>
 				<Chip text="JAPAN" tone={colors.amber} size={36} />
 			</Pop>

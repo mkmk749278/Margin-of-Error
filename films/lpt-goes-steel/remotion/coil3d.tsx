@@ -54,9 +54,15 @@ export type HeroProps = {
 	ghost?: number;
 };
 
-const hash = (x: number, y: number): number => {
-	const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
-	return s - Math.floor(s);
+/** A static triangle wave, −1..1 (texture rings, never motion). */
+const tri = (x: number): number => 1 - 4 * Math.abs(x - Math.floor(x) - 0.5);
+
+/** A deterministic 0–1 hash (integer mixing, no trigonometry): texture noise only, never motion. */
+export const hash = (x: number, y: number): number => {
+	let h = (Math.imul(Math.round(x * 1000) | 0, 374761393) + Math.imul(Math.round(y * 1000) | 0, 668265263)) | 0;
+	h = Math.imul(h ^ (h >>> 13), 1274126177);
+	h ^= h >>> 16;
+	return (h >>> 0) / 4294967296;
 };
 
 /** The coil's end face: hundreds of wraps of strip, each a thin ring catching the light differently. */
@@ -70,7 +76,7 @@ const useWrapTexture = (): THREE.DataTexture =>
 				const dy = (y - N / 2) / (N / 2);
 				const r = Math.sqrt(dx * dx + dy * dy);
 				const wrap = Math.floor(r * 230);
-				const v = 118 + 46 * hash(wrap, 1.7) + 18 * Math.sin(r * 1440);
+				const v = 118 + 46 * hash(wrap, 1.7) + 18 * tri((r * 1440) / (2 * Math.PI));
 				const i = (y * N + x) * 4;
 				data[i] = v;
 				data[i + 1] = v + 4;
@@ -222,7 +228,7 @@ const Coil: React.FC<{o: number; spin: number; glint: number}> = ({o, spin, glin
 			{glint >= 0 && glint <= 1 ? (
 				<mesh position={[-w / 2 + glint * w, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
 					<cylinderGeometry args={[ro + 0.03, ro + 0.03, 0.35, 96, 1, true]} />
-					<meshBasicMaterial color="#cfe8ff" transparent opacity={0.3 * o * Math.sin(Math.PI * glint)} blending={THREE.AdditiveBlending} depthWrite={false} side={THREE.FrontSide} />
+					<meshBasicMaterial color="#cfe8ff" transparent opacity={0.3 * o * (1 - Math.abs(2 * glint - 1))} blending={THREE.AdditiveBlending} depthWrite={false} side={THREE.FrontSide} />
 				</mesh>
 			) : null}
 		</group>
@@ -391,20 +397,37 @@ const herm = (p0: number, p1: number, m0: number, m1: number, t: number, dt: num
 	return (2 * t3 - 3 * t2 + 1) * p0 + (t3 - 2 * t2 + t) * m0 * dt + (-2 * t3 + 3 * t2) * p1 + (t3 - t2) * m1 * dt;
 };
 
-/** Camera through word-keyed frames: one continuous move, easing in at the first key and out at the last. */
+/**
+ * Camera through word-keyed frames: one continuous move, easing in at the first key and out at the last. r04 (zero
+ * ping-pong): every axis of position, aim and lens is forced one-way (its direction is first key → last key; a key that
+ * would turn back holds instead), and the tangents are monotone (Fritsch–Carlson), so the spline cannot overshoot.
+ */
 export const camAt = (f: number, keys: {f: number; cam: Cam}[]): Cam => {
-	if (f <= keys[0].f) return keys[0].cam;
 	const n = keys.length;
-	if (f >= keys[n - 1].f) return keys[n - 1].cam;
 	const vec = (c: Cam): number[] => [...c.pos, ...c.look, c.fov];
-	const vs = keys.map((k) => vec(k.cam));
-	const vel = (i: number): number[] => (i === 0 || i === n - 1 ? vs[i].map(() => 0) : vs[i].map((_, d) => (vs[i + 1][d] - vs[i - 1][d]) / Math.max(1, keys[i + 1].f - keys[i - 1].f)));
+	const raw = keys.map((k) => vec(k.cam));
+	const vs = raw.map((v) => [...v]);
+	for (let d = 0; d < 7; d++) {
+		const dir = Math.sign(raw[n - 1][d] - raw[0][d]);
+		for (let i = 1; i < n; i++) vs[i][d] = dir >= 0 ? Math.max(vs[i][d], vs[i - 1][d]) : Math.min(vs[i][d], vs[i - 1][d]);
+		if (dir === 0) for (let i = 1; i < n; i++) vs[i][d] = vs[0][d];
+	}
+	const out = (v: number[]): Cam => ({pos: [v[0], v[1], v[2]], look: [v[3], v[4], v[5]], fov: v[6]});
+	if (f <= keys[0].f) return out(vs[0]);
+	if (f >= keys[n - 1].f) return out(vs[n - 1]);
+	const slope = (i: number, d: number): number => (vs[i + 1][d] - vs[i][d]) / Math.max(1, keys[i + 1].f - keys[i].f);
+	const vel = (i: number): number[] =>
+		vs[i].map((_, d) => {
+			if (i === 0 || i === n - 1) return 0;
+			const a = slope(i - 1, d);
+			const b = slope(i, d);
+			return a * b <= 0 ? 0 : (2 * a * b) / (a + b); // harmonic mean: monotone, no overshoot
+		});
 	let i = 0;
 	while (i + 2 < n && f > keys[i + 1].f) i++;
 	const dt = Math.max(1, keys[i + 1].f - keys[i].f);
 	const t = Math.min(1, Math.max(0, (f - keys[i].f) / dt));
 	const m0 = vel(i);
 	const m1 = vel(i + 1);
-	const v = vs[i].map((_, d) => herm(vs[i][d], vs[i + 1][d], m0[d], m1[d], t, dt));
-	return {pos: [v[0], v[1], v[2]], look: [v[3], v[4], v[5]], fov: v[6]};
+	return out(vs[i].map((_, d) => herm(vs[i][d], vs[i + 1][d], m0[d], m1[d], t, dt)));
 };

@@ -7,7 +7,7 @@ import {BarChart, Chip, clipOf, Doc, HearingClip, Num, Pop, Strip, T, Tray} from
 import {ef, hold, sf, wf} from '../timing';
 import {Caliper, HeroShot} from './hero';
 import {SceneDef} from './types';
-import {Footage} from '../footage';
+import {Cutaway, Footage} from '../footage';
 
 // ACT IV · THE COST (S103–S131, clip02). The import line, a utility in its own voice, the 2030 model, the 40-year
 // footnote, the line. Every cue a literal wf(sentence, 'word').
@@ -31,7 +31,7 @@ const Came01: React.FC = () => {
 					<Num f={f} keys={[{frame: wf(107, 'More') - 4, value: 1}, {frame: wf(107, 'quadrupled'), value: 4.2}]} fmt={(v) => `×${v.toFixed(1)}`} size={96} tone={colors.amber} />
 				</Pop>
 			</BarChart>
-			<Doc doc="breakthrough" start={ef(107)} end={ef(108) + 12} hl={[{key: 'c21', at: wf(108, 'rise')}, {key: 'causes', at: 0, ats: [wf(108, 'tariff') - 12, wf(108, 'demand') - 12]}]} label="EXHIBIT" title="ITS TWO CAUSES" />
+			<Doc cam="loupe" doc="breakthrough" start={ef(107)} end={ef(108) + 12} hl={[{key: 'c21', at: wf(108, 'rise')}, {key: 'causes', at: 0, ats: [wf(108, 'tariff') - 12, wf(108, 'demand') - 12]}]} label="EXHIBIT" title="ITS TWO CAUSES" />
 			<BarChart f={f} start={ef(108)} end={ef(109) + 30} title="US IMPORTS OF LAMINATIONS AND CORES" source="BREAKTHROUGH INSTITUTE · AUG 2026 · NO RECORD MODELS AN EARLIER TARIFF" max={600} bars={bars.map((b) => ({...b, at: ef(108) - 30}))}>
 				<Pop f={f} at={wf(109, 'earlier')} style={{left: 1180, top: 130, width: 300, height: 420, border: `3px dashed ${colors.sub}`}}>
 					<div style={{...T(30, {color: colors.ink}), padding: 16}}>AN EARLIER TARIFF?</div>
@@ -66,18 +66,18 @@ const Model03: React.FC = () => {
 	return (
 		<>
 			<Footage f={f} start={sf(112) - 14} end={sf(113) + 30} clip="insulators" from={0} />
-			<Doc doc="jhu_hub" start={sf(113) + 16} end={ef(113) + 10} hl={[{key: 'c81', at: 0, ats: [wf(113, 'modeled') - 12, wf(113, 'thirty') - 12]}]} label="EXHIBIT" />
+			<Doc cam="lamp" doc="jhu_hub" start={sf(113) + 16} end={ef(113) + 10} hl={[{key: 'c81', at: 0, ats: [wf(113, 'modeled') - 12, wf(113, 'thirty') - 12]}]} label="EXHIBIT" />
 			<Pop f={f} at={wf(113, 'November')} until={ef(113)} style={{right: 110, top: 900}}>
 				<Chip text="17 NOV 2026" tone={colors.amber} size={40} />
 			</Pop>
-			<Doc doc="jhu_paper" start={ef(113)} end={ef(114) + 10} hl={[{key: 'c22', at: 0, ats: [wf(114, 'growth') - 12, wf(114, 'fourteen') - 12, wf(114, 'unmet') - 12]}]} label="EXHIBIT" title="THE MODEL" />
+			<Doc cam="loupe" doc="jhu_paper" start={ef(113)} end={ef(114) + 10} hl={[{key: 'c22', at: 0, ats: [wf(114, 'growth') - 12, wf(114, 'fourteen') - 12, wf(114, 'unmet') - 12]}]} label="EXHIBIT" title="THE MODEL" />
 			<Pop f={f} at={wf(114, 'fourteen')} until={ef(115) + 10} style={{right: 120, top: 840}}>
 				<Box>
 					<Num f={f} keys={[{frame: wf(114, 'fourteen') - 10, value: 0}, {frame: wf(114, 'percent'), value: 14.5}, {frame: wf(115, 'twenty-five') - 4, value: 14.5}, {frame: wf(115, 'percent'), value: 25}]} fmt={(v) => `${v.toFixed(1)}% UNMET IN 2030`} size={60} tone={colors.amber} />
 				</Box>
 			</Pop>
-			<Doc doc="jhu_paper" start={ef(114)} end={ef(115) + 10} hl={[{key: 'trade25', at: wf(115, 'twenty-five')}]} label="EXHIBIT" title="TRADE DISRUPTION" />
-			<Doc doc="jhu_paper" start={ef(115)} end={ef(117) + 10} hl={[{key: 'c80', at: wf(116, 'copper')}]} label="EXHIBIT" />
+			<Doc cam="focus" doc="jhu_paper" start={ef(114)} end={ef(115) + 10} hl={[{key: 'trade25', at: wf(115, 'twenty-five')}]} label="EXHIBIT" title="TRADE DISRUPTION" />
+			<Doc cam="punch" doc="jhu_paper" start={ef(115)} end={ef(117) + 10} hl={[{key: 'c80', at: wf(116, 'copper')}]} label="EXHIBIT" />
 			<Pop f={f} at={wf(116, 'copper')} until={ef(117)} style={{left: 96, top: 960}}>
 				<Chip text="1 COPPER" tone={colors.amber} size={36} />
 			</Pop>
@@ -87,8 +87,8 @@ const Model03: React.FC = () => {
 			<Pop f={f} at={wf(117, 'modeled')} until={ef(117)} style={{right: 96, top: 960}}>
 				<Chip text="GOES: NOT A SEPARATE INPUT IN THE MODEL" tone={colors.ink} size={30} />
 			</Pop>
-			<Doc doc="jhu_hub" start={ef(117)} end={ef(119) + 10} hl={[{key: 'c32', at: 0, ats: [wf(119, 'delivered') - 12, wf(119, 'premium') - 12]}]} label="EXHIBIT" title={f >= wf(118, 'Dvorkin') ? 'YURY DVORKIN, CO-AUTHOR' : undefined} />
-			<Doc doc="jhu_hub" start={ef(119)} end={ef(120) + 30} hl={[{key: 'c82', at: 0, ats: [wf(120, 'two-thirds') - 12, wf(120, 'centers') - 12]}]} label="EXHIBIT" />
+			<Doc cam="loupe" doc="jhu_hub" start={ef(117)} end={ef(119) + 10} hl={[{key: 'c32', at: 0, ats: [wf(119, 'delivered') - 12, wf(119, 'premium') - 12]}]} label="EXHIBIT" title={f >= wf(118, 'Dvorkin') ? 'YURY DVORKIN, CO-AUTHOR' : undefined} />
+			<Doc cam="lamp" doc="jhu_hub" start={ef(119)} end={ef(120) + 30} hl={[{key: 'c82', at: 0, ats: [wf(120, 'two-thirds') - 12, wf(120, 'centers') - 12]}]} label="EXHIBIT" />
 			<Pop f={f} at={wf(120, 'two-thirds')} until={ef(120) + 20} style={{right: 120, top: 860}}>
 				<Box>
 					<span style={T(64, {color: colors.amber, fontWeight: 700})}>UP TO 2/3</span>
@@ -110,21 +110,17 @@ const Footnote04: React.FC = () => {
 					<Chip text="THE NUMBER" tone={colors.ink} size={36} />
 				</Pop>
 			</Footage>
-			<Doc doc="doe2022" start={sf(122) - 6} end={ef(122) + 10} hl={[{key: 'c85', at: wf(122, 'thirty-eight')}]} label="EXHIBIT" title="ONE OF THE REPEATS" />
+			<Doc cam="focus" doc="doe2022" start={sf(122) - 6} end={ef(122) + 10} hl={[{key: 'c85', at: wf(122, 'thirty-eight')}]} label="EXHIBIT" title="ONE OF THE REPEATS" />
 			<Pop f={f} at={wf(122, 'thirty-eight')} until={ef(122)} style={{right: 120, top: 860}}>
 				<Box>
 					<Num f={f} keys={[{frame: wf(122, 'thirty-eight') - 10, value: 0}, {frame: wf(122, 'thirty-eight') + 8, value: 38}, {frame: wf(122, 'forty'), value: 40}]} fmt={(v) => (v < 39 ? `${Math.round(v)} YEARS` : `38–${Math.round(v)} YEARS`)} size={72} tone={colors.amber} step />
 				</Box>
 			</Pop>
-			<Doc doc="doe2014" page={1} start={ef(122)} end={ef(123) + 8} label="EXHIBIT" focus={{x: 150, y: 1300, w: 1570, h: 900}} pushTo={wf(123, 'study')} />
-			<Pop f={f} at={wf(123, 'fourteen')} until={ef(123)} style={{right: 110, top: 900}}>
-				<Chip text="APR 2014" tone={colors.amber} size={40} />
-			</Pop>
-			<Doc doc="doe2014" start={ef(123)} end={ef(125) + 10} hl={[{key: 'c06', at: 0, ats: [wf(124, 'hedged') - 12, wf(124, 'sources') - 12, wf(124, 'estimated') - 12]}, {key: 'fn95', at: wf(125, 'Korea')}]} label="EXHIBIT" title="THE BODY" />
+			<Doc cam="punch" doc="doe2014" start={ef(123)} end={ef(125) + 10} hl={[{key: 'c06', at: 0, ats: [wf(124, 'hedged') - 12, wf(124, 'sources') - 12, wf(124, 'estimated') - 12]}, {key: 'fn95', at: wf(125, 'Korea')}]} label="EXHIBIT" title="THE BODY" />
 			<Pop f={f} at={wf(125, 'footnote')} until={ef(125)} style={{left: 96, top: 960}}>
 				<Chip text="FN. 95 → USITC 731-TA-1189 · 04 AUG 2011" tone={colors.amber} size={30} />
 			</Pop>
-			<Doc doc="doe2014" start={ef(125)} end={ef(126) + 10} hl={[{key: 'c84', at: 0, ats: [wf(126, 'summary') - 12, wf(126, 'hedge') - 12]}]} label="EXHIBIT" title="EXECUTIVE SUMMARY" />
+			<Doc cam="loupe" doc="doe2014" start={ef(125)} end={ef(126) + 10} hl={[{key: 'c84', at: 0, ats: [wf(126, 'summary') - 12, wf(126, 'hedge') - 12]}]} label="EXHIBIT" title="EXECUTIVE SUMMARY" />
 			<Tray
 				f={f}
 				start={ef(126)}
@@ -181,11 +177,32 @@ const Line05: React.FC = () => {
 	);
 };
 
+// ── r04 cutaways (owner's spec §3) ──────────────────────────────────────────────────────────────────────────────
+/** "One of the authors, Yury Dvorkin, put the competition" (S118): a working substation. */
+const CutSub: React.FC = () => <Cutaway f={useCurrentFrame()} start={ef(117) - 6} end={wf(118, 'competition')} clip="substation" from={5} focus={[0.55, 0.6]} />;
+/** "It comes from the Energy Department's twenty fourteen study" (S123): substation insulators; the study named on screen
+ *  (its body follows at once, P. 35). Replaces r03's cover page. */
+const CutStudy: React.FC = () => {
+	const f = useCurrentFrame();
+	return (
+		<Cutaway f={f} start={ef(122)} end={ef(123) + 8} clip="insulators" from={3.5} focus={[0.5, 0.5]}>
+			<Pop f={f} at={wf(123, 'Energy')} style={{left: 120, top: 120}}>
+				<Chip text="DOE · LARGE POWER TRANSFORMERS AND THE U.S. ELECTRIC GRID" tone={colors.ink} size={30} />
+			</Pop>
+			<Pop f={f} at={wf(123, 'fourteen')} style={{left: 120, top: 186}}>
+				<Chip text="APR 2014" tone={colors.amber} size={40} />
+			</Pop>
+		</Cutaway>
+	);
+};
+
 export const act4: SceneDef[] = [
 	{id: 'came01', from: sf(103) - 14, to: ef(109) + 30, C: Came01},
 	{id: 'waited02', from: sf(110) - 14, to: clipOf('clip02').gapStartFrame + 16, C: Waited02},
 	{id: 'clip02', from: clipOf('clip02').gapStartFrame, to: clipOf('clip02').gapEndFrame + 16, C: Clip02},
 	{id: 'model03', from: sf(112) - 14, to: ef(120) + 30, C: Model03},
 	{id: 'footnote04', from: sf(121) - 14, to: hold(128).from + hold(128).frames + 20, C: Footnote04},
+	{id: 'cut_sub', from: ef(117) - 6, to: wf(118, 'competition') + 2, C: CutSub},
+	{id: 'cut_study', from: ef(122), to: ef(123) + 10, C: CutStudy},
 	{id: 'line05', from: sf(129) - 20, to: hold(131).from + hold(131).frames + 20, C: Line05},
 ];
