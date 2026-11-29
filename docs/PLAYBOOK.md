@@ -1272,6 +1272,14 @@ the redaction). Readable on a phone in one second. Honest: what is shown is in t
 - **No invented data:** no HUD numbers, scales, timecodes or readouts that aren't from the record. No watermark of
   any tool, ever.
 - **AI mock-ups are layout sketches only** (§4.1c): take the composition and finish, rebuild on the real exhibit.
+- **Photography, not slides (owner, 2026-11-29; transformer-steel thumbnails r05):** pull the frame from the RAW
+  source clip or photo, never from a composited film frame (its scrim, HUD, CG and credit strip come with it). Keep
+  natural exposure and highlight roll-off; darken only a soft local gradient behind the words, never the whole frame.
+  No credit strips, chips or honesty labels on the thumbnail: at 168 px they are noise and they sit under the duration
+  badge; credits and labels stay in the film and the description. A report cover is trimmed to the page (no scan
+  border) on a soft drop shadow. Crop out every third-party logo (a rental fleet's livery on a telehandler).
+  *Why:* the dark-scrim slides read as an automated channel at browse size; the raw frame reads as a real place.
+  This replaces the chips and the Void panel above for every film from here.
 - **Gate before upload:** squint test at 168 px wide (the subject reads as an aircraft or the part; the words read);
   no clipped text or half-cut labels at any edge; every fact on it has a `claims.csv` row; three thumbnails in Test &
   Compare, one per title angle.

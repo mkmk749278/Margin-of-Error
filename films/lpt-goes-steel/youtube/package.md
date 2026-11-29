@@ -13,19 +13,24 @@ twenty millimeters.").
 | # | Title | Thumbnail | Record |
 |---|---|---|---|
 | A (main) | America Has One Transformer Steel Mill. Its Coils Stop at 920 mm | `thumb_a_920mm.jpg` | C07, C10, C16 |
-| B | Transformer Shortage: America's One Core-Steel Mill Stops at 920 mm | `thumb_b_12mm_gap.jpg` | C07, C10, C16, C35 |
+| B | Transformer Shortage: America's One Core-Steel Mill Stops at 920 mm | `thumb_b_12mm_gap.jpg` | C07, C10 |
 | C | The 2020 Transformer Security Report: US Core Steel Stops at 920 mm | `thumb_c_national_security.jpg` | C13, C16, C10 |
 
 All three pass `scripts/title_lint.py` (100). Search-safe fallback (click-through low after 7 days):
 `Why America Can't Build Its Own Power Transformers: 920 mm of Steel` (from `title_variants.txt`).
 
 ## Thumbnails
-Built by `make_thumbnails.py` from the film's own frames (the composition the master renders), crop and scale only,
-honesty labels kept on the reconstructions; checked at 168 px. No red (owner, 28 NOV 2026).
-- A: the BPA 500 kV transformer (public domain) beside the coil and its two lines. Words `920 MM / NEED 932+`.
-- B: the 232 report's width line with "Another concern expressed by domestic transformer manufacturers" in the crop,
-  over the coil edge. Words `12+ MM GAP` (owner, 28 NOV 2026).
-- C: the 232 report's cover over the Fort Carson substation (DVIDS, public domain). Words `NATIONAL SECURITY 2020`.
+Rebuilt 29 NOV 2026 (owner): documentary photography, not graphic slides. `make_thumbnails.py` pulls each picture
+from the RAW source clip (no scrim, HUD, CG coil or credit strip baked in), a light grade with highlight roll-off, a
+soft local gradient behind the words only; no credit strips, chips or honesty labels on the thumbnail (illegible at
+168 px, under the duration badge): credits stay in the film and the description. No red. Checked at 168 px:
+`../release/thumbs_168px_check.png`. Copies in `../release/` and Drive `lpt-goes-steel/release/`.
+- A: the BPA 500 kV transformer on rails, the worker in the blue hard hat beside it, Custer Substation (public domain,
+  1.0 s). Words `920 MM / NEED 932+` (C07, C16).
+- B: the UHP electric arc furnace's spark shower (Technical Museum of Slovenia, CC BY 3.0, 16.6 s; labelled
+  ILLUSTRATION in the film). Words `ONLY 1 MILL` and the pill `STOPS AT 920 MM` (C10, C07).
+- C: the 232 report's cover (trimmed to the page, soft shadow) over the Fort Randall Dam LPT install at sunset (USACE,
+  DVIDS, public domain, 0.5 s), cropped left of the telehandler so no logo shows. Words `NATIONAL SECURITY 2020` (C13).
 
 ## Description, tags, captions
 `description.txt` (4.4k characters: case line, method line, 19 chapters, sources, footage credits, corrections line;
