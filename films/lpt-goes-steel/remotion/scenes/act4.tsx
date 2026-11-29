@@ -105,7 +105,7 @@ const Footnote04: React.FC = () => {
 	const h = hold(128);
 	return (
 		<>
-			<Footage f={f} start={sf(121) - 14} end={sf(122) + 8} clip="switchyard" from={7.4} focus={[0.5, 0.45]}>
+			<Footage f={f} start={sf(121) - 14} end={sf(122) + 8} clip="switchyard" from={7.7} focus={[0.5, 0.45]}>
 				<Pop f={f} at={wf(121, 'number')} style={{left: 120, top: 120}}>
 					<Chip text="THE NUMBER" tone={colors.ink} size={36} />
 				</Pop>

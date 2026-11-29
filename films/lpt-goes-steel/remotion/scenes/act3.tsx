@@ -378,7 +378,7 @@ const CutRail: React.FC = () => {
 	);
 };
 /** "as to threaten to impair the national security" (S76): a federal switchyard. */
-const CutGrid: React.FC = () => <Cutaway f={useCurrentFrame()} start={wf(76, 'circumstances') + 30} end={ef(76) + 24} clip="switchyard" from={0} focus={[0.5, 0.45]} />;
+const CutGrid: React.FC = () => <Cutaway f={useCurrentFrame()} start={wf(76, 'circumstances') + 30} end={ef(76) + 24} clip="switchyard" from={7.7} focus={[0.5, 0.45]} />;
 /** "and large liquid-filled transformers, taxed at the steel rate" (S99): a real LPT core lifted (burned-in line cropped). */
 const CutCore: React.FC = () => <Cutaway f={useCurrentFrame()} start={wf(99, 'large') - 10} end={wf(99, 'fifty') - 16} clip="coreLift" from={21} focus={[0.4, 0.3]} crop={1.1} />;
 
