@@ -397,8 +397,10 @@ const DomainHud: React.FC<{f: number; start: number; end: number; laser: number;
 	return (
 		<div style={{position: 'absolute', inset: 0, opacity: o}}>
 			<Footage f={f} start={start} end={end} clip="anneal" from={from} strip={false} push={[1.04, 1.09]}>
-				<div style={{position: 'absolute', inset: 0, background: `rgba(10,13,18,${(0.65 - 0.4 * heat).toFixed(3)})`}} />
+				<div style={{position: 'absolute', inset: 0, background: `rgba(10,13,18,${(0.42 - 0.3 * heat).toFixed(3)})`}} />
 			</Footage>
+			{/* r04: the furnace's own glow, as in the grain HUD at 02:27 (the clip alone reads as a dark card) */}
+			<div style={{position: 'absolute', inset: 0, background: `radial-gradient(ellipse 95% 85% at 50% 100%, rgba(245,158,11,${(0.62 + 0.25 * heat).toFixed(3)}) 0%, rgba(239,68,68,${(0.3 + 0.15 * heat).toFixed(3)}) 50%, rgba(10,13,18,0) 92%)`, mixBlendMode: 'screen'}} />
 			<svg width={1920} height={1080} style={{position: 'absolute', inset: 0, filter: `drop-shadow(0 0 6px ${colors.cyan})`}}>
 				<rect x={X0} y={Y0} width={X1 - X0} height={Y1 - Y0} fill="none" stroke={colors.cyan} strokeWidth={2} opacity={0.8} />
 				{bands(4, 1 - refine)}

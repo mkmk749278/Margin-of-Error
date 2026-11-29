@@ -158,7 +158,7 @@ export type DocCam = 'focus' | 'punch' | 'loupe' | 'lamp';
  * `cropH` cuts the page at that height, `window` shows only that band of the page; in every camera nothing outside
  * them is ever drawn.
  */
-export const Doc: React.FC<{doc: DocId; start: number; end: number; hl?: HL[]; label?: string; title?: string; page?: number; pushTo?: number; focus?: Rect; cam?: DocCam; move?: 'zoom' | 'rostrum'; cropH?: number; window?: Rect; bg?: BrollId | null}> = ({doc, start, end, hl = [], label, title, page, pushTo, focus, cam, move = 'rostrum', cropH, window: win, bg}) => {
+export const Doc: React.FC<{doc: DocId; start: number; end: number; hl?: HL[]; label?: string; title?: string; page?: number; pushTo?: number; focus?: Rect; cam?: DocCam; move?: 'zoom' | 'rostrum'; cropH?: number; window?: Rect; bg?: BrollId | null; bgOpacity?: number}> = ({doc, start, end, hl = [], label, title, page, pushTo, focus, cam, move = 'rostrum', cropH, window: win, bg, bgOpacity}) => {
 	const f = useCurrentFrame();
 	const o = Math.min(lead(f, start, 14), 1 - interpolate(f, [end - 14, end], [0, 1], clamp));
 	if (o <= 0) return null;
@@ -176,7 +176,7 @@ export const Doc: React.FC<{doc: DocId; start: number; end: number; hl?: HL[]; l
 		});
 	const fc = focus ?? {x: 150, w: 1570, y: u.y, h: Math.max(u.h, 420)};
 	const source = `${DOCS[doc].src} · P. ${pg}${title ? ` · ${title}` : ''}`;
-	const backdrop = bg !== null ? <Backdrop f={f} start={start} end={end} clip={bg ?? backdropFor(start).clip} from={bg ? 0 : backdropFor(start).from} /> : null;
+	const backdrop = bg !== null ? <Backdrop f={f} start={start} end={end} clip={bg ?? backdropFor(start).clip} from={bg ? 0 : backdropFor(start).from} opacity={bgOpacity} /> : null;
 	if (cam) {
 		const view: Rect = win ?? {x: 0, y: 0, w: size[0], h: Math.min(size[1], cropH ?? size[1])};
 		// the focus: the cited lines (tight) across the text column, or the given focus; never outside what may be seen

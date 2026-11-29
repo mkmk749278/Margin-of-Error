@@ -304,7 +304,7 @@ const Width10: React.FC = () => {
 			<Pop f={f} at={wf(94, 'transformer')} until={ef(94)} style={{left: 96, top: 960}}>
 				<Chip text="SIDE 2 · THE TRANSFORMER MAKERS" tone={colors.amber} size={30} />
 			</Pop>
-			<Doc cam="loupe" doc="howard" window={{x: 0, y: 590, w: 1870, h: 126}} start={ef(94)} end={ef(95) + 12} hl={[{key: 'c30', at: wf(95, 'enough')}]} label="EXHIBIT" title="CROPPED TO ITS FINDING" />
+			<Doc cam="loupe" doc="howard" window={{x: 0, y: 590, w: 1870, h: 126}} bg="substation" bgOpacity={0.75} start={ef(94)} end={ef(95) + 12} hl={[{key: 'c30', at: wf(95, 'enough')}]} label="EXHIBIT" title="CROPPED TO ITS FINDING" />
 			<Pop f={f} at={wf(95, 'twenty-five')} until={ef(95)} style={{right: 110, top: 900}}>
 				<Date_ text="21 OCT 2025" />
 			</Pop>

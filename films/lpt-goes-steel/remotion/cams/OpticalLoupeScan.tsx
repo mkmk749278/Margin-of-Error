@@ -44,7 +44,7 @@ export const OpticalLoupeScan: React.FC<{shot: Shot}> = ({shot}) => {
 				<div style={place(s0, pc.x, pc.y)}>
 					<Page f={f} shot={shot} filter="brightness(0.45) blur(1.2px)" />
 				</div>
-				<div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse 70% 65% at 50% 50%, rgba(10,13,18,0) 30%, rgba(10,13,18,0.85) 100%)'}} />
+				<div style={{position: 'absolute', inset: 0, background: `radial-gradient(ellipse 70% 65% at 50% 50%, rgba(10,13,18,0) 30%, rgba(10,13,18,${v.h < 400 ? 0.35 : 0.85}) 100%)`}} />
 			</div>
 			<div style={{position: 'absolute', left: sx - W / 2, top: sy - H / 2, width: W, height: H, overflow: 'hidden', borderRadius: 14, border: '1px solid rgba(255,255,255,0.28)', boxShadow: '0 20px 50px rgba(0,0,0,0.7)', opacity: lensIn, transform: `scale(${(0.96 + 0.04 * lensIn).toFixed(4)})`}}>
 				<div style={place(sL, lx, ly, W / 2, H / 2)}>
