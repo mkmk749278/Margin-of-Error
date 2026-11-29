@@ -19,6 +19,7 @@ export const BROLL = {
 	fortRandall: {file: 'us_fort_randall_lpt_install_pd', secs: 23.5, what: 'AN LPT INSTALLED · FORT RANDALL DAM, S. DAKOTA, 2023', source: 'VIDEO: USACE · DVIDS · PUBLIC DOMAIN'},
 	substation: {file: 'us_broll_04_us_substation_transformer_pd', secs: 13, what: 'A SUBSTATION · FORT CARSON, COLORADO, 2023', source: 'VIDEO: US ARMY · DVIDS · PUBLIC DOMAIN'},
 	insulators: {file: 'us_broll_05_us_substation_insulators_pd', secs: 7.8, what: 'SUBSTATION INSULATORS · FORT CARSON, COLORADO, 2023', source: 'VIDEO: US ARMY · DVIDS · PUBLIC DOMAIN'},
+	// 0–2.6 s a powerhouse interior, 2.6–7.6 s the Keystone Powerhouse sign: use from 7.6 s only, the switchyard (owner, 29 NOV 2026)
 	switchyard: {file: 'us_broll_06_us_doe_switchyard_pd', secs: 12, what: 'A FEDERAL SWITCHYARD (SWPA) · OKLAHOMA, 2026', source: 'VIDEO: USACE · DVIDS · PUBLIC DOMAIN'},
 	furnace: {file: 'broll_03_uhp_steel_furnace_ccby3', secs: 18, what: 'ILLUSTRATION · AN ELECTRIC ARC FURNACE, SLOVENIA', source: 'VIDEO: SOUNDS OF CHANGES · CC BY 3.0', illustration: true},
 	anneal: {file: 'broll_04_annealing_furnace_ccby3', secs: 18, what: 'ILLUSTRATION · AN ANNEALING FURNACE, SLOVENIA', source: 'VIDEO: SOUNDS OF CHANGES · CC BY 3.0', illustration: true},
