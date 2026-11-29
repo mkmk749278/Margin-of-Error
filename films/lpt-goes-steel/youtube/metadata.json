@@ -1,0 +1,155 @@
+{
+  "film": "lpt-goes-steel",
+  "video_file": "lpt-goes-steel_master_4k60.mp4 (Drive Margin-of-Error/lpt-goes-steel/renders/)",
+  "duration_s": 867.617,
+  "resolution": "3840x2160",
+  "fps": 60,
+  "loudness": "-14.0 LUFS integrated, true peak <= -1.5 dBTP",
+  "title": "America Has One Transformer Steel Mill. Its Coils Stop at 920 mm",
+  "test_and_compare": [
+    {
+      "title": "America Has One Transformer Steel Mill. Its Coils Stop at 920 mm",
+      "thumbnail": "thumb_a_920mm.jpg",
+      "main": true,
+      "claims": [
+        "C07",
+        "C10",
+        "C16"
+      ]
+    },
+    {
+      "title": "Transformer Shortage: America's One Core-Steel Mill Stops at 920 mm",
+      "thumbnail": "thumb_b_12mm_gap.jpg",
+      "claims": [
+        "C07",
+        "C10",
+        "C16",
+        "C35"
+      ]
+    },
+    {
+      "title": "The 2020 Transformer Security Report: US Core Steel Stops at 920 mm",
+      "thumbnail": "thumb_c_national_security.jpg",
+      "claims": [
+        "C13",
+        "C16",
+        "C10"
+      ]
+    }
+  ],
+  "description_file": "description.txt",
+  "chapters": [
+    {
+      "time": "0:00",
+      "title": "One mill, one width"
+    },
+    {
+      "time": "0:54",
+      "title": "The wait for transformers"
+    },
+    {
+      "time": "1:42",
+      "title": "Moving a large power transformer"
+    },
+    {
+      "time": "1:59",
+      "title": "Inside the steel"
+    },
+    {
+      "time": "2:52",
+      "title": "The 920 mm width"
+    },
+    {
+      "time": "3:35",
+      "title": "The second limit: heat"
+    },
+    {
+      "time": "5:13",
+      "title": "The 2020 release and Section 232"
+    },
+    {
+      "time": "6:11",
+      "title": "Cores from Canada and Mexico"
+    },
+    {
+      "time": "7:02",
+      "title": "The national security finding"
+    },
+    {
+      "time": "7:32",
+      "title": "The Mexico announcement"
+    },
+    {
+      "time": "8:12",
+      "title": "The years without a tariff on cores"
+    },
+    {
+      "time": "8:48",
+      "title": "Both sides on width"
+    },
+    {
+      "time": "9:30",
+      "title": "The 2025 tariff"
+    },
+    {
+      "time": "10:06",
+      "title": "How much came in"
+    },
+    {
+      "time": "10:30",
+      "title": "The utilities waited"
+    },
+    {
+      "time": "10:54",
+      "title": "The 2030 model"
+    },
+    {
+      "time": "11:35",
+      "title": "The 38 to 40 year figure"
+    },
+    {
+      "time": "12:26",
+      "title": "What is being done"
+    },
+    {
+      "time": "13:40",
+      "title": "Why not roll it wider?"
+    }
+  ],
+  "tags": [
+    "transformer shortage",
+    "power transformer shortage",
+    "electrical steel",
+    "grain oriented electrical steel",
+    "transformer steel",
+    "transformer lead times",
+    "large power transformer",
+    "US power grid",
+    "Cleveland-Cliffs",
+    "Butler Works",
+    "Section 232",
+    "transformer cores",
+    "GOES steel",
+    "why America can't build transformers"
+  ],
+  "category": {
+    "id": "28",
+    "name": "Science & Technology"
+  },
+  "default_language": "en",
+  "default_audio_language": "en",
+  "made_for_kids": false,
+  "altered_or_synthetic_content": false,
+  "license": "youtube",
+  "embeddable": true,
+  "public_stats_viewable": true,
+  "captions": [
+    {
+      "file": "lpt-goes-steel.en.srt",
+      "language": "en",
+      "name": "English"
+    }
+  ],
+  "pinned_comment_file": "package.md#pinned-comment",
+  "fresh_facts": "review/fresh_facts_final.md (29 NOV 2026)"
+}
