@@ -2,7 +2,12 @@
 
 Read this first in a new session, then `CLAUDE.md`, `treatment.md` and the playbook parts it names.
 
-## NOW (r04, 29 NOV 2026)
+## FINAL (29 NOV 2026)
+- **4K60 master** in Drive `lpt-goes-steel/renders/lpt-goes-steel_master_4k60.mp4` (picture gate: `review/picture_gate_4k.md`).
+  Release package in `youtube/` and Drive `lpt-goes-steel/release/` (`package.md` has the plan). Fresh facts:
+  `review/fresh_facts_final.md`. **Next: the owner uploads in Studio**; then the 24 h / 7 d / 28 d reads.
+
+## r04 (29 NOV 2026)
 - **r04 built** to the owner's Drive spec `lpt-goes-steel/handoff/r04_cinematic_camera_and_kill_pingpong_spec.md`:
   zero ping-pong (Film.tsx shot camera one-way with beat steps in the same direction; `camAt` one-way per axis; seven
   3D key lists re-authored, three of them split into two one-way shots with a cut on a word; trig hashes replaced);
