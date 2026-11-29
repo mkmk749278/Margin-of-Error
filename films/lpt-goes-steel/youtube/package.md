@@ -37,7 +37,13 @@ measured word times; the two hearing witnesses named).
 Every finding here is from the record: the Commerce Department's Section 232 report on transformers (15 OCT 2020), the Energy Department's transformer studies of 2014, 2022 and 2024, the Federal Register tariff proclamations, USTR's statements, Cleveland-Cliffs' own datasheets and releases, and the 13 SEP 2023 House hearing. Sources are in the description. If you know this record and see something we got wrong, reply with the source and we will pin the correction.
 ```
 
-## Release plan (§13.6)
+## Released (owner, 29 NOV 2026: "Schedule for today 8pm IST")
+Uploaded private by API at 3:10 PM IST and scheduled: **https://youtu.be/DeU14R3m2IU**, public **Sunday 29 NOV 2026,
+8:00 PM IST (14:30 UTC; 9:30 AM US Eastern, 2:30 PM UK)**, with title A, thumbnail A, tags, the English SRT; category
+Science & Technology, English, not made for kids, altered or synthetic content No. Owner in Studio: Test & Compare
+(B, C), mid-rolls, pin the comment at 8:00 PM.
+
+## Release plan (§13.6, as written before the owner's slot)
 - Upload **Unlisted** at least 3 hours before the slot, with thumbnail A, the SRT, chapters in the description.
 - Slot (the default window): **Thursday 03 DEC 2026, 2:00 PM US Eastern = 7:00 PM UK = 12:30 AM IST Friday 04 DEC**,
   scheduled in Studio so it goes public on its own. Upload by **9:00 PM IST Thursday 03 DEC**.
