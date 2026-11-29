@@ -61,7 +61,11 @@ if [[ $# -eq 1 && -d $1 ]]; then
 fi
 for f in "$@"; do
   name=$(basename "$f")
-  "$RCLONE" copyto --drive-chunk-size 64M --retries 4 --low-level-retries 10 --stats-one-line --stats 30s \
+  # A 4K master is ~3 GB. rclone's shared default OAuth client has a per-minute query quota shared by every rclone
+  # user, and at busy hours Drive answers 403 rateLimitExceeded (run 46222816768, 29 NOV 2026: four whole-file
+  # restarts in 70 min). Bigger chunks mean fewer queries; a gentle pace and long, spaced retries ride out the quota.
+  "$RCLONE" copyto --drive-chunk-size 256M --tpslimit 2 --drive-pacer-min-sleep 250ms --drive-pacer-burst 20 \
+    --retries 10 --retries-sleep 90s --low-level-retries 30 --stats-one-line --stats 30s \
     "$f" "$DEST/$name" >&2
   # a private link: opens for the owner (signed in to Drive on the phone); no public sharing is added
   id=$("$RCLONE" lsjson --stat --no-mimetype "$DEST/$name" | python3 -c 'import json,sys; print(json.load(sys.stdin)["ID"])')

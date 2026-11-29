@@ -1,0 +1,1086 @@
+1
+00:00:00,080 --> 00:00:04,250
+Only one mill in America makes
+the steel for transformer cores.
+
+2
+00:00:04,538 --> 00:00:07,907
+Its widest coil is 920 millimeters.
+
+3
+00:00:08,220 --> 00:00:12,732
+In 2020, a Commerce Department report
+recorded what transformer makers had
+
+4
+00:00:12,772 --> 00:00:17,583
+told it: larger cores
+need steel wider than 932.
+
+5
+00:00:17,873 --> 00:00:22,124
+By the Energy Department's estimate,
+90 percent of America's electricity
+
+6
+00:00:22,164 --> 00:00:24,710
+passes through large power transformers.
+
+7
+00:00:24,820 --> 00:00:27,146
+Most of their core steel is imported.
+
+8
+00:00:27,405 --> 00:00:30,840
+[Gene Rodrigues] the one US
+manufacturer of grain-oriented
+
+9
+00:00:30,880 --> 00:00:34,355
+electrical steel. We're
+meeting, we're working together
+
+10
+00:00:35,066 --> 00:00:38,563
+That report found the dependence
+on imported cores threatened
+
+11
+00:00:38,603 --> 00:00:39,908
+national security.
+
+12
+00:00:39,962 --> 00:00:43,548
+Three weeks later, the US Trade
+Representative made an announcement
+
+13
+00:00:43,588 --> 00:00:44,830
+about those cores.
+
+14
+00:00:45,076 --> 00:00:47,766
+What followed took almost five years.
+
+15
+00:00:47,983 --> 00:00:51,677
+We read the report, the Energy
+Department's studies, and the mill's
+
+16
+00:00:51,717 --> 00:00:52,881
+own datasheets.
+
+17
+00:00:54,207 --> 00:00:55,537
+Start with the wait.
+
+18
+00:00:55,925 --> 00:01:00,641
+In September 2023, that Energy Department
+official's written testimony put
+
+19
+00:01:00,681 --> 00:01:01,681
+numbers on it.
+
+20
+00:01:01,812 --> 00:01:05,967
+Orders for distribution transformers,
+the ones on poles and pads outside
+
+21
+00:01:06,007 --> 00:01:08,756
+homes, were taking up to two years.
+
+22
+00:01:08,940 --> 00:01:12,197
+In 2019, they had taken
+two to four months.
+
+23
+00:01:12,435 --> 00:01:18,078
+He named three causes: labor, demand
+running ahead of supply, and materials.
+
+24
+00:01:18,285 --> 00:01:20,147
+The large ones wait longer.
+
+25
+00:01:20,459 --> 00:01:26,504
+In 2019, by the Commerce Department's
+estimate, 617 large power transformers
+
+26
+00:01:26,544 --> 00:01:28,526
+for American use were imported.
+
+27
+00:01:28,662 --> 00:01:31,037
+137 were built here.
+
+28
+00:01:31,176 --> 00:01:37,620
+The Energy Department estimates that
+between 4,900 and 6,799 units are
+
+29
+00:01:37,660 --> 00:01:41,903
+in service, and puts the wait for
+a new one at up to sixty months.
+
+30
+00:01:42,056 --> 00:01:44,341
+And a finished one does not simply ship.
+
+31
+00:01:44,530 --> 00:01:50,224
+A large power transformer typically
+weighs between 150 and 400 tons.
+
+32
+00:01:50,366 --> 00:01:55,523
+It moves by rail on specialized cars, and
+clearing the route can take nine months.
+
+33
+00:01:55,815 --> 00:01:59,210
+So where, exactly, did the margin run out?
+
+34
+00:01:59,454 --> 00:02:01,347
+It starts inside the steel.
+
+35
+00:02:05,078 --> 00:02:07,799
+A transformer runs on alternating current.
+
+36
+00:02:07,935 --> 00:02:12,039
+On America's grid, that is 60 cycles
+a second, the current reversing
+
+37
+00:02:12,079 --> 00:02:13,220
+twice in each.
+
+38
+00:02:13,397 --> 00:02:17,821
+Every time it reverses, the magnetic
+field in the core reverses with it, and a
+
+39
+00:02:17,861 --> 00:02:19,862
+little energy is lost as heat.
+
+40
+00:02:20,030 --> 00:02:24,463
+So the core is built from thin sheets,
+about a quarter of a millimeter thick,
+
+41
+00:02:24,503 --> 00:02:27,070
+of steel with about three percent silicon.
+
+42
+00:02:27,219 --> 00:02:30,499
+The grain inside this steel
+is lined up on purpose.
+
+43
+00:02:30,642 --> 00:02:34,690
+Rolled and annealed so its crystals
+point along the strip, it carries the
+
+44
+00:02:34,730 --> 00:02:36,293
+field with less loss.
+
+45
+00:02:36,470 --> 00:02:40,420
+The Commerce Department says making
+it takes dedicated equipment, advanced
+
+46
+00:02:40,460 --> 00:02:42,769
+know-how, and experienced workers.
+
+47
+00:02:42,809 --> 00:02:47,833
+Another American steelmaker, the Energy
+Department noted in 2024, had the
+
+48
+00:02:47,873 --> 00:02:51,715
+capability, and was making a
+different electrical steel instead.
+
+49
+00:02:52,415 --> 00:02:53,739
+Now, the width.
+
+50
+00:02:54,100 --> 00:02:58,938
+Laminations are cut from the coil, so
+the coil's width limits the lamination.
+
+51
+00:02:59,129 --> 00:03:03,685
+That one mill belongs to Cleveland-Cliffs,
+at Butler Works in Pennsylvania.
+
+52
+00:03:03,852 --> 00:03:09,658
+Its datasheet lists its master
+coils at 914 and 920 millimeters.
+
+53
+00:03:09,823 --> 00:03:13,311
+In the Commerce report, transformer
+makers raised a concern:
+
+54
+00:03:13,432 --> 00:03:17,240
+the larger cores need
+steel wider than 932.
+
+55
+00:03:18,603 --> 00:03:20,233
+Two strips can be joined.
+
+56
+00:03:20,416 --> 00:03:24,961
+The same report, citing the transformer
+makers, records what that costs:
+
+57
+00:03:25,102 --> 00:03:28,846
+increased production costs, and
+loss of efficiencies in the core.
+
+58
+00:03:29,034 --> 00:03:31,046
+Which raises the obvious question.
+
+59
+00:03:31,223 --> 00:03:32,616
+Why not roll it wider?
+
+60
+00:03:32,901 --> 00:03:35,017
+We will come back to what the record says.
+
+61
+00:03:35,279 --> 00:03:38,497
+For the larger stacked
+cores, the limit is width.
+
+62
+00:03:38,728 --> 00:03:43,257
+For the wound cores inside smaller
+transformers, the lowest-loss grades made
+
+63
+00:03:43,297 --> 00:03:45,581
+here meet a second limit: heat.
+
+64
+00:03:45,863 --> 00:03:49,749
+A wound core is wrapped from a
+continuous strip, then annealed:
+
+65
+00:03:49,849 --> 00:03:52,413
+heated, to relieve the stress of winding.
+
+66
+00:03:52,563 --> 00:03:57,709
+To cut losses further, steelmakers refine
+the magnetic domains, scribing fine
+
+67
+00:03:57,749 --> 00:03:59,410
+lines across the surface.
+
+68
+00:03:59,528 --> 00:04:01,683
+Cleveland-Cliffs does it with a laser.
+
+69
+00:04:01,872 --> 00:04:04,684
+Its own datasheet says what
+happens in the furnace.
+
+70
+00:04:04,724 --> 00:04:08,537
+The treatment is eradicated upon
+annealing at temperatures greater than
+
+71
+00:04:08,577 --> 00:04:10,403
+600 degrees Celsius.
+
+72
+00:04:12,232 --> 00:04:16,442
+The company presents these refined grades
+for transformers whose cores are not
+
+73
+00:04:16,482 --> 00:04:19,910
+stress-relief annealed, and its
+other grades for cores that are.
+
+74
+00:04:20,173 --> 00:04:25,011
+For the refined grades, typical
+loss is 1.01 watts per kilogram.
+
+75
+00:04:25,215 --> 00:04:29,324
+For the wound cores that must be annealed,
+the Commerce report found no known
+
+76
+00:04:29,364 --> 00:04:33,513
+production in the United States of a
+refined grade that survives the heat.
+
+77
+00:04:33,652 --> 00:04:38,738
+In 2019, according to the Commerce
+survey, about 75 percent of wound-core
+
+78
+00:04:38,778 --> 00:04:42,803
+purchases were imported, and
+fifty-four percent of stacked cores.
+
+79
+00:04:42,938 --> 00:04:46,580
+The Energy Department, in
+2024, put it more bluntly:
+
+80
+00:04:46,721 --> 00:04:50,403
+the highest grade is not
+manufactured in the United States.
+
+81
+00:04:50,693 --> 00:04:54,678
+Commerce wrote that a limited number
+of suppliers, such as those from Japan
+
+82
+00:04:54,718 --> 00:04:59,124
+and South Korea, can make the
+high-permeability grades the market demands in
+
+83
+00:04:59,164 --> 00:05:01,767
+response to the Energy
+Department's standards.
+
+84
+00:05:02,051 --> 00:05:05,461
+So the highest grade, and most
+of the steel for the large units,
+
+85
+00:05:05,501 --> 00:05:06,684
+came from abroad.
+
+86
+00:05:06,803 --> 00:05:09,776
+The question became whether
+the cores would too.
+
+87
+00:05:13,533 --> 00:05:17,703
+On the second of November, 2020,
+Cleveland-Cliffs put out a release.
+
+88
+00:05:17,743 --> 00:05:22,891
+The administration, it said, will be
+moving forward with a Section 232 action
+
+89
+00:05:22,931 --> 00:05:26,896
+implementing a remedy covering
+imported laminations and cores.
+
+90
+00:05:27,938 --> 00:05:33,262
+Section 232 is the law that lets the US
+President restrict imports, after the
+
+91
+00:05:33,302 --> 00:05:36,424
+Commerce Department finds they
+threaten national security.
+
+92
+00:05:36,708 --> 00:05:40,426
+To see why the company
+wanted it, go back to 2018.
+
+93
+00:05:40,712 --> 00:05:46,325
+That March, a proclamation put a tariff
+on imported steel, defined by tariff code.
+
+94
+00:05:46,498 --> 00:05:48,959
+The coil of transformer steel was in.
+
+95
+00:05:49,188 --> 00:05:53,054
+The finished core, filed under
+electrical equipment, was not.
+
+96
+00:05:53,285 --> 00:05:55,708
+The Energy Department
+later put it plainly:
+
+97
+00:05:55,848 --> 00:05:59,872
+the steel pays the tariff when it comes
+from the major exporting countries,
+
+98
+00:05:59,973 --> 00:06:02,335
+while laminations and cores do not.
+
+99
+00:06:02,586 --> 00:06:05,213
+The ordinary duty on cores was zero.
+
+100
+00:06:05,440 --> 00:06:11,096
+And from May 2019, Canada and Mexico were
+excluded from the steel tariff altogether.
+
+101
+00:06:11,369 --> 00:06:13,324
+Commerce measured the imports.
+
+102
+00:06:13,511 --> 00:06:19,042
+Imports of stacked and wound cores
+went from $22 million in 2015 to
+
+103
+00:06:19,082 --> 00:06:22,328
+$167 million in 2019.
+
+104
+00:06:22,538 --> 00:06:26,164
+A 650 percent increase, in its words.
+
+105
+00:06:26,436 --> 00:06:28,711
+Canada supplied 52 percent.
+
+106
+00:06:28,882 --> 00:06:30,628
+Mexico, 45.
+
+107
+00:06:30,668 --> 00:06:34,027
+Neither country, Commerce
+noted, made this steel.
+
+108
+00:06:34,608 --> 00:06:39,076
+Both countries, in May 2019, had
+signed joint statements with the United
+
+109
+00:06:39,116 --> 00:06:43,605
+States, each promising to prevent the
+transshipment of steel made elsewhere,
+
+110
+00:06:43,645 --> 00:06:44,686
+and to consult.
+
+111
+00:06:45,059 --> 00:06:48,744
+Some members of Congress had argued
+that firms were using those imports to
+
+112
+00:06:48,784 --> 00:06:50,265
+avoid the steel tariff.
+
+113
+00:06:50,612 --> 00:06:54,258
+Canada, in its submission to the
+investigation, contested that:
+
+114
+00:06:54,359 --> 00:06:58,867
+the North American supply chain was
+highly integrated, it said, and Canadian
+
+115
+00:06:58,907 --> 00:07:02,413
+core makers bought some of their
+steel from American suppliers.
+
+116
+00:07:02,700 --> 00:07:07,400
+On the fifteenth of October, 2020, the
+Commerce report reached its finding.
+
+117
+00:07:07,622 --> 00:07:12,269
+Laminations, stacked cores and wound
+cores were being imported in such
+
+118
+00:07:12,309 --> 00:07:16,495
+quantities, and under such circumstances,
+as to threaten to impair the
+
+119
+00:07:16,535 --> 00:07:17,797
+national security.
+
+120
+00:07:18,178 --> 00:07:22,610
+Years of poor profitability, it found,
+had impeded the domestic producer's
+
+121
+00:07:22,650 --> 00:07:24,133
+ability to invest.
+
+122
+00:07:24,303 --> 00:07:26,486
+And it cited the company's own warning:
+
+123
+00:07:26,567 --> 00:07:29,712
+that it might shut down its
+two unprofitable plants.
+
+124
+00:07:29,982 --> 00:07:32,612
+The report went to the
+President the next day.
+
+125
+00:07:32,909 --> 00:07:36,914
+Three weeks after the report, on
+the fifth of November, the US Trade
+
+126
+00:07:36,954 --> 00:07:41,018
+Representative, the President's trade
+negotiator, made an announcement.
+
+127
+00:07:41,279 --> 00:07:45,936
+Imports from Mexico would not be
+subject to any Section 232 action on
+
+128
+00:07:45,976 --> 00:07:47,701
+transformers and their parts.
+
+129
+00:07:47,764 --> 00:07:52,817
+In light, it said, of a monitoring regime
+Mexico would set up, for cores made
+
+130
+00:07:52,857 --> 00:07:55,263
+from steel from outside North America.
+
+131
+00:07:55,474 --> 00:07:59,944
+The Congressional Research Service, the
+research arm of Congress, later wrote
+
+132
+00:07:59,984 --> 00:08:03,131
+that no other action against
+other countries was taken.
+
+133
+00:08:03,269 --> 00:08:06,819
+Canada had signed the same pledge,
+and had contested the claim.
+
+134
+00:08:06,964 --> 00:08:12,104
+Why only Mexico's consultations were
+announced, no record we read explains.
+
+135
+00:08:12,318 --> 00:08:15,185
+In the years that followed,
+the report was published.
+
+136
+00:08:15,317 --> 00:08:19,168
+A presidential determination under
+the Defense Production Act found more
+
+137
+00:08:19,208 --> 00:08:23,098
+domestic production of transformers
+and grid components necessary.
+
+138
+00:08:23,225 --> 00:08:26,885
+The Energy Department funded the
+first phase of an upgrade at the mill.
+
+139
+00:08:27,072 --> 00:08:29,229
+None of it was a tariff on cores.
+
+140
+00:08:34,424 --> 00:08:39,982
+Until August 2025, no Section 232
+tariff covered imported cores.
+
+141
+00:08:40,106 --> 00:08:45,512
+Why the 2020 finding ended without a
+tariff, and why one came in 2025, the
+
+142
+00:08:45,552 --> 00:08:47,334
+record we read does not say.
+
+143
+00:08:48,757 --> 00:08:51,252
+On width, both sides are on the record.
+
+144
+00:08:51,324 --> 00:08:54,866
+Cleveland-Cliffs, in that
+same November 2020 release:
+
+145
+00:08:55,006 --> 00:08:59,889
+the US market only requires
+1,400 tons of this steel wider than
+
+146
+00:08:59,929 --> 00:09:01,790
+920 millimeters.
+
+147
+00:09:01,874 --> 00:09:05,927
+The transformer makers, through the
+Commerce report, said the larger cores
+
+148
+00:09:05,967 --> 00:09:08,574
+need steel wider than 932.
+
+149
+00:09:08,758 --> 00:09:14,270
+In 2025, in a tariff docket, Howard
+Industries, a transformer maker that buys
+
+150
+00:09:14,310 --> 00:09:17,938
+this steel and opposed adding
+transformers to the tariff, wrote that
+
+151
+00:09:17,978 --> 00:09:20,302
+Cleveland-Cliffs does not produce enough.
+
+152
+00:09:20,443 --> 00:09:24,171
+Cleveland-Cliffs had asked for
+distribution transformers to be added.
+
+153
+00:09:24,217 --> 00:09:28,349
+In its own filing three weeks earlier,
+it said it has sufficient capacity to
+
+154
+00:09:28,389 --> 00:09:30,254
+meet current domestic demand.
+
+155
+00:09:30,369 --> 00:09:35,804
+On the eighteenth of August, 2025, the
+Commerce Department added 407 product
+
+156
+00:09:35,844 --> 00:09:38,290
+codes to the steel and aluminum tariffs.
+
+157
+00:09:38,360 --> 00:09:43,624
+Among them were laminations, cores and
+large liquid-filled transformers, taxed
+
+158
+00:09:43,664 --> 00:09:47,395
+at the steel rate, then
+50 percent, on their steel content.
+
+159
+00:09:47,435 --> 00:09:49,310
+Cleveland-Cliffs applauded.
+
+160
+00:09:49,367 --> 00:09:53,321
+The Breakthrough Institute, a research
+group, has argued the opposite:
+
+161
+00:09:53,361 --> 00:09:56,551
+for immediate tariff
+relaxation, and investment.
+
+162
+00:09:56,672 --> 00:10:00,546
+Since April 2026, the
+charge on cores has changed:
+
+163
+00:10:00,586 --> 00:10:03,254
+25 percent, on their full value.
+
+164
+00:10:06,559 --> 00:10:08,663
+How much came in, in those years?
+
+165
+00:10:08,916 --> 00:10:12,603
+The Breakthrough Institute counted
+laminations and cores together.
+
+166
+00:10:12,923 --> 00:10:16,484
+$126 million in 2018.
+
+167
+00:10:16,713 --> 00:10:20,047
+$524 million in 2025.
+
+168
+00:10:20,239 --> 00:10:21,778
+More than quadrupled.
+
+169
+00:10:21,899 --> 00:10:26,250
+It links that rise to the tariff gap,
+as well as new electricity demand.
+
+170
+00:10:26,381 --> 00:10:30,741
+Whether an earlier tariff would have
+changed that, no record we read can say.
+
+171
+00:10:31,003 --> 00:10:32,789
+And the utilities waited.
+
+172
+00:10:32,979 --> 00:10:37,169
+At that September 2023 hearing, the
+head of a South Carolina electric
+
+173
+00:10:37,209 --> 00:10:38,712
+cooperative described it.
+
+174
+00:10:38,957 --> 00:10:41,827
+[B. Robert Paulling] The problem is
+electric cooperatives are waiting a
+
+175
+00:10:41,867 --> 00:10:44,737
+year or longer on average to receive
+these critical grid components,
+
+176
+00:10:44,777 --> 00:10:47,647
+which is basically double
+the time it used to be. We
+
+177
+00:10:47,687 --> 00:10:50,557
+have been constructing a substation
+for over two years and we're
+
+178
+00:10:50,597 --> 00:10:53,507
+still waiting on key components
+to energize that substation.
+
+179
+00:10:54,416 --> 00:10:55,773
+Where does it go from here?
+
+180
+00:10:56,009 --> 00:11:01,073
+In November 2026, researchers at Johns
+Hopkins University modeled the supply
+
+181
+00:11:01,113 --> 00:11:03,034
+of grid equipment to 2030.
+
+182
+00:11:03,249 --> 00:11:09,586
+Under high demand growth, 14.5 percent
+of transformer demand goes unmet in 2030.
+
+183
+00:11:09,694 --> 00:11:12,704
+With a disruption to trade, 25 percent.
+
+184
+00:11:12,887 --> 00:11:17,929
+In their model, the material that binds
+first is copper, then steel in bulk.
+
+185
+00:11:18,026 --> 00:11:20,853
+This specialty steel is
+not modeled on its own.
+
+186
+00:11:21,098 --> 00:11:24,940
+One of the authors, Yury Dvorkin,
+put the competition plainly.
+
+187
+00:11:25,075 --> 00:11:29,452
+Transformers will first be delivered
+to whoever can pay the highest premium.
+
+188
+00:11:29,609 --> 00:11:33,453
+The researchers attribute up to
+two-thirds of all expected grid equipment
+
+189
+00:11:33,493 --> 00:11:35,275
+shortages to data centers.
+
+190
+00:11:35,608 --> 00:11:38,503
+One number runs under many
+of the stories about this.
+
+191
+00:11:38,596 --> 00:11:43,042
+That America's large transformers
+average 38 to 40 years old.
+
+192
+00:11:43,211 --> 00:11:46,247
+It comes from the Energy
+Department's 2014 study.
+
+193
+00:11:46,318 --> 00:11:49,222
+In the body of that study,
+the figure is hedged:
+
+194
+00:11:49,463 --> 00:11:53,849
+various sources, including power
+equipment manufacturers, estimated.
+
+195
+00:11:53,989 --> 00:11:58,834
+Its footnote leads to a trade hearing
+in August 2011, a case about large power
+
+196
+00:11:58,874 --> 00:12:00,495
+transformers from Korea.
+
+197
+00:12:00,652 --> 00:12:03,767
+The executive summary states
+the figure without the hedge.
+
+198
+00:12:03,886 --> 00:12:08,429
+The Energy Department's reports
+in 2022 and 2024 repeat it.
+
+199
+00:12:08,606 --> 00:12:13,504
+Read together, these pages suggest an
+industry estimate, repeated as if it had
+
+200
+00:12:13,544 --> 00:12:14,544
+been measured.
+
+201
+00:12:15,583 --> 00:12:18,404
+The coil, the anneal, the queue.
+
+202
+00:12:18,611 --> 00:12:20,872
+None of them leaves
+wreckage to photograph.
+
+203
+00:12:21,076 --> 00:12:22,716
+All of them are on file.
+
+204
+00:12:26,440 --> 00:12:27,619
+What is being done?
+
+205
+00:12:27,844 --> 00:12:33,409
+In October 2026, Cleveland-Cliffs
+showcased its $200 million project at the
+
+206
+00:12:33,449 --> 00:12:38,213
+mill: new induction reheat furnaces,
+built in Warren, Ohio, and up to
+
+207
+00:12:38,253 --> 00:12:42,796
+25 percent more of this
+steel, expected in early 2028.
+
+208
+00:12:42,925 --> 00:12:48,442
+The Energy Department's share,
+begun in 2024, is up to $75 million,
+
+209
+00:12:48,482 --> 00:12:49,564
+paid in phases.
+
+210
+00:12:49,759 --> 00:12:53,086
+The company says the upgrade
+will also improve steel quality.
+
+211
+00:12:53,248 --> 00:12:57,653
+The release does not mention a wider
+coil, or a new way to refine the steel.
+
+212
+00:12:57,693 --> 00:12:59,809
+Transformer makers are building too.
+
+213
+00:13:00,059 --> 00:13:06,017
+Hitachi Energy announced about $457 million
+for a large-transformer plant in
+
+214
+00:13:06,057 --> 00:13:07,581
+South Boston, Virginia.
+
+215
+00:13:07,913 --> 00:13:12,243
+Siemens Energy, $150 million
+in Charlotte, North Carolina.
+
+216
+00:13:12,666 --> 00:13:17,044
+HD Hyundai Electric, about
+$200 million in Montgomery, Alabama.
+
+217
+00:13:17,423 --> 00:13:21,037
+None of these announcements says
+where the core steel will come from.
+
+218
+00:13:21,283 --> 00:13:23,196
+There is a faster lever.
+
+219
+00:13:23,349 --> 00:13:27,698
+In the Johns Hopkins model, utilities
+use sensors that track a transformer's
+
+220
+00:13:27,738 --> 00:13:32,006
+actual temperature and load, instead
+of conservative fixed ratings, and run
+
+221
+00:13:32,046 --> 00:13:35,251
+the units they already have
+closer to their true limit.
+
+222
+00:13:35,472 --> 00:13:40,643
+That cuts the 2030 transformer
+gap from 14.5 percent to five.
+
+223
+00:13:41,030 --> 00:13:42,554
+And the question from the start.
+
+224
+00:13:42,719 --> 00:13:44,689
+Why not roll the coil wider?
+
+225
+00:13:44,899 --> 00:13:48,198
+The records we examined
+give no engineering reason.
+
+226
+00:13:48,341 --> 00:13:52,599
+Commerce found that years of poor
+profitability had held back investment.
+
+227
+00:13:52,708 --> 00:13:56,937
+The Breakthrough Institute puts a retrofit
+of the mill, or a new one, at about
+
+228
+00:13:56,977 --> 00:13:58,880
+$1 to $2 billion.
+
+229
+00:14:00,604 --> 00:14:05,143
+A large power transformer is typically
+designed to run for about 40 years.
+
+230
+00:14:05,266 --> 00:14:08,700
+The steel at its core is
+still measured in millimeters.
+
+231
+00:14:08,911 --> 00:14:11,571
+920, from the one mill at home.
+
+232
+00:14:11,632 --> 00:14:14,900
+More than 932, for the larger cores.
+
+233
+00:14:15,004 --> 00:14:18,533
+Until those numbers meet, most
+of the steel for those cores will
+
+234
+00:14:18,573 --> 00:14:19,755
+come from abroad.

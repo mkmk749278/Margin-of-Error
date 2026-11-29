@@ -1,0 +1,57 @@
+Transformer shortage: America's only maker of grain-oriented electrical steel, Cleveland-Cliffs' Butler Works in Pennsylvania, lists its master coils at 920 mm. In 2020 the Commerce Department's Section 232 report recorded transformer makers' concern that the larger cores need steel wider than 932 mm, and found that imported transformer cores threatened to impair the national security. No Section 232 tariff covered imported cores until August 2025.
+
+We read the Section 232 report, the Energy Department's transformer studies, the tariff record in the Federal Register, the mill's own datasheets and the 2023 House hearing. Findings are attributed to the record they come from; where the record is silent, the film says so.
+
+Chapters
+0:00 One mill, one width
+0:54 The wait for transformers
+1:42 Moving a large power transformer
+1:59 Inside the steel
+2:52 The 920 mm width
+3:35 The second limit: heat
+5:13 The 2020 release and Section 232
+6:11 Cores from Canada and Mexico
+7:02 The national security finding
+7:32 The Mexico announcement
+8:12 The years without a tariff on cores
+8:48 Both sides on width
+9:30 The 2025 tariff
+10:06 How much came in
+10:30 The utilities waited
+10:54 The 2030 model
+11:35 The 38 to 40 year figure
+12:26 What is being done
+13:40 Why not roll it wider?
+
+Sources (primary records)
+- US Commerce (BIS), Section 232 report: The Effect of Imports of Transformers and Transformer Components on the National Security, 15 OCT 2020: https://media.bis.gov/media/documents/redacted-goes-report-updated-10-26-21.pdf
+- DOE, Large Power Transformer Resilience, Report to Congress, JUL 2024 (EXEC-2022-001242)
+- DOE, Large Power Transformers and the U.S. Electric Grid, APR 2014; DOE, Electric Grid Supply Chain Review, FEB 2022
+- DOE written testimony and House Energy & Commerce subcommittee hearing, 13 SEP 2023
+- Proclamation 9705 (83 FR 11625, 15 MAR 2018); Proclamation 9894 (23 MAY 2019); 86 FR 64606 (18 NOV 2021); Presidential Determination (09 JUN 2022); Proclamation 10947 (09 JUN 2025); 90 FR 40326 (19 AUG 2025); Proclamation 11021 (09 APR 2026); Proclamation 11032 (FR 04 JUN 2026)
+- USTR: joint statements with Canada and Mexico (17 MAY 2019); statement on Mexico (05 NOV 2020)
+- Congressional Research Service, R45249
+- Cleveland-Cliffs: TRAN-COR H datasheet (OCT 2024); news releases of 02 NOV 2020, 18 AUG 2025 and OCT 2026; docket filing BIS-2025-0023-0647
+- Howard Industries, docket comment BIS-2025-0023-0784
+- DOE OCED, Butler Works project fact sheet (AUG 2024)
+- Johns Hopkins University: arXiv 2604.18411; Hub, 17 NOV 2026
+- Breakthrough Institute analysis, 2026
+- Hitachi Energy, Siemens Energy and HD Hyundai Electric announcements
+Reconstructions and illustrations are labelled on screen. Every claim, with its source and page, is listed in the film's record file.
+
+Footage credits
+- 500 kV transformer move, Washington: Bonneville Power Administration (public domain, US federal work)
+- Transformer installation, Fort Randall Dam, South Dakota: Samuel Weldin, US Army Corps of Engineers, via DVIDS (public domain)
+- Substation and insulators, Fort Carson, Colorado: John Switzer, US Army, via DVIDS (public domain)
+- Southwestern Power Administration switchyard, Oklahoma: Brannen Parrish, US Army Corps of Engineers, via DVIDS (public domain)
+- Schnabel car PTDX202, Mount Pleasant, Texas: Jason Lee Davis (CC BY 3.0) https://www.youtube.com/watch?v=M5ELhRBScF4
+- Norfolk Southern with Schnabel car WECX 800: SAXT Productions (CC BY 3.0) https://www.youtube.com/watch?v=PkGkGbhP0Vs
+- Large transformer overhaul: Salzburg AG (CC BY 3.0) https://www.youtube.com/watch?v=EYa57ux0YCo
+- Electric arc furnace, annealing furnace, grinding: Technical Museum of Slovenia / Sounds of Changes, Wikimedia Commons (CC BY 3.0)
+- High-current transformer (teaching model): Georg Fuchs and MikeRun, Wikimedia Commons (CC BY-SA 4.0)
+- Overhead line maintenance, Portugal: Fernando Moital, Wikimedia Commons (CC BY 2.0)
+- Core laminations photograph: Constant314, Wikimedia Commons (CC0)
+- Schnabel car drawing: US Patent 4,041,879 (public domain)
+Licences: https://creativecommons.org/licenses/by/3.0/ · https://creativecommons.org/licenses/by-sa/4.0/ · https://creativecommons.org/licenses/by/2.0/
+
+Corrections: if you know the record and see something we got wrong, reply with the source. Corrections are pinned the day we confirm them.
