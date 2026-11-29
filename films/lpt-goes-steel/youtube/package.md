@@ -1,6 +1,6 @@
 # Transformer steel: YouTube package (PLAYBOOK §13.7)
 
-Master: `lpt-goes-steel_master_4k60.mp4` (Drive `lpt-goes-steel/renders/`), 3840×2160, 60 fps, 14:27.6 (52,057 frames),
+Master: `lpt-goes-steel_master_4k60.mp4` (Drive `lpt-goes-steel/renders/`, https://drive.google.com/file/d/1neGi_HUiXq3Co7HX2PgOJS7gwYAWbiGT/view), 3840×2160, 60 fps, 14:27.6 (52,057 frames), -14.0 LUFS / -1.7 dBTP (`review/picture_gate_4k.md`),
 rendered from `main` at `4093a03` (r04 picture, approved by the owner after Gemini's cut audit, 29 NOV 2026). Mix
 -14.0 LUFS (locked). Chapters from `vo/timing.json`, the timing the master is rendered on.
 
