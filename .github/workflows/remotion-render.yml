@@ -198,5 +198,13 @@ jobs:
             --audio mix/mix.wav --out "${{ inputs.name }}" 2>&1 | grep -vE "differing memory|CGroup|MemAvailable|--memory flag|lower amount of memory"
           rm -rf out
           ffprobe -v error -show_entries format=duration,bit_rate:stream=codec_name,width,height,r_frame_rate -of compact "${{ inputs.name }}"
+      # the film is kept on the run first (7 days), so a Drive outage or quota never loses a finished join
+      - uses: actions/upload-artifact@v4.6.2
+        with:
+          name: film
+          path: ${{ inputs.name }}
+          retention-days: 7
+          compression-level: 0
       - name: Film to Drive
+        timeout-minutes: 150
         run: scripts/upload_gdrive.sh --sub "$FILM/renders" "${{ inputs.name }}"
