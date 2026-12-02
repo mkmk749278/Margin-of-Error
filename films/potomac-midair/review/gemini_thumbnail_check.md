@@ -10,3 +10,11 @@ claims.csv and PLAYBOOK §13.3.
 | C, challenger 2, `"TOO POLITICAL"` | CONFIRMED with a fix | Quotation exactly as C05, red, readable at 168 px; no faces, no fake readouts. Too dark (the converging lights nearly vanished). | Mark inpainted, lifted (gamma 0.75), 1280x720 JPG (`thumb_c_toopolitical_1280.jpg`). |
 
 Source images 1376x768 (above the 1280x720 floor). The film itself uses none of these images.
+
+## v2 (main), 02 DEC 2026 12:45 PM IST
+| Image | Outcome | What we found | Action |
+|---|---|---|---|
+| A, main, `75 FT` v2 | CONFIRMED with a fix | The right aircraft now: a CRJ700-type jet (rear-mounted engines, T-tail, clean wings) and a UH-60-type helicopter (four-blade rotor), plain, no livery or marks; no impact. The label was small at 168 px. | Mark inpainted; the label re-lettered in the channel's Inter Bold, Warning Amber `#f59e0b`, about 1.6x larger, beside the bracket; 1280x720 JPG (`thumb_a_75ft_1280.jpg`). |
+
+All three finished: `thumb_a_75ft_1280.jpg`, `thumb_b_4067_1280.jpg`, `thumb_c_toopolitical_1280.jpg` (Drive
+`potomac-midair/thumbnails/`). They wait for the owner's approval with the treatment.
