@@ -1,6 +1,6 @@
 # Potomac Midair Collision: brief (package first)
 
-Status 2026-12-02: **step 2, research** (landscape and 20 claims done; docket next). Step 1 done: Owner approved the case (reach slate, PLAYBOOK §17.4). Record opened:
+Status 2026-12-02: **step 3, treatment v1 written** (25 claims; review next). Step 1 done: Owner approved the case (reach slate, PLAYBOOK §17.4). Record opened:
 NTSB AIR-26-02 (adopted 27 JAN 2026, 419-page PDF). Next: the Gemini `thumbnail` handoff, then research (step 2).
 
 ## Case sheet (PLAYBOOK §4.3; every line from AIR-26-02, to become claims.csv rows with page numbers)
