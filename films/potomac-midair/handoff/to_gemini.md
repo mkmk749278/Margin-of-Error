@@ -2,25 +2,31 @@
 repo: Margin-of-Error
 slug: potomac-midair
 task_type: thumbnail
-created_ist: 2026-12-02 12:12 IST
+created_ist: 2026-12-02 12:30 IST
 return_path: potomac-midair/handoff/from_gemini.md
 ---
 
 # Request for Gemini: thumbnail, potomac-midair
 
 ## Files in Drive to inspect
-- The brief or treatment with the locked promise: https://drive.google.com/file/d/12k02vWSIIyswKX_x92V8IR5LhGeRg14z/view (see 'The promise' table)
-- Facts the thumbnail may show: https://drive.google.com/file/d/17ScXbSVW9qVYzt_sf_MSExVJJjmgEbKS/view (C03 = 75 FT, C04 = 4,067, C05 = TOO POLITICAL)
+- The brief or treatment with the locked promise: https://drive.google.com/file/d/12k02vWSIIyswKX_x92V8IR5LhGeRg14z/view
+- Facts the thumbnail may show: https://drive.google.com/file/d/17ScXbSVW9qVYzt_sf_MSExVJJjmgEbKS/view (C03 = 75 FT)
 
 ## Specific checks requested
 Make the three thumbnail images for this film (Gemini makes them, the session finishes them).
-1. Concepts, from the locked promise: main **75 FT** (amber): a night river, a generic twin-jet regional airliner descending on
-   approach with landing lights on, far below its path a generic military utility helicopter (plain olive, no
-   markings) low over dark water, a thin amber bracket between them labelled 75 FT; challenger 1 **4,067** (amber): the
-   same night approach seen from the shoreline, many faint aircraft lights above the river and one helicopter lit low,
-   the number big at top-left; challenger 2 **TOO POLITICAL** (red, in quotation marks): a control-tower window at night
-   over a river, two points of light converging outside, the tower interior dim, no people's faces.
-   Dignity: 67 people died. No impact, no fire, no wreckage, no water rescue, no recognisable Washington landmark.
+1. Concepts, from the locked promise: **REDO ONLY THE MAIN (thumb_a_75ft.png, v2).** Challengers b and c are accepted.
+   Why: our viewers are aviation people and will spot the wrong aircraft at once. In v1 the airliner has engines
+   under the wings (an E-Jet shape) and the helicopter is a Huey (UH-1). The record's aircraft are a **CRJ700** and a
+   **UH-60L**. Keep v1's composition (it works), change the two aircraft:
+   - The airliner: a generic CRJ700-type regional jet: slim fuselage, **two engines mounted on the rear fuselage beside
+     the tail, a T-tail**, clean wings with no engines under them, gear down, landing lights on; plain white, no livery,
+     no logo, no registration.
+   - The helicopter: a generic UH-60-type utility helicopter: **four-blade main rotor, twin engines on top, a long
+     tail boom with a canted tail rotor, fixed tailwheel landing gear**; plain olive, no markings, lit (position and
+     anti-collision lights), low over the dark river.
+   - The jet above and slightly ahead, the helicopter below its descent path; the thin amber vertical bracket between
+     the jet's belly and the helicopter's rotor, labelled **75 FT** (amber, heavy, big; exactly these characters).
+   - Save as `thumb_a_75ft_v2.png`, 2560x1440 if you can (v1 was 1376x768), bottom-right corner empty.
    Same promise, different composition and angle words.
 2. 16:9, 2560x1440 preferred (at least 1280x720), photographic and broadcast-level: natural light, one hero subject
    readable at phone size in one second, at most 3 words exactly as given (big, heavy, high contrast), the number in
