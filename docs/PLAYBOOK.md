@@ -2060,6 +2060,20 @@ cut" and "100% loss on the tie plate" (12.5% remained), Elliott "$1.8B" (not in 
 and "$6–8B" (unsourced). *Why the order:* a big existing video on the same case (CSB's PES animation, NTSB's Fern
 Hollow animation) is demand we sit beside in Suggested, not a closed door (items 12–13).
 
+**The reach slate (owner, 2026-12-02; replaces the order above until 1,000 subscribers).** Measured demand
+(`docs/research/2026-12-02_reach_and_content_review.md`) and a checked Gemini second opinion
+(`films/content-direction/review/gemini_second-opinion_check.md`) agree: the long films are barely shown because the
+cases were old (every big film on them 2–4 years old) or barely searched (the transformer factory, 5 views). Keep the
+format; change the cases. **Demand gate until 1,000 subscribers:** a long film of at least 0.5M views on the case
+published in the last 18 months (explainers, not bodycam or raw news clips). **Aviation in about two of every three
+films**, from final reports. **Order:** `potomac-midair` (NTSB AIR-26-02, adopted 27 JAN 2026), `key-bridge` (NTSB
+MIR-25-40; the DOJ indictment is pending, allegations only), then a fresh final-report case measured at its brief
+(leads: Bering Air 445, NTSB AIR-26-05; U.S. Steel Clairton, CSB; Bio-Lab Conyers, CSB; West Reading, PIR-25-01);
+UPS 2976 the week its NTSB final report is adopted. **Paused until 1,000 subscribers:** Track B and the low-demand
+cases above (North Hyde, PES, Fern Hollow, subsea HVDC, Freeport, Grande Costa d'Avorio, gallium, forgings). Target
+length 14–18 minutes (CLAUDE.md). *Why:* a channel with 3 subscribers is found only beside big, current videos on the
+same case; a quiet case leaves it nowhere to be suggested.
+
 **The bank of later cases** (from the strategy review; each needs its case sheet filled from primary records first):
 Baltimore Key Bridge (NTSB, MV Dali), OceanGate Titan (USCG MBI report), Grenfell (Inquiry Phase 2), Carillion and
 the Royal Liverpool hospital (HC 769), Deepwater Horizon (National Commission), the February 2021 Texas outages
