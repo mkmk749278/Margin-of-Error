@@ -38,6 +38,7 @@ The 30+ variants are in `brief.md` (Package). Rejected from an outside schedule 
 (an implied knowledge claim no report makes, §13.2).
 
 ## Thumbnails
+**02 DEC 2026:** a Gemini v1 thumbnail was set and rolled back the same hour (owner: too calm); the previous thumbnail is live again (`thumb-refresh-2026-12`).
 Built in Canva on real record images: the US Coast Guard's photographs of Titan's recovered carbon fibre debris
 (DVIDS 9057369, 9057368; US government works) and the film's own NTSB-data charts (`src/`). No generated imagery.
 | File | Pairs with | Built on |

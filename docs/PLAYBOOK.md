@@ -1294,7 +1294,7 @@ the same promise, different composition and angle words) with their 2–3 words 
 (or the owner pastes the same prompt in the Gemini app); the images land in Drive `<slug>/thumbnails/`. We then:
 check each against the brief and `claims.csv`; remove Gemini's visible sparkle mark (inpaint on a flat area, reverse
 alpha-blend on a busy one; the invisible SynthID stays); crop to 16:9; set the words ourselves if Gemini misspelt them;
-export 1280×720 JPG under 2 MB; run the 168 px squint test. **Limits that still hold:** the subject is the real kind
+export 1280×720 JPG under 2 MB; run the 168 px squint test. Use `scripts/thumb_finish.py IN.png OUT.jpg`: it unblends the measured mark (`config/gemini_mark_alpha.png`, about 28% white, centred near 1256,648 on 1376×768) at that fixed place, then fills a thin rim. *Why (02 DEC 2026, 27 images):* the mark never moved, but brightness detection missed it on pale floors and walls; one image had no mark, and unblending a missing mark leaves a dark star, so look at every corner at 100% and pass `--keep` for an image without one. **Limits that still hold:** the subject is the real kind
 of aircraft, vessel, part or plant shown generically; never a real person's face, a real operator's livery or logo, a
 fake report page, record id, chart or news screenshot; never an event the record doesn't describe; every number a
 `claims.csv` row. The film stays free of generated images and video, so the upload's "Altered or synthetic content"
