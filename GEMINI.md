@@ -27,6 +27,9 @@
 Shorts reach strangers (about 266–1,182 views each) but the long films are barely shown (5–203 views). So every
 film now carries reach from day one: a case people already search for, Shorts written as doors to the film, and a
 48-hour reach read after release. Monetisation needs 1,000 subscribers and public long-form watch hours.
+**Until 1,000 subscribers (owner, 02 DEC 2026):** only big, fresh cases (a long film of at least 0.5M views on the case in
+the last 18 months), aviation in about two of every three films, 14–18 minute films, Track B paused. Next: the
+Potomac midair (NTSB AIR-26-02), then Key Bridge (NTSB MIR-25-40).
 
 ## 3. Your gates (the session sends each as a `[GEMINI-HANDOFF]` email with a Drive request file)
 | Task | When | What we need back |

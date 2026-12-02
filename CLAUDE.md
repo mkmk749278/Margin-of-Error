@@ -178,6 +178,8 @@ shown, so the demand gate, Shorts as doors and the 48-hour reach read are steps,
   TV, desktop and phone. `brief.md` and the treatment state a target run time and justify it beat by beat (each beat
   names its new fact, exhibit or turn); the cut removes any minute that carries nothing new. Expect roughly 14–35
   minutes; outside that, one sentence in the treatment says why. Mid-rolls sit in the pause after an act's finding.
+  **Until 1,000 subscribers the target is 14–18 minutes** (owner, 2026-12-02): about 6 minutes watched is a third
+  of a 18-minute film but a quarter of a 24-minute one, and a higher share watched widens Suggested testing.
 - **A Short only where a beat works alone in 20–30 s** (one exhibit line, one threshold crossing), always linked to
   the film; none is fine when no beat qualifies.
 - The five acts are **duties and proportions, not a clock** (the times below are Film 1's shape, a guide only):
