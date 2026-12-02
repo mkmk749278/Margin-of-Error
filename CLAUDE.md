@@ -124,7 +124,7 @@ earn the subscribers, case choice and packaging earn both. Current read: `docs/r
   approved: whole official recordings and one Termux line; we pick every span). Its brief is `GEMINI.md`, kept in
   step with this file and copied to Drive `Margin-of-Error/GEMINI.md`.
 - `scripts/gemini_handoff.sh new <slug> <task>` → fill → `push` → send the printed `[GEMINI-HANDOFF]` email with the
-  Gmail connector to the owner's own address (never written in this public repo) → carry on, never wait or poll →
+  Gmail connector to the owner's own address (never written in this public repo) → carry on; one check-in 10 min later (`send_later`; owner, 02 DEC 2026), else the owner's "Gemini done" →
   `pull <slug>` at the next step (exit 4: search Gmail `[GEMINI-RESULT]`) → `review/gemini_<task>_check.md`
   (CONFIRMED / PARTLY / NOT CONFIRMED) → fix.
 - Gemini's answer is a list of leads; every fact still gets its record opened by us. No 4K before the cut audit is

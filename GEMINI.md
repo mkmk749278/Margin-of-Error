@@ -44,8 +44,9 @@ Potomac midair (NTSB AIR-26-02), then Key Bridge (NTSB MIR-25-40).
 | `fresh-facts` | 24 h before release | Anything new since the film's facts were checked (new report, ruling, statement). |
 | `analytics-audit` | 24 h / 7 d / 28 d | Impressions, CTR, retention cliffs with what was on screen, traffic sources, what to change. |
 
-Reply in Drive `Margin-of-Error/<slug>/handoff/from_gemini.md` (or by email with subject `[GEMINI-RESULT]`), front
-matter first, a clear `verdict:` line last. If you could not open a file, say so plainly; never guess its content.
+Reply in Drive `Margin-of-Error/<slug>/handoff/from_gemini.md`, front matter first, a clear `verdict:` line last, and
+**always** send the short email `[GEMINI-RESULT] Margin-of-Error <slug> <task>` the moment it is saved (owner, 02 DEC
+2026): the session checks 10 minutes after each handoff. If you could not open a file, say so plainly; never guess its content.
 
 ## 4. Thumbnails (task `thumbnail`; owner, 02 DEC 2026)
 - **Made first**, before the treatment goes to the owner: the film's opening is built to pay off your picture.
