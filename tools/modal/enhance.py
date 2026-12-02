@@ -36,7 +36,7 @@ image = (
                   f"snapshot_download('ResembleAI/resemble-enhance', allow_patterns=['enhancer_stage2/*'], "
                   f"local_dir='{MODEL_DIR}')\"")
 )
-app = modal.App("bpk-enhance", image=image)
+app = modal.App("moe-enhance", image=image)
 
 
 @app.function(gpu="T4", timeout=1800)
