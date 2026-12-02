@@ -140,7 +140,7 @@ each from the record: the crew's line is in the probable cause, staffing is rule
 3. **"Too political"**: the May 2023 memo; ends "it was one of six chances" (the film lists them).
 
 ## To confirm before the narration
-1. The ATC/CVR transcripts and whether ATC audio was publicly released (docket DCA25MA108); the NTSB animation's source.
-2. C23 from the NTSB's own letter or CAROL record (now two news reports).
+1. ~~Docket~~ done 02 DEC: the combined CVR/ATC transcript is public (Exhibit 23-A, C40). No official ATC audio release found (news copies come from a third-party feed, not ours to use); CVR audio is not public. So 0:20 and the 0.8 s moment use the NTSB transcript text over a waveform labelled RECONSTRUCTION unless media-scout finds an official recording. The NTSB animation's source: media-scout.
+2. C23: NTSB's own grades not found online yet; said attributed ('reported in September 2026') unless CAROL shows it at the fresh-facts gate.
 3. ~~Local time~~ done: about 2048 EST (C26).
 4. ~~Findings 23, 26, 28, 33, 57~~ done: C27–C31; Gemini-review facts C32–C39.
