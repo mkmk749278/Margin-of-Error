@@ -130,5 +130,5 @@ each from the record: the crew's line is in the probable cause, staffing is rule
 ## To confirm before the narration
 1. The ATC/CVR transcripts and whether ATC audio was publicly released (docket DCA25MA108); the NTSB animation's source.
 2. C23 from the NTSB's own letter or CAROL record (now two news reports).
-3. The night's exact local time from the report (for the cold open's slate).
-4. Finding numbers 23, 26, 28, 33, 57 as claims rows with quotes.
+3. ~~Local time~~ done: about 2048 EST (C26).
+4. ~~Findings 23, 26, 28, 33, 57~~ done: C27–C31.
