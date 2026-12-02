@@ -38,3 +38,13 @@ owner keeps: the failure happens in the frame (arcs, sparks, fire glow, a storm,
 on lpt-goes-steel at about 1:08 PM IST overwrote the owner's restore; ONE FACTORY was put back at about 1:12 PM IST.
 The three others were rolled back to their previous thumbnails. Version 2 request pushed 1:20 PM IST: Gemini plans
 each thumbnail for click-through itself, inside the hard lines. **The owner approves v2 before anything is set.**
+
+## Version 2 (02 DEC, about 2:20 PM IST)
+Gemini saved only two Margin of Error images, at the root of Drive `thumb-refresh-2026-12/` (none for east-palestine),
+plus four copies of the other channel's images, which were deleted on the owner's yes after an md5 check against
+their originals. Finished: `thumbnails/v2_final_1280x720/`.
+- four-missing-bolts: **`108 DAYS` (v2_03) live**, owner approved ("737 only"); serving checked. A dark hangar, a
+  glow at the plug, a REC frame; the airliner reads more like an Airbus than a 737 (no livery).
+- titan: `11 MONTHS` (v2_02), the carbon wall splitting with a red crack: **not set** (owner); previous thumbnail stays.
+- east-palestine: no v2 image; previous thumbnail stays.
+- lpt-goes-steel: the owner's ONE FACTORY stays.
