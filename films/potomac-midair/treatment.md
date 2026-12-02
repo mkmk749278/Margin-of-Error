@@ -1,8 +1,8 @@
-# Potomac Midair Collision: treatment (v1, 02 DEC 2026)
+# Potomac Midair Collision: treatment (v2, 02 DEC 2026)
 
-Status: written; independent review next (Gemini `narration-review` on the treatment, once the thumbnail v2 handoff
-is back, so the two requests don't overwrite each other), then the owner's approval of the treatment, the title and
-the thumbnails. Every fact below is a row in `claims.csv` (C01–C25, gate passes); the record is NTSB AIR-26-02.
+Status: v2 after the Gemini independent review (`review/gemini_narration-review_check.md`); awaiting the owner's
+approval of the treatment, the title and the thumbnails. Every fact below is a row in `claims.csv` (C01–C39, gate
+passes); the record is NTSB AIR-26-02.
 
 ## The locked promise (locks at owner approval)
 **The NTSB's own record shows the FAA routed helicopters about 75 feet under a runway approach, logged 4,067
@@ -10,7 +10,7 @@ encounters over seven years, and turned down the fixes.**
 
 | | Title | Thumbnail |
 |---|---|---|
-| Main | Potomac Midair Collision: A Margin of 75 Feet | `75 FT`: the jet above, the helicopter below, the amber bracket (v2 in progress: right aircraft types) |
+| Main | Potomac Midair Collision: A Margin of 75 Feet | `75 FT`: the jet above, the helicopter below, the amber bracket (finished) |
 | Challenger 1 | Potomac Midair Collision: 4,067 Encounters Before the Crash | `4,067`, the night approach from the shore (finished) |
 | Challenger 2 | Potomac Midair Collision: Inside the NTSB Final Report | `"TOO POLITICAL"`, the tower window (finished) |
 
@@ -38,46 +38,56 @@ it names no villain: the stack has a line for every party the NTSB found causal.
 3. **The 0.8 seconds**: the blocked words as the spine. Gripping, but it puts the weight on one crew's radio key,
    which the record puts last in the chain; kept as a signature moment and a Short.
 
-## Run time: about 16 minutes, argued (owner: 14–18 until 1,000 subscribers)
-Act I 2:20 (the night, the gap, the question) · Act II 3:10 (the designed layers and the first two subtractions) ·
-Act III 5:00 (six dated record points, each a subtraction) · Act IV 3:00 (the last 20 seconds against an empty stack)
-· Act V 2:30 (the verdict, what changed, what is still open). Every beat below names its new fact or exhibit; nothing
-repeats. Mentour's hour-long film exists; ours is the one a viewer finishes.
+## Run time: about 14:45, argued (owner: 14–18 until 1,000 subscribers; v2 after the Gemini review)
+Act I 1:50 (the night, the gap, the question) · Act II 3:00 (the designed layers and the physical subtractions) ·
+Act III 4:50 (six dated record points, each a gate that stayed shut) · Act IV 2:15 (the last minute from three seats)
+· Act V 2:50 (the verdict, what changed, what is still open). Every beat names its new fact or exhibit; nothing
+repeats. v1 ran 16:00; the method boast, the long Act I retelling and the single-angle Act IV were cut
+(`review/gemini_narration-review_check.md`).
 
-## Beat sheet (about 16:00)
+**On-screen glosses, once each:** DCA = Ronald Reagan Washington National Airport, across the river from the
+Capitol; PAPI = the four lights beside the runway that show the glide slope; Potomac TRACON = the regional radar
+approach centre feeding the tower; VFR = visual flight rules; the 12th Aviation Battalion = the Army unit flying the
+Washington corridor. **Metres beside feet** on every height label: 75 ft (23 m), 100 ft (30 m), 200 ft (61 m),
+278 ft (85 m), 500 ft (152 m), 1,000 ft (305 m).
+
+## Beat sheet (about 14:45)
 | Time | Act | Question | Turn / new fact | Exhibit (record id) | Sound |
 |---|---|---|---|---|---|
 | 0:00 | I | (cold open) | The NTSB's cross-section in 3D over the night river: route ceiling 200 ft, the approach path, the bracket "ABOUT 75 FT". S1 confirms the thumbnail. | AIR-26-02 Fig. 72 (C03) | low river wind, a single tone |
-| 0:10 | I | Who was there? | 29 JAN 2025, a CRJ700 circling to runway 33, an Army UH-60L on Route 4; 67 people (C01) | NTSB animation (public domain), report p. 1 | bed enters under |
+| 0:10 | I | Who was there? | 29 JAN 2025, about 8:48 PM; a CRJ700 circling to runway 33 at DCA (glossed), an Army UH-60L on Route 4; 67 people (C01, C26) | NTSB animation (public domain), report p. 1 | bed enters under |
 | 0:20 | I | (a real human) | The controller's advisory, as released in the record | ATC transcript (docket), released audio if public | radio texture |
 | 0:30 | I | **Open loop** | "And seventy-five feet was the best case. On a normal night, it was less than zero." (C14) | the bracket flips red | hit |
-| 0:35 | I | Method | "We read the 419-page final report, its 74 findings and 50 recommendations." (C19) | report cover, finding list scrolling | |
-| 0:45 | I | The night | Circling to 33, the advisory, visual separation approved, the "pass behind" call, collision at about 278 ft (C02, C13) | NTSB animation; CVR/ATC timeline | |
-| 2:20 | I | **Where did the 75 ft go?** | The stack-up column appears: 75 ft at the top | hero: margin column | dip |
-| 2:30 | II | How was it meant to work? | Four layers: the route ceiling, visual separation, a separate helicopter controller, TCAS | hero cross-section, a layer per word | |
-| 3:00 | II | **Re-hook** | Subtraction 1: altimeter tolerance, about 100 ft (C14, finding 31). The column goes negative. | finding 31 on the desk; the column | |
-| 3:50 | II | Was this one crew? | Subtraction 2: 260 of 523 flights over the limit (C15); the FAA and Army never matched ceiling to altimeter (finding 33) | Fig. 71 segment chart | |
-| 4:40 | II | And the last layer? | TCAS worked as designed and could not warn at that height (C20, finding 57) | Fig. 63 (TCAS view at 59 s) | |
-| 5:30 | III | Who knew? (new exhibit) | 2013 near miss on the same spot; the working group's proposal to move Route 4; no documented reply (C08, C09) | Fig. 16 / the route map; the NTSB's "unable to obtain documentation" line | |
-| 6:00 | III | **Re-hook** | 4,067 encounters within 1,000 ft, 2018–2025 (C04): the heat map fills year by year | Fig. 70 PDARS heat map | counter |
-| 7:10 | III | Could they have warned pilots? | 2022 hotspots proposed, refused in 2023: "not within the VFR aeronautical chart specification" (C10, C22) | the hearing testimony line | |
-| 8:00 | III | Could they slow the flow? | May 2023 memo: cut arrivals 36 to 32 an hour (C06, C21); "too political", "stand down on the memo" (C05), as the tower manager recounted | Table 10, the quote on paper | silence then a low hit |
-| 9:00 | III | Who watched the combine? | June 2023 and June 2024 SOP edits removed logging when, then why, positions were combined (C11); that night, combined by choice, not staffing (C12) | SOP passages, finding 11 | |
-| 9:50 | III | The turn | 2013 proposal, no move for twelve years; after the crash, Route 4's segment came off the charts on 14 MAR 2025 (C25) | the chart before/after | |
-| 10:30 | IV | The last 20 seconds | The stack at zero: the wrong target among lights (finding 28), "circling" lost (finding 26), the 0.8 s key (C13), no safety alert (finding 23), TCAS silent (C20), 278 ft (C02) | NTSB animation + CVR timeline, waveform | radio, then nothing |
-| 13:30 | V | What did the NTSB find? | Probable cause in its own order: the FAA first, then the crew, the tower's workload, the Army's altimeter training (C16, C17) | report p. 330 | |
-| 14:30 | V | What changed? | 50 recommendations (C19); SEP 2026: 11 of 33 FAA responses "unacceptable" (C23); ADS-B In agreed in principle 17 NOV 2026, not yet law (C24) | NTSB/Congress records | |
-| 15:30 | V | Sign-off | (below) | the cross-section, bracket empty | bed out |
+| 0:36 | I | Method (one clause) | "The record is the N-T-S-B's final report." No page count, no boast. | report cover, docket id | |
+| 0:40 | I | The night, in outline | Two tracks converge over the river and meet at about 278 ft (C02). The radio detail is held back for Act IV. | NTSB animation, radar tracks only | |
+| 1:50 | I | **Where did the 75 ft go?** | The stack-up column appears: 75 ft (23 m) at the top | hero: margin column | dip |
+| 2:00 | II | How was it meant to work? | Four layers: the route ceiling, visual separation, a separate helicopter controller, TCAS | hero cross-section, a layer per word | |
+| 2:45 | II | **Re-hook** | Subtraction 1: the altimeter reads about 100 ft low (C14, finding 31). Why: allowable tolerances add up, and in flight rotor downwash and the ESSS stores pylons push the reading lower (C38). The column crosses zero and turns red. | finding 31 on the desk; the column; a pressure-field sketch, RECONSTRUCTION | |
+| 3:40 | II | Was this one crew? | 260 of 523 flights over the limit (C15); the FAA and the Army never matched the ceiling to the altimeter (C30) | Fig. 71 segment chart | |
+| 4:20 | II | And the last layer? | TCAS worked as designed: a traffic advisory 19.2 s out, but climb/descend commands are inhibited below 900 ft (C31, C32, C33) | Fig. 63 (TCAS view) | |
+| 4:50 | III | Who knew? (new exhibit) | **The column changes mode: six gates.** Gate 1, 2013: a near miss on the same spot; the working group's proposal to move Route 4; one participant recalled "continuity of government operations or security"; no documentation found (C08, C09, C39) | route map; the p. 79 line | |
+| 5:45 | III | **Re-hook** | Gate 2: 4,067 encounters within 1,000 ft, 348 within 500 ft, 2018–2025 (C04, C34): the heat map fills year by year. Beside it, a second record: 874 automated flags, JUN 2022–MAY 2025, none classified a near midair collision (C35) | Fig. 70 heat map; p. 306 line | counter |
+| 6:55 | III | Could they have warned pilots? | Gate 3: 2022 hotspots proposed, refused in 2023 (C10, C22) | the hearing testimony line | |
+| 7:40 | III | Could they slow the flow? | Gate 4: May 2023 memo, arrivals 36 to 32 an hour (C06, C21); "too political", "stand down on the memo", as the tower manager recounted (C05) | Table 10, the quote on paper | silence then a low hit |
+| 8:30 | III | Who watched the combine? | Gate 5: June 2023 and June 2024 SOP edits removed the logging of combined positions (C11); that night, combined by choice, not staffing (C12) | SOP passages, finding 11 | |
+| 9:05 | III | The turn | Gate 6, ADS-B In: the jet had no system that could have warned it at 59 s (C36). Then the twelve years: 2013 to 14 MAR 2025, when Route 4's segment came off the chart (C25) | chart before/after | |
+| 9:40 | IV | The last minute: the helicopter | "Circling" lost to static (C28); a cluster of lights, the wrong one picked (C29); the 0.8 s key over "pass behind" (C13) | NTSB animation from PAT25's side; waveform | radio |
+| 10:25 | IV | The jet | 59 s: what an ADS-B alert would have said (C36); 19.2 s: "Traffic, traffic", no climb command possible below 900 ft (C32, C33) | Fig. 63 side by side | TA tone |
+| 11:10 | IV | The tower | The conflict alert at about 26 s, among tones heard in 18 transmissions in half an hour (C37); no standard safety alert (C27); 278 ft (C02) | Fig. 24 CTRD photo | then nothing |
+| 11:55 | V | What did the NTSB find? | Probable cause in its own order: the FAA first, then the crew, the tower's workload, the Army's altimeter training (C16, C17); 74 findings, 50 recommendations (C19) | report p. 330 | |
+| 13:10 | V | What changed? | SEP 2026: 11 of 33 FAA responses "unacceptable" (C23); ADS-B In agreed in principle 17 NOV 2026, not yet law (C24) | NTSB/Congress records | |
+| 14:15 | V | Sign-off | (below) | the cross-section, Route 4 gone | bed out |
 
 ## Signature moments in full
-1. **The stack-up (2:20–9:50).** One amber column beside the 3D cross-section. Each subtraction is a physical bar
-   that slides off the column on its spoken number and lands on the desk as its record line, dated. At 3:00 the column
-   crosses zero and turns red; from then on every Act III decision is a layer that could have put margin back, shown
-   as a grey bar that never arrives.
-2. **The 0.8 seconds (≈12:10).** The released transmission as a waveform, the helicopter's own key as a red bar laid
+1. **The stack-up (1:50–9:40).** In Act II one amber column beside the 3D cross-section: each physical subtraction
+   is a bar that slides off on its spoken number and lands on the desk as its record line. At 2:45 the column crosses
+   zero and turns red. **At 4:50 it changes mode** (Gemini review, adopted): six dated gates beside the cross-section,
+   each one a chance to put margin back, each locking shut on its record line. No static graphic for seven minutes.
+2. **The 0.8 seconds (≈10:00).** The released transmission as a waveform, the helicopter's own key as a red bar laid
    over it, the blocked words greyed under it: "two five pass behind that". No re-voicing: the words are the report's
    text (C13); audio only as released.
-3. **The heat map fills (6:00).** Fig. 70 as the real figure, revealed year by year with the counter rolling to 4,067.
+3. **Three seats, one minute (9:40–11:55).** The same last minute from the helicopter, the jet and the tower, each
+   with facts the others didn't have.
 
 ## Hero builds (start at treatment approval)
 - **The cross-section in 3D** to Fig. 72's geometry: river, eastern shoreline, the 200 ft route ceiling, the PAPI-guided
@@ -117,18 +127,20 @@ each from the record: the crew's line is in the probable cause, staffing is rule
 3. **The memo**: "too political" on paper. Rejected for the open: it starts on blame, and the thumbnail promises 75 ft.
 
 ## Sign-offs (3)
-1. (chosen) The cross-section again, now with Route 4's segment gone from the chart; the bracket empty. "The gap is
-   closed now. It took a collision to close it." Then the channel name.
+1. (chosen, v2) The cross-section again, now with Route 4's segment gone from the chart; the bracket empty. "The
+   first proposal to move Route 4 came in 2013. Forty-four days after the collision, the route came off the chart."
+   (C08, C25) The dates carry it; no epigram. Then the channel name.
 2. "Seventy-five feet, on paper." (Cut: ends on the number, not the change.)
 3. The 11 of 33 line. (Cut: ends on an argument in progress; kept for Act V.)
 
 ## Shorts (doors, one a day after release, each linked to the film)
 1. **Seventy-five feet on paper**: the drawing and the altimeter's 100 ft; ends "so where did the margin go?"
-2. **0.8 seconds**: the blocked words; ends on why the crew still believed they were clear (answered in the film).
+2. **0.8 seconds**: the blocked words; ends "The N-T-S-B found a warning that would have sounded at fifty-nine
+   seconds. The airliner didn't have it." (C36; never tied to the FAA's ADS-B reply, C18).
 3. **"Too political"**: the May 2023 memo; ends "it was one of six chances" (the film lists them).
 
 ## To confirm before the narration
 1. The ATC/CVR transcripts and whether ATC audio was publicly released (docket DCA25MA108); the NTSB animation's source.
 2. C23 from the NTSB's own letter or CAROL record (now two news reports).
 3. ~~Local time~~ done: about 2048 EST (C26).
-4. ~~Findings 23, 26, 28, 33, 57~~ done: C27–C31.
+4. ~~Findings 23, 26, 28, 33, 57~~ done: C27–C31; Gemini-review facts C32–C39.
