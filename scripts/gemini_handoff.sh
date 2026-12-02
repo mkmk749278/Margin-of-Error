@@ -10,7 +10,7 @@
 #   scripts/gemini_handoff.sh pull   <slug> [DEST.md]          newest reply newer than the request -> films/<slug>/review/gemini_<task>.md
 #   scripts/gemini_handoff.sh status <slug>                    what is in the film's Drive handoff/ folder
 #
-# Tasks: research | fact-check | fresh-facts | narration-review | audio-audit | cut-audit | analytics-audit | second-opinion
+# Tasks: research | media-scout | thumbnail | fact-check | fresh-facts | narration-review | audio-audit | cut-audit | analytics-audit | second-opinion
 # Drive: Margin-of-Error/<slug>/handoff/. Needs GDRIVE_RCLONE_TOKEN (as the other Drive scripts). Exit 4 = no reply yet.
 set -euo pipefail
 REPO=Margin-of-Error
@@ -18,7 +18,7 @@ FOLDER_ID=${GDRIVE_FOLDER_ID:-1-_G3XZkhZNlziKrdMrc3baMqOFcxjcfn}
 DRIVE_PREFIX=""     # path of a film's folder inside the channel root, before <slug>
 LOCAL_PREFIX="films/"            # the film's folder in this repo, before <slug>
 BAN_SHA='0a962987762ad656 895068efba2c78cc 8cd4276cf696fc6f f69e488b03a90da6 86b77f2817b251dd 86a14aee989386de 9f483025039db444'   # sha256[:16] of 1–3-word phrases a request must never carry (channel isolation)
-TASKS="research fact-check fresh-facts narration-review audio-audit cut-audit analytics-audit second-opinion"
+TASKS="research media-scout thumbnail fact-check fresh-facts narration-review audio-audit cut-audit analytics-audit second-opinion"
 RCLONE_VER=v1.71.1
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 CACHE="$ROOT/.cache/rclone"

@@ -91,13 +91,34 @@ the owner decides. Two principles run through every step:
   *Why:* the first minute is where viewers leave (§5.1), and they leave fastest when the opening doesn't match what
   they clicked. An opening written before the package was locked was written for a promise nobody had made yet.
 
+- **Reach is designed in, not hoped for (owner, 02 DEC 2026: "optimise for the channel's top-tier audience").**
+  *Why, from our own numbers (`channel_stats.py`, 02 DEC):* the Shorts reach strangers (266–1,182 views each) but the
+  long films barely get shown (5–22 views; Titan 203), and East Palestine got 6 impressions in two days while the
+  viewers who clicked stayed about 6 minutes. The film is not what fails; the door to it is. So three steps carry
+  reach from the start: a **demand gate** at step 1 (a case US and UK viewers already search for, beside big videos
+  YouTube already recommends), **Shorts written as doors** at step 3 (a question only the film answers, posted after the
+  film is live, each linked to it), and a **48-hour reach read** at step 15 with a fix for each failure.
+- **Title and thumbnail made first, as real images (owner, 02 DEC 2026).** The three title-and-thumbnail pairs exist
+  as finished images from step 1 (Gemini makes the thumbnails, we finish them, §13.3); the owner approves the treatment
+  with them in front of him, and the cold open, frame 0 and every act are built to pay that picture off. Step 14 only
+  refreshes them if a fact or the film changed.
+
 **Owner gates: the treatment (3), the narration (5), the audio (6), the cut (12).** At each one the owner gets a
 finished, phone-readable piece and a short report (§1), never a draft. Between gates, Claude decides and says what it
 decided.
 
 ### Phase A: find the case
-**1. The case → `brief.md`.** From the slate (§17.4), a "final report" slot, or the owner's idea. The case sheet
-(§4.3) and the package (title, thumbnail concept, search phrases) come first, because the package is the promise.
+**1. The case, its demand and the package → `brief.md`.** From the slate (§17.4), a "final report" slot, or the
+owner's idea. The case sheet (§4.3), then two things before any research time is spent:
+- **The demand sheet (02 DEC 2026):** (a) the case name exactly as US and UK viewers type it (YouTube's search
+  suggestions, the news headline wording); (b) the 3–5 biggest videos already on the case (channel, views, age): the
+  Suggested neighbours we will sit beside; (c) the news hook in the next 60 days (a final report, hearing, verdict,
+  anniversary) or why the case is evergreen. **A case with no searched name and no big neighbour waits**, however good
+  the record (the transformer-steel film had neither: 5 views in three days). Track B needs a searched name as much
+  as Track A: title it by the famous thing that rests on the limit.
+- **The package, made first:** 30+ titles cut to three, each carrying the typed case name (§13.2); three thumbnail
+  concepts with their 2–3 words → the Gemini `thumbnail` handoff → we remove the visible mark, check every word and
+  number against `claims.csv`, export 1280×720 and run the 168 px check (§13.3). The promise in one sentence above them.
 *Creative question:* what single fact about this failure would make an engineer and an accountant both stop scrolling?
 
 **2. Deep research → `research/landscape.md`.** Four parts:
@@ -129,10 +150,13 @@ decided.
   visible by its absence;
 - **the hero builds** (the 3D part, the mechanism, the trace replay) named with their camera moves, so they start early;
 - **the fairness flags:** every beat that names a company or person, marked for the §9.6 pass;
-- **what was cut:** every beat the viewer doesn't need to follow the margin, however interesting.
+- **what was cut:** every beat the viewer doesn't need to follow the margin, however interesting;
+- **the Shorts plan (02 DEC 2026):** two or three Shorts written as doors (§13.5): each sets up one anomaly and keeps
+  back the answer the film gives, named here with the exact beat of the film that pays it off.
 Then an **independent treatment review** (§14.5) against the strongest existing films, including whether the locked
 package would win the click and the beat sheet pays it off; fixes applied. The owner gets a short phone-readable
-summary. **Owner approves the treatment, and with it the title and thumbnail concept.**
+summary with the three finished title-and-thumbnail pairs. **Owner approves the treatment, and with it the title and
+the thumbnails.**
 *Creative question:* what will an engineer tell a colleague about this film the next morning?
 
 ### Phase C: words (and, in parallel, the pictures start)
@@ -152,17 +176,22 @@ Output: **`script/narration.md`** sent with SendUserFile: the locked title and t
 check at the top (so the owner hears sentence 1 against the package), then the full narration as it will be voiced, what changed after
 review, and what to listen for (acronyms, names, numbers). **Owner approves the narration.**
 
-*In parallel, from treatment approval:* exhibits are collected and rendered (report pages, docket files, filing shots,
-§11), owner fetch requests go out (step 7), reference sheets are made, and the hero builds are coded and checked in
+*In parallel, from treatment approval:* the Gemini `media-scout` handoff goes out the same day (§14.6: whole official
+recordings, never exact spans; one Termux line downloads them whole and we pick every span), exhibits are collected
+and rendered (report pages, docket files, filing shots, §11), owner fetch requests go out (step 7), reference sheets are made, and the hero builds are coded and checked in
 stills. Their lengths are trimmed to the audio later. The owner's fetching time and the build time become no waiting.
 
-**6. Audio.** Only after the opening has passed the promise check and the narration is approved: `scripts/tts_elevenlabs.py` (§7.5), block 1 first and measured,
-then the rest; every take through `vo_review.py` and listened to; a flagged block regenerated. Then the timing chain
+**6. Audio.** Only after the opening has passed the promise check and the narration is approved: the owner's takes
+from the ElevenLabs app (§7.5; `scripts/tts_elevenlabs.py` when the API has credits), block 1 first and measured,
+then the rest; every take through `vo_review.py` and listened to; a flagged block regenerated. Then **Resemble Enhance
+on Modal with the A/B check** (§7.7a) and the Gemini `audio-audit` on both versions; the better take is used. Then the timing chain
 (`vo_timing.py` → `film_timing.py` → `word_align.py`, §10.4). The joined VO to Drive `<slug>/vo/`, sent to the owner.
 **Owner approves the audio.** After that, a changed word is one regenerated sentence cut in at its pauses (§10.4).
 
 ### Phase D: the picture
-**7. Exhibits and footage.** The record before anything made (§11). YouTube clips by one Termux line; anything else
+**7. Exhibits and footage.** The record before anything made (§11). YouTube recordings by one Termux line, **downloaded
+whole** (a hearing, a board meeting, an animation) and cut by us after we have watched them: a scout's timestamps
+are hints, never cuts (02 DEC 2026: 10 of 16 "verified" spans from a scout showed something else). Anything else
 blocked from the cloud by one Cowork request (§11.1). Every file looked at and logged before use.
 *Creative question:* which real exhibit makes this sentence undeniable?
 
@@ -186,12 +215,12 @@ the `_check.md` with its outcomes sent to the owner. **Owner approves the cut,**
 
 **13. The 4K master,** rendered once, to Drive (§10.5).
 
-**14. The YouTube package** (§13.7): three thumbnails built from the locked concept, the locked titles, description,
-chapters from the exact uploaded file, SRT. Thumbnail candidates are noted while building, so the best frames are
-ready. If the film changed the promise (a fact fell, a better exhibit came), the package changes only together with
+**14. The YouTube package** (§13.7): the three thumbnails made at step 1 (refreshed only if the film changed), the
+locked titles, description, chapters from the exact uploaded file, SRT. If the film changed the promise (a fact fell, a better exhibit came), the package changes only together with
 the opening, and the promise check runs again.
 
-**15. Release and the first 28 days** (§13.6), then the lessons: each into the rule it belongs to, with its reason
+**15. Release, the 48-hour reach read and the first 28 days** (§13.6): the Shorts go up one a day from the day after
+the film is public, each with the related-video link; then the lessons: each into the rule it belongs to, with its reason
 (§16).
 
 **Skills that walk through the steps** (`.claude/skills/`, adopted 2026-11-05): `/new-film` (all of it, stopping at
@@ -739,6 +768,19 @@ sentence that reconciled it with Brooks's clip just before, so two sworn witness
 Before replacing the mix on Drive, check that no render is still running: the join step pulls `<slug>/mix/mix.wav`,
 and a longer new mix would land under the old picture.
 
+### 7.7a Resemble Enhance, with an A/B check (owner, 02 DEC 2026)
+Every approved take goes through Resemble Enhance on a Modal T4 (`tools/modal/enhance.py` via
+`.github/workflows/modal-enhance.yml`, input the slug): it reads Drive `<slug>/vo/raw/` and writes
+`<slug>/vo/enhanced/<name>_enh.wav` (44.1 kHz, 24-bit) plus an MP3 copy. About US$0.05 a film, inside Modal's free
+credit; needs the repo secrets `MODAL_TOKEN_ID` and `MODAL_TOKEN_SECRET`. Then the A/B check before either version is
+timed: `vo_review.py` on the enhanced take; integrated loudness and the 6 kHz+ band against the raw take; a 100 ms
+energy diff listing every window more than 8 dB off the median (the denoiser can dull soft fricatives: in its first
+run a 0.2 s "th/f" cluster lost 7 dB, inaudible by ear); the Gemini `audio-audit` hears both (send the MP3 copies:
+its Drive reader stops at 10 MB). **The enhanced take is used only when it is at least as good by ear;** otherwise the
+raw take, said in `vo/review/`. The raw MP3 starts about 15 ms later than the WAV (encoder priming): time the words
+on the file the film uses. *Why:* the owner asked for it; ElevenLabs takes have no room noise, so the gain is clarity
+and top end (+2.5 dB above 6 kHz in the first run), not repair, and a step that can only help must still prove it.
+
 ### 7.8 Checks before the owner hears a narration
 1. Fact gate: every factual line maps to a confirmed or attributed `claims.csv` row.
 2. Fairness pass (§9.6).
@@ -1246,7 +1288,22 @@ true. No question-mark bait, no "EXPOSED", no all-caps, no tabloid words ("shock
   predicts views.
 
 ### 13.3 Thumbnail
-One object or one line of evidence, one question. Two elements at most (the part and the number; the exhibit line and
+**Gemini makes the thumbnails, first (owner, 02 DEC 2026; replaces the real-exhibit-only and "AI mock-ups are layout
+sketches only" rules below for the thumbnail image).** At step 1 we write three concepts (main and two challengers:
+the same promise, different composition and angle words) with their 2–3 words and send the Gemini `thumbnail` handoff
+(or the owner pastes the same prompt in the Gemini app); the images land in Drive `<slug>/thumbnails/`. We then:
+check each against the brief and `claims.csv`; remove Gemini's visible sparkle mark (inpaint on a flat area, reverse
+alpha-blend on a busy one; the invisible SynthID stays); crop to 16:9; set the words ourselves if Gemini misspelt them;
+export 1280×720 JPG under 2 MB; run the 168 px squint test. **Limits that still hold:** the subject is the real kind
+of aircraft, vessel, part or plant shown generically; never a real person's face, a real operator's livery or logo, a
+fake report page, record id, chart or news screenshot; never an event the record doesn't describe; every number a
+`claims.csv` row. The film stays free of generated images and video, so the upload's "Altered or synthetic content"
+answer stays No; frame 0 shows the same subject from the record or our own 3D hero, never the Gemini image.
+*Why:* the owner's decision: faster and more broadcast-looking than our builds, and the thumbnail has to exist before
+the opening is written. The owner accepts the risk our audience research names (US and UK viewers distrust AI
+imagery, §4.1c); the honesty limits above keep the thumbnail from claiming to be evidence.
+
+The rules below still decide the composition and the words: one object or one line of evidence, one question. Two elements at most (the part and the number; the exhibit line and
 the redaction). Readable on a phone in one second. Honest: what is shown is in the film.
 
 **Curious and broadcast-level (owner, 2026-11-04; film 1's G, `make_thumbnails.py --broadcast`):**
@@ -1301,6 +1358,12 @@ then three hashtags (case, company, investigator; the first three show above the
 corrections line and the same three hashtags. No #Shorts, no outrage words, nothing not already in `claims.csv`.
 
 ### 13.5 Shorts
+**Shorts are doors to the film (02 DEC 2026).** Planned in the treatment (§3a step 3), each one sets up an anomaly and
+keeps back the answer the film gives; it ends on the open question and the end card; it is posted **after** the film
+is public (one a day from the next day), with Studio's related-video link to the film and the film named in its first
+description line. A Short that answers its own question is a complete video and sends nobody on. *Why:* our numbers
+(`channel_stats.py`, 02 DEC 2026): about 1,850 views on the three Alaska 1282 Shorts, and 10 on the film.
+
 **Only where a beat works alone in 20–30 s** (one exhibit line, one threshold crossing, one mechanism), always with the
 related-video link to the film; none is fine when no beat qualifies (2026-11-06: the lift from Shorts to long-form is
 correlational). Same fairness and fact rules.
@@ -1349,6 +1412,11 @@ says otherwise. "Final report" films slot in when a report publishes.
   before widening.
 - **Read Studio at 24 hours.** Impressions over 1,500 and click-through under 2.5%: switch to the challenger thumbnail,
   unless Test & Compare is still running (let it finish).
+- **The 48-hour reach read (02 DEC 2026).** Under about 1,000 impressions at 48 hours is a reach failure, not a film
+  failure (East Palestine had 6 in its first two days). Fix in this order: (1) the Shorts doors are up with the related link; (2) the
+  case name as typed is in the title, description line 1 and the first spoken minute; (3) every earlier film's end
+  screen and the series playlist point to it; (4) a pinned comment with a real question; (5) at 7 days, still under
+  1,000, change the title to the search-safe fallback (§13.2) through Test & Compare. Logged in `youtube/`.
 - **Test & Compare on titles as well as thumbnails** (2026-11-06): it picks by watch time; run the full two weeks, never
   edit the package by hand mid-test, log the result in `films/<slug>/youtube/`.
 - **Mid-roll markers at act turns:** place manual mid-rolls in the pause after each act's finding and check in Studio
@@ -1543,17 +1611,19 @@ only against our own rules hides what the competing films already do better.
 
 ### 14.6 The Gemini handoff: Drive bus, Gmail bell (owner, 2026-11-26)
 The owner's Gemini workspace agent (account memory, custom audit skills, Drive, YouTube search, live web; it listens
-to audio and watches video) does the **first pass** at seven gates, so the session spends its usage on building.
+to audio and watches video) does the **first pass** at nine gates, so the session spends its usage on building.
 *Why:* owner, 2026-11-26: make films better and simpler and reduce usage; Gemini hears takes and watches cuts
 directly, which the session cannot, and keeps the channel's memory, which a stateless API call lacks. No raw Gemini API
 call is used for these audits (Lyria music is not an audit and stays).
 
 | Gate | Task | Replaces |
 |---|---|---|
+| Step 1 package | `thumbnail` | our thumbnail builds: Gemini makes the three images, we finish them (§13.3) |
 | Step 2 research | `research` | — (a sweep; `research/landscape.md` is still ours) |
+| Treatment approved (same day) | `media-scout` | late footage hunting: whole official recordings and one Termux line; we pick every span (§3a step 7) |
 | Step 3 treatment, step 5 narration | `narration-review` | the no-repo audience sessions of §14.5; those are the fallback |
 | Step 4 facts | `fact-check` | nothing: a first pass; every row is still checked at `max` against its record |
-| Step 6 audio | `audio-audit` | the manual Gemini listening review of §7.6 (same checks, now automatic) |
+| Step 6 audio | `audio-audit` | the manual Gemini listening review of §7.6; it also A/Bs the enhanced and raw takes (§7.7a); send MP3 copies (its Drive reader stops at 10 MB) |
 | Step 11–12, every 720p cut | `cut-audit` | the no-repo viewer session of §14.5; that session is the fallback |
 | Release −24 h | `fresh-facts` | part of the fresh-facts gate (we still run it) |
 | 24 h / 7 d / 28 d reads | `analytics-audit` | the session reading Studio screenshots |
@@ -1885,6 +1955,11 @@ the legal risk.
    started (NTSB MIR-25-40 and MIR-25-10 read; notes in `films/key-bridge/research/notes.md`).
 14. **2026-11-13: the owner generates the narration audio** in the ElevenLabs app while the API has no credits;
    recording blocks at most 10,000 characters each (§7.5). Nothing else in the audio gate changes.
+15. **2026-12-02: the film steps reworked for reach with the US/UK audience** (owner): the demand gate at step 1,
+   Shorts written as doors at the treatment, the 48-hour reach read (§3a, §13.5, §13.6); **title and thumbnails made
+   first, the thumbnails by Gemini** with the visible mark removed by us (§13.3; the owner: "no problem using AI for
+   thumbnails"); **Resemble Enhance on every take with an A/B check** (§7.7a; this answers row 8 of the 28 NOV slate
+   review); the Gemini `media-scout` names whole recordings and we cut them (§14.6).
 
 ### 17.2 Open (to settle before or during Film 1)
 1. **Handle (settled 2026-11-05):** `@marginoferrorfilmstv`, channel id `UCkkDvg90jWSMBRVLZrfNmHw`, read from the
