@@ -31,3 +31,10 @@ Finished JPGs: Drive `Margin-of-Error/thumb-refresh-2026-12/thumbnails/final_128
    `scripts/thumb_finish.py` each (mark removal, 16:9, 1280x720), check words, the empty corner and no livery or
    logo, the 168 px squint test, pick one per film.
 3. Set the four mains with the API, record them in each film's `youtube/package.md`.
+
+## Owner's verdict on version 1 (02 DEC, about 1:10 PM IST): rejected
+Too calm next to the owner's own ONE FACTORY thumbnail for lpt-goes-steel (made with Gemini on 01 DEC), which the
+owner keeps: the failure happens in the frame (arcs, sparks, fire glow, a storm, a camera frame). Our second API set
+on lpt-goes-steel at about 1:08 PM IST overwrote the owner's restore; ONE FACTORY was put back at about 1:12 PM IST.
+The three others were rolled back to their previous thumbnails. Version 2 request pushed 1:20 PM IST: Gemini plans
+each thumbnail for click-through itself, inside the hard lines. **The owner approves v2 before anything is set.**

@@ -20,7 +20,7 @@ All three pass `scripts/title_lint.py` (100). Search-safe fallback (click-throug
 `Why America Can't Build Its Own Power Transformers: 920 mm of Steel` (from `title_variants.txt`).
 
 ## Thumbnails
-**Live thumbnail (02 DEC 2026, set by API on the owner's choice):** Gemini `920 MM` (`thumb-refresh-2026-12`), replacing A.
+**02 DEC 2026:** a Gemini v1 thumbnail was set and rolled back the same hour (owner: too calm); the previous thumbnail is live again (`thumb-refresh-2026-12`).
 Rebuilt 29 NOV 2026 (owner): documentary photography, not graphic slides. `make_thumbnails.py` pulls each picture
 from the RAW source clip (no scrim, HUD, CG coil or credit strip baked in), a light grade with highlight roll-off, a
 soft local gradient behind the words only; no credit strips, chips or honesty labels on the thumbnail (illegible at
