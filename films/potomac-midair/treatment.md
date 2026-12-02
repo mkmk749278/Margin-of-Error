@@ -1,10 +1,10 @@
 # Potomac Midair Collision: treatment (v2, 02 DEC 2026)
 
-Status: v2 after the Gemini independent review (`review/gemini_narration-review_check.md`); awaiting the owner's
-approval of the treatment, the title and the thumbnails. Every fact below is a row in `claims.csv` (C01–C39, gate
+Status: **APPROVED by the owner 02 DEC 2026 (v2): treatment, title and thumbnails locked**, after the Gemini review
+(`review/gemini_narration-review_check.md`). Every fact below is a row in `claims.csv` (C01–C39, gate
 passes); the record is NTSB AIR-26-02.
 
-## The locked promise (locks at owner approval)
+## The locked promise (locked 02 DEC 2026)
 **The NTSB's own record shows the FAA routed helicopters about 75 feet under a runway approach, logged 4,067
 encounters over seven years, and turned down the fixes.**
 
