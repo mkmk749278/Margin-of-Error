@@ -54,6 +54,7 @@ Norfolk Southern Derailment.
 </details>
 
 ## Thumbnails (Test & Compare: A, B, C)
+**Live thumbnail (02 DEC 2026, set by API on the owner's choice):** Gemini `BILLING RULE` (`thumb-refresh-2026-12`), replacing D.
 All three stand on the film's opening exhibit, on screen 0:00–0:07: the NTSB's drone video of the wreck burning,
 05 FEB 2023 (public domain), graded only, nothing added to the picture. Each was checked at 168 px wide (the
 browse size; `make_thumbnails.py` writes the `*_168.png` check, not committed). Three different compositions, unlike the last film's (§14.2a).

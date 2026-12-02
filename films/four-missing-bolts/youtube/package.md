@@ -34,6 +34,7 @@ Boeing's Four Missing Bolts: The NTSB Final Report on Alaska 1282
 ```
 
 ## Thumbnails (Test & Compare: G, F, D)
+**Live thumbnail (02 DEC 2026, set by API on the owner's choice):** Gemini `108 DAYS` (`thumb-refresh-2026-12`), replacing G.
 | File | Reads | Built from |
 |---|---|---|
 | `thumb_g_154_flights_broadcast.jpg` | 154 FLIGHTS · NO BOLTS | **Recommended**, pairs with title 1. Broadcast finish from the owner's mock-up (2026-11-04), rebuilt on the real NTSB Fig. 1 (public domain, on screen at 0:43): a plain crop below the report's label strip, light grade, heavy type with depth, a restrained glow on NO BOLTS, the film's plug schematic as a faint ghost, corner brackets. The mock-up's AI-regenerated photo, invented HUD readouts, red circle on a fitting and watermark were not used |
