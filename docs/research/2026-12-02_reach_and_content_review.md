@@ -71,3 +71,12 @@ Analytics scope still returns 403, so impressions, CTR and traffic sources are n
 - The Potomac midair was a mass-fatality accident and is politically charged in the US: the record only, both halves of a split
   audience, the regulator and the operator held to the same scrutiny, no victims' faces (fairness pass at max).
 - Monetisation stays months away on any plan: 4,000 watch hours is about 40,000 six-minute views.
+
+## 6. After Gemini's second opinion (same day; check in `films/content-direction/review/gemini_second-opinion_check.md`)
+- **Agreed:** keep the format; Potomac midair first (NTSB AIR-26-02, adopted 27 JAN 2026, has the dated FAA
+  decisions for Act III in its text); **Key Bridge second** (MIR-25-40 and the DOJ indictment, pending: allegations
+  only), ahead of West Reading.
+- **Correction to the table:** the UPS 2976 top row is a 39-minute bodycam upload. Explanatory films on the case still
+  reach 3.7–4.2M, so demand is real; it waits for the NTSB final report.
+- **Run time:** shorter films raise the share watched; the owner chooses the target (section 4 of the check).
+- **New leads** (not yet measured): Bering Air 445 (AIR-26-05), U.S. Steel Clairton (CSB), Bio-Lab Conyers (CSB).
