@@ -17,4 +17,5 @@ YouTube Data API (videos.list, 02 DEC 2026).
 | 10 | No series numbers in titles; a repeated visual motif | CONFIRMED (opinion) | Consistent with §14.2a (each film looks different) if the motif stays small. |
 | 11 | Doorway Shorts: one unresolved exhibit, original narration, Related Video | CONFIRMED | Already PLAYBOOK §13.5. |
 | 12 | New candidates: Bering Air 445 (AIR-26-05), U.S. Steel Clairton (CSB, Aug 2026), Bio-Lab Conyers (CSB, Jul 2026), Givaudan Louisville (CSB) | PARTLY | The AIR-26-05 PDF and both CSB release pages open. Details not yet read; demand not measured. Leads for the slate. |
-| 13 | Title options | PARTLY | Numbers 4,067, 59 seconds and "75 ft" are in the report; "278 ft" appears; "74 NTSB findings" is not in the report text as written (check the count before use). Titles are rewritten from claims.csv at the brief. |
+| 13 | Title options | PARTLY | Numbers 4,067, 59 seconds and "75 ft" are in the report; "278 ft" appears; "74 NTSB findings" is right (section 3.1 ends at finding 74; checked later the same day). Titles are rewritten from claims.csv at the brief. |
+| 14 | The FAA's Nov 2024 ADS-B In refusal tied to flight 5342 | PARTLY | The Nov 2024 reply exists (AIR-26-02 p. 303) but answered air-tour recommendations (A-21-17, Part 135 after Ketchikan 2019), not airliners. Never say the FAA refused ADS-B In for this flight. |
