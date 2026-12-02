@@ -99,8 +99,9 @@ earn the subscribers, case choice and packaging earn both. Current read: `docs/r
   paid, anything outward-facing beyond our repos and Drive, and anything destructive.
 - Build in phases; at the end of each, stop and report what was built, what was checked and what is left.
 - Once the owner approves a cut, stop editing it.
-- **Package first, locked (owner, 2026-11-08):** title, thumbnail concept and search terms in the film's `brief.md`
-  before the script; 30+ title variants, cut to three title-and-thumbnail pairs for Test & Compare (PLAYBOOK §13.2),
+- **Package first, locked, made first (owner, 2026-11-08; 2026-12-02):** title, the three thumbnails as finished
+  images (Gemini makes them, we remove the visible mark; PLAYBOOK §13.3) and search terms in the film's `brief.md`
+  before the treatment is approved; 30+ title variants, cut to three title-and-thumbnail pairs for Test & Compare (PLAYBOOK §13.2),
   and **one promise locked** across all three (the case, the exhibit, the core fact; see "Promise first" below). Concrete titles that state
   the case and the decision; an investigator's own verdict word ("preventable") is allowed when attributed, our own
   adjectives and question bait never. The case name the viewer types is in the title, thumbnail, description line 1
@@ -116,9 +117,12 @@ earn the subscribers, case choice and packaging earn both. Current read: `docs/r
 
 ## The Gemini handoff (PLAYBOOK §14.6; owner, 2026-11-26)
 - Gemini (the owner's workspace agent: memory, skills, Drive, YouTube; it listens and watches) does the **first pass**
-  at seven gates to save usage: `research`, `narration-review`, `fact-check`, `audio-audit`, `cut-audit` (every
+  at nine gates to save usage: `research`, `thumbnail`, `media-scout`, `narration-review`, `fact-check`, `audio-audit`, `cut-audit` (every
   720p cut), `fresh-facts`, `analytics-audit`. The no-repo review sessions of §14.5 become the fallback; the fairness
   pass and the forensic review stay with fresh Claude sessions.
+- Since 2026-12-02 also `thumbnail` (the three thumbnails, at step 1) and `media-scout` (the day the treatment is
+  approved: whole official recordings and one Termux line; we pick every span). Its brief is `GEMINI.md`, kept in
+  step with this file and copied to Drive `Margin-of-Error/GEMINI.md`.
 - `scripts/gemini_handoff.sh new <slug> <task>` → fill → `push` → send the printed `[GEMINI-HANDOFF]` email with the
   Gmail connector to the owner's own address (never written in this public repo) → carry on, never wait or poll →
   `pull <slug>` at the next step (exit 4: search Gmail `[GEMINI-RESULT]`) → `review/gemini_<task>_check.md`
@@ -128,8 +132,9 @@ earn the subscribers, case choice and packaging earn both. Current read: `docs/r
 
 ## Promise first (owner, 2026-11-08; PLAYBOOK §3a, §5.1, §13.2)
 The same order on all three channels, so the film keeps what the package promises:
-1. **Lock the title and thumbnail concept first** (brief, then locked with the treatment): the promise in one
-   sentence (the case, the exhibit, the core fact), the main title-and-thumbnail pair and its two challengers.
+1. **Make the title and thumbnails first** (brief, then locked with the treatment): the promise in one
+   sentence (the case, the exhibit, the core fact), the main title-and-thumbnail pair and its two challengers, the
+   thumbnails as finished images from the Gemini `thumbnail` handoff (PLAYBOOK §13.3).
    Challengers vary the angle's words and the composition, never the promise.
 2. **Write the opening (0:00–0:45) first.** Sentence 1 confirms the thumbnail's promise on the record (the exhibit
    or number the thumbnail shows); it passes the promise check (PLAYBOOK §5.1) before the rest is written.
@@ -142,25 +147,30 @@ A changed promise reopens the opening; a changed opening re-runs the promise che
 **Creativity in every step** (each step has a creative question; the obvious answer is the floor) and **decide early,
 build once** (direction is cheap on paper, expensive after the voice is cued). **Promise first** (above). Owner gates
 are in **bold**.
-1. **Case** → `brief.md`: the case sheet and the package first.
+**Reach is designed in** (owner, 2026-12-02; PLAYBOOK §3a): our Shorts reach strangers but the long films barely get
+shown, so the demand gate, Shorts as doors and the 48-hour reach read are steps, not afterthoughts.
+1. **Case** → `brief.md`: the case sheet, **the demand sheet** (the case name as US/UK viewers type it, the biggest
+   videos already on it, the news hook; no searched name and no big neighbour, the case waits) and the package made
+   first (three titles, three Gemini thumbnails finished by us).
 2. **Research** → `research/landscape.md`: what everyone says (news, statements, the 3–5 strongest films and their
    comments) vs what the record says (draft `claims.csv`), **our edge in one sentence**, what exhibits exist. No edge
    or no dated decision: the case waits.
 3. **Treatment** → `treatment.md`: angles, cold opens, sign-offs, the viewers' real questions, a beat sheet (time,
    question, turn, exhibit and record id, sound, bed), signature moments, hero builds, fairness flags, what was cut.
-   Independent treatment review (§14.5). **The owner approves the treatment, and with it the locked title-and-thumbnail
-   promise.**
+   **The Shorts plan:** 2–3 Shorts written as doors (an anomaly whose answer only the film gives). Independent treatment
+   review (§14.5). **The owner approves the treatment, and with it the title and the thumbnails.** The same day: the
+   Gemini `media-scout` handoff.
 4. **Facts** at `max` in a fresh context; `claims_check.py` passes before the narration is final.
 5. **Narration**: **the opening (0:00–0:45) first, through the promise check**, then the rest; creative pass, lean-in test, `vo_lint.py`, fairness pass, audience review → `script/narration.md`.
    **The owner approves the narration.** From treatment approval, in parallel: exhibits, owner fetches, hero builds.
-6. **Audio** with the channel voice (Marcus), never before the opening is verified and the narration approved, block 1 measured first; timing chain to measured words. **The owner approves the audio.**
-7. **Exhibits and footage**, the record first; every file looked at and logged.
+6. **Audio** with the channel voice (Marcus), never before the opening is verified and the narration approved, block 1 measured first; **Resemble Enhance on Modal with the A/B check** (§7.7a) and the Gemini `audio-audit` (MP3 copies); timing chain to measured words on the chosen take. **The owner approves the audio.**
+7. **Exhibits and footage**, the record first; recordings downloaded whole by the Termux line and cut by us (a scout's timestamps are hints); every file looked at and logged.
 8. **Word-level choreography** (the major part): every word cued, and each sentence's cues say the whole sentence.
 9. **Render on GitHub's runners, at most 15 at once** (owner, 2026-11-28; Engine, below).
 10. **Music and sound** from the library; a cue on every visual event; dips, never dropouts.
 11. **720p review cut** after our own measured review (§14.2), until a round finds nothing.
 12. **Independent viewer review and forensic review**, each point checked (§14.3). **The owner approves the cut.**
-13. **4K master** once. 14. **YouTube package** (§13.7), built from the locked promise. 15. **Release**, the 24 h / 7 d / 28 d reads, lessons.
+13. **4K master** once. 14. **YouTube package** (§13.7), the thumbnails made at step 1. 15. **Release**, the Shorts doors one a day after the film is public (related link to the film), **the 48-hour reach read** with its fixes (§13.6), the 24 h / 7 d / 28 d reads, lessons.
 `/new-film` walks the whole path and stops at each gate.
 
 ## Format: the five-act forensic investigation (owner's spec §3)
@@ -206,7 +216,9 @@ are in **bold**.
 - **Legible on a phone held sideways (§6.7):** at 1080, ≥ 36 px for what the narration points to and honesty labels,
   ≥ 26 px for every other fact-carrying label; `muted` never carries a fact; text inside the 90% safe area, never on
   a grid line, never clipped. If it isn't plainly readable in the 720p cut, it fails.
-- No stock footage of generic offices, no AI imagery of real places, people or aircraft, no neon dashboards.
+- No stock footage of generic offices, no AI imagery of real places, people or aircraft **in the film**, no neon
+  dashboards. Thumbnails are the one exception (owner, 2026-12-02): made by Gemini, generic, never a real face,
+  livery, logo or fake record (PLAYBOOK §13.3).
 - **A film, not slides (owner, 2026-11-18; PLAYBOOK §6.8).** The screen never repeats the narration: no bullet lists,
   text panels, quote boxes or names on black; text is only record ids, a number that is the evidence, part labels,
   dates and honesty labels. Every frame holds a thing: real footage, a real photo or document, the **hero object in
@@ -219,7 +231,9 @@ are in **bold**.
   owner's account; it replaces the custom voice "1" (which replaced George). Settings in `config/voice.yaml`
   (**Eleven v4, stability Natural** (0.5), similarity 0.80). Until the API has credits again, the owner generates the audio in the ElevenLabs app from our recording blocks (each at most 10,000 characters, `vo_blocks.py --max 9500`; owner, 2026-11-13); otherwise the session generates the narration itself with
   `scripts/tts_elevenlabs.py` (needs `ELEVENLABS_API_KEY` in the environment; never print it); first one block,
-  measured, then the rest; every take through `vo_review.py --model medium.en` (every spoken number checked). Never
+  measured, then the rest; every take through `vo_review.py --model medium.en` (every spoken number checked), then
+  Resemble Enhance on Modal (`modal-enhance.yml`, about $0.05 a film) and the A/B check: the enhanced take only when it
+  is at least as good by ear (owner, 2026-12-02; PLAYBOOK §7.7a). Never
   synthesise or clone a real person's voice; a library voice its owner licenses for use is not that.
 - **Pace (2026-11-06, PLAYBOOK §7.5b):** about 145–160 words a minute, slower on documents and numbers; a short
   pause before a key number, a longer one after a primary exhibit (cut in the edit if the voice doesn't give it);

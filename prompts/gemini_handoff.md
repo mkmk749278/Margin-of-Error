@@ -60,7 +60,7 @@ mechanic, and a curious German software developer watching in English.
 
 ## task: audio-audit
 ## Files in Drive to inspect
-- Takes (in order): <fill: Drive links to the enhanced takes>
+- Takes (in order): <fill: Drive links to the enhanced takes: the MP3 copies (under 10 MB, your Drive reader's limit), plus the WAV and the raw take for an A/B>
 - Script: <fill: Drive link to narration.md or vo.txt>
 
 ## Specific checks requested
@@ -71,7 +71,9 @@ Listen to every file in full against the script. The voice is clinical, precise,
 4. Delivery: uptalk, vocal fry or whisper, breathiness, swallowed endings, robotic or glitchy spots, clicks,
    loudness, tone or room changes between files.
 5. Pace: rushed numbers, quotes or document lines; missing pause before a key number or after an exhibit line.
-6. Re-take list (exact sentences, in order of importance) and a keep list (5 best moments). Scores 1–10: clarity,
+6. Enhancement A/B: compare each enhanced take with its raw take. Anything Resemble made worse (metallic or watery
+   sound, smeared s/sh/f/th, cut breaths, pumping, a changed voice)? Say: enhanced better, same, or worse.
+7. Re-take list (exact sentences, in order of importance) and a keep list (5 best moments). Scores 1–10: clarity,
    naturalness, authority, pace, consistency.
 
 ## task: cut-audit
@@ -99,6 +101,44 @@ Watch it in full as a US viewer on a TV across the room, then as a phone viewer 
    film; progress to 1,000 subscribers and 4,000 public watch hours.
 2. Where viewers leave (timestamps) and why, from the film itself.
 3. Three changes for the next film, most valuable first.
+
+## task: media-scout
+## Files in Drive to inspect
+- The approved treatment and beat sheet: <fill: Drive link to treatment.md>
+
+## Specific checks requested
+1. For every beat, find the real record on video or in photos, in this order: the investigator's own media (NTSB,
+   CSB, FAA, TSB, ATSB, AAIB, HSE: board meetings, investigative hearings, animations, docket photos, drone video),
+   US federal agencies (public domain), court and congressional hearing video, Wikimedia Commons, YouTube videos
+   marked Creative Commons ("Reuse allowed"), Pexels/Pixabay real footage (never AI-generated). News footage only as
+   a lead to the original record.
+2. **Name whole videos, not timestamps:** for each, the URL, publisher, length, licence and which beats it serves,
+   with a rough "around MM:SS" only as a hint. We download the whole file and pick the exact seconds ourselves.
+3. Return ONE click-to-copy Termux line that downloads the whole videos (no @ranges), in exactly this form:
+   curl -sL https://raw.githubusercontent.com/mkmk749278/Margin-of-Error/main/scripts/termux_fetch_to_drive.sh | bash -s -- <slug> "URL" "URL"
+   Prefer a few long official recordings over many short clips. No reaction videos, reposts, vertical clips or
+   watermarked uploads.
+4. A table: beat, URL, licence, length, what it shows (as far as you saw), the credit line.
+Do not suggest AI-generated images or video for the film.
+
+## task: thumbnail
+## Files in Drive to inspect
+- The brief or treatment with the locked promise: <fill: Drive link>
+- Facts the thumbnail may show: <fill: Drive link to claims.csv>
+
+## Specific checks requested
+Make the three thumbnail images for this film (Gemini makes them, the session finishes them).
+1. Concepts, from the locked promise: main <fill: main concept, its words>; challenger 1 <fill>; challenger 2 <fill>.
+   Same promise, different composition and angle words.
+2. 16:9, 2560x1440 preferred (at least 1280x720), photographic and broadcast-level: natural light, one hero subject
+   readable at phone size in one second, at most 3 words exactly as given (big, heavy, high contrast), the number in
+   amber and the failure word in red where the concept says so, bottom-right corner empty (the duration badge).
+3. Honest: the real kind of aircraft, vessel, part or plant shown generically; never a real person's face, never a
+   real airline's or company's livery or logo, never a fake document, report page, record id, chart or news
+   screenshot; every number exactly as in claims.csv. No dark slide look, no neon, no HUD readouts.
+4. Save the three images in Drive `Margin-of-Error/<slug>/thumbnails/` as `thumb_a_<word>.png`, `thumb_b_<word>.png`,
+   `thumb_c_<word>.png`, and reply with their links.
+We remove the visible Gemini mark, check every word and number, and export 1280x720 JPG.
 
 ## task: second-opinion
 ## Files in Drive to inspect
