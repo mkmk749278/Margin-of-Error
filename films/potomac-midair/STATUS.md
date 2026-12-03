@@ -33,12 +33,12 @@ Read this first in a new session, then `CLAUDE.md`, `treatment.md` (v2, approved
    confirmed. Sent to the owner with the recording blocks (`vo/vo_blocks.md`) and three choices: crew voice (O1),
    challenger 1 title (O3), "TOO POLITICAL" thumbnail (O2). **Owner, 03 DEC: crew voice played once, as released, with the fairness conditions; challenger 1 is now "…4,067 Encounters in Seven Years"; "TOO POLITICAL" kept with the three conditions (visible quotation marks, attributed in the description's first three lines, paid at gate 4).** After approval: audio (Marcus), then the hearing-clips
    pass (3–5 sworn lines, the FAA's own testimony as right of reply; check the chart manager's exact words, F12).
-2a. **Audio (03 DEC): narration approved by the owner (takes uploaded); audio gate handed to Claude and Gemini (owner).**
-   Takes reviewed, enhanced (A/B: enhanced), four re-takes pitch-matched and cut in (`review/audio_check.md`); final
-   takes in Drive `vo/final/`. Timing chain done: film 16:21.7 before the ATC clips, words measured. Gemini round 2: **FIX**
-   on three patches (pitch-lowering coloured the voice; `review/gemini_audio-audit_r2_check.md`). **Waiting on the owner's
-   three context re-takes r05–r07** (`vo/vo_blocks.md`), then enhance, spot pass, Gemini round 3; the gate closes on `APPROVED`. Next: the ATC clips into `holds.json`
-   (cut on measured silences), the hearing-clips pass, then exhibits and choreography.
+2a. **Audio: LOCKED (03 DEC, Claude and Gemini by the owner's rule).** Gemini audio-audit round 3: APPROVED. The final
+   takes are in Drive `vo/final/`. Three patches are in-context re-takes with no pitch processing (`review/audio_check.md`,
+   `review/gemini_audio-audit_r3_check.md`). Timing chain on the locked takes: film 16:21.1 before the ATC clips, words
+   measured. **Next:** the ATC clips into `holds.json` (cut on measured silences), the hearing-clips pass (F12), then
+   exhibits, hero builds and choreography.
+
 3. **Hero builds in parallel:** the 3D cross-section to Fig. 72, the margin column (Act II) that turns into six gates
    (Act III), the three-seat Act IV.
 4. **C23** ("11 of 33 unacceptable", SEP 2026): the NTSB's own grades weren't found online; say it attributed, re-check
@@ -54,3 +54,10 @@ alerts" and no "its tone" (C37, C88); probable cause and contributing factors al
 
 ## Housekeeping
 - Branch `ccr-37853296-nnthet` (this session) and `potomac-fairness-v1` can be deleted once merged.
+
+## Owner reminders
+- **Google Drive upload speed (owner, 03 DEC: "we optimise that Google steps later, make sure to remind me").** Our
+  rclone uses the shared public client, so every upload is throttled (13 min for 400 MB in the enhance run, about 3 min
+  for two 9 MB files from a session). The fix: a free Google Cloud OAuth client of our own (about 10 minutes for the
+  owner), then `rclone authorize` again in Termux and new `GDRIVE_RCLONE_TOKEN` secrets. Then drop the throttle in
+  `scripts/upload_gdrive.sh`. Remind the owner at each phase report until it is done.

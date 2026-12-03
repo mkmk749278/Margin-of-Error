@@ -1,6 +1,6 @@
 # Word alignment: potomac-midair
 
-2662 words measured. Shift from the old estimates: median 84 ms, 90th percentile 254 ms, max 1272 ms.
+2662 words measured. Shift from the old estimates: median 83 ms, 90th percentile 243 ms, max 1272 ms.
 
 ## Words to check by ear (score under 0.35)
 - 9.37s `seventy-five` score 0.032: This is the N - T - S - B's own drawing, over the Potomac River: a helicopter at
@@ -72,81 +72,81 @@
 - 427.87s `eight` score 0.0: From June twenty twenty-two to May twenty twenty-five, it flagged eight hundred 
 - 428.27s `hundred` score 0.0: From June twenty twenty-two to May twenty twenty-five, it flagged eight hundred 
 - 428.85s `seventy-four` score 0.02: From June twenty twenty-two to May twenty twenty-five, it flagged eight hundred 
-- 461.60s `twenty` score 0.0: In twenty twenty-two, the working group proposed three hotspots on the helicopte
-- 461.90s `twenty-two,` score 0.0: In twenty twenty-two, the working group proposed three hotspots on the helicopte
-- 469.55s `runway` score 0.29: One was the place where Route four crosses the approach to runway three three.
-- 469.96s `three` score 0.05: One was the place where Route four crosses the approach to runway three three.
-- 470.26s `three.` score 0.056: One was the place where Route four crosses the approach to runway three three.
-- 473.93s `twenty` score 0.0: The F - A - A's chart office received the request in twenty twenty-three.
-- 474.25s `twenty-three.` score 0.0: The F - A - A's chart office received the request in twenty twenty-three.
-- 494.30s `twenty` score 0.0: An internal F - A - A memo from May twenty twenty-three records a request from t
-- 494.74s `twenty-three` score 0.0: An internal F - A - A memo from May twenty twenty-three records a request from t
-- 504.07s `thirty-six` score 0.152: On runway one in good weather: from thirty-six an hour to thirty-two.
-- 504.65s `an` score 0.228: On runway one in good weather: from thirty-six an hour to thirty-two.
-- 505.35s `thirty-two.` score 0.048: On runway one in good weather: from thirty-six an hour to thirty-two.
-- 543.06s `twenty` score 0.0: In June twenty twenty-three, the tower's procedures stopped requiring a log entr
-- 543.72s `twenty-three,` score 0.272: In June twenty twenty-three, the tower's procedures stopped requiring a log entr
-- 544.44s `the` score 0.334: In June twenty twenty-three, the tower's procedures stopped requiring a log entr
-- 550.69s `twenty` score 0.0: In June twenty twenty-four, they stopped requiring the reason.
-- 551.01s `twenty-four,` score 0.0: In June twenty twenty-four, they stopped requiring the reason.
-- 565.90s `twenty` score 0.096: They had been combined since twenty to four that afternoon.
-- 566.22s `to` score 0.226: They had been combined since twenty to four that afternoon.
-- 566.42s `four` score 0.072: They had been combined since twenty to four that afternoon.
-- 577.87s `two` score 0.0: In two thousand and seven, proposing to make aircraft broadcast their position, 
-- 578.05s `thousand` score 0.001: In two thousand and seven, proposing to make aircraft broadcast their position, 
-- 578.43s `and` score 0.001: In two thousand and seven, proposing to make aircraft broadcast their position, 
-- 578.65s `seven,` score 0.001: In two thousand and seven, proposing to make aircraft broadcast their position, 
-- 596.32s `two` score 0.0: In February two thousand and eight, the N - T - S - B replied that A - D - S - B
-- 597.74s `thousand` score 0.245: In February two thousand and eight, the N - T - S - B replied that A - D - S - B
-- 597.98s `and` score 0.331: In February two thousand and eight, the N - T - S - B replied that A - D - S - B
-- 598.04s `eight,` score 0.0: In February two thousand and eight, the N - T - S - B replied that A - D - S - B
-- 598.20s `the` score 0.0: In February two thousand and eight, the N - T - S - B replied that A - D - S - B
-- 598.38s `N` score 0.0: In February two thousand and eight, the N - T - S - B replied that A - D - S - B
-- 598.42s `T` score 0.0: In February two thousand and eight, the N - T - S - B replied that A - D - S - B
-- 598.44s `S` score 0.0: In February two thousand and eight, the N - T - S - B replied that A - D - S - B
-- 605.39s `twenty` score 0.004: In twenty twelve, Congress ordered the F - A - A to begin a rule requiring A - D
-- 605.75s `twelve,` score 0.001: In twenty twelve, Congress ordered the F - A - A to begin a rule requiring A - D
-- 612.39s `twenty` score 0.037: In twenty twelve, Congress ordered the F - A - A to begin a rule requiring A - D
-- 612.73s `twenty.` score 0.022: In twenty twelve, Congress ordered the F - A - A to begin a rule requiring A - D
-- 613.95s `twenty` score 0.001: In twenty eighteen, Congress repealed that order.
-- 614.31s `eighteen,` score 0.002: In twenty eighteen, Congress repealed that order.
-- 664.83s `two` score 0.002: Six moments, from two thousand and seven to the night of the collision.
-- 665.03s `thousand` score 0.009: Six moments, from two thousand and seven to the night of the collision.
-- 665.41s `and` score 0.014: Six moments, from two thousand and seven to the night of the collision.
-- 665.57s `seven` score 0.006: Six moments, from two thousand and seven to the night of the collision.
-- 678.98s `eight` score 0.118: At eight forty-six, the tower described the jet as circling runway three three.
-- 679.16s `forty-six,` score 0.011: At eight forty-six, the tower described the jet as circling runway three three.
-- 682.53s `three` score 0.131: At eight forty-six, the tower described the jet as circling runway three three.
-- 682.91s `three.` score 0.091: At eight forty-six, the tower described the jet as circling runway three three.
-- 689.99s `three.` score 0.214: Its own recorder logged the call this way: for runway three three.
-- 697.35s `six` score 0.149: The two aircraft were about six and a half nautical miles apart.
-- 697.60s `and` score 0.154: The two aircraft were about six and a half nautical miles apart.
-- 697.67s `a` score 0.055: The two aircraft were about six and a half nautical miles apart.
-- 697.77s `half` score 0.16: The two aircraft were about six and a half nautical miles apart.
-- 720.03s `forty-eight` score 0.111: They carried tablets that could have flashed and sounded an alert about the jet 
-- 750.77s `Fifty-nine` score 0.013: Fifty-nine seconds out: in the N - T - S - B's simulation, the first warning, fr
-- 751.84s `out:` score 0.152: Fifty-nine seconds out: in the N - T - S - B's simulation, the first warning, fr
-- 764.76s `nine` score 0.082: Below nine hundred feet, it could do nothing more.
-- 765.00s `hundred` score 0.309: Below nine hundred feet, it could do nothing more.
-- 781.88s `ninety` score 0.32: About ninety seconds before the collision, the controller working the combined p
-- 825.91s `two` score 0.136: About two hundred and seventy-eight feet.
-- 826.17s `hundred` score 0.19: About two hundred and seventy-eight feet.
-- 826.67s `seventy-eight` score 0.106: About two hundred and seventy-eight feet.
-- 831.31s `twenty-seventh` score 0.0: The N - T - S - B's board met on the twenty-seventh of January, twenty twenty-si
-- 832.01s `of` score 0.144: The N - T - S - B's board met on the twenty-seventh of January, twenty twenty-si
-- 832.82s `twenty` score 0.0: The N - T - S - B's board met on the twenty-seventh of January, twenty twenty-si
-- 833.12s `twenty-six,` score 0.0: The N - T - S - B's board met on the twenty-seventh of January, twenty twenty-si
-- 895.05s `twenty` score 0.0: In October twenty twenty-six, the Army released its own investigation.
-- 895.46s `twenty-six,` score 0.0: In October twenty twenty-six, the Army released its own investigation.
-- 912.83s `Twenty-three` score 0.066: Twenty-three days later, as a temporary readjustment, it lowered the runway one 
-- 918.62s `thirty` score 0.217: Twenty-three days later, as a temporary readjustment, it lowered the runway one 
-- 920.87s `thirty-two` score 0.11: That is below the thirty-two the twenty twenty-three memo had asked for.
-- 921.71s `twenty` score 0.19: That is below the thirty-two the twenty twenty-three memo had asked for.
-- 922.03s `twenty-three` score 0.194: That is below the thirty-two the twenty twenty-three memo had asked for.
-- 924.22s `Thirty-three` score 0.036: Thirty-three of the recommendations went to the F - A - A. In September twenty t
-- 928.44s `twenty` score 0.0: Thirty-three of the recommendations went to the F - A - A. In September twenty t
-- 928.78s `twenty-six,` score 0.0: Thirty-three of the recommendations went to the F - A - A. In September twenty t
-- 950.52s `seventeenth` score 0.164: On the seventeenth of November, leaders in the U - S Congress announced an agree
-- 971.19s `twenty` score 0.002: The working group first proposed moving this part of Route four in twenty thirte
-- 971.57s `thirteen.` score 0.001: The working group first proposed moving this part of Route four in twenty thirte
-- 972.69s `Forty-four` score 0.306: Forty-four days after the collision, the F - A - A took that stretch of Route fo
+- 461.63s `twenty` score 0.0: In twenty twenty-two, the working group proposed three hotspots on the helicopte
+- 461.93s `twenty-two,` score 0.0: In twenty twenty-two, the working group proposed three hotspots on the helicopte
+- 469.58s `runway` score 0.281: One was the place where Route four crosses the approach to runway three three.
+- 469.99s `three` score 0.052: One was the place where Route four crosses the approach to runway three three.
+- 470.29s `three.` score 0.059: One was the place where Route four crosses the approach to runway three three.
+- 473.96s `twenty` score 0.0: The F - A - A's chart office received the request in twenty twenty-three.
+- 474.28s `twenty-three.` score 0.0: The F - A - A's chart office received the request in twenty twenty-three.
+- 494.33s `twenty` score 0.0: An internal F - A - A memo from May twenty twenty-three records a request from t
+- 494.77s `twenty-three` score 0.0: An internal F - A - A memo from May twenty twenty-three records a request from t
+- 504.10s `thirty-six` score 0.152: On runway one in good weather: from thirty-six an hour to thirty-two.
+- 504.68s `an` score 0.228: On runway one in good weather: from thirty-six an hour to thirty-two.
+- 505.38s `thirty-two.` score 0.048: On runway one in good weather: from thirty-six an hour to thirty-two.
+- 543.09s `twenty` score 0.0: In June twenty twenty-three, the tower's procedures stopped requiring a log entr
+- 543.75s `twenty-three,` score 0.272: In June twenty twenty-three, the tower's procedures stopped requiring a log entr
+- 544.47s `the` score 0.334: In June twenty twenty-three, the tower's procedures stopped requiring a log entr
+- 550.72s `twenty` score 0.0: In June twenty twenty-four, they stopped requiring the reason.
+- 551.04s `twenty-four,` score 0.0: In June twenty twenty-four, they stopped requiring the reason.
+- 565.93s `twenty` score 0.096: They had been combined since twenty to four that afternoon.
+- 566.25s `to` score 0.226: They had been combined since twenty to four that afternoon.
+- 566.45s `four` score 0.072: They had been combined since twenty to four that afternoon.
+- 577.90s `two` score 0.0: In two thousand and seven, proposing to make aircraft broadcast their position, 
+- 578.08s `thousand` score 0.001: In two thousand and seven, proposing to make aircraft broadcast their position, 
+- 578.46s `and` score 0.001: In two thousand and seven, proposing to make aircraft broadcast their position, 
+- 578.68s `seven,` score 0.001: In two thousand and seven, proposing to make aircraft broadcast their position, 
+- 596.35s `two` score 0.0: In February two thousand and eight, the N - T - S - B replied that A - D - S - B
+- 597.77s `thousand` score 0.245: In February two thousand and eight, the N - T - S - B replied that A - D - S - B
+- 598.01s `and` score 0.331: In February two thousand and eight, the N - T - S - B replied that A - D - S - B
+- 598.07s `eight,` score 0.0: In February two thousand and eight, the N - T - S - B replied that A - D - S - B
+- 598.23s `the` score 0.0: In February two thousand and eight, the N - T - S - B replied that A - D - S - B
+- 598.41s `N` score 0.0: In February two thousand and eight, the N - T - S - B replied that A - D - S - B
+- 598.45s `T` score 0.0: In February two thousand and eight, the N - T - S - B replied that A - D - S - B
+- 598.47s `S` score 0.0: In February two thousand and eight, the N - T - S - B replied that A - D - S - B
+- 605.42s `twenty` score 0.004: In twenty twelve, Congress ordered the F - A - A to begin a rule requiring A - D
+- 605.78s `twelve,` score 0.001: In twenty twelve, Congress ordered the F - A - A to begin a rule requiring A - D
+- 612.42s `twenty` score 0.039: In twenty twelve, Congress ordered the F - A - A to begin a rule requiring A - D
+- 612.76s `twenty.` score 0.024: In twenty twelve, Congress ordered the F - A - A to begin a rule requiring A - D
+- 613.98s `twenty` score 0.001: In twenty eighteen, Congress repealed that order.
+- 614.34s `eighteen,` score 0.002: In twenty eighteen, Congress repealed that order.
+- 641.60s `fifty-nine` score 0.012: In the N - T - S - B's simulation, built from the traffic data recorded that nig
+- 664.57s `two` score 0.002: Six moments, from two thousand and seven to the night of the collision.
+- 664.77s `thousand` score 0.01: Six moments, from two thousand and seven to the night of the collision.
+- 665.15s `and` score 0.015: Six moments, from two thousand and seven to the night of the collision.
+- 665.31s `seven` score 0.008: Six moments, from two thousand and seven to the night of the collision.
+- 678.72s `eight` score 0.103: At eight forty-six, the tower described the jet as circling runway three three.
+- 678.90s `forty-six,` score 0.008: At eight forty-six, the tower described the jet as circling runway three three.
+- 682.27s `three` score 0.157: At eight forty-six, the tower described the jet as circling runway three three.
+- 682.63s `three.` score 0.086: At eight forty-six, the tower described the jet as circling runway three three.
+- 689.73s `three.` score 0.253: Its own recorder logged the call this way: for runway three three.
+- 697.07s `six` score 0.196: The two aircraft were about six and a half nautical miles apart.
+- 697.32s `and` score 0.183: The two aircraft were about six and a half nautical miles apart.
+- 697.39s `a` score 0.056: The two aircraft were about six and a half nautical miles apart.
+- 697.50s `half` score 0.142: The two aircraft were about six and a half nautical miles apart.
+- 719.77s `forty-eight` score 0.118: They carried tablets that could have flashed and sounded an alert about the jet 
+- 750.51s `Fifty-nine` score 0.023: Fifty-nine seconds out: in the N - T - S - B's simulation, the first warning, fr
+- 751.56s `out:` score 0.105: Fifty-nine seconds out: in the N - T - S - B's simulation, the first warning, fr
+- 764.48s `nine` score 0.081: Below nine hundred feet, it could do nothing more.
+- 764.75s `hundred` score 0.246: Below nine hundred feet, it could do nothing more.
+- 825.38s `two` score 0.111: About two hundred and seventy-eight feet.
+- 825.64s `hundred` score 0.167: About two hundred and seventy-eight feet.
+- 826.14s `seventy-eight` score 0.089: About two hundred and seventy-eight feet.
+- 830.70s `twenty-seventh` score 0.0: The N - T - S - B's board met on the twenty-seventh of January, twenty twenty-si
+- 831.44s `of` score 0.137: The N - T - S - B's board met on the twenty-seventh of January, twenty twenty-si
+- 832.26s `twenty` score 0.0: The N - T - S - B's board met on the twenty-seventh of January, twenty twenty-si
+- 832.55s `twenty-six,` score 0.0: The N - T - S - B's board met on the twenty-seventh of January, twenty twenty-si
+- 894.48s `twenty` score 0.0: In October twenty twenty-six, the Army released its own investigation.
+- 894.88s `twenty-six,` score 0.0: In October twenty twenty-six, the Army released its own investigation.
+- 912.26s `Twenty-three` score 0.06: Twenty-three days later, as a temporary readjustment, it lowered the runway one 
+- 918.05s `thirty` score 0.221: Twenty-three days later, as a temporary readjustment, it lowered the runway one 
+- 920.30s `thirty-two` score 0.097: That is below the thirty-two the twenty twenty-three memo had asked for.
+- 921.14s `twenty` score 0.204: That is below the thirty-two the twenty twenty-three memo had asked for.
+- 921.46s `twenty-three` score 0.18: That is below the thirty-two the twenty twenty-three memo had asked for.
+- 923.65s `Thirty-three` score 0.014: Thirty-three of the recommendations went to the F - A - A. In September twenty t
+- 927.87s `twenty` score 0.0: Thirty-three of the recommendations went to the F - A - A. In September twenty t
+- 928.21s `twenty-six,` score 0.0: Thirty-three of the recommendations went to the F - A - A. In September twenty t
+- 949.95s `seventeenth` score 0.212: On the seventeenth of November, leaders in the U - S Congress announced an agree
+- 970.64s `twenty` score 0.005: The working group first proposed moving this part of Route four in twenty thirte
+- 971.00s `thirteen.` score 0.002: The working group first proposed moving this part of Route four in twenty thirte
+- 972.12s `Forty-four` score 0.284: Forty-four days after the collision, the F - A - A took that stretch of Route fo
