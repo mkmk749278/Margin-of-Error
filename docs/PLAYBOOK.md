@@ -186,7 +186,7 @@ from the ElevenLabs app (§7.5; `scripts/tts_elevenlabs.py` when the API has cre
 then the rest; every take through `vo_review.py` and listened to; a flagged block regenerated. Then **Resemble Enhance
 on Modal with the A/B check** (§7.7a) and the Gemini `audio-audit` on both versions; the better take is used. Then the timing chain
 (`vo_timing.py` → `film_timing.py` → `word_align.py`, §10.4). The joined VO to Drive `<slug>/vo/`, sent to the owner.
-**Owner approves the audio.** After that, a changed word is one regenerated sentence cut in at its pauses (§10.4).
+**Claude and Gemini approve the audio** (owner, 03 DEC 2026: the owner does not judge the US voice by ear and handed the gate to us). The gate passes when our measurements (`vo_review`, the digit-suppressed spot pass, the A/B, pitch-matched re-takes) and Gemini's `audio-audit` on the **final** takes, re-takes cut in, both pass; any re-take reopens the audit for its patch. The owner is told the result, not asked. *Why:* a gate is only as good as the ear behind it; an ear not tuned to the US voice catches little a US viewer would. After that, a changed word is one regenerated sentence cut in at its pauses (§10.4).
 
 ### Phase D: the picture
 **7. Exhibits and footage.** The record before anything made (§11). YouTube recordings by one Termux line, **downloaded

@@ -33,6 +33,11 @@ Read this first in a new session, then `CLAUDE.md`, `treatment.md` (v2, approved
    confirmed. Sent to the owner with the recording blocks (`vo/vo_blocks.md`) and three choices: crew voice (O1),
    challenger 1 title (O3), "TOO POLITICAL" thumbnail (O2). **Owner, 03 DEC: crew voice played once, as released, with the fairness conditions; challenger 1 is now "…4,067 Encounters in Seven Years"; "TOO POLITICAL" kept with the three conditions (visible quotation marks, attributed in the description's first three lines, paid at gate 4).** After approval: audio (Marcus), then the hearing-clips
    pass (3–5 sworn lines, the FAA's own testimony as right of reply; check the chart manager's exact words, F12).
+2a. **Audio (03 DEC): narration approved by the owner (takes uploaded); audio gate handed to Claude and Gemini (owner).**
+   Takes reviewed, enhanced (A/B: enhanced), four re-takes pitch-matched and cut in (`review/audio_check.md`); final
+   takes in Drive `vo/final/`. Timing chain done: film 16:21.7 before the ATC clips, words measured. **Waiting on Gemini
+   audio-audit round 2** (the patches first); the gate closes on `APPROVED`. Next: the ATC clips into `holds.json`
+   (cut on measured silences), the hearing-clips pass, then exhibits and choreography.
 3. **Hero builds in parallel:** the 3D cross-section to Fig. 72, the margin column (Act II) that turns into six gates
    (Act III), the three-seat Act IV.
 4. **C23** ("11 of 33 unacceptable", SEP 2026): the NTSB's own grades weren't found online; say it attributed, re-check

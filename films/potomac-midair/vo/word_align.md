@@ -1,0 +1,152 @@
+# Word alignment: potomac-midair
+
+2662 words measured. Shift from the old estimates: median 84 ms, 90th percentile 254 ms, max 1272 ms.
+
+## Words to check by ear (score under 0.35)
+- 9.37s `seventy-five` score 0.032: This is the N - T - S - B's own drawing, over the Potomac River: a helicopter at
+- 11.50s `twenty-ninth` score 0.082: The twenty-ninth of January, twenty twenty-five.
+- 12.95s `twenty` score 0.002: The twenty-ninth of January, twenty twenty-five.
+- 13.27s `twenty-five.` score 0.001: The twenty-ninth of January, twenty twenty-five.
+- 21.38s `it` score 0.004: The tower points it out to an Army Black Hawk.
+- 29.70s `Seventy-five` score 0.039: Seventy-five feet was the best case: both aircraft exactly where the charts put 
+- 46.78s `four` score 0.283: Over seven years, on these helicopter routes, it counted four thousand and sixty
+- 47.08s `thousand` score 0.258: Over seven years, on these helicopter routes, it counted four thousand and sixty
+- 47.78s `sixty-seven` score 0.216: Over seven years, on these helicopter routes, it counted four thousand and sixty
+- 57.88s `two` score 0.329: The helicopter, call sign Pat two five, was flying a check ride: the pilot's ann
+- 58.24s `five,` score 0.017: The helicopter, call sign Pat two five, was flying a check ride: the pilot's ann
+- 68.39s `four,` score 0.319: It came down the river on Route one, then turned onto Route four, along the east
+- 74.55s `fifty-three` score 0.0: The jet, flown by P - S - A Airlines as American Airlines flight fifty-three for
+- 75.23s `forty-two,` score 0.001: The jet, flown by P - S - A Airlines as American Airlines flight fifty-three for
+- 95.78s `three` score 0.146: At busy times, controllers moved every few arrivals from runway one to runway th
+- 96.06s `three,` score 0.133: At busy times, controllers moved every few arrivals from runway one to runway th
+- 98.91s `four` score 0.306: Route four runs beneath the final approach to runway three three.
+- 101.50s `three` score 0.151: Route four runs beneath the final approach to runway three three.
+- 101.78s `three.` score 0.165: Route four runs beneath the final approach to runway three three.
+- 115.40s `two` score 0.301: On that stretch of Route four, the helicopter's ceiling was two hundred feet.
+- 118.87s `two` score 0.008: The two aircraft collided at about two hundred and seventy-eight.
+- 119.09s `hundred` score 0.006: The two aircraft collided at about two hundred and seventy-eight.
+- 119.63s `seventy-eight.` score 0.009: The two aircraft collided at about two hundred and seventy-eight.
+- 135.78s `two` score 0.053: On this part of Route four, helicopters were to stay at or below two hundred fee
+- 136.00s `hundred` score 0.061: On this part of Route four, helicopters were to stay at or below two hundred fee
+- 193.12s `twenty` score 0.261: The instrument itself: twenty to forty-five feet.
+- 193.71s `forty-five` score 0.104: The instrument itself: twenty to forty-five feet.
+- 207.96s `fifty` score 0.25: On a Black Hawk carrying external fuel tanks, as this one was, the Army put that
+- 226.73s `two` score 0.233: So a crew reading two hundred feet could have been near three hundred.
+- 230.00s `two` score 0.0: At about two hundred and seventy-eight feet, the height of the collision, the ga
+- 230.18s `hundred` score 0.0: At about two hundred and seventy-eight feet, the height of the collision, the ga
+- 230.52s `and` score 0.014: At about two hundred and seventy-eight feet, the height of the collision, the ga
+- 230.70s `seventy-eight` score 0.001: At about two hundred and seventy-eight feet, the height of the collision, the ga
+- 252.66s `A` score 0.313: And the Army's standards, and the commercial pilot standards of the F - A - A, A
+- 271.83s `five` score 0.002: The N - T - S - B looked at five hundred and twenty-three helicopter flights on 
+- 272.19s `hundred` score 0.001: The N - T - S - B looked at five hundred and twenty-three helicopter flights on 
+- 272.52s `and` score 0.178: The N - T - S - B looked at five hundred and twenty-three helicopter flights on 
+- 272.64s `twenty-three` score 0.005: The N - T - S - B looked at five hundred and twenty-three helicopter flights on 
+- 277.33s `Two` score 0.046: Two hundred and sixty of them went above the limit at least once.
+- 277.61s `hundred` score 0.069: Two hundred and sixty of them went above the limit at least once.
+- 277.92s `and` score 0.164: Two hundred and sixty of them went above the limit at least once.
+- 278.12s `sixty` score 0.261: Two hundred and sixty of them went above the limit at least once.
+- 280.59s `once.` score 0.08: Two hundred and sixty of them went above the limit at least once.
+- 292.72s `it` score 0.136: Most of the Army pilots it interviewed believed that staying at or below the rou
+- 315.23s `nine` score 0.007: But when an airliner is descending below nine hundred feet, Tee-cas is built not
+- 315.49s `hundred` score 0.035: But when an airliner is descending below nine hundred feet, Tee-cas is built not
+- 319.22s `a` score 0.102: But when an airliner is descending below nine hundred feet, Tee-cas is built not
+- 338.36s `a` score 0.161: Set the N - T - S - B's findings side by side, and on paper the seventy-five fee
+- 361.33s `twenty` score 0.067: The first: twenty thirteen.
+- 361.67s `thirteen.` score 0.044: The first: twenty thirteen.
+- 406.13s `twenty` score 0.0: The N - T - S - B went through the F - A - A's own radar data, from January twen
+- 406.43s `eighteen` score 0.0: The N - T - S - B went through the F - A - A's own radar data, from January twen
+- 407.80s `twenty` score 0.0: The N - T - S - B went through the F - A - A's own radar data, from January twen
+- 408.20s `twenty-five.` score 0.0: The N - T - S - B went through the F - A - A's own radar data, from January twen
+- 410.80s `four` score 0.186: On these routes, it counted four thousand and sixty-seven encounters between air
+- 411.08s `thousand` score 0.235: On these routes, it counted four thousand and sixty-seven encounters between air
+- 416.43s `Three` score 0.002: Three hundred and forty-eight were within five hundred feet.
+- 416.68s `hundred` score 0.001: Three hundred and forty-eight were within five hundred feet.
+- 416.94s `and` score 0.016: Three hundred and forty-eight were within five hundred feet.
+- 417.08s `forty-eight` score 0.004: Three hundred and forty-eight were within five hundred feet.
+- 418.36s `five` score 0.244: Three hundred and forty-eight were within five hundred feet.
+- 418.69s `hundred` score 0.101: Three hundred and forty-eight were within five hundred feet.
+- 424.46s `twenty` score 0.0: From June twenty twenty-two to May twenty twenty-five, it flagged eight hundred 
+- 424.80s `twenty-two` score 0.0: From June twenty twenty-two to May twenty twenty-five, it flagged eight hundred 
+- 426.02s `twenty` score 0.0: From June twenty twenty-two to May twenty twenty-five, it flagged eight hundred 
+- 426.36s `twenty-five,` score 0.0: From June twenty twenty-two to May twenty twenty-five, it flagged eight hundred 
+- 427.87s `eight` score 0.0: From June twenty twenty-two to May twenty twenty-five, it flagged eight hundred 
+- 428.27s `hundred` score 0.0: From June twenty twenty-two to May twenty twenty-five, it flagged eight hundred 
+- 428.85s `seventy-four` score 0.02: From June twenty twenty-two to May twenty twenty-five, it flagged eight hundred 
+- 461.60s `twenty` score 0.0: In twenty twenty-two, the working group proposed three hotspots on the helicopte
+- 461.90s `twenty-two,` score 0.0: In twenty twenty-two, the working group proposed three hotspots on the helicopte
+- 469.55s `runway` score 0.29: One was the place where Route four crosses the approach to runway three three.
+- 469.96s `three` score 0.05: One was the place where Route four crosses the approach to runway three three.
+- 470.26s `three.` score 0.056: One was the place where Route four crosses the approach to runway three three.
+- 473.93s `twenty` score 0.0: The F - A - A's chart office received the request in twenty twenty-three.
+- 474.25s `twenty-three.` score 0.0: The F - A - A's chart office received the request in twenty twenty-three.
+- 494.30s `twenty` score 0.0: An internal F - A - A memo from May twenty twenty-three records a request from t
+- 494.74s `twenty-three` score 0.0: An internal F - A - A memo from May twenty twenty-three records a request from t
+- 504.07s `thirty-six` score 0.152: On runway one in good weather: from thirty-six an hour to thirty-two.
+- 504.65s `an` score 0.228: On runway one in good weather: from thirty-six an hour to thirty-two.
+- 505.35s `thirty-two.` score 0.048: On runway one in good weather: from thirty-six an hour to thirty-two.
+- 543.06s `twenty` score 0.0: In June twenty twenty-three, the tower's procedures stopped requiring a log entr
+- 543.72s `twenty-three,` score 0.272: In June twenty twenty-three, the tower's procedures stopped requiring a log entr
+- 544.44s `the` score 0.334: In June twenty twenty-three, the tower's procedures stopped requiring a log entr
+- 550.69s `twenty` score 0.0: In June twenty twenty-four, they stopped requiring the reason.
+- 551.01s `twenty-four,` score 0.0: In June twenty twenty-four, they stopped requiring the reason.
+- 565.90s `twenty` score 0.096: They had been combined since twenty to four that afternoon.
+- 566.22s `to` score 0.226: They had been combined since twenty to four that afternoon.
+- 566.42s `four` score 0.072: They had been combined since twenty to four that afternoon.
+- 577.87s `two` score 0.0: In two thousand and seven, proposing to make aircraft broadcast their position, 
+- 578.05s `thousand` score 0.001: In two thousand and seven, proposing to make aircraft broadcast their position, 
+- 578.43s `and` score 0.001: In two thousand and seven, proposing to make aircraft broadcast their position, 
+- 578.65s `seven,` score 0.001: In two thousand and seven, proposing to make aircraft broadcast their position, 
+- 596.32s `two` score 0.0: In February two thousand and eight, the N - T - S - B replied that A - D - S - B
+- 597.74s `thousand` score 0.245: In February two thousand and eight, the N - T - S - B replied that A - D - S - B
+- 597.98s `and` score 0.331: In February two thousand and eight, the N - T - S - B replied that A - D - S - B
+- 598.04s `eight,` score 0.0: In February two thousand and eight, the N - T - S - B replied that A - D - S - B
+- 598.20s `the` score 0.0: In February two thousand and eight, the N - T - S - B replied that A - D - S - B
+- 598.38s `N` score 0.0: In February two thousand and eight, the N - T - S - B replied that A - D - S - B
+- 598.42s `T` score 0.0: In February two thousand and eight, the N - T - S - B replied that A - D - S - B
+- 598.44s `S` score 0.0: In February two thousand and eight, the N - T - S - B replied that A - D - S - B
+- 605.39s `twenty` score 0.004: In twenty twelve, Congress ordered the F - A - A to begin a rule requiring A - D
+- 605.75s `twelve,` score 0.001: In twenty twelve, Congress ordered the F - A - A to begin a rule requiring A - D
+- 612.39s `twenty` score 0.037: In twenty twelve, Congress ordered the F - A - A to begin a rule requiring A - D
+- 612.73s `twenty.` score 0.022: In twenty twelve, Congress ordered the F - A - A to begin a rule requiring A - D
+- 613.95s `twenty` score 0.001: In twenty eighteen, Congress repealed that order.
+- 614.31s `eighteen,` score 0.002: In twenty eighteen, Congress repealed that order.
+- 664.83s `two` score 0.002: Six moments, from two thousand and seven to the night of the collision.
+- 665.03s `thousand` score 0.009: Six moments, from two thousand and seven to the night of the collision.
+- 665.41s `and` score 0.014: Six moments, from two thousand and seven to the night of the collision.
+- 665.57s `seven` score 0.006: Six moments, from two thousand and seven to the night of the collision.
+- 678.98s `eight` score 0.118: At eight forty-six, the tower described the jet as circling runway three three.
+- 679.16s `forty-six,` score 0.011: At eight forty-six, the tower described the jet as circling runway three three.
+- 682.53s `three` score 0.131: At eight forty-six, the tower described the jet as circling runway three three.
+- 682.91s `three.` score 0.091: At eight forty-six, the tower described the jet as circling runway three three.
+- 689.99s `three.` score 0.214: Its own recorder logged the call this way: for runway three three.
+- 697.35s `six` score 0.149: The two aircraft were about six and a half nautical miles apart.
+- 697.60s `and` score 0.154: The two aircraft were about six and a half nautical miles apart.
+- 697.67s `a` score 0.055: The two aircraft were about six and a half nautical miles apart.
+- 697.77s `half` score 0.16: The two aircraft were about six and a half nautical miles apart.
+- 720.03s `forty-eight` score 0.111: They carried tablets that could have flashed and sounded an alert about the jet 
+- 750.77s `Fifty-nine` score 0.013: Fifty-nine seconds out: in the N - T - S - B's simulation, the first warning, fr
+- 751.84s `out:` score 0.152: Fifty-nine seconds out: in the N - T - S - B's simulation, the first warning, fr
+- 764.76s `nine` score 0.082: Below nine hundred feet, it could do nothing more.
+- 765.00s `hundred` score 0.309: Below nine hundred feet, it could do nothing more.
+- 781.88s `ninety` score 0.32: About ninety seconds before the collision, the controller working the combined p
+- 825.91s `two` score 0.136: About two hundred and seventy-eight feet.
+- 826.17s `hundred` score 0.19: About two hundred and seventy-eight feet.
+- 826.67s `seventy-eight` score 0.106: About two hundred and seventy-eight feet.
+- 831.31s `twenty-seventh` score 0.0: The N - T - S - B's board met on the twenty-seventh of January, twenty twenty-si
+- 832.01s `of` score 0.144: The N - T - S - B's board met on the twenty-seventh of January, twenty twenty-si
+- 832.82s `twenty` score 0.0: The N - T - S - B's board met on the twenty-seventh of January, twenty twenty-si
+- 833.12s `twenty-six,` score 0.0: The N - T - S - B's board met on the twenty-seventh of January, twenty twenty-si
+- 895.05s `twenty` score 0.0: In October twenty twenty-six, the Army released its own investigation.
+- 895.46s `twenty-six,` score 0.0: In October twenty twenty-six, the Army released its own investigation.
+- 912.83s `Twenty-three` score 0.066: Twenty-three days later, as a temporary readjustment, it lowered the runway one 
+- 918.62s `thirty` score 0.217: Twenty-three days later, as a temporary readjustment, it lowered the runway one 
+- 920.87s `thirty-two` score 0.11: That is below the thirty-two the twenty twenty-three memo had asked for.
+- 921.71s `twenty` score 0.19: That is below the thirty-two the twenty twenty-three memo had asked for.
+- 922.03s `twenty-three` score 0.194: That is below the thirty-two the twenty twenty-three memo had asked for.
+- 924.22s `Thirty-three` score 0.036: Thirty-three of the recommendations went to the F - A - A. In September twenty t
+- 928.44s `twenty` score 0.0: Thirty-three of the recommendations went to the F - A - A. In September twenty t
+- 928.78s `twenty-six,` score 0.0: Thirty-three of the recommendations went to the F - A - A. In September twenty t
+- 950.52s `seventeenth` score 0.164: On the seventeenth of November, leaders in the U - S Congress announced an agree
+- 971.19s `twenty` score 0.002: The working group first proposed moving this part of Route four in twenty thirte
+- 971.57s `thirteen.` score 0.001: The working group first proposed moving this part of Route four in twenty thirte
+- 972.69s `Forty-four` score 0.306: Forty-four days after the collision, the F - A - A took that stretch of Route fo

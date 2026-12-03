@@ -1,0 +1,48 @@
+{
+ "_doc": "Edit holds (PLAYBOOK §10.4): seconds of picture time after a sentence, matched by its opening words. Holds over 0.8 s only at act turns and signature beats. The released ATC recordings (narration.md REAL AUDIO lines) go in as `clips` at the exhibits step, cut on measured silences. tail = the camera hold before black (3.0–3.5 s, Gemini narration-review lead 11).",
+ "holds": [
+  {
+   "after": "Sixty-seven people died.",
+   "s": 1.2,
+   "why": "signature: the toll; stillness before the stakes (Gemini audio-audit round 1)"
+  },
+  {
+   "after": "So where did the seventy-five feet go?",
+   "s": 2.0,
+   "why": "act I to II turn"
+  },
+  {
+   "after": "What was left was the eye, and the radio.",
+   "s": 2.0,
+   "why": "act II to III turn"
+  },
+  {
+   "after": "At none of them was the margin put back.",
+   "s": 2.0,
+   "why": "act III to IV turn"
+  },
+  {
+   "after": "The jet.",
+   "s": 0.4,
+   "why": "Act IV seat change: the jet (Gemini round 1)"
+  },
+  {
+   "after": "The tower.",
+   "s": 0.4,
+   "why": "Act IV seat change: the tower (Gemini round 1)"
+  },
+  {
+   "after": "Neither crew received a safety alert.",
+   "s": 0.4,
+   "why": "breath before the collision second (Gemini round 1)"
+  }
+ ],
+ "tail": 3.5,
+ "open_loop": {
+  "promise": "The N - T - S - B, America's accident investigator, found",
+  "reveal": "A helicopter reads its height on a barometric altimeter,",
+  "min": 90,
+  "max": 240,
+  "_why": "opened at 0:34 (the altimeter's hundred feet, not in the thumbnail); paid in Act II when the altimeter's errors are built"
+ }
+}
