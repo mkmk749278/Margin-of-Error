@@ -32,3 +32,22 @@ lines are reworded without the word, and `vo_lint` passes:
 
 The re-take blocks are in `vo/vo_blocks.md` § Re-takes. Each will be cut in at its sentence's pauses (§10.4), after the
 same vo_review and enhancement.
+
+## Re-takes cut in (03 DEC 2026)
+Four sentences re-recorded by the owner (`vo/raw/_r01–r04`), enhanced on Modal like the blocks, and cut in at the
+quietest 10 ms of each sentence's pauses (§10.4), gain-matched on active speech, with 10 ms fades:
+
+| Re-take | Block, at | Why | Heard in the final (digits suppressed) |
+|---|---|---|---|
+| r03 | b01 415 s | insurance on "Reagan" (Gemini ear-flag, not confirmed by speech-to-text) | "…eight hundred and seventy four possible events around Reagan National." |
+| r01 | b01 450 s | "warn" heard as "won" | "The third. Mark the chart." |
+| r02 | b02 54 s | "warned" heard as "won" | "…would have sounded in the jet's cockpit fifty-nine seconds before the collision. None had been approved for its type of jet and none was required." |
+| r04 | b02 206 s | insurance on "Reagan" | "Conflict alerts were common at Reagan National." |
+
+**Pitch.** As generated, every re-take sat higher than the sentence it replaces (r01 +3.7 semitones, the others about
++2), which an ear notices at a splice. Each was lowered by its measured amount, keeping the formants (rubberband,
+quality mode), and re-measured: 100 Hz at both b01 patches and 98 Hz at b02 54 s, against 99–103 Hz in the originals.
+At b02 206 s it is 70 Hz, against 73 Hz. The words are unchanged after the shift. Joins are clean (largest sample step
+≤ 0.0003). Lengths: b01 569.06 s, b02 394.49 s.
+
+**Final takes:** Drive `potomac-midair/vo/final/` (WAV for the edit, 192k MP3 to listen).
