@@ -11,7 +11,7 @@ encounters over seven years, and turned down the fixes.**
 | | Title | Thumbnail |
 |---|---|---|
 | Main | Potomac Midair Collision: A Margin of 75 Feet | `75 FT`: the jet above, the helicopter below, the amber bracket (finished) |
-| Challenger 1 | Potomac Midair Collision: 4,067 Encounters Before the Crash | `4,067`, the night approach from the shore (finished) |
+| Challenger 1 | Potomac Midair Collision: 4,067 Encounters in Seven Years | `4,067`, the night approach from the shore (finished) |
 | Challenger 2 | Potomac Midair Collision: Inside the NTSB Final Report | `"TOO POLITICAL"`, the tower window (finished) |
 
 Sentence 1 confirms the main thumbnail on the record: the NTSB's own cross-section, with the 75 ft gap, on screen by

@@ -32,9 +32,9 @@ are v1's.
 | F29 | Titles with "blame"; brief.md's flag | **CONFIRMED** (p. 419) | brief.md corrected. The struck variants are retired. The screenplay's Q now reads "What does the NTSB find caused it?". |
 | F30 | claims.csv: C05, C23, C37, C53 | **CONFIRMED** | C05 is attributed; C37 gives the PDF page; C53 notes the test flights. C23 is backed by C92 (the ADS-B In and FAA response lines). |
 | F31–F32 | Shorts 2 and 3 | **CONFIRMED** | Treatment Shorts plan rewritten: approval and requirement line, no crew voice, attribution inside Short 3. |
-| O1 | The crew's released voice | **OWNER** | Asked with the narration (recommend: once, as released, with the conditions). |
-| O2 | "TOO POLITICAL" thumbnail | **OWNER** | Asked (recommend: keep, with the three conditions). |
-| O3 | "Before the Crash" title | **OWNER** | Asked (recommend: "in Seven Years"). |
+| O1 | The crew's released voice | **OWNER: play once** | Owner, 03 DEC: once, as released, with every condition in fairness_v1.md O1. |
+| O2 | "TOO POLITICAL" thumbnail | **OWNER: keep** | Owner, 03 DEC: kept with the three conditions. |
+| O3 | "Before the Crash" title | **OWNER: changed** | Owner, 03 DEC: "…4,067 Encounters in Seven Years". |
 | O4 | "logged" in the promise | **DEFAULT TAKEN** | Internal wording only. Public text will use "4,067 encounters in the FAA's own data", as recommended. |
 | O5 | One line on the Army's own missed signals | **TAKEN (A)** | Gate 2: finding 71 (C79). Even-handedness costs 6 s. |
 | O6 | The sign-off and the 2013 lock | **TAKEN (A)** | The sign-off stays bare (the qualifier is said at gate 1). The lock reads "2013 replies: no documentation". |

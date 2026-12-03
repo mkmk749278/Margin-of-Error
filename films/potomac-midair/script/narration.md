@@ -41,14 +41,12 @@ Three independent reviews ran on v1, and every point was checked against the rec
   - Offloading to runway 33 was routine.
   - The contributing factors are read whole.
 
-## Your calls (with this approval)
-1. **The crew's own voice.** PAT25's reply ("aircraft in sight, request visual separation") as the tower recorded it
-   and the NTSB released it. We recommend playing it once, as released, only after the context lines, with no music
-   hit, no repeat, no slow-down, and never in a Short or the thumbnail. The alternative is text only.
-2. **Challenger title 1.** "…4,067 Encounters Before the Crash": the count's window runs to FEB 2025, past the crash.
-   We recommend "…4,067 Encounters in Seven Years" (the thumbnail is unchanged).
-3. **Challenger 2's "TOO POLITICAL" thumbnail.** We recommend keeping it, with the quotation marks plainly visible, the
-   attribution in the description's first three lines, and the film paying it at gate 4 with the NTSB's conclusion.
+## Owner decisions (03 DEC)
+1. **The crew's own voice:** played once, as released, only after the context lines, with no music hit, no repeat,
+   no slow-down, never in a Short or the thumbnail.
+2. **Challenger title 1:** "Potomac Midair Collision: 4,067 Encounters in Seven Years" (was "Before the Crash").
+3. **"TOO POLITICAL" thumbnail:** kept, with the quotation marks plainly visible, the attribution in the description's
+   first three lines, and the film paying it at gate 4 with the NTSB's conclusion.
 
 ## Next, after your approval
 - The audio: Marcus in the ElevenLabs app from the recording blocks below, block 1 first and measured.
