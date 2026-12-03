@@ -40,6 +40,8 @@ are v1's.
 | O6 | The sign-off and the 2013 lock | **TAKEN (A)** | The sign-off stays bare (the qualifier is said at gate 1). The lock reads "2013 replies: no documentation". |
 
 **Accuracy leads:** "one every five days" was already cut in v2. Downwash is fixed (also Gemini lead 3).
+**F12 resolved (03 DEC 2026):** the chart office manager's own words are now played from the NTSB hearing video (Day 1, transcript pp. 189-191; claims C93) in place of our paraphrase; she is shown by public role only, unnamed.
+
 **Still to do before release:** the hearing video for F12 (the chart manager's exact words) and for any district
 management reply (F7). Check the FAA's and the Army's public statements on the final report (JAN–FEB 2026). Fresh-facts
 re-checks: C23/C92 against CAROL, and C24 (law or not), on release day.
