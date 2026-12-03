@@ -41,7 +41,7 @@ Only finished work goes to the owner. At session start: unmerged branches check 
    the chat → the owner's takes from the ElevenLabs app into Drive `<slug>/vo/raw/` (or `tts_elevenlabs.py --blocks 1`
    first when the API has credits) → `vo_review.py` and listen → `modal-enhance.yml` (Resemble) → the A/B check and
    the Gemini `audio-audit` with the MP3 copies (§7.7a) → the chosen take. Then `vo_timing.py` → `film_timing.py` →
-   `word_align.py`. **[owner approves the audio]**
+   `word_align.py`. **[Claude and Gemini approve the audio; tell the owner (PLAYBOOK §3a step 6)]**
 
 **Phase D: the picture**
 7. **Exhibits and footage** (`/source-exhibits`): the record first; recordings from the scout downloaded whole by

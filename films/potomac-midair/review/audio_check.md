@@ -51,3 +51,21 @@ At b02 206 s it is 70 Hz, against 73 Hz. The words are unchanged after the shift
 ≤ 0.0003). Lengths: b01 569.06 s, b02 394.49 s.
 
 **Final takes:** Drive `potomac-midair/vo/final/` (WAV for the edit, 192k MP3 to listen).
+
+## Gate and timing (03 DEC 2026)
+**Gate:** the owner handed the audio decision to Claude and Gemini (PLAYBOOK §3a step 6). Our side passes (above). Gemini's
+audio-audit round 2 on the final takes (the patches first) is requested: `handoff/to_gemini.md`. The gate closes
+on its `APPROVED`; a FIX reopens only the sentences it names.
+
+**Timing chain on the final takes:**
+- `script/blocks_performance.md`: the blocks as spoken, with the r01/r02 wording, identical to `vo.txt`.
+- `vo_timing.py`: 969.8 s, 193 sentences, 2,662 words, 0 sentences to check.
+- `script/holds.json`: 7 holds, 8.4 s in all. They are the three act turns (2.0 s each); 1.2 s after "Sixty-seven people
+  died."; and 0.4 s each after "The jet.", "The tower." and before "Eight forty-seven and fifty-nine seconds." (Gemini round 1). The tail is 3.5 s.
+  The open loop runs 0:34 → 2:48 (133.7 s, window 90–240).
+- `film_timing.py`: **16:21.7** before the released ATC recordings go in as `clips`. Acts start at 0:00, 2:07,
+  5:46, 11:14 and 13:49.
+- `word_align.py`: 2,662 words measured (median shift 84 ms from the estimates). 147 words scored under 0.35. Nearly
+  all are number words ("twenty" ×21, "hundred" ×11): the aligner's character model scores spelled-out numbers low.
+  Every spoken number was already confirmed by the digit-suppressed spot pass. Each one is checked against its frame at
+  choreography (§10.6), as usual.

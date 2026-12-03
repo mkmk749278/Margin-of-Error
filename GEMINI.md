@@ -76,6 +76,8 @@ to `Studio-Queue/`: the session queues downloads from the URLs you name. If you 
 - And a table: beat, URL, licence, length, what it shows, the credit line.
 
 ## 6. Audio audit (task `audio-audit`)
+- **Your verdict approves the audio, with Claude's measurements** (owner, 03 DEC 2026: the owner does not judge the US
+  voice by ear). So audit as the US/UK viewer would hear it, and say FIX for anything they would notice.
 - Every take is Resemble-enhanced on Modal (`vo/enhanced/`); the raw take stays in `vo/raw/`. **Listen to the MP3
   copies** (your Drive reader stops at 10 MB; a 10-minute WAV is about 78 MB) and A/B enhanced against raw.
 - Check: wrong, skipped, repeated or added words; every number, date and acronym as scripted; names; uptalk, vocal

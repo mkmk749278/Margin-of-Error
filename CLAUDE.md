@@ -168,7 +168,7 @@ shown, so the demand gate, Shorts as doors and the 48-hour reach read are steps,
 4. **Facts** at `max` in a fresh context; `claims_check.py` passes before the narration is final.
 5. **Narration**: **the opening (0:00–0:45) first, through the promise check**, then the rest; creative pass, lean-in test, `vo_lint.py`, fairness pass, audience review → `script/narration.md`.
    **The owner approves the narration.** From treatment approval, in parallel: exhibits, owner fetches, hero builds.
-6. **Audio** with the channel voice (Marcus), never before the opening is verified and the narration approved, block 1 measured first; **Resemble Enhance on Modal with the A/B check** (§7.7a) and the Gemini `audio-audit` (MP3 copies); timing chain to measured words on the chosen take. **The owner approves the audio.**
+6. **Audio** with the channel voice (Marcus), never before the opening is verified and the narration approved, block 1 measured first; **Resemble Enhance on Modal with the A/B check** (§7.7a) and the Gemini `audio-audit` (MP3 copies); timing chain to measured words on the chosen take. **Claude and Gemini approve the audio** (owner, 03 DEC 2026: the owner does not judge the US voice by ear): our measurements and spot passes, plus Gemini's `audio-audit` verdict `APPROVED` on the final takes, re-takes cut in; the owner is told the result, not asked.
 7. **Exhibits and footage**, the record first; recordings downloaded whole by the Termux line and cut by us (a scout's timestamps are hints); every file looked at and logged.
 8. **Word-level choreography** (the major part): every word cued, and each sentence's cues say the whole sentence.
 9. **Render on GitHub's runners, at most 15 at once** (owner, 2026-11-28; Engine, below).
