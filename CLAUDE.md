@@ -90,7 +90,11 @@ earn the subscribers, case choice and packaging earn both. Current read: `docs/r
 - **Google Drive:** channel folder **`Margin-of-Error`** at the top of My Drive (id `1-_G3XZkhZNlziKrdMrc3baMqOFcxjcfn`),
   one folder per film, `<slug>/`. Videos: `scripts/upload_gdrive.sh --sub <slug> FILE…` (needs `GDRIVE_RCLONE_TOKEN`);
   small text files through the Google Drive connector. Music lives in `Music-Library/forensic/` (below). Never write
-  in any other top-level Drive folder.
+  in any other top-level Drive folder, except job files in `Studio-Queue/pending/` (below).
+- **The studio bridge (owner, 03 DEC 2026; PLAYBOOK §11.1a):** a Termux worker on the owner's phone runs jobs from Drive
+  `Studio-Queue/pending/` (a top-level folder): `fetch_media` downloads URLs over the phone's network, `upload_vo`
+  uploads the owner's local ElevenLabs MP3s; every job names `"repo": "Margin-of-Error"` and the film's slug. Status in
+  `Studio-Queue/done/`, `failed/`, `logs/<job>.log`. Use a job in place of a hand-run Termux line whenever one fits.
 - **All work lands on `main`.** Each session works on its own branch, opens a PR to `main` and merges it the same day.
   Sessions can't delete branches: tell the owner which ones to delete.
 - **One session does the work.** A new session only for an independent review (treatment, audience, cut,
@@ -125,7 +129,8 @@ earn the subscribers, case choice and packaging earn both. Current read: `docs/r
   step with this file and copied to Drive `Margin-of-Error/GEMINI.md`.
 - `scripts/gemini_handoff.sh new <slug> <task>` → fill → `push` → send the printed `[GEMINI-HANDOFF]` email with the
   Gmail connector to the owner's own address (never written in this public repo) → carry on; one check-in 10 min later (`send_later`; owner, 02 DEC 2026), else the owner's "Gemini done" →
-  `pull <slug>` at the next step (exit 4: search Gmail `[GEMINI-RESULT]`) → `review/gemini_<task>_check.md`
+  `pull <slug>` at the next step (exit 4: read the `[STUDIO-BRIDGE] <slug>` issue, where the bridge posts
+  `@claude [GEMINI-RESULT]` once Gemini saves `from_gemini`; then search Gmail `[GEMINI-RESULT]`) → `review/gemini_<task>_check.md`
   (CONFIRMED / PARTLY / NOT CONFIRMED) → fix.
 - Gemini's answer is a list of leads; every fact still gets its record opened by us. No 4K before the cut audit is
   checked and the owner approves the cut. No raw Gemini API calls for audits. Requests stay inside this channel.
