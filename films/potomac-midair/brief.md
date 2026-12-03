@@ -31,7 +31,7 @@ confirms it on the record (the cross-section, on screen by 0:07).
 | | Title | Thumbnail words | Composition (to Gemini) |
 |---|---|---|---|
 | Main | Potomac Midair Collision: A Margin of 75 Feet | 75 FT (amber) | Night river: a generic regional jet descending on approach, landing lights on; far below its path a generic military utility helicopter low over the dark water; a thin amber bracket between them marked 75 FT. No impact, no fire. |
-| Challenger 1 | Potomac Midair Collision: 4,067 Encounters Before the Crash | 4,067 (amber) | The same night approach seen from the shoreline, many faint aircraft lights above the river, one helicopter lit low; the number big top-left. |
+| Challenger 1 | Potomac Midair Collision: 4,067 Encounters in Seven Years | 4,067 (amber) | The same night approach seen from the shoreline, many faint aircraft lights above the river, one helicopter lit low; the number big top-left. |
 | Challenger 2 | Potomac Midair Collision: Inside the NTSB Final Report | TOO POLITICAL (red) | A control-tower window at night over a river, two blips of light converging outside; the words as a quotation. |
 
 Titles: 32 variants in `youtube/title_variants.txt`, ranked with `title_lint.py` (24 pass; the three above all
