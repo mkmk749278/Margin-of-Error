@@ -419,3 +419,20 @@ The working group first proposed moving this part of Route four in twenty thirte
 
 Forty-four days after the collision, the F - A - A took that stretch of Route four off the chart.
 ```
+
+## Re-takes (03 DEC 2026)
+The voice reads "warn" so that it is heard as "won", on the raw and the enhanced takes alike (`review/audio_check.md`).
+Both lines are reworded without it. Generate each as its own clip with the same voice settings, save as named, and
+upload to Drive `Margin-of-Error/potomac-midair/vo/raw/`. They are cut in at the sentence's pauses (§10.4).
+
+### Re-take 1 · block 1 at about 7:31 · save as `potomac-midair_vo_r01.mp3`
+
+```
+The third: mark the chart.
+```
+
+### Re-take 2 · block 2 at about 0:59 · save as `potomac-midair_vo_r02.mp3`
+
+```
+In the N - T - S - B's simulation, built from the traffic data recorded that night, an A - D - S - B In alerting system would have sounded in the jet's cockpit fifty-nine seconds before the collision.
+```

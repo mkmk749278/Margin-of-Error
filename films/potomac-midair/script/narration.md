@@ -169,7 +169,7 @@ The F-A-A's air traffic review classified none of them as a near midair collisio
 
 The Army had no program watching its own helicopters' flight data. The N-T-S-B found it was unaware that they routinely flew above the route altitudes.
 
-The third: warn the pilots.
+The third: mark the chart.
 
 In twenty twenty-two, the working group proposed three hotspots on the helicopter chart. One was the place where Route four crosses the approach to runway three three.
 
@@ -203,7 +203,7 @@ In twenty twelve, Congress ordered the F-A-A to begin a rule requiring A-D-S-B I
 
 On the night of the collision, and on the day the final report was published, no regulation required it. At the N-T-S-B's hearing, an F-A-A official said the agency supported requiring it.
 
-In the N-T-S-B's simulation, built from the traffic data recorded that night, an A-D-S-B In alerting system would have warned the jet's crew fifty-nine seconds before the collision. None had been approved for its type of jet, and none was required.
+In the N-T-S-B's simulation, built from the traffic data recorded that night, an A-D-S-B In alerting system would have sounded in the jet's cockpit fifty-nine seconds before the collision. None had been approved for its type of jet, and none was required.
 
 The helicopter, that night, was not broadcasting its own position: a transponder setting was off. The N-T-S-B found that did not contribute. Radar still tracked it, and the jet had nothing to receive the broadcast.
 
