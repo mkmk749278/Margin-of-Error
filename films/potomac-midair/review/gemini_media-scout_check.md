@@ -23,8 +23,8 @@ three three." That is finding 26 (C28, degraded reception) heard word for word. 
 helicopter seat's first beat, with the two columns on the desk.
 
 ## Fairness and care
-- clip04's surveillance camera (10:03–11:11) shows the two sets of lights crossing. **The owner decides** whether the
-  film shows the moment of impact. Our recommendation: cut on the crossing, before the flash, and hold the river.
+- clip04's surveillance camera (10:03–11:11) shows the two sets of lights crossing. **Owner decision (03 DEC 2026): cut
+  on the crossing, right before the flash, to black and silence.** The impact itself is never shown.
 - The instructor pilot is addressed as "ma'am" in the CVR (20:47:52). The crew stays unnamed, as the report keeps
   them; no CVR line is used beyond those the narration needs.
 - The tower interior photo (clip03) is already redacted by the NTSB; we use it as released.
