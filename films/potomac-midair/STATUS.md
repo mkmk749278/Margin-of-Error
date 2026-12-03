@@ -25,8 +25,8 @@ Read this first in a new session, then `CLAUDE.md`, `treatment.md` (v2, approved
    `potomac-midair/footage/` (NTSB animations ×4, board meeting, hearing days 1–3, two Senate Commerce hearings).
    Checked in `review/gemini_media-scout_check.md`; logged as CANDIDATE in `media_manifest.csv`. **The NTSB
    animation (clip04) carries the released ATC audio**, so 0:20 and the 0.8 s moment use the real recording, not a
-   reconstruction. New claim C50 (the "circling" / "for" columns). Owner call pending: show the impact on the
-   surveillance video or cut on the crossing (we recommend the cut).
+   reconstruction. New claim C50 (the "circling" / "for" columns). **Owner, 03 DEC: the surveillance video cuts on the
+   crossing, right before the flash, to black and silence; the impact is never shown.**
 2. **Narration** (step 5): the opening 0:00–0:45 first through the promise check (S1 = the Fig. 72 75 ft bracket),
    then the rest to the v2 beat sheet; glosses and metres-beside-feet as listed in the treatment; `vo_lint.py`,
    `/fairness-pass` at max, audience review; Gemini `narration-review` on the script. Owner approves.
