@@ -35,8 +35,9 @@ Read this first in a new session, then `CLAUDE.md`, `treatment.md` (v2, approved
    pass (3–5 sworn lines, the FAA's own testimony as right of reply; check the chart manager's exact words, F12).
 2a. **Audio (03 DEC): narration approved by the owner (takes uploaded); audio gate handed to Claude and Gemini (owner).**
    Takes reviewed, enhanced (A/B: enhanced), four re-takes pitch-matched and cut in (`review/audio_check.md`); final
-   takes in Drive `vo/final/`. Timing chain done: film 16:21.7 before the ATC clips, words measured. **Waiting on Gemini
-   audio-audit round 2** (the patches first); the gate closes on `APPROVED`. Next: the ATC clips into `holds.json`
+   takes in Drive `vo/final/`. Timing chain done: film 16:21.7 before the ATC clips, words measured. Gemini round 2: **FIX**
+   on three patches (pitch-lowering coloured the voice; `review/gemini_audio-audit_r2_check.md`). **Waiting on the owner's
+   three context re-takes r05–r07** (`vo/vo_blocks.md`), then enhance, spot pass, Gemini round 3; the gate closes on `APPROVED`. Next: the ATC clips into `holds.json`
    (cut on measured silences), the hearing-clips pass, then exhibits and choreography.
 3. **Hero builds in parallel:** the 3D cross-section to Fig. 72, the margin column (Act II) that turns into six gates
    (Act III), the three-seat Act IV.
