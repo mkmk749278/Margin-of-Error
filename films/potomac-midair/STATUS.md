@@ -1,4 +1,4 @@
-# Potomac Midair Collision: status and handoff (2026-12-02, 1:35 PM IST)
+# Potomac Midair Collision: status and handoff (2026-12-03, 10:20 AM IST)
 
 Read this first in a new session, then `CLAUDE.md`, `treatment.md` (v2, approved) and PLAYBOOK §17.4 (the reach slate).
 
@@ -11,7 +11,7 @@ Read this first in a new session, then `CLAUDE.md`, `treatment.md` (v2, approved
   - Main: *Potomac Midair Collision: A Margin of 75 Feet* + `thumb_a_75ft_1280.jpg`; challengers *…4,067 Encounters
     Before the Crash* (`thumb_b`) and *…Inside the NTSB Final Report* (`thumb_c`, "TOO POLITICAL"). Finished JPGs in
     Drive `potomac-midair/thumbnails/`. 32 title variants in `youtube/title_variants.txt`.
-- **Facts:** `claims.csv` C01–C40, all confirmed, gate passes. Record: NTSB AIR-26-02 (PDF page numbers) and docket
+- **Facts:** `claims.csv` C01–C51, all confirmed, gate passes. Record: NTSB AIR-26-02 (PDF page numbers) and docket
   DCA25MA108 Exhibit 23-A (combined CVR/ATC transcript, C40; Drive `potomac-midair/src/DCA25MA108_ex23A_combined_transcript.pdf`).
 - **Gemini reviews checked:** thumbnail (`review/gemini_thumbnail_check.md`), treatment
   (`review/gemini_narration-review_check.md`: 9 confirmed, 5 partly, 4 not confirmed; the not-confirmed points
@@ -21,12 +21,12 @@ Read this first in a new session, then `CLAUDE.md`, `treatment.md` (v2, approved
   official recording.
 
 ## Next, in order
-1. **Media-scout (waiting on Gemini's limit, resets 5:40 PM IST 02 DEC).** The request is filled and already in Drive
-   (`potomac-midair/handoff/to_gemini.md`, copy in `handoff/to_gemini_media-scout_v1.md`). Send the Gmail
-   `[GEMINI-HANDOFF] Margin-of-Error potomac-midair media-scout` with the Handoff File link
-   https://drive.google.com/file/d/1D7Cls7v896_hn49XSm05XKqdh7laVbFT/view, one `send_later` check-in 10 min later.
-   Then `pull`, check every video (publisher, licence, exists), `review/gemini_media-scout_check.md`, one Termux line
-   for the whole videos.
+1. ~~Media-scout~~ **done 03 DEC.** The owner's Termux fetch (02 DEC) put ten official videos in Drive
+   `potomac-midair/footage/` (NTSB animations ×4, board meeting, hearing days 1–3, two Senate Commerce hearings).
+   Checked in `review/gemini_media-scout_check.md`; logged as CANDIDATE in `media_manifest.csv`. **The NTSB
+   animation (clip04) carries the released ATC audio**, so 0:20 and the 0.8 s moment use the real recording, not a
+   reconstruction. New claim C50 (the "circling" / "for" columns). Owner call pending: show the impact on the
+   surveillance video or cut on the crossing (we recommend the cut).
 2. **Narration** (step 5): the opening 0:00–0:45 first through the promise check (S1 = the Fig. 72 75 ft bracket),
    then the rest to the v2 beat sheet; glosses and metres-beside-feet as listed in the treatment; `vo_lint.py`,
    `/fairness-pass` at max, audience review; Gemini `narration-review` on the script. Owner approves.
