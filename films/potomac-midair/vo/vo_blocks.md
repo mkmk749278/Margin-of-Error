@@ -448,3 +448,31 @@ From June twenty twenty-two to May twenty twenty-five, it flagged eight hundred 
 ```
 Conflict alerts were common at Reagan National.
 ```
+
+## Re-takes, round 2 (03 DEC 2026): in context
+Gemini heard the pitch-lowered patches as a timbre change. Each block below is the fixed sentence between its real
+neighbours, so the voice keeps the paragraph's pitch; only the middle sentence is used. Same voice and settings.
+
+### Re-take 5 · block 2 at about 3:26 · save as `potomac-midair_vo_r05.mp3`
+```
+About ninety seconds before the collision, the controller working the combined position had seven airplanes and five helicopters.
+
+Conflict alerts were common at Reagan National. In the half hour before, the tone could be heard during eighteen of the controller's transmissions, from several separate alerts.
+```
+
+### Re-take 6 · block 1 at about 7:30 · save as `potomac-midair_vo_r06.mp3`
+```
+The Army had no program watching its own helicopters' flight data. The N - T - S - B found it was unaware that they routinely flew above the route altitudes.
+
+
+The third: mark the chart.
+
+In twenty twenty-two, the working group proposed three hotspots on the helicopter chart.
+```
+
+### Re-take 7 · block 2 at about 0:54 · save as `potomac-midair_vo_r07.mp3`
+```
+At the N - T - S - B's hearing, an F - A - A official said the agency supported requiring it.
+
+In the N - T - S - B's simulation, built from the traffic data recorded that night, an A - D - S - B In alerting system would have sounded in the jet's cockpit fifty-nine seconds before the collision. None had been approved for its type of jet, and none was required.
+```
