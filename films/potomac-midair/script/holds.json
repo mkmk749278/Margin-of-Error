@@ -44,5 +44,81 @@
   "min": 90,
   "max": 240,
   "_why": "opened at 0:34 (the altimeter's hundred feet, not in the thumbnail); paid in Act II when the altimeter's errors are built"
- }
+ },
+ "clips_dir": "films/potomac-midair/assets/footage",
+ "clips": [
+  {
+   "clip": "atc_advisory",
+   "file": "clip04",
+   "after": "The tower points it out to an Army Black Hawk.",
+   "in": 476.2,
+   "out": 482.7,
+   "pre": 0.3,
+   "post": 0.4,
+   "why": "released ATC, DCA tower 20:46:01 (docket Exhibit 23-A): 'PAT two five, traffic just south of the Wilson Bridge is a CRJ at one thousand two hundred feet, circling runway three three'; NTSB animation clip04, cut on the animation's own digital silence before and the 40 dB floor after (measured)"
+  },
+  {
+   "clip": "atc_passbehind",
+   "file": "clip04",
+   "after": "Twenty seconds before the collision, the controller called again.",
+   "in": 573.5,
+   "out": 578.6,
+   "pre": 0.3,
+   "post": 0.3,
+   "why": "released ATC 20:47:39 'PAT two five, do you have the CRJ in sight?' and 20:47:41.9 'PAT two five, pass behind that CRJ' (conflict alert audible); cut in measured gaps (573.5 at -51 dB, 578.6 at -49 dB)"
+  },
+  {
+   "clip": "atc_reply",
+   "file": "clip04",
+   "after": "Then the crew answered.",
+   "in": 578.7,
+   "out": 584.45,
+   "pre": 0.3,
+   "post": 0.6,
+   "why": "PAT25 as the tower recorded it, 20:47:44 'PAT two five has, uh, aircraft in sight, request visual separation', then DCA tower 20:47:47.3 'Vis separation' (on screen DCA TOWER); owner 03 DEC: played once, as released; out at the animation's digital silence"
+  },
+  {
+   "clip": "hearing_murphy",
+   "file": "clip06",
+   "replace": [
+    "Its manager later testified that the hotspots were not added"
+   ],
+   "in": 13768.97,
+   "out": 13783.05,
+   "pre": 0.3,
+   "post": 0.5,
+   "lower_third": "MANAGER, VISUAL CHARTING · FAA",
+   "credit": "NTSB INVESTIGATIVE HEARING · 30 JUL 2025",
+   "caption": "We implemented all of the changes, as Mr. Fuller mentioned, with the exception of the addition of hotspots. Hotspots are associated with ground or surface movement and are not within the VFR aeronautical chart specification.",
+   "why": "her own words replace our reading of them (owner 16 NOV 2026 rule); NTSB hearing Day 1 transcript pp. 189-191, NTSB video clip06; in at -45 dB before 'We' (13769.12 measured), out in the -50 dB gap after 'specification'; role only on screen, no name (fairness_v1: individuals stay unnamed, public role only)"
+  },
+  {
+   "clip": "hearing_mcintosh",
+   "file": "clip08",
+   "after": "At the N - T - S - B's hearing, F - A - A officials acknowledged",
+   "in": 26420.5,
+   "out": 26427.45,
+   "pre": 0.3,
+   "post": 0.5,
+   "lower_third": "ACTING CHIEF OPERATING OFFICER, AIR TRAFFIC ORGANIZATION · FAA",
+   "credit": "NTSB INVESTIGATIVE HEARING · 01 AUG 2025",
+   "caption": "I think there were some things that we missed, to be quite honest with you. Not intentionally.",
+   "why": "after our sentence 'F-A-A officials acknowledged the agency had missed these signs of risk', so the voice is introduced; 'Not intentionally' kept for fairness; Day 3 transcript p. 275; in at -52 dB before 'I', out at -53 dB before 'but'; role only on screen, no name (fairness_v1: individuals stay unnamed, public role only)"
+  },
+  {
+   "clip": "hearing_adsb",
+   "file": "clip08",
+   "replace": [
+    "At the N - T - S - B's hearing, an F - A - A official said the agency supported requiring it."
+   ],
+   "in": 14583.9,
+   "out": 14599.45,
+   "pre": 0.3,
+   "post": 0.6,
+   "lower_third": "NTSB CHAIR  /  ACTING CHIEF OPERATING OFFICER · FAA",
+   "credit": "NTSB INVESTIGATIVE HEARING · 01 AUG 2025",
+   "caption": "Does FAA, right now, support requiring that any newly manufactured aircraft registered in the U.S. be equipped with ADS-B In? / Yes, ma'am.",
+   "why": "the question and the answer replace our summary of them; Day 3 transcript pp. 147-148 (the answer is McIntosh's; report p. 303 names the acting deputy COO, see claims C84 note); in at -47 dB before 'does', out at -50 dB after 'ma'am'; role only on screen, no name (fairness_v1: individuals stay unnamed, public role only)"
+  }
+ ]
 }

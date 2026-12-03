@@ -36,8 +36,14 @@ Read this first in a new session, then `CLAUDE.md`, `treatment.md` (v2, approved
 2a. **Audio: LOCKED (03 DEC, Claude and Gemini by the owner's rule).** Gemini audio-audit round 3: APPROVED. The final
    takes are in Drive `vo/final/`. Three patches are in-context re-takes with no pitch processing (`review/audio_check.md`,
    `review/gemini_audio-audit_r3_check.md`). Timing chain on the locked takes: film 16:21.1 before the ATC clips, words
-   measured. **Next:** the ATC clips into `holds.json` (cut on measured silences), the hearing-clips pass (F12), then
-   exhibits, hero builds and choreography.
+   measured.
+2b. **Real audio placed (03 DEC).** Six clips in `script/holds.json`, each cut on measured silences: three released ATC
+   calls (NTSB animation clip04) and three sworn hearing lines (NTSB hearing video, public domain): the chart office
+   manager's own words replace our paraphrase (F12 resolved, C93); the FAA acting COO "some things that we missed…
+   Not intentionally" after our sentence (C94); the Chair's ADS-B In question and "Yes, ma'am" replace our summary
+   (C95; C84 note: the report names the acting deputy COO, the transcript shows the acting COO answering). Speakers
+   on screen by public role only. Film **17:02.1**, words re-measured, claims gate 95/95. Clip loudness differs
+   (−20 to −27 LUFS): levelled at the mix. **Next:** exhibits, hero builds and choreography.
 
 3. **Hero builds in parallel:** the 3D cross-section to Fig. 72, the margin column (Act II) that turns into six gates
    (Act III), the three-seat Act IV.
