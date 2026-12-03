@@ -1,4 +1,4 @@
-# Potomac Midair Collision: status and handoff (2026-12-03, 10:20 AM IST)
+# Potomac Midair Collision: status and handoff (2026-12-03, 1:30 PM IST)
 
 Read this first in a new session, then `CLAUDE.md`, `treatment.md` (v2, approved) and PLAYBOOK §17.4 (the reach slate).
 
@@ -27,19 +27,24 @@ Read this first in a new session, then `CLAUDE.md`, `treatment.md` (v2, approved
    animation (clip04) carries the released ATC audio**, so 0:20 and the 0.8 s moment use the real recording, not a
    reconstruction. New claim C50 (the "circling" / "for" columns). **Owner, 03 DEC: the surveillance video cuts on the
    crossing, right before the flash, to black and silence; the impact is never shown.**
-2. **Narration** (step 5): the opening 0:00–0:45 first through the promise check (S1 = the Fig. 72 75 ft bracket),
-   then the rest to the v2 beat sheet; glosses and metres-beside-feet as listed in the treatment; `vo_lint.py`,
-   `/fairness-pass` at max, audience review; Gemini `narration-review` on the script. Owner approves.
+2. **Narration v2: reviewed, waiting on the owner (03 DEC).** The opening was approved by the owner. The full narration went
+   through three independent reviews on v1, each checked in `review/`: the audience panel, the Gemini
+   narration-review and the fairness pass at max. v2 applies them: about 17:00, `vo_lint` passes, C01–C92 all
+   confirmed. Sent to the owner with the recording blocks (`vo/vo_blocks.md`) and three choices: crew voice (O1),
+   challenger 1 title (O3), "TOO POLITICAL" thumbnail (O2). After approval: audio (Marcus), then the hearing-clips
+   pass (3–5 sworn lines, the FAA's own testimony as right of reply; check the chart manager's exact words, F12).
 3. **Hero builds in parallel:** the 3D cross-section to Fig. 72, the margin column (Act II) that turns into six gates
    (Act III), the three-seat Act IV.
 4. **C23** ("11 of 33 unacceptable", SEP 2026): the NTSB's own grades weren't found online; say it attributed, re-check
    NTSB CAROL at the fresh-facts gate. **C24** (ADS-B In, not yet law) also re-checked then.
 
 ## Fairness locks (never drop)
-"Too political" only as the tower manager's account (C05); 2013 requests always with "no documentation" (C39);
-the NOV 2024 ADS-B reply is about air tours (C18), never tied to flight 5342; no "18 alerts" (C37 says tones in 18
-transmissions); probable cause always in the NTSB's order (C16, C17); no victims' faces, no re-voiced audio.
+"Too political" only as the account of the tower's operations manager **at the time of the collision** (C05, C60),
+with the second account and the NTSB's "violated their established review process" (C81); 2013 **replies** always
+with "no documentation" (C39); the NOV 2024 ADS-B reply is about air tours (C18), never tied to flight 5342; no "18
+alerts" and no "its tone" (C37, C88); probable cause and contributing factors always whole and in the NTSB's order
+(C16, C17, C89); ADS-B In always with Congress's 2012/2018 history and "none approved for the CRJ700, none required"
+(C83, C85); never "blame" (p. 419); no victims' faces, no re-voiced audio; the crew's voice only as the owner decides.
 
 ## Housekeeping
-- Branch `ccr-d4127eb5-3ue7mc` is merged: the owner deletes it in Margin-of-Error, Comments and Be-Practical-with-Kishore.
-- Be Practical with Kishore `grid-7pm` is paused at word map / shot picking (its own `handoff.md`).
+- Branch `ccr-37853296-nnthet` (this session) and `potomac-fairness-v1` can be deleted once merged.
