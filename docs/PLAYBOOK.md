@@ -780,6 +780,13 @@ its Drive reader stops at 10 MB). **The enhanced take is used only when it is at
 raw take, said in `vo/review/`. The raw MP3 starts about 15 ms later than the WAV (encoder priming): time the words
 on the file the film uses. *Why:* the owner asked for it; ElevenLabs takes have no room noise, so the gain is clarity
 and top end (+2.5 dB above 6 kHz in the first run), not repair, and a step that can only help must still prove it.
+- **Only new takes are enhanced** (03 DEC 2026): the workflow skips any raw take that already has an `_enh.wav` in
+  Drive (input `redo` re-does them all). *Why:* re-enhancing three short re-takes re-uploaded both 10-minute blocks
+  too, and the Drive upload took 13 of the run's 20 minutes while Modal took 4.
+- **Re-takes are generated in context** (03 DEC 2026): a sentence regenerated alone comes out about 2 semitones higher
+  than inside its paragraph. Lowering it with a formant-preserving shift (rubberband) still coloured the voice
+  ("boomy", Gemini round 2). So the re-take block carries the sentence before and after, only the middle sentence is cut
+  in, and it is gain-matched with no pitch processing. Measured: +0.5 to +1.3 st raw, inside the take's own range.
 
 ### 7.8 Checks before the owner hears a narration
 1. Fact gate: every factual line maps to a confirmed or attributed `claims.csv` row.

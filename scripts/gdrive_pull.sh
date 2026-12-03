@@ -3,6 +3,7 @@
 # counterpart of the phone fetch script, which puts clips in Margin-of-Error/<slug>/footage/).
 #
 # Usage: scripts/gdrive_pull.sh <slug>/footage films/<slug>/assets/footage
+#   GDRIVE_LS=1 scripts/gdrive_pull.sh <slug>/vo/enhanced -   lists the file names only (no download)
 # Needs GDRIVE_RCLONE_TOKEN, exactly like scripts/upload_gdrive.sh (PLAYBOOK §1); reuses its pinned rclone.
 set -euo pipefail
 SRC="${1:?Drive path under Margin-of-Error/, e.g. <slug>/footage}"; DST="${2:?local folder}"
@@ -38,5 +39,6 @@ EOF
 export RCLONE_CONFIG_GD_TYPE=drive RCLONE_CONFIG_GD_SCOPE=drive RCLONE_CONFIG_GD_TOKEN="$TOKEN"
 export RCLONE_CONFIG_GD_ROOT_FOLDER_ID="$FOLDER_ID" RCLONE_CONFIG=/dev/null
 mkdir -p "$DST"
+if [[ -n ${GDRIVE_LS:-} ]]; then "$RCLONE" lsf --files-only "gd:$PREFIX$SRC" 2>/dev/null || true; exit 0; fi
 "$RCLONE" copy --retries 4 --stats-one-line --stats 30s "gd:$PREFIX$SRC" "$DST"
 ls -la "$DST"

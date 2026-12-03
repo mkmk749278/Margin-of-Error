@@ -69,3 +69,18 @@ on its `APPROVED`; a FIX reopens only the sentences it names.
   all are number words ("twenty" ×21, "hundred" ×11): the aligner's character model scores spelled-out numbers low.
   Every spoken number was already confirmed by the digit-suppressed spot pass. Each one is checked against its frame at
   choreography (§10.6), as usual.
+
+## Round 2 fix: context re-takes cut in (03 DEC 2026)
+r05, r06 and r07 were each generated with the sentence before and after (`vo/vo_blocks.md` § Re-takes, round 2). They were
+enhanced on Modal (run 47082809166), and only the middle sentence was cut out, at the quietest point of its pauses. They
+were gain-matched only, with **no pitch processing**. They replace r04, r01 and r02. r03 (Gemini KEEP) is unchanged.
+
+| Patch | Pitch, raw middle sentence | In the final | Original sentence | Heard (digits suppressed) |
+|---|---|---|---|---|
+| r06 b01 ~7:30 | 111 Hz (+1.3 st) | 105 Hz | 103 Hz | "The third. Mark the chart. In twenty twenty two, the working group…" |
+| r07 b02 ~0:54 | 102 Hz (+0.5 st) | 104 Hz | 99 Hz | "…would have sounded in the jet's cockpit fifty-nine seconds before the collision." |
+| r05 b02 ~3:26 | 77 Hz (+0.9 st) | 77 Hz | 73 Hz, with the sentences either side at 96 and 109 Hz | "Conflict alerts were common at Reagan National." |
+
+r06 gets 150 ms more air before "In twenty twenty-two" (Gemini round 2). The block lengths are now b01 569.12 s and b02 393.93 s.
+Gemini audio-audit round 3 is requested; the gate closes on its `APPROVED`. The timing chain re-runs on these finals
+after that (each splice shifts its block by under 0.6 s).

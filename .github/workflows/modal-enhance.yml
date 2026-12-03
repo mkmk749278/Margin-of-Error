@@ -14,6 +14,10 @@ on:
       lambd:
         description: denoise strength 0–1 (0.1 for clean ElevenLabs takes)
         default: "0.1"
+      redo:
+        description: re-enhance takes that already have an _enh.wav in Drive (default only new takes)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -44,11 +48,21 @@ jobs:
       - run: pip install modal==1.6.4
       - name: Pull raw takes from Drive
         run: scripts/gdrive_pull.sh "${{ inputs.slug }}/vo/raw" in && ls -la in
+      - name: Keep only new takes (03 DEC 2026, re-uploading every block took 13 of 20 minutes)
+        if: ${{ !inputs.redo }}
+        run: |
+          GDRIVE_LS=1 scripts/gdrive_pull.sh "${{ inputs.slug }}/vo/enhanced" - > done.txt
+          for f in in/*; do n=$(basename "${f%.*}"); n=${n%_raw}
+            if grep -qx "${n}_enh.wav" done.txt; then echo "already enhanced: $n"; rm "$f"; fi; done
+          ls in | grep -q . || { echo "::notice::nothing new to enhance"; touch nothing_new; }
       - name: Enhance on Modal
+        if: ${{ hashFiles('nothing_new') == '' }}
         run: modal run tools/modal/enhance.py --indir in --outdir out --nfe ${{ inputs.nfe }} --lambd ${{ inputs.lambd }}
       - name: MP3 copies for the audio audit (Gemini's Drive reader opens files under 10 MB only)
+        if: ${{ hashFiles('nothing_new') == '' }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           for f in out/*.wav; do ffmpeg -v error -y -i "$f" -b:a 160k "${f%.wav}.mp3"; done
       - name: Put enhanced takes in Drive
+        if: ${{ hashFiles('nothing_new') == '' }}
         run: scripts/upload_gdrive.sh --sub "${{ inputs.slug }}/vo/enhanced" out/*.wav out/*.mp3
