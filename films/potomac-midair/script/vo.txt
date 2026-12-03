@@ -1,6 +1,6 @@
 This is the N - T - S - B's own drawing, over the Potomac River: a helicopter at the top of its route, an airliner on approach above it, about seventy-five feet apart.
 
-The twenty-ninth of January, twenty twenty-five. An American Airlines flight from Wichita is circling to land at Reagan National. The tower points it out to an Army Black Hawk.
+The twenty-ninth of January, twenty twenty-five. An American Airlines flight from Wichita is circling to land at Reagan National, in Washington. The tower points it out to an Army Black Hawk.
 
 
 Two minutes later, they collided.
@@ -15,7 +15,9 @@ Over seven years, it counted four thousand and sixty-seven encounters here withi
 
 The helicopter, call sign Pat two five, was flying a check ride: the pilot's annual evaluation, at night, on night vision goggles. It came down the river on Route one, then turned onto Route four, along the eastern shore.
 
-The jet, flown by P - S - A Airlines as American Airlines flight fifty-three forty-two, had been on its approach to runway one. Then the tower asked if the crew could take runway three three instead, which meant a circling turn to line up with it. They accepted.
+The jet, flown by P - S - A Airlines as American Airlines flight fifty-three forty-two, had been on its approach to runway one. Then the tower asked if the crew could take runway three three instead, which meant a circling turn to line up with it. The airplane ahead of them had declined. They accepted.
+
+At Reagan National this was routine. On busy nights, controllers moved every few arrivals from runway one to runway three three, to make room for departures.
 
 Route four runs beneath the final approach to runway three three.
 
@@ -45,11 +47,11 @@ A helicopter reads its height on a barometric altimeter, which turns air pressur
 
 The Army had added those limits up. It called the result a tolerance stack.
 
-The instrument itself: twenty to forty-five feet. The airflow around the airframe, on a Black Hawk carrying external fuel tanks, as this one was: about fifty feet more. And under the rotor, the downwash raises the air pressure the instrument feels, so it reads low.
+The instrument itself: twenty to forty-five feet. Then the air around the airframe. Downwash from the rotor raises the pressure the instrument feels, so it reads low. On a Black Hawk carrying external fuel tanks, as this one was, the Army put that error at about fifty feet.
 
 Every one of those errors is within specification.
 
-The N - T - S - B found that this helicopter's altimeter likely showed about a hundred feet less than its true height. Three other helicopters from the same Army battalion showed the same hundred feet.
+The N - T - S - B found that this helicopter's altimeter likely showed about a hundred feet less than its true height. Altimeter tests found the same hundred-foot discrepancy on three other helicopters from the same Army battalion.
 
 So a crew reading two hundred feet could have been near three hundred. At about two hundred and seventy-eight feet, the height of the collision, the gauge would likely have shown under two hundred. The N - T - S - B found the crew likely believed they were under the limit.
 
@@ -154,13 +156,13 @@ At eight forty-six, the tower described the jet as circling runway three three. 
 
 The N - T - S - B found the crew did not receive the information that the jet was circling.
 
-They carried tablets that could have flashed and sounded an alert about the jet forty-eight seconds out. But Army pilots did not usually watch them on these routes, and their helmets could not play the sound.
+The two aircraft were about six and a half nautical miles apart. The jet was one of five airplanes approaching in darkness from the south. Ahead of the helicopter was a line of lights, with nothing to tell one from another. The N - T - S - B found the instructor pilot likely picked the wrong one.
 
-Ahead of them was a line of lights: airliners on approach to runway one, points of light with nothing to tell one from another. The N - T - S - B found the instructor pilot likely picked the wrong one.
+They carried tablets that could have flashed and sounded an alert about the jet forty-eight seconds out. But Army pilots did not usually watch them on these routes, and their helmets could not play the sound.
 
 Twenty seconds before the collision, the controller called again.
 
-On the helicopter, one pilot pressed the transmit switch for eight tenths of a second. It blocked four words: two five, pass behind that.
+On the helicopter, one pilot pressed the transmit switch for eight tenths of a second. It blocked five words: two five, pass behind that.
 
 On the helicopter's own recorder, all that survives of that call is its first word and its last.
 
@@ -206,7 +208,7 @@ Twenty-three days after the collision, in what it called a temporary readjustmen
 
 Thirty-three of the recommendations went to the F - A - A. In September twenty twenty-six, Reuters reported that the N - T - S - B had classified eleven of its responses as unacceptable, among them its position on requiring A - D - S - B In.
 
-On the seventeenth of November, House and Senate leaders announced an agreement in principle to require A - D - S - B In. It is not yet law.
+On the seventeenth of November, leaders in the U - S Congress announced an agreement in principle to require A - D - S - B In. It is not yet law.
 
 And the tolerances the Army added up are not unique to military helicopters. The N - T - S - B notes that they apply to civil aircraft as well.
 
