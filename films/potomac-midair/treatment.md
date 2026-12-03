@@ -135,9 +135,13 @@ each from the record: the crew's line is in the probable cause, staffing is rule
 
 ## Shorts (doors, one a day after release, each linked to the film)
 1. **Seventy-five feet on paper**: the drawing and the altimeter's 100 ft; ends "so where did the margin go?"
-2. **0.8 seconds**: the blocked words; ends "The N-T-S-B found a warning that would have sounded at fifty-nine
-   seconds. The airliner didn't have it." (C36; never tied to the FAA's ADS-B reply, C18).
-3. **"Too political"**: the May 2023 memo; ends "it was one of six chances" (the film lists them).
+2. **0.8 seconds**: the blocked words; ends "The N-T-S-B found an alerting system would have warned the jet at
+   fifty-nine seconds. None had been approved for its type, and none was required." (C36, C85; never tied to the
+   FAA's ADS-B reply, C18). No crew voice in any Short (fairness v1, F31, O1).
+3. **"Too political"**: the May 2023 memo; the attribution inside the Short ("the tower's operations manager at the
+   time of the collision told investigators…"), the words shown only on the report page (never the memo), the NTSB's
+   "denial … violated their established review process" line (C81); ends "one of six moments we count in the record"
+   (fairness v1, F32).
 
 ## To confirm before the narration
 1. ~~Docket~~ done 02 DEC: the combined CVR/ATC transcript is public (Exhibit 23-A, C40). No official ATC audio release found (news copies come from a third-party feed, not ours to use); CVR audio is not public. **03 DEC: the NTSB's own animation carries the released ATC audio (C51), so 0:20 and the 0.8 s moment use the real recording** (`review/gemini_media-scout_check.md`). The NTSB animation's source: media-scout.

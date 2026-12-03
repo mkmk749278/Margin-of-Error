@@ -41,7 +41,7 @@ pass). "Too political" is a quotation from the record and is attributed in the f
 - Mass-fatality accident, politically charged in the US: the record only; FAA, Army, tower and airline held to the
   same scrutiny; no side, no names of officials beyond public roles; no victims' faces; no recovered-recording
   re-voicing (ATC audio only as released, credited).
-- "Blame" and "failed" are the NTSB's words, said as theirs.
+- "Failed" is the NTSB's word, said as theirs. "Blame" is not: the NTSB "does not assign fault or blame" (p. 419), so no title, thumbnail or description uses it (fairness v1, F29).
 - Pending: any litigation said as pending, with its status and date.
 
 ## Records to collect (step 2)

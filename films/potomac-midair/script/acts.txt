@@ -1,6 +1,6 @@
 # Act starts for vo_timing.py: "Title | the first words of the act's first paragraph" (vo.txt keeps no headers).
 I · The Incident | This is the N - T - S - B's own drawing,
 II · The Mechanism | On paper, the system had four layers.
-III · The Boardroom | Did anyone see this coming?
+III · The Boardroom | Did anyone see the risk?
 IV · The Cascade | Now the last two minutes, from three seats.
 V · The Verdict | The N - T - S - B's board met on the twenty-seventh

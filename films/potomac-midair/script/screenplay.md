@@ -1,6 +1,6 @@
-# Potomac Midair Collision: screenplay v1 (03 DEC 2026)
+# Potomac Midair Collision: screenplay (v1 table, v2 notes, 03 DEC 2026)
 
-TIME is estimated at Marcus's pace and set from the measured words after recording. Q is the question the viewer is
+**The audio lines in this table are v1's.** Narration v2 (`vo.txt`, `narration.md`) changed the wording after three reviews; the picture plan below holds, with the v2 additions and the picture locks at the end. The whole table is re-timed from the measured words after recording. TIME is estimated at Marcus's pace and set from the measured words after recording. Q is the question the viewer is
 holding (PLAYBOOK §7.4); an empty Q means cut. Claims are rows in `claims.csv`. The picture follows "a film, not
 slides" (§6.8): real footage, real documents, or the 3D cross-section.
 
@@ -62,7 +62,7 @@ slides" (§6.8): real footage, real documents, or the 3D cross-section.
 | 11:22 | "The conflict alert went off…" | Fig. 24 CTRD photo; `26 s` | Did the tower's alarm work? | C37 |
 | 11:37 | "The N-T-S-B found that a standard safety alert…" | finding 23 | What should have been said? | C27 |
 | 11:50 | "Eight forty-seven and fifty-nine seconds…" | the cross-section, the two forms meet at `278 FT`; then dark | — (end of the cascade) | C52, C02 |
-| 12:05 | "The N-T-S-B's board met…" | board meeting video (clip05), the vote | Who does the NTSB blame? | C51 |
+| 12:05 | "The N-T-S-B's board met…" | board meeting video (clip05), the vote | What does the NTSB find caused it? | C51 |
 | 12:12 | "It begins with the F-A-A…" | report p. 330, each clause lit as said | In what order? | C16, C64 |
 | 12:40 | "Also causal…" | the same page, the next clauses | Did the crew, tower and Army share it? | C17, C64 |
 | 13:00 | "Among the contributing factors…" | contributing-factor bullets | Was traffic volume part of it? | C64 |
@@ -73,3 +73,33 @@ slides" (§6.8): real footage, real documents, or the 3D cross-section.
 | 13:48 | "And the tolerances the Army added up…" | p. 273 line highlighted | Could this happen elsewhere? | C54 |
 | 13:58 | "The first proposal to move Route four…" | the cross-section; Route 4's segment fades from the chart; the bracket empty | — (sign-off) | C08, C25 |
 | 14:08 | (outro) | channel name, end screen | | |
+
+## v2 additions (new beats; picture from the record)
+| Where | Audio (first words) | Visual | Claims |
+|---|---|---|---|
+| Act I, after the runway change | "The airplane ahead of them had declined…" / "At Reagan National this was routine…" | report p. 77, §1.7.6.5, line lit; Fig. 23 circling path | C73 |
+| Act II, the stack | "For the investigation, the Army added those limits up…" | the column subtracts 20–45 ft, then 50 ft (downwash + tanks as one term) | C53, C75 |
+| Act III open | "The N-T-S-B found that the F-A-A's air traffic organization was made aware…" | finding 66 on the desk | C77 |
+| Gate 2 | "At the N-T-S-B's hearing, F-A-A officials acknowledged…" / "The Army had no program…" | p. 306 line; finding 71 | C78, C79 |
+| Gate 3 | "It made the group's zone changes." | Fig. 16 zones change; hotspots stay off | C80 |
+| Gate 4 | "The approach facility's manager…" / "denying the request … violated…" | p. 279–280 lines | C81 |
+| Gate 6 | "In twenty twelve, Congress ordered…" / "an F-A-A official said…" | p. 246–247 lines; p. 303 | C83, C84 |
+| Gate 6 | "None had been approved for its type of jet…" | Fig. 63 note, p. 175 | C85 |
+| Act IV | "about six and a half nautical miles apart … one of five airplanes" | clip02 visibility study; `6.5 NM (12 km)` | C74 |
+| Act IV | tablets moved after the lights | Fig. 65 | C48 |
+| Act IV, tower | "Conflict alerts were common … responded about six seconds later." | Fig. 24 CTRD; `5 SEPARATE ALERTS IN 18 MIN (NTSB)` | C88 |
+| Act V | the full contributing factors; "Right after the collision…"; "had reviewed, or was reviewing…" | p. 330 bullets lit; p. 239 | C89, C90, C92 |
+
+## Picture locks (fairness v1 F22–F28, Gemini review)
+- 0:00: the real Fig. 72, legible (≥ 36 px), on "drawing", then lifted into 3D as `RECONSTRUCTION · AFTER NTSB FIG. 72`.
+- The red zero crossing on the margin column carries `OUR SUM · NTSB FIGURES`.
+- Gate 1 locks on "Route four stayed where it was", labelled `NO RECORD OF ANY REPLY (NTSB)`. Never a "REFUSED" stamp.
+- "Too political" only on the NTSB report page (PDF p. 105), never on Table 10 or a mock memo.
+- Never a bare "18": `CA TONES IN 18 TRANSMISSIONS · NOT 18 ALERTS (NTSB)`.
+- `11 OF 33 RECOMMENDATIONS TO THE FAA · AS REPORTED 15 SEP 2026`.
+- The Senate release cropped of its party label, credited `U.S. Senate Committee on Commerce, Science, and Transportation · 17 NOV 2026`, plus `AS OF` the film's release date.
+- Sign-off: `NTSB: CLOSED — EXCEEDS RECOMMENDED ACTION · 02 MAY 2025`.
+- "Vis separation." at 20:47:47.3 is labelled `DCA TOWER`, not PAT25.
+- `VFR · VISUAL FLIGHT RULES` on the chart-office line. Metric beside every altitude.
+- The crew's reply, if played: subtitle from Exhibit 23-A, tag `RELEASED ATC AUDIO · NTSB ANIMATION · DCA25MA108`, no highlight on the crew's words.
+
