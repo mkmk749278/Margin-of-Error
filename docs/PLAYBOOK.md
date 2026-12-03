@@ -1100,6 +1100,28 @@ site, but it must match what the voice says, and it is labelled when a viewer co
   `media_manifest.csv`. Licence-clean sources only; never a login to a paid archive without asking (§1).
 - Neither route is used for something the cloud can fetch itself; both are batched, one request per round.
 
+### 11.1a The studio bridge: a Drive job queue run by Termux (owner, 03 DEC 2026)
+The owner's phone runs a Termux worker that watches Drive `Studio-Queue/pending/` (a top-level folder, id
+`15qwYCCI9-9CNI10wuUjstH13jgi_VvvA`; the one place outside `Margin-of-Error/` the session writes, and only job files).
+*Why:* a session can now ask for a phone-network download or an upload from the phone without the owner copying a
+line; the owner still sees every job in Drive.
+- **Jobs** are one JSON file each, named `<slug>_<action>_<YYYYMMDD-HHMM>.json`:
+  ```json
+  {"action": "fetch_media", "repo": "Margin-of-Error", "slug": "<slug>", "urls": ["https://...", "https://..."]}
+  {"action": "upload_vo",   "repo": "Margin-of-Error", "slug": "<slug>"}
+  ```
+  `fetch_media` takes the place of the §11.1 Termux line (whole recordings; licence rules and the `.info.json` check
+  unchanged). `upload_vo` sends the takes the owner made in the ElevenLabs app to Drive. Where the files land is read
+  from the job's log, never assumed. `repo` is always `Margin-of-Error`: a job for anything outside
+  this channel is never written.
+- **Status:** the job moves to `Studio-Queue/done/` or `failed/`; the log is `Studio-Queue/logs/<job>.log`. Read it,
+  then pull the files with `scripts/gdrive_pull.sh` and look at every one (§11.2). A failed job is reported to the owner
+  in one line with the log's reason; never resubmitted blind.
+- **Gemini wake-up:** after a `[GEMINI-HANDOFF]`, once Gemini saves `from_gemini`, the bridge posts
+  `@claude [GEMINI-RESULT] …` on this repo's issue `[STUDIO-BRIDGE] <slug>` (§14.6 step 4). Owner gates still stop the
+  work: a bridge comment is a signal that a reply exists, never an approval.
+- The Cowork route (§11.1) stays for websites that need a browser.
+
 ### 11.2 Look at every asset before using it
 - **A contact sheet is the record** (`scripts/contact_sheet.py`, two frames per clip), not the search tags or the
   manifest line. *Measured in earlier work:* about a third of stock search hits were wrong for their label (a skyline
@@ -1644,8 +1666,9 @@ the legal risk.
    check is the backup. **Then carry on with other work; never poll or wait.**
 4. At the start of the next step: `scripts/gemini_handoff.sh pull <slug>` saves the newest reply newer than the
    request to `films/<slug>/review/gemini_<task>.md` (a Google Doc reply is exported and un-escaped). Exit 4 = no
-   reply yet: search Gmail for `subject:"[GEMINI-RESULT]" <slug>` (Gemini's fallback when it cannot write to Drive);
-   if neither, say so in one line and run the fallback review.
+   reply yet: read the issue `[STUDIO-BRIDGE] <slug>` (`gh api repos/<owner>/Margin-of-Error/issues?state=all`, then its
+   comments; the bridge posts `@claude [GEMINI-RESULT]` there once `from_gemini` is saved, §11.1a), then search Gmail
+   for `subject:"[GEMINI-RESULT]" <slug>` (Gemini's fallback when it cannot write to Drive); if none, say so in one line and run the fallback review.
 5. Check every point (§14.3): `review/gemini_<task>_check.md`, CONFIRMED / PARTLY / NOT CONFIRMED with the evidence,
    then fix. Gemini misreads timestamps on long files (§7.6, Titan): every timed finding is confirmed by measurement.
 - **Hard stops:** no 4K master before the Gemini cut audit is checked and the owner approves the cut; Gemini never

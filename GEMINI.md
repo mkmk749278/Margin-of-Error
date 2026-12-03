@@ -46,7 +46,9 @@ Potomac midair (NTSB AIR-26-02), then Key Bridge (NTSB MIR-25-40).
 
 Reply in Drive `Margin-of-Error/<slug>/handoff/from_gemini.md`, front matter first, a clear `verdict:` line last, and
 **always** send the short email `[GEMINI-RESULT] Margin-of-Error <slug> <task>` the moment it is saved (owner, 02 DEC
-2026): the session checks 10 minutes after each handoff. If you could not open a file, say so plainly; never guess its content.
+2026): the session checks 10 minutes after each handoff. **Save `from_gemini` at exactly that path** (owner, 03 DEC 2026):
+the studio bridge watches for it and wakes the session; a reply saved anywhere else is missed. Never write job files
+to `Studio-Queue/`: the session queues downloads from the URLs you name. If you could not open a file, say so plainly; never guess its content.
 
 ## 4. Thumbnails (task `thumbnail`; owner, 02 DEC 2026)
 - **Made first**, before the treatment goes to the owner: the film's opening is built to pay off your picture.

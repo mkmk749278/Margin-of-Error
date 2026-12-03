@@ -38,7 +38,7 @@ slides" (§6.8): real footage, real documents, or the 3D cross-section.
 | 5:45 | "The N-T-S-B was unable to obtain documentation…" | gate 1 locks | Is there any paper trail? | C39 |
 | 5:52 | "The second: the data." | Fig. 70 heat map by year; counter | **Re-hook (~6:00):** how often did it nearly happen? | C04, C34 |
 | 6:20 | "The F-A-A also had an automated system…" | `874` beside the heat map (a separate dataset) | Didn't the system flag it? | C35 |
-| 6:42 | "The third: warn the pilots." | Fig. 16, the three proposed hotspots | Could they at least have warned pilots? | C22, C10 |
+| 6:42 | "The third: mark the chart." | Fig. 16, the three proposed hotspots | Could they at least have warned pilots? | C22, C10 |
 | 7:12 | "The fourth: slow the flow." | Table 10; `36 → 32` | Could they have slowed traffic? | C21, C06 |
 | 7:30 | "The tower's operations manager at the time…" | the p. 105 line on paper, "too political" highlighted | Who said no? | C60 |
 | 7:45 | "On the night of the collision, the rate was thirty-six." | `36` alone on the table; a beat | — (signature) | C21 |

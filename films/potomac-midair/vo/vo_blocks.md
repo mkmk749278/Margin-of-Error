@@ -419,3 +419,32 @@ The working group first proposed moving this part of Route four in twenty thirte
 
 Forty-four days after the collision, the F - A - A took that stretch of Route four off the chart.
 ```
+
+## Re-takes (03 DEC 2026)
+Four single-sentence patches, each from `review/audio_check.md` and `review/gemini_audio-audit_check.md`. Generate
+each as its own clip with the same voice settings, save as named, and upload to Drive
+`Margin-of-Error/potomac-midair/vo/raw/` (or send here). They are cut in at the sentence's pauses (§10.4).
+
+### Re-take 1 · block 1 at about 7:31 ("warn" heard as "won"; reworded) · save as `potomac-midair_vo_r01.mp3`
+
+```
+The third: mark the chart.
+```
+
+### Re-take 2 · block 2 at about 0:59 ("warned" heard as "won" by speech-to-text; reworded) · save as `potomac-midair_vo_r02.mp3`
+
+```
+In the N - T - S - B's simulation, built from the traffic data recorded that night, an A - D - S - B In alerting system would have sounded in the jet's cockpit fifty-nine seconds before the collision.
+```
+
+### Re-take 3 · block 1 at about 6:55 ("Reagan" heard as "Raiden") · save as `potomac-midair_vo_r03.mp3`
+
+```
+From June twenty twenty-two to May twenty twenty-five, it flagged eight hundred and seventy-four possible events around Reagan National.
+```
+
+### Re-take 4 · block 2 at about 3:25 ("Reagan" heard as "Raiden") · save as `potomac-midair_vo_r04.mp3`
+
+```
+Conflict alerts were common at Reagan National.
+```

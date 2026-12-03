@@ -1,25 +1,36 @@
 ---
 repo: Margin-of-Error
 slug: potomac-midair
-task_type: narration-review
-created_ist: 2026-12-03 11:04 IST
+task_type: audio-audit
+created_ist: 2026-12-03 12:43 IST
 return_path: potomac-midair/handoff/from_gemini.md
 ---
 
-# Request for Gemini: narration-review, potomac-midair
+# Request for Gemini: audio-audit, potomac-midair
 
 ## Files in Drive to inspect
-- Narration v1: narration_v1.md (uploaded with this request, link below). The REAL AUDIO lines are released NTSB/ATC recordings, played as released.
-- Locked promise: "Potomac Midair Collision: A Margin of 75 Feet"; thumbnail: the jet above, the helicopter below, an amber bracket "75 FT". The NTSB's record shows the FAA routed helicopters about 75 ft under a runway approach, logged 4,067 encounters over seven years, and turned down the fixes.
+- Takes (in order), enhanced MP3 copies (128k, under 10 MB):
+  - Block 1 enhanced: https://drive.google.com/file/d/1V_JK3YIXQavhKrBIbc9ZkEeZ2YizGApU/view
+  - Block 2 enhanced: https://drive.google.com/file/d/1syAqBYh1BRAjaHYwIXovREemGkulQQHA/view
+- Raw takes for the A/B (as recorded, ElevenLabs, Marcus):
+  - Block 1 raw: https://drive.google.com/file/d/1waKPRKlvzBUJdmQYhkXB4smav0cGZHxA/view
+  - Block 2 raw: https://drive.google.com/file/d/1ylze-okoylN4sE9glR1T8kqgS8Bujijg/view
+- Script: narration.md (uploaded with this request, link below). The REAL AUDIO lines are released ATC recordings added in the edit; they are not in the takes.
 
 ## Specific checks requested
-Read it as five viewers: a US airline pilot, a UK civil engineer, a Canadian finance analyst, an Australian
-mechanic, and a curious German software developer watching in English.
-1. Does sentence 1 keep the thumbnail's promise? Open loop by 0:30, the question by 2:30, re-hooks near 3 and 6 min?
-2. Where would each viewer stop watching? Quote the line.
-3. Any line that sounds like commentary, outrage, PR or an AI voice-over script; any partisan word; any US body not
-   glossed for UK viewers or UK body not glossed for US viewers.
-4. Scores 1–10 per viewer: watch to the end, trust, subscribe.
-5. Run time: about 13:40 against a 14–18 minute target. Name any beat that feels thin and would gain from one more record fact, and any that feels padded.
-6. Facts: flag any line you believe is wrong against NTSB AIR-26-02 (give the page). We open every record ourselves; your answer is a list of leads.
-Save the reply as from_gemini_narration-review.md in this folder.
+Listen to every file in full against the script. The voice is clinical, precise, understated, never dramatic.
+1. Wrong, skipped, repeated or added words.
+2. Every number, date and decimal read exactly as scripted; acronyms letter by letter as written.
+3. Names and places: any mispronunciation, with how it sounded.
+4. Delivery: uptalk, vocal fry or whisper, breathiness, swallowed endings, robotic or glitchy spots, clicks,
+   loudness, tone or room changes between files.
+5. Pace: rushed numbers, quotes or document lines; missing pause before a key number or after an exhibit line.
+6. Enhancement A/B: compare each enhanced take with its raw take. Anything Resemble made worse (metallic or watery
+   sound, smeared s/sh/f/th, cut breaths, pumping, a changed voice)? Say: enhanced better, same, or worse.
+7. Re-take list (exact sentences, in order of importance) and a keep list (5 best moments). Scores 1–10: clarity,
+   naturalness, authority, pace, consistency.
+
+Two spots to listen to closely (from our own speech-to-text pass):
+- Block 1, about 7:32 (452 s): "The third: warn the pilots." The machine heard "won" twice. Does "warn" land?
+- Block 2, about 0:24, 0:54 and 1:24: the voice measured very slightly off the rest. Is any change audible?
+Save the reply as from_gemini_audio-audit.md in this folder.
