@@ -91,10 +91,16 @@ earn the subscribers, case choice and packaging earn both. Current read: `docs/r
   one folder per film, `<slug>/`. Videos: `scripts/upload_gdrive.sh --sub <slug> FILE…` (needs `GDRIVE_RCLONE_TOKEN`);
   small text files through the Google Drive connector. Music lives in `Music-Library/forensic/` (below). Never write
   in any other top-level Drive folder, except job files in `Studio-Queue/pending/` (below).
-- **The studio bridge (owner, 03 DEC 2026; PLAYBOOK §11.1a):** a Termux worker on the owner's phone runs jobs from Drive
-  `Studio-Queue/pending/` (a top-level folder): `fetch_media` downloads URLs over the phone's network, `upload_vo`
-  uploads the owner's local ElevenLabs MP3s; every job names `"repo": "Margin-of-Error"` and the film's slug. Status in
-  `Studio-Queue/done/`, `failed/`, `logs/<job>.log`. Use a job in place of a hand-run Termux line whenever one fits.
+- **The studio bridge (owner, 3 DEC 2026; worker v2 4 DEC; PLAYBOOK §11.1a):** a Termux worker on the owner's phone runs
+  jobs from Drive `Studio-Queue/pending/`, queued with `scripts/studio_job.sh`: `fetch_media` (whole videos),
+  `fetch_transcript` (English subtitles only, to scout long recordings), `fetch_clip` (exact spans, ≤1080p),
+  `upload_vo` (the owner's ElevenLabs MP3s), `gh_workflow` (dispatch and watch a workflow), `ping`; every job names
+  `"repo": "Margin-of-Error"` and the film's slug. Status in `Studio-Queue/done/`, `failed/`, `logs/<job>.log`.
+  **Termux first (owner, 4 DEC):** anything from YouTube goes to the queue from the start, and at the first rate limit,
+  bot check or proxy refusal anywhere else the session queues a job instead of retrying.
+  **The loop with Gemini:** Gemini queues only `notify_claude`; the worker comments `@claude [GEMINI-RESULT]` on the
+  `[STUDIO-BRIDGE] <slug>` issue and `claude-bridge.yml` wakes Claude to check the reply on a branch (draft PR, no merge,
+  no owner gate passed).
 - **All work lands on `main`.** Each session works on its own branch, opens a PR to `main` and merges it the same day.
   Sessions can't delete branches: tell the owner which ones to delete.
 - **One session does the work.** A new session only for an independent review (treatment, audience, cut,
