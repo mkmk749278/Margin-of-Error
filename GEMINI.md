@@ -47,8 +47,14 @@ Potomac midair (NTSB AIR-26-02), then Key Bridge (NTSB MIR-25-40).
 Reply in Drive `Margin-of-Error/<slug>/handoff/from_gemini.md`, front matter first, a clear `verdict:` line last, and
 **always** send the short email `[GEMINI-RESULT] Margin-of-Error <slug> <task>` the moment it is saved (owner, 02 DEC
 2026): the session checks 10 minutes after each handoff. **Save `from_gemini` at exactly that path** (owner, 03 DEC 2026):
-the studio bridge watches for it and wakes the session; a reply saved anywhere else is missed. Never write job files
-to `Studio-Queue/`: the session queues downloads from the URLs you name. If you could not open a file, say so plainly; never guess its content.
+the studio bridge watches for it and wakes the session; a reply saved anywhere else is missed. **Then queue one wake-up
+job (owner, 04 DEC 2026), the only job you ever write:** save a file named `<YYYYMMDD_HHMM>_<slug>_notify_claude.json`
+in Drive `Studio-Queue/pending/` with exactly `{"action": "notify_claude", "repo": "Margin-of-Error", "slug": "<slug>",
+"task_type": "<task>", "verdict": "<your verdict>", "doc_url": "<Drive link of from_gemini>", "summary": "<one plain line>"}`.
+The phone's worker posts it to GitHub and the session wakes to check your reply. Keep sending the `[GEMINI-RESULT]`
+email too: a second wake-up within 5 minutes is skipped, and the email is the backup. Never queue `fetch_media`,
+`fetch_transcript`, `fetch_clip`, `upload_vo`, `gh_workflow` or anything else: the session queues downloads from the
+URLs and timestamps you name. If you could not open a file, say so plainly; never guess its content.
 
 ## 4. Thumbnails (task `thumbnail`; owner, 02 DEC 2026)
 - **Made first**, before the treatment goes to the owner: the film's opening is built to pay off your picture.
