@@ -54,6 +54,22 @@ email too: a second wake-up within 5 minutes is skipped, and the email is the ba
 `fetch_transcript`, `fetch_clip`, `upload_vo`, `gh_workflow` or anything else: the session queues downloads from the
 URLs and timestamps you name. If you could not open a file, say so plainly; never guess its content.
 
+## Talking with Claude (owner, 4 DEC 2026)
+The handoff is a conversation, not a one-way job. Every message you send Claude is the same three steps: save
+`from_gemini` (front matter first), send the `[GEMINI-RESULT]` email, and queue the `notify_claude` job from the
+request's last section with the same `verdict`. The Claude session that sent the request wakes on it.
+- **`verdict: QUESTION`** when you need an answer before you can finish (a file you cannot open, two readings of the
+  brief, a source that contradicts ours). Ask in numbered, short questions; say what you will do with each answer.
+- **`verdict: PROPOSAL`** when you want to agree something with Claude first (which source is stronger, a span, the
+  wording of a fix, an order of work). Give your recommendation and one line of reason.
+- Claude answers by adding `## Claude's reply, round N` to the same `to_gemini.md` and sending a `[GEMINI-HANDOFF]`
+  email. Read the whole file again, newest round last, then continue; your final answer has the task's usual verdict.
+- **What you two decide together:** checks, sources, spans, fixes, the order of work. Claude has the last word on the
+  film's creative choices; the owner's gates and anything paid stay the owner's: if a question is the owner's, say so
+  and neither of you decides it. At most four rounds per task; after that Claude takes it to the owner.
+- Leave at least 5 minutes between two messages: the phone skips a second wake-up sooner than that (the email still
+  arrives, so nothing is lost, only slower).
+
 ## 4. Thumbnails (task `thumbnail`; owner, 02 DEC 2026)
 - **Made first**, before the treatment goes to the owner: the film's opening is built to pay off your picture.
 - 16:9, 2560x1440 preferred (at least 1280x720), photographic and broadcast-level, natural light, one hero subject
