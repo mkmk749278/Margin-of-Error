@@ -48,10 +48,8 @@ Reply in Drive `Margin-of-Error/<slug>/handoff/from_gemini.md`, front matter fir
 **always** send the short email `[GEMINI-RESULT] Margin-of-Error <slug> <task>` the moment it is saved (owner, 02 DEC
 2026): the session checks 10 minutes after each handoff. **Save `from_gemini` at exactly that path** (owner, 03 DEC 2026):
 the studio bridge watches for it and wakes the session; a reply saved anywhere else is missed. **Then queue one wake-up
-job (owner, 04 DEC 2026), the only job you ever write:** save a file named `<YYYYMMDD_HHMM>_<slug>_notify_claude.json`
-in Drive `Studio-Queue/pending/` with exactly `{"action": "notify_claude", "repo": "Margin-of-Error", "slug": "<slug>",
-"task_type": "<task>", "verdict": "<your verdict>", "doc_url": "<Drive link of from_gemini>", "summary": "<one plain line>"}`.
-The phone's worker posts it to GitHub and the session wakes to check your reply. Keep sending the `[GEMINI-RESULT]`
+job (owner, 04 DEC 2026), the only job you ever write:** save the `notify_claude` job file exactly as the last section of the request (`## When you are done: wake Claude`) gives it, in Drive `Studio-Queue/pending/`, filling only its three `<...>` values (keep its `"issue"` number).
+The phone's worker posts it to GitHub and the open session wakes. Keep sending the `[GEMINI-RESULT]`
 email too: a second wake-up within 5 minutes is skipped, and the email is the backup. Never queue `fetch_media`,
 `fetch_transcript`, `fetch_clip`, `upload_vo`, `gh_workflow` or anything else: the session queues downloads from the
 URLs and timestamps you name. If you could not open a file, say so plainly; never guess its content.

@@ -98,9 +98,9 @@ earn the subscribers, case choice and packaging earn both. Current read: `docs/r
   `"repo": "Margin-of-Error"` and the film's slug. Status in `Studio-Queue/done/`, `failed/`, `logs/<job>.log`.
   **Termux first (owner, 4 DEC):** anything from YouTube goes to the queue from the start, and at the first rate limit,
   bot check or proxy refusal anywhere else the session queues a job instead of retrying.
-  **The loop with Gemini:** Gemini queues only `notify_claude`; the worker comments `@claude [GEMINI-RESULT]` on the
-  `[STUDIO-BRIDGE] <slug>` issue and `claude-bridge.yml` wakes Claude to check the reply on a branch (draft PR, no merge,
-  no owner gate passed).
+  **The loop with Gemini (owner, 4 DEC):** `gemini_handoff.sh push … --pr <N>` with the session's open PR, then
+  `subscribe_pr_activity` on it; Gemini queues only `notify_claude`, the worker comments `@claude [GEMINI-RESULT]` on
+  that PR, and the comment wakes this session. No second Claude runs.
 - **All work lands on `main`.** Each session works on its own branch, opens a PR to `main` and merges it the same day.
   Sessions can't delete branches: tell the owner which ones to delete.
 - **One session does the work.** A new session only for an independent review (treatment, audience, cut,
