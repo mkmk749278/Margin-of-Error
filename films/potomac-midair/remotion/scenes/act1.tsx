@@ -132,7 +132,7 @@ const Advisory02: React.FC = () => {
 				<div style={{background: 'rgba(10,13,18,0.9)', border: `1px solid ${colors.border}`, padding: '18px 26px 14px'}}>
 					<div style={T(26, {color: colors.cyan, marginBottom: 8})}>RELEASED ATC AUDIO · DCA TOWER · 20:46:01 · NTSB DCA25MA108</div>
 					<div style={{fontFamily: 'Inter', fontWeight: 600, fontSize: 40, lineHeight: 1.3, color: colors.ink}}>
-						“PAT two five, traffic just south of the Wilson Bridge is a C-R-J at one thousand two hundred feet, <span style={{color: f >= mid ? colors.amber : colors.ink}}>circling</span> runway three three.”
+						“PAT two five, traffic just south of the Wilson Bridge is a C-R-J at one thousand two hundred feet, {/* floor-ok: verbatim, Exhibit 23-A spells C-R-J */}<span style={{color: f >= mid ? colors.amber : colors.ink}}>circling</span> runway three three.”
 					</div>
 					<div style={T(26, {color: colors.ink, marginTop: 8})}>TRANSCRIPT · NTSB DOCKET EXHIBIT 23-A</div>
 				</div>

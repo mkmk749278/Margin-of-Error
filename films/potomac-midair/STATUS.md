@@ -1,5 +1,19 @@
 # Potomac Midair Collision: status and handoff (2026-12-06)
 
+## Picture build, phase 2 (06 DEC 2026): Act II built and checked
+- **Act II** (`scenes/act2.tsx`, 2:14–5:53, 17 scenes): the four layers (`layers.tsx`, ILLUSTRATION), the ceiling in 3D,
+  the eye on the NTSB visibility study (clip02), the controller in the NTSB/FAA tower study (clip03), TCAS on the jet;
+  the altimeter (ILLUSTRATION), the tolerance stack (PDF p. 152) subtracted on the margin column (20–45 ft, 50 ft;
+  5 FT left, −20 FT at the top of the range, OUR SUM), finding 31 (p. 324), three more helicopters (p. 273), 200 vs ~300
+  and 278 in 3D, the barometric reference (p. 83), ±100 ft and the route altitudes (p. 274), 75 against ±100 on the
+  section, Fig. 71 (523, row lit) and 260 / 49% (p. 274), finding 33, what the pilots believed (p. 84), footnote 62,
+  Fig. 63 TA ONLY, TCAS inhibits below 900 ft (p. 62), the TCAS conclusion (p. 300), the column red at −25 FT (OUR SUM).
+- **Checked:** stills every 1.5 s over 2:13–5:53, looked at, two fix rounds re-rendered; tsc clean; `sync_audit` 0 fails
+  (`review/sync_audit_act2.md`); choreography `scenes/choreography/act2.md` (117 cues); claims gate 95/95; text floor 0.
+  Report highlights in `remotion/data/act2_rects.json` from `act2_spec.json` (`scripts/page_phrases.py`).
+- **Next:** Act III (six gates), Act IV (three seats, the 0.8 s signature), Act V, outro; then `cues_gen`, music, the mix,
+  the 720p render on the runners.
+
 ## Picture build, phase 1 (06 DEC 2026): Act I built and checked
 - **Remotion workspace:** `films/potomac-midair/remotion/` (`Film.tsx`, composition `Potomac` in `src/Root.tsx`, dev
   `PotomacXCheck`). Render media from `render_media.sh` (NTSB footage excerpts and report pages into

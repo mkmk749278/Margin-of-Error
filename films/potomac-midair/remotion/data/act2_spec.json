@@ -1,0 +1,74 @@
+{
+ "c62": {
+  "page": 23,
+  "phrase": "gradual normalization of using pilot-applied visual separation as the primary means of managing mixed helicopter and fixed-wing operations"
+ },
+ "stack": {
+  "page": 152,
+  "phrase": "referred to as a tolerance stack"
+ },
+ "instr": {
+  "page": 152,
+  "phrase": "an instrument error between 20 and 45 ft"
+ },
+ "pos": {
+  "page": 152,
+  "phrase": "a position error of 50 ft for an ESSS-equipped helicopter"
+ },
+ "spec": {
+  "page": 152,
+  "phrase": "remained within specifications"
+ },
+ "f31a": {
+  "page": 324,
+  "phrase": "observed a barometric altimeter altitude about 100 ft lower than the helicopter's true altitude"
+ },
+ "f31b": {
+  "page": 324,
+  "phrase": "erroneously believing that they were under the published maximum altitude for Route 4"
+ },
+ "f33": {
+  "page": 324,
+  "phrase": "failed to identify the incompatibility between the helicopter routes' low maximum altitudes and the error tolerances of barometric altimeters"
+ },
+ "three": {
+  "page": 273,
+  "phrase": "was observed on three other UH-60L helicopters operated by the 12th Aviation Battalion"
+ },
+ "baro": {
+  "page": 83,
+  "phrase": "referencing the barometric altimeter to avoid exceeding the maximum route altitude"
+ },
+ "fn62": {
+  "page": 83,
+  "phrase": "Route 4 did not inherently provide the minimum required separation"
+ },
+ "std": {
+  "page": 274,
+  "phrase": "both Army standards and FAA commercial pilot standards require pilots to maintain altitude within \u00b1100 ft while in flight"
+ },
+ "acct": {
+  "page": 274,
+  "phrase": "did not account for the errors inherent to barometric altimeters"
+ },
+ "belief": {
+  "page": 84,
+  "phrase": "generally believed that, if their helicopter remained at or below the published maximum altitude on Route 4"
+ },
+ "tcas900": {
+  "page": 62,
+  "phrase": "it inhibits, or blocks, RAs below 900 ft agl during descent"
+ },
+ "nuis": {
+  "page": 62,
+  "phrase": "These inhibit altitudes are designed to prevent nuisance alerts"
+ },
+ "tcasF": {
+  "page": 300,
+  "phrase": "although the airplane's TCAS operated as designed, it was ineffective in preventing the collision"
+ },
+ "f71t": {
+  "page": 274,
+  "phrase": "of the 523 flights analyzed, 260 flights (49%) were identified as exceeding route altitude limitations"
+ }
+}

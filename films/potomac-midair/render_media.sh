@@ -21,7 +21,7 @@ enc c04_shore   clip04.mp4 600 671.6
 enc c02_vis     clip02.mp4 0 530
 enc c03_tower   clip03.mp4 0 162
 PG=public/films/potomac-midair/pages; mkdir -p "$PG"
-for p in ${PAGES:-1 23 77 79 81 105 108 109 117 230 324 175 176 177 231 232 238 246 247 273 279 280 303 306 330}; do
+for p in ${PAGES:-1 23 62 77 79 81 83 84 105 108 109 117 152 230 274 300 324 175 176 177 231 232 238 246 247 273 279 280 303 306 330}; do
   [[ -s $PG/p$(printf %03d $p).jpg ]] || pdftoppm -f $p -l $p -scale-to-x 1870 -scale-to-y -1 -jpeg -jpegopt quality=90 -singlefile films/potomac-midair/assets/records/AIR2602.pdf "$PG/p$(printf %03d $p)"
 done
 echo done
