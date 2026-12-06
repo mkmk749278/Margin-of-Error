@@ -6,7 +6,7 @@ channel, catches the answer on 127.0.0.1, checks which channel signed in, and pr
 into the Claude cloud environment. Nothing is saved to disk or sent anywhere but Google. Stdlib only.
 
     python moe_auth.py marginoferror   # prints YT_REFRESH_TOKEN_MARGINOFERROR (the channel's token, with Analytics)
-    python moe_auth.py drive           # saves the 3 GitHub secrets via gh, copies the Claude env lines (06 DEC 2026)
+    python moe_auth.py drive           # reads Downloads/client_secret_*.json, saves the 3 GitHub secrets via gh, copies the env lines
 
 Drive mode: the same Desktop client, with the Google Drive API enabled in its Cloud project, signs in to the Google
 account that owns the Margin-of-Error folder. Our rclone then runs on this client's own quota instead of rclone's
@@ -14,9 +14,11 @@ shared public client, which every rclone user shares and which throttled every u
 """
 import base64
 import getpass
+import glob
 import hashlib
 import http.server
 import json
+import os
 import secrets
 import subprocess
 import sys
@@ -150,6 +152,41 @@ def drive_sign_in(client_id, client_secret):
     return tok["refresh_token"]
 
 
+DOWNLOADS = ["/storage/emulated/0/Download", os.path.expanduser("~/storage/downloads")]
+
+
+def get_client(path=None):
+    """(client id, secret, file used): from the client_secret_*.json Google Cloud downloads, else typed in."""
+    if not path:
+        found = sorted({f for d in DOWNLOADS for f in glob.glob(os.path.join(d, "client_secret_*.json"))},
+                       key=os.path.getmtime, reverse=True)
+        if not found and not os.path.isdir(DOWNLOADS[0]):
+            print("Can't see Downloads; run  termux-setup-storage  once to allow it, or type the client in.")
+        path = found[0] if found else None
+    if path:
+        try:
+            data = json.load(open(path))
+        except (OSError, ValueError) as e:
+            sys.exit(f"Couldn't read {path}: {e}")
+        if "installed" not in data:
+            sys.exit("That client file is not a 'Desktop app' client (it needs one for this phone sign-in). "
+                     "In Google Cloud: Credentials -> Create credentials -> OAuth client ID -> Desktop app.")
+        c = data["installed"]
+        print(f"Using the client file {os.path.basename(path)}")
+        return c.get("client_id", ""), c.get("client_secret", ""), path
+    return input("Client ID: ").strip(), getpass.getpass("Client secret: ").strip(), None
+
+
+def offer_delete(path):
+    """The client file holds the secret in Downloads: offer to remove it once its values are saved."""
+    if path and input(f"Delete {os.path.basename(path)} from Downloads now (its values are saved)? [Y/n] ").strip().lower() in ("", "y", "yes"):
+        try:
+            os.remove(path)
+            print("Deleted.")
+        except OSError as e:
+            print(f"Couldn't delete it ({e}); remove it by hand.")
+
+
 REPO = "mkmk749278/Margin-of-Error"
 
 
@@ -177,11 +214,10 @@ def clipboard(text):
         return False
 
 
-def drive_main():
+def drive_main(client_file=None):
     print("Google Drive sign-in for Margin of Error, on the channel's own Google Cloud client.")
     print("Paste the same 'Desktop app' client as YouTube (YT_CLIENT_ID / YT_CLIENT_SECRET). The secret is hidden.\n")
-    client_id = input("Client ID: ").strip()
-    client_secret = getpass.getpass("Client secret: ").strip()
+    client_id, client_secret, client_file = get_client(client_file)
     if not client_id.endswith(".apps.googleusercontent.com") or not client_secret:
         sys.exit("That doesn't look like a Client ID and secret. Check them and run again.")
     refresh = drive_sign_in(client_id, client_secret)
@@ -219,6 +255,7 @@ def drive_main():
                                                   capture_output=True, text=True).returncode == 0
         print("OK: the phone's remote 'moe' now uses the channel's own client." if ok else
               f"Couldn't update 'moe' ({(r.stderr or '').strip()[:200]}); the cloud secrets above still work.")
+    offer_delete(client_file)
 
 
 def secret_name(key):
@@ -235,14 +272,16 @@ def wanted_channels(argv):
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
+    client_file = None
+    if argv and argv[-1].endswith(".json"):
+        client_file, argv = argv[-1], argv[:-1]
     if argv == ["drive"]:
-        return drive_main()
+        return drive_main(client_file)
     want = wanted_channels(argv)
     print("YouTube access sign-in: Margin of Error, with Analytics.")
     print("Channels this run: " + ", ".join(label for _, _, label in want))
     print("Paste from your Google Cloud 'Desktop app' client. The secret is hidden while you type.\n")
-    client_id = input("Client ID: ").strip()
-    client_secret = getpass.getpass("Client secret: ").strip()
+    client_id, client_secret, client_file = get_client(client_file)
     if not client_id.endswith(".apps.googleusercontent.com") or not client_secret:
         sys.exit("That doesn't look like a Client ID and secret. Check them and run again.")
     known = {cid: key for key, cid, _ in want if cid}
