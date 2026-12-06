@@ -52,6 +52,11 @@ EOF
 )
 export RCLONE_CONFIG_GD_TYPE=drive RCLONE_CONFIG_GD_SCOPE=drive RCLONE_CONFIG_GD_TOKEN="$TOKEN"
 export RCLONE_CONFIG_GD_ROOT_FOLDER_ID="$FOLDER_ID" RCLONE_CONFIG=/dev/null
+# Our own Google Cloud client (06 DEC 2026, PLAYBOOK §1): a token minted with `termux_auth.py drive` only refreshes
+# with the client that minted it, so the two secrets travel with it. Without them rclone uses its shared public client.
+if [[ -n ${GDRIVE_CLIENT_ID:-} && -n ${GDRIVE_CLIENT_SECRET:-} ]]; then
+  export RCLONE_CONFIG_GD_CLIENT_ID="$GDRIVE_CLIENT_ID" RCLONE_CONFIG_GD_CLIENT_SECRET="$GDRIVE_CLIENT_SECRET"
+fi
 DEST="gd:${PREFIX}${SUB}"
 if [[ $# -eq 1 && -d $1 ]]; then
   "$RCLONE" copy --transfers 8 --drive-chunk-size 64M --retries 4 --low-level-retries 10 --stats-one-line --stats 60s \
@@ -64,8 +69,10 @@ for f in "$@"; do
   # A 4K master is ~3 GB. rclone's shared default OAuth client has a per-minute query quota shared by every rclone
   # user, and at busy hours Drive answers 403 rateLimitExceeded (run 46222816768, 29 NOV 2026: four whole-file
   # restarts in 70 min). Bigger chunks mean fewer queries; a gentle pace and long, spaced retries ride out the quota.
-  "$RCLONE" copyto --drive-chunk-size 256M --tpslimit 2 --drive-pacer-min-sleep 250ms --drive-pacer-burst 20 \
-    --retries 10 --retries-sleep 90s --low-level-retries 30 --stats-one-line --stats 30s \
+  # On our own client (GDRIVE_CLIENT_ID set) the quota is ours alone: no pace limit, normal retries (06 DEC 2026).
+  if [[ -n ${RCLONE_CONFIG_GD_CLIENT_ID:-} ]]; then PACE=(--retries 6 --retries-sleep 20s --low-level-retries 20)
+  else PACE=(--tpslimit 2 --drive-pacer-min-sleep 250ms --drive-pacer-burst 20 --retries 10 --retries-sleep 90s --low-level-retries 30); fi
+  "$RCLONE" copyto --drive-chunk-size 256M "${PACE[@]}" --stats-one-line --stats 30s \
     "$f" "$DEST/$name" >&2
   # a private link: opens for the owner (signed in to Drive on the phone); no public sharing is added
   # Drive can take a few seconds to list a just-uploaded file (a 78 MB WAV failed here on 02 DEC 2026 with the file safe)
