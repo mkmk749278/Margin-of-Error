@@ -6,7 +6,7 @@ channel, catches the answer on 127.0.0.1, checks which channel signed in, and pr
 into the Claude cloud environment. Nothing is saved to disk or sent anywhere but Google. Stdlib only.
 
     python moe_auth.py marginoferror   # prints YT_REFRESH_TOKEN_MARGINOFERROR (the channel's token, with Analytics)
-    python moe_auth.py drive           # prints GDRIVE_CLIENT_ID, GDRIVE_CLIENT_SECRET, GDRIVE_RCLONE_TOKEN (06 DEC 2026)
+    python moe_auth.py drive           # saves the 3 GitHub secrets via gh, copies the Claude env lines (06 DEC 2026)
 
 Drive mode: the same Desktop client, with the Google Drive API enabled in its Cloud project, signs in to the Google
 account that owns the Margin-of-Error folder. Our rclone then runs on this client's own quota instead of rclone's
@@ -150,6 +150,33 @@ def drive_sign_in(client_id, client_secret):
     return tok["refresh_token"]
 
 
+REPO = "mkmk749278/Margin-of-Error"
+
+
+def github_secrets(values):
+    """Save each value as a repo Actions secret with the phone's signed-in gh CLI; True when all saved."""
+    try:
+        if subprocess.run(["gh", "auth", "status"], capture_output=True).returncode != 0:
+            print("gh is installed but not signed in (gh auth login); skipping the GitHub secrets.")
+            return False
+    except FileNotFoundError:
+        print("gh is not installed here (pkg install gh); skipping the GitHub secrets.")
+        return False
+    ok = True
+    for name, value in values.items():
+        r = subprocess.run(["gh", "secret", "set", name, "--repo", REPO], input=value, capture_output=True, text=True)
+        print(f"  GitHub secret {name}: " + ("saved" if r.returncode == 0 else f"FAILED ({(r.stderr or '').strip()[:160]})"))
+        ok = ok and r.returncode == 0
+    return ok
+
+
+def clipboard(text):
+    try:
+        return subprocess.run(["termux-clipboard-set"], input=text, text=True, timeout=20).returncode == 0
+    except (FileNotFoundError, subprocess.TimeoutExpired):
+        return False
+
+
 def drive_main():
     print("Google Drive sign-in for Margin of Error, on the channel's own Google Cloud client.")
     print("Paste the same 'Desktop app' client as YouTube (YT_CLIENT_ID / YT_CLIENT_SECRET). The secret is hidden.\n")
@@ -160,15 +187,25 @@ def drive_main():
     refresh = drive_sign_in(client_id, client_secret)
     token = json.dumps({"access_token": "", "token_type": "Bearer", "refresh_token": refresh,
                         "expiry": "2000-01-01T00:00:00Z"}, separators=(",", ":"))
+    values = {"GDRIVE_CLIENT_ID": client_id, "GDRIVE_CLIENT_SECRET": client_secret, "GDRIVE_RCLONE_TOKEN": token}
+    # 1. GitHub Actions secrets, straight from this phone with the gh CLI (values go in on stdin, never on a command line)
+    saved = github_secrets(values)
+    # 2. the Claude environment: the same three lines on the clipboard, ready to paste
+    block = "\n".join(f"{k}={v}" for k, v in values.items())
+    copied = clipboard(block)
     print("\n" + "=" * 60)
-    print("Put these three in BOTH places (replace GDRIVE_RCLONE_TOKEN; add the two new ones):")
-    print("  1. Claude environment: session title bar -> environment -> Edit -> environment variables")
-    print("  2. GitHub: repo Margin-of-Error -> Settings -> Secrets and variables -> Actions")
-    print("Then clear this screen with:  clear")
-    print("=" * 60)
-    print(f"GDRIVE_CLIENT_ID={client_id}")
-    print(f"GDRIVE_CLIENT_SECRET={client_secret}")
-    print(f"GDRIVE_RCLONE_TOKEN={token}")
+    print("GitHub secrets: " + ("all three saved." if saved else "NOT saved; add them by hand (lines below)."))
+    if copied:
+        print("Claude environment: the three lines are on your clipboard. In the Claude app open")
+        print("  session title bar -> environment -> Edit -> environment variables,")
+        print("  delete the old GDRIVE_RCLONE_TOKEN line, paste, Save.")
+    else:
+        print("Clipboard not available (pkg install termux-api, plus the Termux:API app). Copy these three")
+        print("lines into the Claude environment instead (delete the old GDRIVE_RCLONE_TOKEN line first):")
+        print("-" * 60)
+        print(block)
+        print("-" * 60)
+        print("Then clear this screen with:  clear")
     print("=" * 60)
     # this phone's own rclone remote "moe" (termux_fetch_to_drive.sh, the studio worker) moves to the same client
     try:
