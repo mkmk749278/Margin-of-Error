@@ -35,7 +35,7 @@ carried over from earlier production work are written as our own, with the measu
   **Our own OAuth client (06 DEC 2026):** the Drive scripts and workflows use the channel's own Google OAuth client
   when `GDRIVE_CLIENT_ID` and `GDRIVE_CLIENT_SECRET` are set (Claude environment and GitHub Actions secrets, beside
   `GDRIVE_RCLONE_TOKEN`), and then drop the upload throttle. The owner mints all three on the phone with
-  `python moe_auth.py drive` (`scripts/termux_auth.py`): it saves the three GitHub secrets itself with the phone's signed-in `gh`, puts the three Claude-environment lines on the clipboard (`termux-clipboard-set`; printed if Termux:API is missing) and can move the phone's `moe` remote. *Why:* rclone's
+  `python moe_auth.py drive` (`scripts/termux_auth.py`): it reads the newest `client_secret_*.json` in Downloads (the Desktop client downloaded from Google Cloud; `termux-setup-storage` once), saves the three GitHub secrets itself with the phone's signed-in `gh`, puts the three Claude-environment lines on the clipboard (`termux-clipboard-set`; printed if Termux:API is missing) and can move the phone's `moe` remote. *Why:* rclone's
   shared public client is rate-limited across all its users, so every upload crawled. A token refreshes only with the
   client that minted it: the three values always change together. The client's Cloud project needs the Drive API
   enabled and its consent screen "In production" (in "Testing" refresh tokens die after 7 days).
