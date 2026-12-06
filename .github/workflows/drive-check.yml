@@ -37,7 +37,7 @@ jobs:
           MB: ${{ inputs.mb }}
         run: |
           set -euo pipefail
- [[ $MB =~ ^[0-9]+$ && $MB -ge 1 && $MB -le 2000 ]] || { echo "::error::mb must be 1-2000"; exit 1; }
+          [[ $MB =~ ^[0-9]+$ && $MB -ge 1 && $MB -le 2000 ]] || { echo "::error::mb must be 1-2000"; exit 1; }
           mkdir -p /tmp/dc/back
           head -c "$((MB * 1048576))" /dev/urandom > /tmp/dc/drive_check.bin
           a=$(date +%s.%N)
