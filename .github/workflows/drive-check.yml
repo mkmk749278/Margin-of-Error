@@ -1,0 +1,63 @@
+# Drive speed and access check (06 DEC 2026, PLAYBOOK §1): uploads a test file to Margin-of-Error/_drive-check/
+# with the repo's Drive secrets, pulls it back, compares checksums, reports both speeds, then deletes the folder.
+# Says whether the channel's own OAuth client (GDRIVE_CLIENT_ID/SECRET) is in use. No secret value is printed.
+name: drive-check
+on:
+  workflow_dispatch:
+    inputs:
+      mb:
+        description: test file size in MB
+        default: "300"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: drive-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GDRIVE_RCLONE_TOKEN: ${{ secrets.GDRIVE_RCLONE_TOKEN }}
+      GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+      GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - name: Which client
+        run: |
+          [[ -n $GDRIVE_RCLONE_TOKEN ]] || { echo "::error::GDRIVE_RCLONE_TOKEN is not set"; exit 1; }
+          if [[ -n $GDRIVE_CLIENT_ID && -n $GDRIVE_CLIENT_SECRET ]]; then echo "CLIENT: the channel's own OAuth client"
+          else echo "::warning::CLIENT: rclone's shared public client (GDRIVE_CLIENT_ID/SECRET not set)"; fi
+          python3 -c 'import json,os; t=json.loads(os.environ["GDRIVE_RCLONE_TOKEN"]); print("token JSON ok, refresh token present:", bool(t.get("refresh_token")))'
+      - name: Upload, pull back, compare
+        env:
+          MB: ${{ inputs.mb }}
+        run: |
+          set -euo pipefail
+ [[ $MB =~ ^[0-9]+$ && $MB -ge 1 && $MB -le 2000 ]] || { echo "::error::mb must be 1-2000"; exit 1; }
+          mkdir -p /tmp/dc/back
+          head -c "$((MB * 1048576))" /dev/urandom > /tmp/dc/drive_check.bin
+          a=$(date +%s.%N)
+          bash scripts/upload_gdrive.sh --sub _drive-check /tmp/dc/drive_check.bin >/dev/null
+          b=$(date +%s.%N)
+          bash scripts/gdrive_pull.sh _drive-check /tmp/dc/back
+          c=$(date +%s.%N)
+          cmp /tmp/dc/drive_check.bin /tmp/dc/back/drive_check.bin && echo "CHECKSUM: identical"
+          python3 - "$MB" "$a" "$b" "$c" <<'EOF' | tee -a "$GITHUB_STEP_SUMMARY"
+          import sys
+          mb, a, b, c = int(sys.argv[1]), *map(float, sys.argv[2:])
+          print(f"UPLOAD   {mb} MB in {b - a:.1f} s = {mb / (b - a):.1f} MB/s")
+          print(f"DOWNLOAD {mb} MB in {c - b:.1f} s = {mb / (c - b):.1f} MB/s")
+          EOF
+      - name: Delete the test folder
+        if: always()
+        run: |
+          R=$(ls .cache/rclone/rclone-*/rclone 2>/dev/null | head -1); [[ -n $R ]] || exit 0
+          export RCLONE_CONFIG=/dev/null RCLONE_CONFIG_GD_TYPE=drive RCLONE_CONFIG_GD_SCOPE=drive \
+            RCLONE_CONFIG_GD_TOKEN="$GDRIVE_RCLONE_TOKEN" RCLONE_CONFIG_GD_ROOT_FOLDER_ID=1-_G3XZkhZNlziKrdMrc3baMqOFcxjcfn
+          if [[ -n $GDRIVE_CLIENT_ID && -n $GDRIVE_CLIENT_SECRET ]]; then
+            export RCLONE_CONFIG_GD_CLIENT_ID="$GDRIVE_CLIENT_ID" RCLONE_CONFIG_GD_CLIENT_SECRET="$GDRIVE_CLIENT_SECRET"; fi
+          "$R" purge --drive-use-trash=false gd:_drive-check && echo "test folder deleted"
