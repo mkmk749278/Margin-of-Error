@@ -147,7 +147,7 @@ const Stack05: React.FC = () => {
 	return (
 		<Page f={f} page={152} start={ef(38) + 6} end={ef(40) + 24} wide={{x: 100, y: 150, w: 1700, h: 900}} focus={{x: 180, y: 270, w: 1500, h: 260}} pushAt={wf(39, 'Army')} hl={hls('stack', [wf(40, 'tolerance'), wf(40, 'stack')])} tag="§1.11.3 · THE ARMY'S TOLERANCE STACK">
 			{() => (
-				<Pop f={f} at={wf(39, 'up')} style={{left: 1210, top: 120}}>
+				<Pop f={f} at={wf(39, 'up')} style={{right: 96, top: 110}}>
 					<Chip text="ADDED UP · ALL WITHIN LIMITS" tone={colors.ink} size={36} />
 				</Pop>
 			)}
@@ -169,7 +169,7 @@ const Sub06: React.FC = () => {
 				<>
 					<MarginColumn
 						f={f}
-						x={1520}
+						x={900}
 						y={800}
 						start={ef(40) + 6}
 						end={ef(44) + 26}
@@ -187,10 +187,10 @@ const Sub06: React.FC = () => {
 					<Tag3D f={f} cam={cam} p={at(HF + 20, 196)} at={wf(44, 'tanks')} dx={-140} dy={120} tone={colors.amber}>
 						EXTERNAL TANKS (ESSS)
 					</Tag3D>
-					<Pop f={f} at={wf(41, 'forty-five')} until={wf(44, 'fifty') - 10} style={{left: 1180, top: 900}}>
+					<Pop f={f} at={wf(41, 'forty-five')} until={wf(44, 'fifty') - 10} style={{left: 96, top: 96}}>
 						<Chip text="RANGE · 20 TO 45 FT · NTSB P. 121" tone={colors.ink} size={30} />
 					</Pop>
-					<Pop f={f} at={wf(44, 'fifty') + 24} style={{left: 1180, top: 900}}>
+					<Pop f={f} at={wf(44, 'fifty') + 24} style={{left: 96, top: 96}}>
 						<Chip text="AT 45 FT INSTRUMENT ERROR: −20 FT · OUR SUM" tone={colors.red} size={30} />
 					</Pop>
 				</>
@@ -208,8 +208,8 @@ const Spec07: React.FC = () => {
 			<Page f={f} page={324} start={ef(45) + 4} end={ef(46) + 22} wide={{x: 150, y: 1100, w: 1600, h: 700}} focus={{x: 300, y: 1200, w: 1380, h: 280}} pushAt={wf(46, 'altimeter')} hl={hls('f31a', [wf(46, 'altimeter'), wf(46, 'hundred')])} tag="FINDING 31" />
 			<Page f={f} page={273} start={ef(46) + 4} end={ef(47) + 26} wide={{x: 100, y: 1000, w: 1700, h: 700}} focus={{x: 180, y: 1240, w: 1500, h: 200}} pushAt={wf(47, 'three')} hl={hls('three', [wf(47, 'three'), wf(47, 'battalion')])} tag="§2.2.2.3 · HELICOPTER ALTIMETRY">
 				{() => (
-					<Pop f={f} at={wf(47, 'battalion')} style={{left: 1180, top: 120}}>
-						<Chip text="4 OF 4 TESTED · ABOUT 100 FT LOW" tone={colors.amber} size={36} />
+					<Pop f={f} at={wf(47, 'battalion')} style={{right: 96, top: 110}}>
+						<Chip text="3 OTHER UH-60Ls · SAME 100 FT (NTSB)" tone={colors.amber} size={36} />
 					</Pop>
 				)}
 			</Page>
@@ -233,10 +233,10 @@ const Read08: React.FC = () => {
 					<Tag3D f={f} cam={cam} p={at(HF, 200)} at={wf(48, 'reading')} until={sf(49)} dx={110} dy={90} tone={colors.cyan}>
 						READS 200 FT
 					</Tag3D>
-					<Tag3D f={f} cam={cam} p={at(HF, alt(f))} at={wf(48, 'three')} until={sf(49)} dx={-110} dy={-80} tone={colors.amber}>
+					<Tag3D f={f} cam={cam} p={at(HF, alt(f))} at={wf(48, 'three')} until={sf(49)} dx={120} dy={-60} tone={colors.amber}>
 						TRUE: NEAR 300 FT (91 m)
 					</Tag3D>
-					<Tag3D f={f} cam={cam} p={at(HF, alt(f))} at={wf(49, 'seventy-eight')} dx={-110} dy={-80} tone={colors.red} size={36}>
+					<Tag3D f={f} cam={cam} p={at(HF, alt(f))} at={wf(49, 'seventy-eight')} dx={120} dy={-60} tone={colors.red} size={36}>
 						ABOUT 278 FT (85 m) · TRUE
 					</Tag3D>
 					<Tag3D f={f} cam={cam} p={at(HF, 200)} at={wf(49, 'under')} dx={110} dy={90} tone={colors.cyan} size={36}>
@@ -258,17 +258,17 @@ const Belief09: React.FC = () => {
 				f={f}
 				start={ef(50) + 4}
 				end={sf(52) + 10}
-				cams={[{frame: ef(50) + 4, cam: CAM_HELI}, {frame: sf(52) + 10, cam: CAM_HELI2}]}
+				cams={[{frame: ef(50) + 4, cam: {pos: [X(HF) - 10, Y(160), 92], look: [X(HF) + 2, Y(150), 0], fov: 32}}, {frame: sf(52) + 10, cam: {pos: [X(HF) - 8, Y(160), 84], look: [X(HF) + 2, Y(150), 0], fov: 32}}]}
 				state={(fr) => ({jetFt: 5600, jet: 0, heliFt: HF, heliAlt: 278, rotor: rot(fr)})}
 				overlay={(cam) => {
 					const [hx, hy] = [at(HF, 278), at(HF, 0)];
 					return (
 						<>
-							<Tag3D f={f} cam={cam} p={hx} at={wf(51, 'radar')} dx={-120} dy={-90} tone={colors.cyan} size={36}>
-								RADAR ALTIMETER · HEIGHT ABOVE THE WATER
+							<Tag3D f={f} cam={cam} p={hx} at={wf(51, 'radar')} dx={70} dy={-60} tone={colors.cyan} size={36}>
+								RADAR ALTIMETER
 							</Tag3D>
 							<Tag3D f={f} cam={cam} p={hy} at={wf(51, 'altimeter')} dx={60} dy={-60} tone={colors.cyan}>
-								SURFACE
+								IT MEASURES HEIGHT ABOVE THE WATER
 							</Tag3D>
 						</>
 					);
@@ -276,7 +276,7 @@ const Belief09: React.FC = () => {
 			/>
 			<Page f={f} page={83} start={sf(52) - 4} end={ef(52) + 22} wide={{x: 100, y: 1500, w: 1700, h: 700}} focus={{x: 180, y: 1790, w: 1500, h: 200}} pushAt={wf(52, 'barometric')} hl={hls('baro', [wf(52, 'barometric'), wf(52, 'held')])} tag="§1.6.3 · ARMY PILOTS ON ROUTE 4">
 				{() => (
-					<Pop f={f} at={wf(52, 'told')} style={{left: 1180, top: 120}}>
+					<Pop f={f} at={wf(52, 'told')} style={{right: 96, top: 110}}>
 						<Chip text="12 BATTALION PILOTS INTERVIEWED" tone={colors.ink} size={36} />
 					</Pop>
 				)}
@@ -291,7 +291,7 @@ const Std10: React.FC = () => {
 	return (
 		<Page f={f} page={274} start={ef(52) + 4} end={ef(54) + 24} wide={{x: 100, y: 1200, w: 1700, h: 800}} focus={{x: 180, y: 1410, w: 1500, h: 230}} pushAt={wf(53, 'standards')} hl={[...hls('std', [wf(53, 'standards'), wf(53, 'hundred')]), ...hls('acct', [wf(54, 'account')])]} tag="§2.2.2.3 · ROUTE ALTITUDES AND ±100 FT">
 			{() => (
-				<Pop f={f} at={wf(53, 'either')} style={{left: 1300, top: 120}}>
+				<Pop f={f} at={wf(53, 'either')} style={{right: 96, top: 110}}>
 					<Chip text="±100 FT (±30 m)" tone={colors.amber} size={48} />
 				</Pop>
 			)}
@@ -364,7 +364,7 @@ const Find13: React.FC = () => {
 			<Page f={f} page={84} start={ef(60) + 4} end={ef(61) + 22} wide={{x: 100, y: 600, w: 1700, h: 700}} focus={{x: 180, y: 830, w: 1500, h: 200}} pushAt={wf(61, 'believed')} hl={hls('belief', [wf(61, 'believed'), wf(61, 'route')])} tag="§1.6.3 · WHAT THE PILOTS BELIEVED" />
 			<Page f={f} page={83} start={ef(61) + 4} end={ef(63) + 24} wide={{x: 100, y: 1700, w: 1700, h: 600}} focus={{x: 300, y: 2060, w: 1300, h: 150}} pushAt={wf(62, 'not')} hl={hls('fn62', [wf(63, 'inherently')])} tag="FOOTNOTE 62">
 				{() => (
-					<Pop f={f} at={wf(62, 'not')} style={{left: 1400, top: 120}}>
+					<Pop f={f} at={wf(62, 'not')} style={{right: 96, top: 110}}>
 						<Chip text="IT DID NOT" tone={colors.red} size={48} />
 					</Pop>
 				)}
@@ -382,7 +382,7 @@ const Later14: React.FC = () => {
 	return (
 		<>
 			<FourLayers f={f} start={ef(63) + 4} end={sf(66) + 4} layers={L} dim={[0, d, d2, 1 - lead(f, wf(65, 'jet'), 14)]} gapsAt={sf(64) - 20} tilt={[56, 50]} />
-			<Pop f={f} at={wf(64, 'last')} style={{left: 1300, top: 96}}>
+			<Pop f={f} at={wf(64, 'last')} style={{right: 96, top: 96}}>
 				<Chip text="LAYERS 2 AND 3 · IN ACT IV" tone={colors.ink} size={36} />
 			</Pop>
 		</>
@@ -396,7 +396,7 @@ const Ta15: React.FC = () => {
 		<>
 			<Page f={f} page={175} start={sf(66) - 8} end={sf(67) + 8} wide={{x: 250, y: 400, w: 1400, h: 820}} focus={{x: 280, y: 440, w: 640, h: 740}} pushAt={wf(66, 'designed')} hl={[{r: {x: 740, y: 520, w: 150, h: 46}, at: wf(66, 'designed'), tone: 'rgba(56,189,248,0.35)'}]} tag="FIG. 63 · SIMULATED TCAS DISPLAY · 20:47:00">
 				{() => (
-					<Pop f={f} at={wf(66, 'worked')} style={{left: 1180, top: 400}}>
+					<Pop f={f} at={wf(66, 'worked')} style={{right: 96, top: 110}}>
 						<Chip text="TA ONLY" tone={colors.cyan} size={48} />
 					</Pop>
 				)}
@@ -404,10 +404,10 @@ const Ta15: React.FC = () => {
 			<Page f={f} page={62} start={sf(67) - 6} end={ef(68) + 24} wide={{x: 100, y: 600, w: 1700, h: 600}} focus={{x: 300, y: 830, w: 1400, h: 200}} pushAt={wf(67, 'nine')} hl={[...hls('tcas900', [wf(67, 'nine')]), ...hls('nuis', [wf(67, 'nuisance'), wf(67, 'alerts')])]} tag="§1.4.2.1 · TCAS INHIBITS">
 				{() => (
 					<>
-						<Pop f={f} at={wf(67, 'nine')} style={{left: 1180, top: 120}}>
+						<Pop f={f} at={wf(67, 'nine')} style={{right: 96, top: 110}}>
 							<Chip text="BELOW 900 FT (274 m) · NO CLIMB · NO DESCEND" tone={colors.amber} size={36} />
 						</Pop>
-						<Pop f={f} at={wf(68, 'traffic')} style={{left: 1180, top: 190}}>
+						<Pop f={f} at={wf(68, 'traffic')} style={{right: 96, top: 176}}>
 							<Chip text="ONLY: “TRAFFIC, TRAFFIC”" tone={colors.cyan} size={48} />
 						</Pop>
 					</>
@@ -431,7 +431,7 @@ const Gone16: React.FC = () => {
 			state={(fr) => ({jetFt: interpolate(fr, [ef(69), end], [5600, 4600], clamp), heliFt: HF, heliAlt: 200, rotor: rot(fr), ceilingRed: lead(fr, wf(70, 'gone'), 16), band: lead(fr, wf(70, 'gone'), 16)})}
 			overlay={() => (
 				<>
-					<MarginColumn f={f} x={1520} y={700} start={ef(69) + 6} end={end} takes={[{ft: 100, label: 'ALLOWED ALTIMETER ERROR ≈100 FT', at: wf(70, 'gone'), tone: colors.red}]} scale={2.6} />
+					<MarginColumn f={f} x={900} y={700} start={ef(69) + 6} end={end} takes={[{ft: 100, label: 'ALTIMETER ERROR ≈100 FT', at: wf(70, 'gone'), tone: colors.red}]} scale={2.6} />
 					<Pop f={f} at={wf(70, 'radio')} style={{left: 96, top: 96}}>
 						<Chip text="BEFORE ANYONE KEYED A RADIO" tone={colors.red} size={36} />
 					</Pop>

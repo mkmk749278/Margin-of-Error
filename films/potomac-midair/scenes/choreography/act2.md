@@ -11,8 +11,8 @@ fill any gap the scene cues leave (`remotion/beats.ts`, `scenes/beats_gen.py`). 
 | s25 `four` | 8157 | 135.95 s | `const four = wf(25, 'four');` |
 | s26 `ceiling` | 8294 | 138.23 s | `state={(fr) => ({jetFt: interpolate(fr, [sf(26), ef(27)], [5600, 4700], clamp), heliFt: HF, heliAlt: 190, rotor: rot(fr), ceiling: 0.5 + 0.5 * lead…` |
 | s26 `ceiling` | 8294 | 138.23 s | `<Tag3D f={f} cam={cam} p={at(3200, 200)} at={wf(26, 'ceiling')} dx={30} dy={80} tone={colors.amber} size={36}>` |
-| s27 `helicopters` | 8446 | 140.77 s | `<Tag3D f={f} cam={cam} p={at(HF, 190)} at={wf(27, 'helicopters')} dx={-80} dy={90} tone={colors.ink}>` |
-| s27 `two` | 8579 | 142.98 s | `cams={[{frame: sf(26) - 8, cam: CAM_WIDE}, {frame: wf(27, 'two'), cam: CAM_CEIL}, {frame: ef(27) + 26, cam: {...CAM_CEIL, pos: [X(BANK) - 10, Y(212…` |
+| s27 `helicopters` | 8446 | 140.77 s | `<Tag3D f={f} cam={cam} p={at(HF, 190)} at={wf(27, 'helicopters')} dx={60} dy={100} tone={colors.ink}>` |
+| s27 `two` | 8579 | 142.98 s | `cams={[{frame: sf(26) - 8, cam: CAM_WIDE}, {frame: wf(27, 'two'), cam: CAM_CEIL}, {frame: ef(27) + 26, cam: {...CAM_CEIL, pos: [X(BANK) - 14, Y(255…` |
 | s27 `airliners` | 8689 | 144.82 s | `<Tag3D f={f} cam={cam} p={at(4500, pathAlt(4500))} at={wf(27, 'airliners')} dx={40} dy={-80} tone={colors.cyan}>` |
 
 ## 1 · The eye (S28–S30): the NTSB visibility study through goggles; the finding on p. xxiii
@@ -57,7 +57,7 @@ fill any gap the scene cues leave (`remotion/beats.ts`, `scenes/beats_gen.py`). 
 | Spoken trigger | Frame | Film time | On-screen mutation (code) |
 | :--- | ---: | ---: | :--- |
 | s39 `Army` | 11623 | 193.72 s | `<Page f={f} page={152} start={ef(38) + 6} end={ef(40) + 24} wide={{x: 100, y: 150, w: 1700, h: 900}} focus={{x: 180, y: 270, w: 1500, h: 260}} push…` |
-| s39 `up` | 11704 | 195.07 s | `<Pop f={f} at={wf(39, 'up')} style={{left: 1210, top: 120}}>` |
+| s39 `up` | 11704 | 195.07 s | `<Pop f={f} at={wf(39, 'up')} style={{right: 96, top: 110}}>` |
 | s40 `tolerance` | 11841 | 197.35 s | `<Page f={f} page={152} start={ef(38) + 6} end={ef(40) + 24} wide={{x: 100, y: 150, w: 1700, h: 900}} focus={{x: 180, y: 270, w: 1500, h: 260}} push…` |
 | s40 `stack` | 11878 | 197.97 s | `<Page f={f} page={152} start={ef(38) + 6} end={ef(40) + 24} wide={{x: 100, y: 150, w: 1700, h: 900}} focus={{x: 180, y: 270, w: 1500, h: 260}} push…` |
 
@@ -67,12 +67,12 @@ fill any gap the scene cues leave (`remotion/beats.ts`, `scenes/beats_gen.py`). 
 | :--- | ---: | ---: | :--- |
 | s41 `instrument` | 11935 | 198.92 s | `<Tag3D f={f} cam={cam} p={at(HF, 200)} at={wf(41, 'instrument')} until={sf(42)} dx={-120} dy={-120} tone={colors.ink}>` |
 | s41 `twenty` | 12019 | 200.32 s | `{ft: 20, label: 'INSTRUMENT · 20–45 FT', at: wf(41, 'twenty')},` |
-| s41 `forty-five` | 12055 | 200.92 s | `<Pop f={f} at={wf(41, 'forty-five')} until={wf(44, 'fifty') - 10} style={{left: 1180, top: 900}}>` |
+| s41 `forty-five` | 12055 | 200.92 s | `<Pop f={f} at={wf(41, 'forty-five')} until={wf(44, 'fifty') - 10} style={{left: 96, top: 96}}>` |
 | s43 `Downwash` | 12284 | 204.73 s | `<Tag3D f={f} cam={cam} p={at(HF, 186)} at={wf(43, 'Downwash')} until={sf(44)} dx={-130} dy={110} tone={colors.amber}>` |
 | s44 `tanks` | 12701 | 211.68 s | `<Tag3D f={f} cam={cam} p={at(HF + 20, 196)} at={wf(44, 'tanks')} dx={-140} dy={120} tone={colors.amber}>` |
 | s44 `fifty` | 12910 | 215.17 s | `{ft: 50, label: 'POSITION ERROR · ESSS · 50 FT', at: wf(44, 'fifty'), tone: colors.red},` |
-| s44 `fifty` | 12910 | 215.17 s | `<Pop f={f} at={wf(41, 'forty-five')} until={wf(44, 'fifty') - 10} style={{left: 1180, top: 900}}>` |
-| s44 `fifty` | 12910 | 215.17 s | `<Pop f={f} at={wf(44, 'fifty') + 24} style={{left: 1180, top: 900}}>` |
+| s44 `fifty` | 12910 | 215.17 s | `<Pop f={f} at={wf(41, 'forty-five')} until={wf(44, 'fifty') - 10} style={{left: 96, top: 96}}>` |
+| s44 `fifty` | 12910 | 215.17 s | `<Pop f={f} at={wf(44, 'fifty') + 24} style={{left: 96, top: 96}}>` |
 
 ## 7 · Within specification (S45); finding 31 (S46); three more helicopters (S47)
 
@@ -88,7 +88,7 @@ fill any gap the scene cues leave (`remotion/beats.ts`, `scenes/beats_gen.py`). 
 | s47 `three` | 13785 | 229.75 s | `<Page f={f} page={273} start={ef(46) + 4} end={ef(47) + 26} wide={{x: 100, y: 1000, w: 1700, h: 700}} focus={{x: 180, y: 1240, w: 1500, h: 200}} pu…` |
 | s47 `three` | 13785 | 229.75 s | `<Page f={f} page={273} start={ef(46) + 4} end={ef(47) + 26} wide={{x: 100, y: 1000, w: 1700, h: 700}} focus={{x: 180, y: 1240, w: 1500, h: 200}} pu…` |
 | s47 `battalion` | 13924 | 232.07 s | `<Page f={f} page={273} start={ef(46) + 4} end={ef(47) + 26} wide={{x: 100, y: 1000, w: 1700, h: 700}} focus={{x: 180, y: 1240, w: 1500, h: 200}} pu…` |
-| s47 `battalion` | 13924 | 232.07 s | `<Pop f={f} at={wf(47, 'battalion')} style={{left: 1180, top: 120}}>` |
+| s47 `battalion` | 13924 | 232.07 s | `<Pop f={f} at={wf(47, 'battalion')} style={{right: 96, top: 110}}>` |
 
 ## 8 · Reading 200, flying 300 (S48–S49): the band; the helicopter at 278 ft
 
@@ -98,10 +98,10 @@ fill any gap the scene cues leave (`remotion/beats.ts`, `scenes/beats_gen.py`). 
 | s48 `reading` | 14014 | 233.57 s | `state={(fr) => ({jetFt: interpolate(fr, [sf(48), ef(49)], [5500, 4900], clamp), heliFt: HF, heliAlt: alt(fr), rotor: rot(fr), band: lead(fr, wf(48,…` |
 | s48 `reading` | 14014 | 233.57 s | `<Tag3D f={f} cam={cam} p={at(HF, 200)} at={wf(48, 'reading')} until={sf(49)} dx={110} dy={90} tone={colors.cyan}>` |
 | s48 `three` | 14142 | 235.70 s | `const alt = (fr: number): number => interpolate(fr, [wf(48, 'reading') - 10, wf(48, 'three'), wf(49, 'seventy-eight') - 30, wf(49, 'seventy-eight')…` |
-| s48 `three` | 14142 | 235.70 s | `<Tag3D f={f} cam={cam} p={at(HF, alt(f))} at={wf(48, 'three')} until={sf(49)} dx={-110} dy={-80} tone={colors.amber}>` |
+| s48 `three` | 14142 | 235.70 s | `<Tag3D f={f} cam={cam} p={at(HF, alt(f))} at={wf(48, 'three')} until={sf(49)} dx={120} dy={-60} tone={colors.amber}>` |
 | s49 `seventy-eight` | 14274 | 237.90 s | `const alt = (fr: number): number => interpolate(fr, [wf(48, 'reading') - 10, wf(48, 'three'), wf(49, 'seventy-eight') - 30, wf(49, 'seventy-eight')…` |
 | s49 `seventy-eight` | 14274 | 237.90 s | `const alt = (fr: number): number => interpolate(fr, [wf(48, 'reading') - 10, wf(48, 'three'), wf(49, 'seventy-eight') - 30, wf(49, 'seventy-eight')…` |
-| s49 `seventy-eight` | 14274 | 237.90 s | `<Tag3D f={f} cam={cam} p={at(HF, alt(f))} at={wf(49, 'seventy-eight')} dx={-110} dy={-80} tone={colors.red} size={36}>` |
+| s49 `seventy-eight` | 14274 | 237.90 s | `<Tag3D f={f} cam={cam} p={at(HF, alt(f))} at={wf(49, 'seventy-eight')} dx={120} dy={-60} tone={colors.red} size={36}>` |
 | s49 `under` | 14523 | 242.05 s | `state={(fr) => ({jetFt: interpolate(fr, [sf(48), ef(49)], [5500, 4900], clamp), heliFt: HF, heliAlt: alt(fr), rotor: rot(fr), band: lead(fr, wf(48,…` |
 | s49 `under` | 14523 | 242.05 s | `<Tag3D f={f} cam={cam} p={at(HF, 200)} at={wf(49, 'under')} dx={110} dy={90} tone={colors.cyan} size={36}>` |
 
@@ -112,11 +112,11 @@ fill any gap the scene cues leave (`remotion/beats.ts`, `scenes/beats_gen.py`). 
 | s50 `believed` | 14731 | 245.52 s | `<Page f={f} page={324} start={ef(49) + 4} end={ef(50) + 22} wide={{x: 150, y: 1100, w: 1600, h: 700}} focus={{x: 300, y: 1290, w: 1380, h: 260}} pu…` |
 | s50 `believed` | 14731 | 245.52 s | `<Page f={f} page={324} start={ef(49) + 4} end={ef(50) + 22} wide={{x: 150, y: 1100, w: 1600, h: 700}} focus={{x: 300, y: 1290, w: 1380, h: 260}} pu…` |
 | s50 `limit` | 14808 | 246.80 s | `<Page f={f} page={324} start={ef(49) + 4} end={ef(50) + 22} wide={{x: 150, y: 1100, w: 1600, h: 700}} focus={{x: 300, y: 1290, w: 1380, h: 260}} pu…` |
-| s51 `radar` | 14942 | 249.03 s | `<Tag3D f={f} cam={cam} p={hx} at={wf(51, 'radar')} dx={-120} dy={-90} tone={colors.cyan} size={36}>` |
+| s51 `radar` | 14942 | 249.03 s | `<Tag3D f={f} cam={cam} p={hx} at={wf(51, 'radar')} dx={70} dy={-60} tone={colors.cyan} size={36}>` |
 | s51 `altimeter` | 14966 | 249.43 s | `<Tag3D f={f} cam={cam} p={hy} at={wf(51, 'altimeter')} dx={60} dy={-60} tone={colors.cyan}>` |
 | s52 `barometric` | 15117 | 251.95 s | `<Page f={f} page={83} start={sf(52) - 4} end={ef(52) + 22} wide={{x: 100, y: 1500, w: 1700, h: 700}} focus={{x: 180, y: 1790, w: 1500, h: 200}} pus…` |
 | s52 `barometric` | 15117 | 251.95 s | `<Page f={f} page={83} start={sf(52) - 4} end={ef(52) + 22} wide={{x: 100, y: 1500, w: 1700, h: 700}} focus={{x: 180, y: 1790, w: 1500, h: 200}} pus…` |
-| s52 `told` | 15269 | 254.48 s | `<Pop f={f} at={wf(52, 'told')} style={{left: 1180, top: 120}}>` |
+| s52 `told` | 15269 | 254.48 s | `<Pop f={f} at={wf(52, 'told')} style={{right: 96, top: 110}}>` |
 | s52 `held` | 15342 | 255.70 s | `<Page f={f} page={83} start={sf(52) - 4} end={ef(52) + 22} wide={{x: 100, y: 1500, w: 1700, h: 700}} focus={{x: 180, y: 1790, w: 1500, h: 200}} pus…` |
 
 ## 10 · ±100 ft (S53–S54): report p. 243 (PDF 274)
@@ -126,7 +126,7 @@ fill any gap the scene cues leave (`remotion/beats.ts`, `scenes/beats_gen.py`). 
 | s53 `standards` | 15421 | 257.02 s | `<Page f={f} page={274} start={ef(52) + 4} end={ef(54) + 24} wide={{x: 100, y: 1200, w: 1700, h: 800}} focus={{x: 180, y: 1410, w: 1500, h: 230}} pu…` |
 | s53 `standards` | 15421 | 257.02 s | `<Page f={f} page={274} start={ef(52) + 4} end={ef(54) + 24} wide={{x: 100, y: 1200, w: 1700, h: 800}} focus={{x: 180, y: 1410, w: 1500, h: 230}} pu…` |
 | s53 `hundred` | 15914 | 265.23 s | `<Page f={f} page={274} start={ef(52) + 4} end={ef(54) + 24} wide={{x: 100, y: 1200, w: 1700, h: 800}} focus={{x: 180, y: 1410, w: 1500, h: 230}} pu…` |
-| s53 `either` | 15970 | 266.17 s | `<Pop f={f} at={wf(53, 'either')} style={{left: 1300, top: 120}}>` |
+| s53 `either` | 15970 | 266.17 s | `<Pop f={f} at={wf(53, 'either')} style={{right: 96, top: 110}}>` |
 | s54 `account` | 16190 | 269.83 s | `<Page f={f} page={274} start={ef(52) + 4} end={ef(54) + 24} wide={{x: 100, y: 1200, w: 1700, h: 800}} focus={{x: 180, y: 1410, w: 1500, h: 230}} pu…` |
 
 ## 11 · 75 against 100 (S55): the bracket and the band on the section; the column turns red
@@ -167,7 +167,7 @@ fill any gap the scene cues leave (`remotion/beats.ts`, `scenes/beats_gen.py`). 
 | s61 `believed` | 18033 | 300.55 s | `<Page f={f} page={84} start={ef(60) + 4} end={ef(61) + 22} wide={{x: 100, y: 600, w: 1700, h: 700}} focus={{x: 180, y: 830, w: 1500, h: 200}} pushA…` |
 | s61 `route` | 18159 | 302.65 s | `<Page f={f} page={84} start={ef(60) + 4} end={ef(61) + 22} wide={{x: 100, y: 600, w: 1700, h: 700}} focus={{x: 180, y: 830, w: 1500, h: 200}} pushA…` |
 | s62 `not` | 18356 | 305.93 s | `<Page f={f} page={83} start={ef(61) + 4} end={ef(63) + 24} wide={{x: 100, y: 1700, w: 1700, h: 600}} focus={{x: 300, y: 2060, w: 1300, h: 150}} pus…` |
-| s62 `not` | 18356 | 305.93 s | `<Pop f={f} at={wf(62, 'not')} style={{left: 1400, top: 120}}>` |
+| s62 `not` | 18356 | 305.93 s | `<Pop f={f} at={wf(62, 'not')} style={{right: 96, top: 110}}>` |
 | s63 `inherently` | 18567 | 309.45 s | `<Page f={f} page={83} start={ef(61) + 4} end={ef(63) + 24} wide={{x: 100, y: 1700, w: 1700, h: 600}} focus={{x: 300, y: 2060, w: 1300, h: 150}} pus…` |
 
 ## 14 · The eye and the controller, later (S64): the layers again, two of them set aside
@@ -176,22 +176,22 @@ fill any gap the scene cues leave (`remotion/beats.ts`, `scenes/beats_gen.py`). 
 | :--- | ---: | ---: | :--- |
 | s64 `eye` | 18780 | 313.00 s | `const d = lead(f, wf(64, 'eye'), 14);` |
 | s64 `controller` | 18819 | 313.65 s | `const d2 = lead(f, wf(64, 'controller'), 14);` |
-| s64 `last` | 18933 | 315.55 s | `<Pop f={f} at={wf(64, 'last')} style={{left: 1300, top: 96}}>` |
+| s64 `last` | 18933 | 315.55 s | `<Pop f={f} at={wf(64, 'last')} style={{right: 96, top: 96}}>` |
 | s65 `jet` | 19048 | 317.47 s | `<FourLayers f={f} start={ef(63) + 4} end={sf(66) + 4} layers={L} dim={[0, d, d2, 1 - lead(f, wf(65, 'jet'), 14)]} gapsAt={sf(64) - 20} tilt={[56, 5…` |
 
 ## 15 · TCAS (S65–S69): Fig. 63, TA ONLY; p. 31 (PDF 62), below 900 ft; p. 269 (PDF 300)
 
 | Spoken trigger | Frame | Film time | On-screen mutation (code) |
 | :--- | ---: | ---: | :--- |
-| s66 `worked` | 19138 | 318.97 s | `<Pop f={f} at={wf(66, 'worked')} style={{left: 1180, top: 400}}>` |
+| s66 `worked` | 19138 | 318.97 s | `<Pop f={f} at={wf(66, 'worked')} style={{right: 96, top: 110}}>` |
 | s66 `designed` | 19164 | 319.40 s | `<Page f={f} page={175} start={sf(66) - 8} end={sf(67) + 8} wide={{x: 250, y: 400, w: 1400, h: 820}} focus={{x: 280, y: 440, w: 640, h: 740}} pushAt…` |
 | s66 `designed` | 19164 | 319.40 s | `<Page f={f} page={175} start={sf(66) - 8} end={sf(67) + 8} wide={{x: 250, y: 400, w: 1400, h: 820}} focus={{x: 280, y: 440, w: 640, h: 740}} pushAt…` |
 | s67 `nine` | 19346 | 322.43 s | `<Page f={f} page={62} start={sf(67) - 6} end={ef(68) + 24} wide={{x: 100, y: 600, w: 1700, h: 600}} focus={{x: 300, y: 830, w: 1400, h: 200}} pushA…` |
 | s67 `nine` | 19346 | 322.43 s | `<Page f={f} page={62} start={sf(67) - 6} end={ef(68) + 24} wide={{x: 100, y: 600, w: 1700, h: 600}} focus={{x: 300, y: 830, w: 1400, h: 200}} pushA…` |
-| s67 `nine` | 19346 | 322.43 s | `<Pop f={f} at={wf(67, 'nine')} style={{left: 1180, top: 120}}>` |
+| s67 `nine` | 19346 | 322.43 s | `<Pop f={f} at={wf(67, 'nine')} style={{right: 96, top: 110}}>` |
 | s67 `nuisance` | 19727 | 328.78 s | `<Page f={f} page={62} start={sf(67) - 6} end={ef(68) + 24} wide={{x: 100, y: 600, w: 1700, h: 600}} focus={{x: 300, y: 830, w: 1400, h: 200}} pushA…` |
 | s67 `alerts` | 19753 | 329.22 s | `<Page f={f} page={62} start={sf(67) - 6} end={ef(68) + 24} wide={{x: 100, y: 600, w: 1700, h: 600}} focus={{x: 300, y: 830, w: 1400, h: 200}} pushA…` |
-| s68 `traffic` | 19891 | 331.52 s | `<Pop f={f} at={wf(68, 'traffic')} style={{left: 1180, top: 190}}>` |
+| s68 `traffic` | 19891 | 331.52 s | `<Pop f={f} at={wf(68, 'traffic')} style={{right: 96, top: 176}}>` |
 | s69 `finding` | 20023 | 333.72 s | `<Page f={f} page={300} start={ef(68) + 4} end={ef(69) + 26} wide={{x: 100, y: 300, w: 1700, h: 600}} focus={{x: 180, y: 530, w: 1500, h: 160}} push…` |
 | s69 `designed` | 20143 | 335.72 s | `<Page f={f} page={300} start={ef(68) + 4} end={ef(69) + 26} wide={{x: 100, y: 300, w: 1700, h: 600}} focus={{x: 180, y: 530, w: 1500, h: 160}} push…` |
 | s69 `ineffective` | 20268 | 337.80 s | `<Page f={f} page={300} start={ef(68) + 4} end={ef(69) + 26} wide={{x: 100, y: 300, w: 1700, h: 600}} focus={{x: 180, y: 530, w: 1500, h: 160}} push…` |
@@ -202,7 +202,7 @@ fill any gap the scene cues leave (`remotion/beats.ts`, `scenes/beats_gen.py`). 
 | :--- | ---: | ---: | :--- |
 | s70 `gone` | 20648 | 344.13 s | `state={(fr) => ({jetFt: interpolate(fr, [ef(69), end], [5600, 4600], clamp), heliFt: HF, heliAlt: 200, rotor: rot(fr), ceilingRed: lead(fr, wf(70, …` |
 | s70 `gone` | 20648 | 344.13 s | `state={(fr) => ({jetFt: interpolate(fr, [ef(69), end], [5600, 4600], clamp), heliFt: HF, heliAlt: 200, rotor: rot(fr), ceilingRed: lead(fr, wf(70, …` |
-| s70 `gone` | 20648 | 344.13 s | `<MarginColumn f={f} x={1520} y={700} start={ef(69) + 6} end={end} takes={[{ft: 100, label: 'ALLOWED ALTIMETER ERROR ≈100 FT', at: wf(70, 'gone'), t…` |
+| s70 `gone` | 20648 | 344.13 s | `<MarginColumn f={f} x={900} y={700} start={ef(69) + 6} end={end} takes={[{ft: 100, label: 'ALTIMETER ERROR ≈100 FT', at: wf(70, 'gone'), tone: colo…` |
 | s70 `radio` | 20740 | 345.67 s | `<Pop f={f} at={wf(70, 'radio')} style={{left: 96, top: 96}}>` |
 | s71 `eye` | 20876 | 347.93 s | `<Pop f={f} at={wf(71, 'eye')} style={{left: 96, top: 160}}>` |
 
