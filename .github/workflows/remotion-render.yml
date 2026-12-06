@@ -103,6 +103,8 @@ jobs:
         block: ${{ fromJson(needs.plan.outputs.blocks) }}
     env:
       GDRIVE_RCLONE_TOKEN: ${{ secrets.GDRIVE_RCLONE_TOKEN }}
+      GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+      GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
       FILM: ${{ inputs.film }}
     steps:
       - uses: actions/checkout@v4.2.2
@@ -146,6 +148,8 @@ jobs:
     timeout-minutes: 120
     env:
       GDRIVE_RCLONE_TOKEN: ${{ secrets.GDRIVE_RCLONE_TOKEN }}
+      GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+      GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
       FILM: ${{ inputs.film }}
     steps:
       - name: Free disk (a 4K film and its shards need ~12 GB)

@@ -32,6 +32,13 @@ carried over from earlier production work are written as our own, with the measu
   film (`Margin-of-Error/<slug>/`), channel art in `_Channel/`. `scripts/upload_gdrive.sh --sub <slug> FILE…` finds or
   uses the pinned folder id `1-_G3XZkhZNlziKrdMrc3baMqOFcxjcfn`; text files can go through the Google Drive connector. Never write in any other
   top-level folder. Deliver the 4K master and a 1080p copy (the phone plays the 1080p one smoothly).
+  **Our own OAuth client (06 DEC 2026):** the Drive scripts and workflows use the channel's own Google OAuth client
+  when `GDRIVE_CLIENT_ID` and `GDRIVE_CLIENT_SECRET` are set (Claude environment and GitHub Actions secrets, beside
+  `GDRIVE_RCLONE_TOKEN`), and then drop the upload throttle. The owner mints all three on the phone with
+  `python moe_auth.py drive` (`scripts/termux_auth.py`), which can also move the phone's `moe` remote. *Why:* rclone's
+  shared public client is rate-limited across all its users, so every upload crawled. A token refreshes only with the
+  client that minted it: the three values always change together. The client's Cloud project needs the Drive API
+  enabled and its consent screen "In production" (in "Testing" refresh tokens die after 7 days).
 - **Git:** all work lands on `main`. Each session uses its own branch, opens a PR to `main` and merges it the same
   day. Sessions can't delete branches: tell the owner which ones to delete. *Why:* stale session branches hide work.
 - **Phases:** at the end of each, stop and report in plain words: what was built, what was checked, what is left.

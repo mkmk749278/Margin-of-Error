@@ -41,6 +41,11 @@ EOF
 )
 export RCLONE_CONFIG_GD_TYPE=drive RCLONE_CONFIG_GD_SCOPE=drive RCLONE_CONFIG_GD_TOKEN="$TOKEN"
 export RCLONE_CONFIG_GD_ROOT_FOLDER_ID="$FOLDER_ID" RCLONE_CONFIG=/dev/null
+# Our own Google Cloud client (06 DEC 2026, PLAYBOOK §1): a token minted with `termux_auth.py drive` only refreshes
+# with the client that minted it, so the two secrets travel with it. Without them rclone uses its shared public client.
+if [[ -n ${GDRIVE_CLIENT_ID:-} && -n ${GDRIVE_CLIENT_SECRET:-} ]]; then
+  export RCLONE_CONFIG_GD_CLIENT_ID="$GDRIVE_CLIENT_ID" RCLONE_CONFIG_GD_CLIENT_SECRET="$GDRIVE_CLIENT_SECRET"
+fi
 if [[ $1 == --push ]]; then
   SRC="${2:?folder made by lyria_music.py generate}/forensic"
   "$RCLONE" copy --include '*.wav' --include '*.json' --exclude '_rejected_*' --exclude '.*' --transfers 4 --retries 4 "$SRC" gd: >&2

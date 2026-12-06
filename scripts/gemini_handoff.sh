@@ -95,6 +95,11 @@ PY
 )
 export RCLONE_CONFIG_GD_TYPE=drive RCLONE_CONFIG_GD_SCOPE=drive RCLONE_CONFIG_GD_TOKEN="$TOKEN"
 export RCLONE_CONFIG_GD_ROOT_FOLDER_ID="$FOLDER_ID" RCLONE_CONFIG=/dev/null
+# Our own Google Cloud client (06 DEC 2026, PLAYBOOK §1): a token minted with `termux_auth.py drive` only refreshes
+# with the client that minted it, so the two secrets travel with it. Without them rclone uses its shared public client.
+if [[ -n ${GDRIVE_CLIENT_ID:-} && -n ${GDRIVE_CLIENT_SECRET:-} ]]; then
+  export RCLONE_CONFIG_GD_CLIENT_ID="$GDRIVE_CLIENT_ID" RCLONE_CONFIG_GD_CLIENT_SECRET="$GDRIVE_CLIENT_SECRET"
+fi
 R=("$RCLONE" --retries 4 --low-level-retries 10 --drive-export-formats md,txt)
 link() {  # a just-created Drive folder can take a few seconds to list
   local j i; for i in 1 2 3 4 5 6; do

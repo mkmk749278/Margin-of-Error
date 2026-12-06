@@ -6,6 +6,11 @@ channel, catches the answer on 127.0.0.1, checks which channel signed in, and pr
 into the Claude cloud environment. Nothing is saved to disk or sent anywhere but Google. Stdlib only.
 
     python moe_auth.py marginoferror   # prints YT_REFRESH_TOKEN_MARGINOFERROR (the channel's token, with Analytics)
+    python moe_auth.py drive           # prints GDRIVE_CLIENT_ID, GDRIVE_CLIENT_SECRET, GDRIVE_RCLONE_TOKEN (06 DEC 2026)
+
+Drive mode: the same Desktop client, with the Google Drive API enabled in its Cloud project, signs in to the Google
+account that owns the Margin-of-Error folder. Our rclone then runs on this client's own quota instead of rclone's
+shared public client, which every rclone user shares and which throttled every upload (PLAYBOOK §1).
 """
 import base64
 import getpass
@@ -101,6 +106,84 @@ def sign_in(client_id, client_secret, label):
     return (items[0]["id"], sn["title"].replace("\n", " "), sn.get("customUrl")), tok["refresh_token"]
 
 
+DRIVE_SCOPE = "https://www.googleapis.com/auth/drive"
+MOE_FOLDER = "1-_G3XZkhZNlziKrdMrc3baMqOFcxjcfn"  # Margin-of-Error at the top of My Drive
+
+
+def drive_sign_in(client_id, client_secret):
+    """One sign-in with the Drive scope; returns the refresh token after checking it can open the channel folder."""
+    state = secrets.token_urlsafe(16)
+    verifier = secrets.token_urlsafe(64)
+    challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
+    redirect, srv = catch_code(state)
+    url = AUTH + "?" + urllib.parse.urlencode({
+        "client_id": client_id, "redirect_uri": redirect, "response_type": "code", "scope": DRIVE_SCOPE,
+        "access_type": "offline", "prompt": "consent select_account", "state": state,
+        "code_challenge": challenge, "code_challenge_method": "S256"})
+    print("\nOpening the browser. Pick the Google account that owns the Margin-of-Error Drive folder.")
+    print("On 'Google hasn't verified this app': Advanced -> Go to <the app> (unsafe) -> Continue; tick the box.")
+    input("Press Enter to open Chrome...")
+    try:
+        subprocess.run(["termux-open-url", url], check=False)
+    except FileNotFoundError:
+        pass
+    print(f"\nIf the browser didn't open, copy this link into Chrome:\n{url}\n")
+    while srv.result is None and srv.error is None:
+        srv.handle_request()
+    if srv.error:
+        sys.exit(f"Sign-in stopped: {srv.error}")
+    tok = post_form(TOKEN, {"client_id": client_id, "client_secret": client_secret, "code": srv.result,
+                            "code_verifier": verifier, "grant_type": "authorization_code",
+                            "redirect_uri": redirect})
+    if "refresh_token" not in tok:
+        sys.exit("Google gave no long-term token. Remove the app at myaccount.google.com -> Security -> "
+                 "Third-party connections, then run this again.")
+    try:
+        f = get_json(f"https://www.googleapis.com/drive/v3/files/{MOE_FOLDER}?fields=name", tok["access_token"])
+    except urllib.error.HTTPError as e:
+        body = e.read().decode(errors="replace")[:300]
+        if "accessNotConfigured" in body or "has not been used" in body or "disabled" in body:
+            sys.exit("The Google Drive API is off in this Cloud project. Turn it on (APIs & Services -> Library -> "
+                     "Google Drive API -> Enable), wait a minute, run this again.")
+        sys.exit(f"Signed in, but this account can't open the Margin-of-Error folder: {body}")
+    print(f"OK: this account opens the Drive folder '{f.get('name')}'.")
+    return tok["refresh_token"]
+
+
+def drive_main():
+    print("Google Drive sign-in for Margin of Error, on the channel's own Google Cloud client.")
+    print("Paste the same 'Desktop app' client as YouTube (YT_CLIENT_ID / YT_CLIENT_SECRET). The secret is hidden.\n")
+    client_id = input("Client ID: ").strip()
+    client_secret = getpass.getpass("Client secret: ").strip()
+    if not client_id.endswith(".apps.googleusercontent.com") or not client_secret:
+        sys.exit("That doesn't look like a Client ID and secret. Check them and run again.")
+    refresh = drive_sign_in(client_id, client_secret)
+    token = json.dumps({"access_token": "", "token_type": "Bearer", "refresh_token": refresh,
+                        "expiry": "2000-01-01T00:00:00Z"}, separators=(",", ":"))
+    print("\n" + "=" * 60)
+    print("Put these three in BOTH places (replace GDRIVE_RCLONE_TOKEN; add the two new ones):")
+    print("  1. Claude environment: session title bar -> environment -> Edit -> environment variables")
+    print("  2. GitHub: repo Margin-of-Error -> Settings -> Secrets and variables -> Actions")
+    print("Then clear this screen with:  clear")
+    print("=" * 60)
+    print(f"GDRIVE_CLIENT_ID={client_id}")
+    print(f"GDRIVE_CLIENT_SECRET={client_secret}")
+    print(f"GDRIVE_RCLONE_TOKEN={token}")
+    print("=" * 60)
+    # this phone's own rclone remote "moe" (termux_fetch_to_drive.sh, the studio worker) moves to the same client
+    try:
+        remotes = subprocess.run(["rclone", "listremotes"], capture_output=True, text=True).stdout.split()
+    except FileNotFoundError:
+        remotes = []
+    if "moe:" in remotes and input("\nAlso move this phone's rclone remote 'moe' to the new client? [Y/n] ").strip().lower() in ("", "y", "yes"):
+        r = subprocess.run(["rclone", "config", "update", "moe", "client_id", client_id, "client_secret", client_secret,
+                            "token", token, "--non-interactive"], capture_output=True, text=True)
+        ok = r.returncode == 0 and subprocess.run(["rclone", "lsf", "--max-depth", "1", "--dirs-only", "moe:"],
+                                                  capture_output=True, text=True).returncode == 0
+        print("OK: the phone's remote 'moe' now uses the channel's own client." if ok else
+              f"Couldn't update 'moe' ({(r.stderr or '').strip()[:200]}); the cloud secrets above still work.")
+
+
 def secret_name(key):
     return "YT_REFRESH_TOKEN_" + "".join(ch for ch in key.upper() if ch.isalnum() or ch == "_")
 
@@ -115,6 +198,8 @@ def wanted_channels(argv):
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
+    if argv == ["drive"]:
+        return drive_main()
     want = wanted_channels(argv)
     print("YouTube access sign-in: Margin of Error, with Analytics.")
     print("Channels this run: " + ", ".join(label for _, _, label in want))
