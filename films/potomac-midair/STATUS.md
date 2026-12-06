@@ -1,4 +1,25 @@
-# Potomac Midair Collision: status and handoff (2026-12-03, 1:30 PM IST)
+# Potomac Midair Collision: status and handoff (2026-12-06)
+
+## Picture build, phase 1 (06 DEC 2026): Act I built and checked
+- **Remotion workspace:** `films/potomac-midair/remotion/` (`Film.tsx`, composition `Potomac` in `src/Root.tsx`, dev
+  `PotomacXCheck`). Render media from `render_media.sh` (NTSB footage excerpts and report pages into
+  `public/films/potomac-midair/`, gitignored): needs `scripts/gdrive_pull.sh potomac-midair/footage films/potomac-midair/assets/footage`
+  (clips 01–04 are enough for Act I; the hearing videos 05–10 are 1–2.5 GB each) and the report PDF
+  (`assets/records/AIR2602.pdf`, the claims.csv URL).
+- **Hero:** `xsection3d.tsx`, the NTSB's Fig. 72 rebuilt in 3D to its own geometry (3° PAPI path, ~275 ft over the east
+  bank at ~4,220 ft from the threshold, the 200 ft ceiling, the corridor), labelled RECONSTRUCTION · AFTER NTSB FIG. 72 ·
+  VERTICAL SCALE ×10; overlays in `hero.tsx` (projected labels, the bracket, the margin column).
+- **Act I** (`scenes/act1.tsx`, 0:00–2:14): the cold open (3D from frame 0, the real Fig. 72 legible on "drawing", the
+  bracket on "seventy-five"), the NTSB animation (date, aircraft, routes, runway change, the released advisory and the
+  visual-separation text plate), the shore camera cut before the flash (owner, 03 DEC), black, the empty river, finding 31
+  (LESS THAN ZERO · OUR SUM · NTSB FIGURES), Fig. 70 with 4,067, the margin column, report p. 77 (PDF 108), 278 ft.
+- **Checked:** stills at 1 fps over 0:00–0:45 and every 1.5 s to 2:16, looked at; tsc clean; `sync_audit` 0 fails
+  (`review/sync_audit_act1.md`; word-keyed desk-camera steps in `remotion/beats.ts` from `scenes/beats_gen.py`);
+  choreography table `scenes/choreography/act1.md` (69 scene cues); claims gate 95/95; text floor 0.
+- **Next:** Act II (the four layers, the stack-up on the margin column, Fig. 71, Fig. 63), Act III (six gates), Act IV
+  (three seats, the 0.8 s signature), Act V, outro; then `cues_gen`, music and the mix, the 720p render on the runners.
+
+
 
 Read this first in a new session, then `CLAUDE.md`, `treatment.md` (v2, approved) and PLAYBOOK §17.4 (the reach slate).
 

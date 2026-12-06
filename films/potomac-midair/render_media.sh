@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Builds public/films/potomac-midair/ (the render media) from Drive: NTSB footage pulled to films/potomac-midair/assets/footage
+# (scripts/gdrive_pull.sh potomac-midair/footage …), the report from assets/records/AIR2602.pdf (claims.csv URL).
+# Excerpts only, muted, 1920x1080 30 fps, bitrate-capped. Pages 1870 px wide (scripts/page_phrases.py's default).
+# All NTSB material is a US government work (public domain): media_manifest.csv.
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+SRC=films/potomac-midair/assets/footage; OUT=public/films/potomac-midair/footage; mkdir -p "$OUT"
+enc() { # name src start end
+  [[ -s $OUT/$1.mp4 ]] && { echo "$1 (kept)"; return; }
+  ffmpeg -v error -y -ss "$3" -to "$4" -i "$SRC/$2" -an -vf "scale=1920:1080:flags=lanczos,fps=30" \
+    -c:v libx264 -preset medium -b:v 8M -maxrate 10M -bufsize 16M -pix_fmt yuv420p "$OUT/$1.mp4"; echo "$1"; }
+# NTSB animation with released ATC audio (clip04, SQm-fRrNMjM): picture only, the mix lays the released audio
+enc c04_intro   clip04.mp4 0 60
+enc c04_routes  clip04.mp4 125 250
+enc c04_approach clip04.mp4 262 378
+enc c04_profile clip04.mp4 378 600
+# the shoreline surveillance camera: cut on the crossing, before the flash (owner, 03 DEC 2026: impact never shown)
+enc c04_shore   clip04.mp4 600 671.6
+# visibility studies: PAT25 and flight 5342 seats (clip02), the tower (clip03)
+enc c02_vis     clip02.mp4 0 530
+enc c03_tower   clip03.mp4 0 162
+PG=public/films/potomac-midair/pages; mkdir -p "$PG"
+for p in ${PAGES:-1 23 77 79 81 105 108 109 117 230 324 175 176 177 231 232 238 246 247 273 279 280 303 306 330}; do
+  [[ -s $PG/p$(printf %03d $p).jpg ]] || pdftoppm -f $p -l $p -scale-to-x 1870 -scale-to-y -1 -jpeg -jpegopt quality=90 -singlefile films/potomac-midair/assets/records/AIR2602.pdf "$PG/p$(printf %03d $p)"
+done
+echo done

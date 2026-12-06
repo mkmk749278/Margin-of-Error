@@ -21,6 +21,9 @@ import {ReelMyths} from '../lib/remotion/ReelMyths';
 import {HeroCheck as LptHeroCheck} from '../films/lpt-goes-steel/remotion/dev';
 import {LptSteel} from '../films/lpt-goes-steel/remotion/Film';
 import {FILM_FRAMES as LPT_FRAMES} from '../films/lpt-goes-steel/remotion/timing';
+import {XCheck as PotomacXCheck} from '../films/potomac-midair/remotion/dev';
+import {Potomac} from '../films/potomac-midair/remotion/Film';
+import {FILM_FRAMES as POTOMAC_FRAMES} from '../films/potomac-midair/remotion/timing';
 
 // Shorts render with --props films/<slug>/shorts/<id>.props.json (scripts/shorts_build.py writes them).
 const shortDefaults: ShortProps = {id: 'none', clip: 'shorts/none.mp4', duration: 1, chip: '', hook: [], words: [], sentences: [], cover: 0};
@@ -49,6 +52,10 @@ export const Root: React.FC = () => (
 		</Folder>
 		<Folder name="LptSteel">
 			<Composition id="LptSteel" component={LptSteel} durationInFrames={LPT_FRAMES} fps={video.fps} width={video.width} height={video.height} />
+		</Folder>
+		<Folder name="Potomac">
+			<Composition id="Potomac" component={Potomac} durationInFrames={POTOMAC_FRAMES} fps={video.fps} width={video.width} height={video.height} />
+			<Composition id="PotomacXCheck" component={PotomacXCheck} durationInFrames={3} fps={video.fps} width={video.width} height={video.height} />
 		</Folder>
 		<Folder name="Shorts">
 			<Composition id="Short" component={Short} durationInFrames={60} fps={video.fps} width={SHORT_W} height={SHORT_H} defaultProps={shortDefaults} calculateMetadata={calcShortMetadata} />
