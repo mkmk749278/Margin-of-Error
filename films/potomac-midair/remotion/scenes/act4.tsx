@@ -10,6 +10,7 @@ import {at, Cam, EAST_BANK, pathAlt, X, Y} from '../xsection3d';
 import {ef, sf, wf} from '../timing';
 import {SceneDef} from './types';
 import R from '../data/act4_rects.json';
+import R2T from '../data/r2_tx_rects.json';
 
 // ACT IV · THE CASCADE (S133–S165 and two released ATC calls). The last two minutes from three seats, in time order:
 // the helicopter, the jet, the tower. One clock runs along the top (seats.tsx): each event lands on its seat's lane on
@@ -73,6 +74,7 @@ export const Act4Rail: React.FC = () => {
 			]}
 			open={OPEN}
 			zero={ZERO}
+			sweep={OPEN[1]}
 			pulses={[
 				{at: wf(162, 'called'), idx: [0, 3]},
 				{at: wf(162, 'twice'), idx: [0, 3]},
@@ -308,7 +310,10 @@ const Safety12: React.FC = () => {
 const CAM_BACK: Cam = {pos: [X(3600), Y(260), 60], look: [X(3600), Y(210), 0], fov: 32};
 const Together13: React.FC = () => {
 	const f = useCurrentFrame();
-	return <XShot f={f} start={ef(161) + 4} end={ef(164) + 22} cams={[{frame: ef(161) + 4, cam: CAM_BACK}, {frame: ef(164) + 22, cam: {...CAM_BACK, pos: [X(3700), Y(255), 54]}}]} state={(fr) => ({jetFt: 4700, heliFt: BANK + 160, heliAlt: 230, rotor: rot(fr), jet: 0.4, heli: 0.4, grid: 0.4})} label="" />;
+	// picture gate r1 #1: the two aircraft close on each other under the open board as the playhead runs to 20:47:59;
+	// they stop short of the meeting point (the collision is never drawn)
+	const k = (fr: number): number => interpolate(fr, [ef(161) + 4, ZERO], [0, 1], {...clamp, easing: (t) => t * (2 - t)});
+	return <XShot f={f} start={ef(161) + 4} end={ef(164) + 22} cams={[{frame: ef(161) + 4, cam: CAM_BACK}, {frame: ef(164) + 22, cam: {...CAM_BACK, pos: [X(3700), Y(255), 54]}}]} state={(fr) => ({jetFt: interpolate(k(fr), [0, 1], [5400, BANK + 900]), heliFt: interpolate(k(fr), [0, 1], [BANK - 300, BANK + 80]), heliAlt: interpolate(k(fr), [0, 1], [200, 250]), rotor: rot(fr), jet: 0.6, heli: 0.6, grid: 0.4})} label="RECONSTRUCTION" />;
 };
 
 // ── 14 · About 278 ft (S165): the NTSB animation's own altitude profile, cropped to the profile panel ────────────────
@@ -323,13 +328,30 @@ const Profile14: React.FC = () => {
 	);
 };
 
+// ── 0a · "Now the last two minutes" (S133, picture gate r1 #6): the NTSB animation at 20:46:00 under the act chip ──
+const Last00a: React.FC = () => {
+	const f = useCurrentFrame();
+	// c04_profile from 96 s = clip04 474 s ≈ 20:46:00 (clip04 476.2 s = 20:46:01, the advisory)
+	return <Footage f={f} start={sf(133) - 24} end={wf(133, 'three') - 4} clip="profile" from={96} focus={[0.6, 0.5]} push={[1.0, 1.06]} />;
+};
+
+// ── 5b · The helicopter's own recorder (S148, picture gate r1 #7): Exhibit 23-A's PAT-25 column at 20:47:41.9 ─────
+const Cvr05b: React.FC = () => {
+	const f = useCurrentFrame();
+	return (
+		<Page f={f} page={33} img="t033" {...TX} pageLabel="PG 33 OF 34" start={sf(148) - 6} end={ef(148) + 10} wide={{x: 100, y: 560, w: 640, h: 340}} focus={{x: 110, y: 600, w: 620, h: 200}} pushAt={wf(148, 'recorder')} hl={R2T.cvrkey.rects.map((r) => ({r, at: wf(148, 'recorder'), tone: RED_HL}))} tag="PAT-25 (HELICOPTER) CVR · 20:47:41.9" />
+	);
+};
+
 export const act4: SceneDef[] = [
 	{id: 'seats00', from: sf(133) - 24, to: sf(135) + 14, C: Seats00},
+	{id: 'last00a', from: sf(133) - 24, to: wf(133, 'three') - 2, C: Last00a},
 	{id: 'heli01', from: sf(135) - 8, to: ef(138) + 24, C: Heli01},
 	{id: 'heli02', from: ef(138) + 4, to: ef(140) + 22, C: Heli02},
 	{id: 'heli03', from: ef(140) + 4, to: ef(142) + 24, C: Heli03},
 	{id: 'heli04', from: ef(142) + 4, to: ef(144) + 24, C: Heli04},
 	{id: 'key05', from: ef(144) + 4, to: ef(148) + 26, C: Key05},
+	{id: 'cvr05b', from: sf(148) - 6, to: ef(148) + 12, C: Cvr05b},
 	{id: 'reply06', from: ef(148) + 4, to: RP.gapEndFrame + 14, C: Reply06},
 	{id: 'jet07', from: RP.gapEndFrame - 2, to: ef(151) + 22, C: Jet07},
 	{id: 'tcas08', from: ef(151) + 4, to: ef(153) + 22, C: Tcas08},
