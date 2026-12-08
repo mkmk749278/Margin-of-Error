@@ -1,0 +1,62 @@
+{
+ "pc1": {
+  "page": 330,
+  "phrase": "placement of a helicopter route in close proximity to a runway approach path"
+ },
+ "pc2": {
+  "page": 330,
+  "phrase": "their failure to regularly review and evaluate helicopter routes and available data"
+ },
+ "pc3": {
+  "page": 330,
+  "phrase": "their failure to act on recommendations to mitigate the risk of a midair collision"
+ },
+ "pc4": {
+  "page": 330,
+  "phrase": "the air traffic system\u2019s overreliance on visual separation"
+ },
+ "pc5": {
+  "page": 330,
+  "phrase": "Also causal was the lack of effective pilot-applied visual separation by the helicopter crew"
+ },
+ "pc6": {
+  "page": 330,
+  "phrase": "the tower team\u2019s loss of situation awareness and degraded performance due to the high workload of the combined helicopter and local control positions"
+ },
+ "pc7": {
+  "page": 330,
+  "phrase": "Also causal was the Army\u2019s failure to ensure pilots were aware of the effects of error tolerances on barometric altimeters in their helicopters"
+ },
+ "cf2": {
+  "page": 330,
+  "phrase": "an unsustainable airport arrival rate, increasing traffic volume with a changing fleet mix, and airline scheduling practices at DCA"
+ },
+ "cf3": {
+  "page": 330,
+  "phrase": "the Army\u2019s lack of a fully implemented safety management system"
+ },
+ "cf4": {
+  "page": 330,
+  "phrase": "the FAA\u2019s failure across multiple organizations to implement previous NTSB recommendations, including Automatic Dependent Surveillance\u2013Broadcast In"
+ },
+ "restrict": {
+  "page": 239,
+  "phrase": "Immediately following the accident, the FAA implemented temporary airspace restrictions around DCA"
+ },
+ "removed": {
+  "page": 239,
+  "phrase": "On March 14, 2025, the FAA removed from helicopter route charts the section of Helicopter Route 4 between Hains Point and the Woodrow Wilson Bridge"
+ },
+ "t11": {
+  "page": 105,
+  "phrase": "Table 11. DCA AARs as of February 21, 2025"
+ },
+ "civil": {
+  "page": 273,
+  "phrase": "These tolerances are not unique to military aircraft; they apply to civil aircraft as well"
+ },
+ "f74": {
+  "page": 343,
+  "phrase": "74 findings and 50 recommendations"
+ }
+}

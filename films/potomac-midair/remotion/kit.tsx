@@ -61,6 +61,8 @@ export const CLIPS = {
 	approach: {file: 'c04_approach', secs: 116, what: 'NTSB ANIMATION · FLIGHT 5342 · RADAR TRACK', source: 'NTSB · PUBLIC DOMAIN'},
 	profile: {file: 'c04_profile', secs: 222, what: 'NTSB ANIMATION · TRACKS AND RELEASED ATC TEXT', source: 'NTSB · PUBLIC DOMAIN'},
 	shore: {file: 'c04_shore', secs: 71.6, what: 'SURVEILLANCE CAMERA · EAST SHORE · AS RELEASED BY THE NTSB', source: 'NTSB · PUBLIC DOMAIN'},
+	traffic: {file: 'c01_traffic', secs: 52, what: 'NTSB ANIMATION · DCA TRAFFIC · 20:45:54 – 20:46:26', source: 'NTSB · PUBLIC DOMAIN'},
+	board: {file: 'c05_board', secs: 32, what: 'NTSB BOARD MEETING · 27 JAN 2026', source: 'NTSB · PUBLIC DOMAIN'},
 	vis: {file: 'c02_vis', secs: 530, what: 'NTSB AIRCRAFT VISIBILITY STUDY', source: 'NTSB · PUBLIC DOMAIN'},
 	tower: {file: 'c03_tower', secs: 162, what: 'NTSB / FAA TOWER VISIBILITY STUDY', source: 'NTSB · FAA TGF · PUBLIC DOMAIN'},
 	h06_charting: {file: 'h06_charting', secs: 20.1, what: 'NTSB INVESTIGATIVE HEARING · DAY 1 · 30 JUL 2025', source: 'NTSB · PUBLIC DOMAIN'},
@@ -127,12 +129,15 @@ export type PageHL = {r: R; at: number; tone?: string};
  * from the whole page (`wide`) to the line the narration points at (`focus`) by `pushAt`, then creeps one way.
  * Highlights draw across their lines, starting 15 frames before their word (`at` is the word's frame).
  */
-export const Page: React.FC<{f: number; page: number; start: number; end: number; wide?: R; focus: R; pushAt: number; hl?: PageHL[]; tag: string; source?: string; o?: number; children?: (k: {sx: (x: number) => number; sy: (y: number) => number; s: number}) => React.ReactNode}> = ({
+export const Page: React.FC<{f: number; page: number; start: number; end: number; wide?: R; focus: R; pushAt: number; hl?: PageHL[]; tag: string; source?: string; o?: number; img?: string; ph?: number; pageLabel?: string; children?: (k: {sx: (x: number) => number; sy: (y: number) => number; s: number}) => React.ReactNode}> = ({
 	f,
 	page,
 	start,
 	end,
-	wide = {x: 0, y: 0, w: PAGE_W, h: PAGE_H},
+	img,
+	ph = PAGE_H,
+	pageLabel,
+	wide = {x: 0, y: 0, w: PAGE_W, h: ph},
 	focus,
 	pushAt,
 	hl = [],
@@ -156,8 +161,8 @@ export const Page: React.FC<{f: number; page: number; start: number; end: number
 	return (
 		<div style={{position: 'absolute', inset: 0, opacity: o, perspective: 1000, perspectiveOrigin: '50% 40%'}}>
 			<div style={{position: 'absolute', inset: 0, transform: `translateY(${(1 - arrive) * 50}px) rotateX(${(1 - arrive) * 8 + 1.5}deg) rotateZ(${-0.6 + arrive * 0.3}deg)`, transformOrigin: '50% 60%'}}>
-				<div style={{position: 'absolute', left: ox, top: oy, width: PAGE_W * s, height: PAGE_H * s, background: colors.archival, boxShadow: '0 40px 90px rgba(0,0,0,0.6)'}}>
-					<Img src={media(`pages/p${String(page).padStart(3, '0')}.jpg`)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', mixBlendMode: 'multiply'}} />
+				<div style={{position: 'absolute', left: ox, top: oy, width: PAGE_W * s, height: ph * s, background: colors.archival, boxShadow: '0 40px 90px rgba(0,0,0,0.6)'}}>
+					<Img src={media(`pages/${img ?? `p${String(page).padStart(3, '0')}`}.jpg`)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', mixBlendMode: 'multiply'}} />
 					{hl.map((h, i) => {
 						const k = prog(f, h.at - 15, h.at + 3);
 						return k > 0 ? <div key={i} style={{position: 'absolute', left: h.r.x * s, top: h.r.y * s, width: h.r.w * s, height: h.r.h * s, background: h.tone ?? colors.highlight_lamp, mixBlendMode: 'multiply', transform: `scaleX(${k.toFixed(4)})`, transformOrigin: '0 50%'}} /> : null;
@@ -168,7 +173,7 @@ export const Page: React.FC<{f: number; page: number; start: number; end: number
 			<div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 96, background: 'linear-gradient(to top, rgba(10,13,18,0.96) 55%, rgba(10,13,18,0))'}} />
 			<div style={{position: 'absolute', left: 96, right: 96, bottom: 26, display: 'flex', fontFamily: mono, fontSize: 26, letterSpacing: 1.5, color: colors.ink}}>
 				<span style={{color: colors.amber}}>{tag}</span>
-				<span style={{marginLeft: 'auto'}}>{source} · PDF P. {page}</span>
+				<span style={{marginLeft: 'auto'}}>{source} · {pageLabel ?? `PDF P. ${page}`}</span>
 			</div>
 		</div>
 	);

@@ -1,0 +1,82 @@
+{
+ "f26": {
+  "page": 323,
+  "phrase": "Due to degraded radio reception, the crew of PAT25 did not receive salient information regarding flight 5342\u2019s circling approach to runway 33"
+ },
+ "apart": {
+  "page": 251,
+  "phrase": "when the aircraft were about 6.5 nm apart"
+ },
+ "five": {
+  "page": 251,
+  "phrase": "flight 5342 was one of five airplanes approaching DCA in darkness from the south"
+ },
+ "f28": {
+  "page": 324,
+  "phrase": "points of light with no other features by which to identify aircraft type, and without additional position information from the controller"
+ },
+ "f28b": {
+  "page": 324,
+  "phrase": "the instructor pilot likely identified the wrong target"
+ },
+ "tab48": {
+  "page": 24,
+  "phrase": "could have provided a visual and aural alert concerning the airplane 48 seconds before the collision"
+ },
+ "tabmon": {
+  "page": 24,
+  "phrase": "Army pilots did not typically monitor the tablets while flying low-level on the DC helicopter routes"
+ },
+ "tabhelm": {
+  "page": 24,
+  "phrase": "the pilots\u2019 helmets did not have the capability to receive aural traffic alerts"
+ },
+ "ta192": {
+  "page": 277,
+  "phrase": "the TCAS TA they received 19.2 seconds before the collision"
+ },
+ "sec1": {
+  "page": 277,
+  "phrase": "about 1 second before the impact"
+ },
+ "f38": {
+  "page": 325,
+  "phrase": "due to the helicopter\u2019s low conspicuity and lack of apparent motion"
+ },
+ "seven": {
+  "page": 259,
+  "phrase": "about 90 seconds before the accident, the LC/ALC controller would have been handling seven airplanes"
+ },
+ "common": {
+  "page": 117,
+  "phrase": "pretty common"
+ },
+ "ca33": {
+  "page": 117,
+  "phrase": "The conflict alert activated at 2047:33"
+ },
+ "ca18": {
+  "page": 117,
+  "phrase": "CA aural tones were audible during 18 controller radio transmissions"
+ },
+ "resp6": {
+  "page": 289,
+  "phrase": "the controller responded about 6 seconds after the alert activated"
+ },
+ "f23": {
+  "page": 323,
+  "phrase": "standard safety alert to the flight crews of either aircraft"
+ },
+ "f23b": {
+  "page": 323,
+  "phrase": "the crew of either aircraft could have taken immediate action to avert the impending collision"
+ },
+ "alt278": {
+  "page": 23,
+  "phrase": "at an altitude about 278 ft above mean sea level"
+ },
+ "f23pos": {
+  "page": 323,
+  "phrase": "providing the conflicting aircraft\u2019s position and positive control instructions"
+ }
+}

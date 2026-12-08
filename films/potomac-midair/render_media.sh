@@ -8,6 +8,7 @@ cd "$(dirname "$0")/../.."
 SRC=${FOOTAGE_SRC:-films/potomac-midair/assets/footage}; OUT=public/films/potomac-midair/footage; mkdir -p "$OUT"
 enc() { # name src start end
   [[ -s $OUT/$1.mp4 ]] && { echo "$1 (kept)"; return; }
+  [[ $SRC == http* || -e $SRC/$2 ]] || { echo "$1 (no $2 here: skipped)"; return; }
   ffmpeg -v error -y -ss "$3" -to "$4" -i "$SRC/$2" -an -vf "scale=1920:1080:flags=lanczos,fps=30" \
     -c:v libx264 -preset medium -b:v 8M -maxrate 10M -bufsize 16M -pix_fmt yuv420p "$OUT/$1.mp4"; echo "$1"; }
 # NTSB animation with released ATC audio (clip04, SQm-fRrNMjM): picture only, the mix lays the released audio
@@ -20,13 +21,22 @@ enc c04_shore   clip04.mp4 600 671.6
 # visibility studies: PAT25 and flight 5342 seats (clip02), the tower (clip03)
 enc c02_vis     clip02.mp4 0 530
 enc c03_tower   clip03.mp4 0 162
+# Act IV: the NTSB board-meeting overview animation's traffic map, 20:45:54-20:46:26 (clip01, 2H_A6mHsHk0)
+enc c01_traffic clip01.mp4 548 600
+# the board meeting, 27 JAN 2026 (clip05, uR3CPcesQqM): the Chair, framed above the desk placard (fairness: role only)
+enc c05_board clip05.mp4 15030 15062
 # sworn hearing lines (Act III; holds.json clips), 3 s of picture either side of the audio cut. clip06/clip08 are
 # 1.7-2.5 GB: FOOTAGE_SRC=http://127.0.0.1:8099 with `rclone serve http gd:potomac-midair/footage` reads only the span.
 enc h06_charting clip06.mp4 13765.97 13786.05
 enc h08_coo      clip08.mp4 26417.5  26430.45
 enc h08_adsb     clip08.mp4 14580.9  14602.45
 PG=public/films/potomac-midair/pages; mkdir -p "$PG"
-for p in ${PAGES:-1 23 62 77 79 81 83 84 105 108 109 117 152 230 274 300 324 175 176 177 231 232 238 246 247 273 279 280 303 306 330 58 80 100 101 104 105 259 296 322 327 328 329 133 81}; do
+for p in ${PAGES:-1 23 62 77 79 81 83 84 105 108 109 117 152 230 274 300 324 175 176 177 231 232 238 246 247 273 279 280 303 306 330 58 80 100 101 104 105 259 296 322 327 328 329 133 81 24 39 239 251 277 289 323 324 325 330 331 343}; do
   [[ -s $PG/p$(printf %03d $p).jpg ]] || pdftoppm -f $p -l $p -scale-to-x 1870 -scale-to-y -1 -jpeg -jpegopt quality=90 -singlefile films/potomac-midair/assets/records/AIR2602.pdf "$PG/p$(printf %03d $p)"
+done
+# the docket's combined CVR/ATC transcript (DCA25MA108 Exhibit 23-A; Drive potomac-midair/src/), landscape pages
+TX=films/potomac-midair/assets/records/DCA25MA108_ex23A_combined_transcript.pdf
+for p in 30 33; do
+  [[ -s $PG/t$(printf %03d $p).jpg ]] || pdftoppm -f $p -l $p -scale-to-x 1870 -scale-to-y -1 -jpeg -jpegopt quality=90 -singlefile "$TX" "$PG/t$(printf %03d $p)"
 done
 echo done

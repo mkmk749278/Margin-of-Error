@@ -1,5 +1,36 @@
 # Potomac Midair Collision: status and handoff (2026-12-08)
 
+## Picture build, phase 4 (08–09 DEC 2026): Acts IV, V and the outro built and checked
+- **Act IV** (`scenes/act4.tsx`, 15 scenes; `seats.tsx`): **three seats on one clock**. A three-lane rail (HELICOPTER /
+  JET / TOWER, −120 s to impact) rides above the desk from the act chip on. It adds each event on its spoken word,
+  opens to the full board on "called … twice … pass" and pulses the lanes on "Neither", with clock labels from Docket
+  Exhibit 23-A ("TIMES ARE THE RECORD'S"). Hollow ticks stand for alerts that never sounded: ADS-B In (none approved
+  for the CRJ700, p. 175) and the tablet alert. A dashed slot stands for NO SAFETY ALERT. Between the rail beats come
+  the transcript pages (t030 "circling" / "for", t033 reply and TCAS rows), findings 26, 28, 23 and 38 (pp. 323–325),
+  the visibility study from both seats (stops at 8:47:49, before the CVR impact text), the tower study, p. 117
+  "pretty common" and the 18 tones (not 18 separate alerts), and Fig. 24 and pp. 24, 259, 277, 289. The act ends on
+  the profile view, "ABOUT 278 FT (85 m)" (p. 23).
+- **The signature, the 0.8 s key** (`KeyWave`): the real ATC audio's waveform plays live, then grows to the window
+  3.15–4.85 s, where the tower's words sit on their measured times (faster-whisper medium.en: "PASS BEHIND" 3.88–4.18 s).
+  A red bar marks the PAT-25 mic key, and the blocked words strike through. The bar is labelled `RECONSTRUCTION · KEY
+  PLACED FROM THE NTSB TRANSCRIPT`.
+- **Act V** (`scenes/act5.tsx`, 9 scenes): the Chair at the probable-cause vote (c05_board, framed above the name
+  placard, role only), probable cause p. 330 in four numbered parts, the contributing factors and p. 343, the Army's
+  four layers with its gaps (Army investigation 08 OCT 2026 *as reported by the AP*), what changed (p. 239 restriction,
+  Table 11 with 36 → 30 beside the 32 asked for in May 2023), what is still open (11 OF 33, attributed chips, STATUS ·
+  PENDING), p. 273, and the sign-off on the route map with Route 4 struck. **Outro:** the 3D desk empties and "MARGIN OF
+  ERROR" sits alone; the channel name appears only here.
+- **Checked:** tsc clean; stills at every scene and at each fix, looked at, with the rail-label, waveform, footer,
+  board-label and Table 11 overlaps fixed and re-rendered; `sync_audit` 0 fails, 948 cues over the film
+  (`review/sync_audit_act4.md`, `review/sync_audit_act5.md`); choreography `scenes/choreography/act4.md` (91 cues) and
+  `act5.md` (78 cues); claims gate 96/96 (C96, finding 38, added); text floor 0. Highlights from `act4_spec.json`
+  (20 phrases) and `act5_spec.json` (15 phrases).
+- **Media:** `render_media.sh` adds c01_traffic, c05_board, pages 24 39 239 251 277 289 323 324 325 330 331 343 and the
+  transcript pages t030 and t033; `media_manifest.csv` updated.
+- **Next:** `cues_gen` (the SFX cue list from every visual event), music from `Music-Library/forensic/`, the mix, then the
+  720p review cut on GitHub's runners. The owner asked for 18 runners (08 DEC 2026), so the `max_parallel` cap moves
+  15 → 18 with that render. After that come our measured review, the Gemini `cut-audit` and the owner's cut gate.
+
 ## Picture build, phase 3 (08 DEC 2026): Act III built and checked
 - **Act III** (`scenes/act3.tsx`, 5:53–11:42, 16 scenes): the hero changes mode (`gates.tsx`): the margin column stays
   red at −25 FT (OUR SUM) beside **six gates**, each opening on its spoken number and locking shut on its record line

@@ -46,7 +46,7 @@ const Risk00: React.FC = () => {
 
 // ── 1 · Gate 1 (S76–S81): the NTSB's own route map; the working group; the 2013 proposal; p. 48 (PDF 79) ──────────
 // Map coordinates from the animation's static top-down view at 53–58 s (Route 4, Hains Point to the Wilson Bridge, lit).
-const SEG: [number, number][] = [[1140, 612], [1118, 700], [1096, 790], [1082, 890]];
+export const SEG: [number, number][] = [[1140, 612], [1118, 700], [1096, 790], [1082, 890]];
 const PROP: [number, number][] = SEG.map(([x, y]) => [x + 120, y]);
 const pts = (p: [number, number][]) => p.map(([x, y]) => `${x},${y}`).join(' ');
 const MapOver: React.FC<{f: number; ring?: number; arrow?: number; prop?: [number, number]}> = ({f, ring, arrow, prop}) => {
