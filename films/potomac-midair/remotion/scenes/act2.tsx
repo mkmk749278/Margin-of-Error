@@ -9,6 +9,7 @@ import {at, Cam, EAST_BANK, pathAlt, X, Y} from '../xsection3d';
 import {ef, sf, wf} from '../timing';
 import {SceneDef} from './types';
 import R from '../data/act2_rects.json';
+import R2 from '../data/r2_rects.json';
 
 // ACT II · THE MECHANISM (S25–S71). The four layers, each named on its word; the ceiling in 3D, the eye on the NTSB's
 // visibility study, the controller in the NTSB/FAA tower study, the jet's TCAS. Then the altimeter: the tolerance stack
@@ -184,7 +185,7 @@ const Sub06: React.FC = () => {
 					<Tag3D f={f} cam={cam} p={at(HF, 186)} at={wf(43, 'Downwash')} until={sf(44)} dx={-130} dy={110} tone={colors.amber}>
 						ROTOR DOWNWASH → READS LOW
 					</Tag3D>
-					<Tag3D f={f} cam={cam} p={at(HF + 20, 196)} at={wf(44, 'tanks')} dx={-140} dy={120} tone={colors.amber}>
+					<Tag3D f={f} cam={cam} p={at(HF + 20, 196)} at={wf(44, 'fifty') - 12} dx={-140} dy={120} tone={colors.amber}>
 						EXTERNAL TANKS (ESSS)
 					</Tag3D>
 					<Pop f={f} at={wf(41, 'forty-five')} until={wf(44, 'fifty') - 10} style={{left: 96, top: 96}}>
@@ -435,12 +436,28 @@ const Gone16: React.FC = () => {
 					<Pop f={f} at={wf(70, 'radio')} style={{left: 96, top: 96}}>
 						<Chip text="BEFORE ANYONE KEYED A RADIO" tone={colors.red} size={36} />
 					</Pop>
-					<Pop f={f} at={wf(71, 'eye')} style={{left: 96, top: 160}}>
-						<Chip text="LEFT: THE EYE · THE RADIO" tone={colors.cyan} size={36} />
-					</Pop>
 				</>
 			)}
 		/>
+	);
+};
+
+// ── 6b · The Army's own figure (S44, picture gate r1 #4): p. 152's tolerance stack on the desk, then the column takes 50 ──
+const Esss06b: React.FC = () => {
+	const f = useCurrentFrame();
+	const hl = R2.p152esss.rects.map((r, i) => ({r, at: [wf(44, 'external'), wf(44, 'tanks')][Math.min(i, 1)]}));
+	return <Page f={f} page={152} start={sf(44) - 6} end={wf(44, 'fifty') - 10} wide={{x: 100, y: 150, w: 1700, h: 900}} focus={{x: 180, y: 380, w: 1500, h: 200}} pushAt={wf(44, 'Army')} hl={hl} tag="§1.11.3 · THE ARMY'S TOLERANCE STACK" />;
+};
+
+// ── 16b · The eye and the radio (S71, picture gate r1 #5): the NTSB visibility study from the helicopter's seat ────
+const Eye16b: React.FC = () => {
+	const f = useCurrentFrame();
+	return (
+		<Footage f={f} start={sf(71) - 6} end={sf(72) - 10} clip="vis" from={240} focus={[0.5, 0.5]} push={[1.0, 1.08]}>
+			<Pop f={f} at={wf(71, 'eye')} style={{left: 96, top: 200}}>
+				<Chip text="LEFT: THE EYE · THE RADIO" tone={colors.cyan} size={36} />
+			</Pop>
+		</Footage>
 	);
 };
 
@@ -452,6 +469,7 @@ export const act2: SceneDef[] = [
 	{id: 'alt04', from: ef(35) + 6, to: ef(38) + 28, C: Alt04},
 	{id: 'stack05', from: ef(38) + 6, to: ef(40) + 26, C: Stack05},
 	{id: 'sub06', from: ef(40) + 6, to: ef(44) + 28, C: Sub06},
+	{id: 'esss06b', from: sf(44) - 6, to: wf(44, 'fifty') - 8, C: Esss06b},
 	{id: 'spec07', from: ef(44) + 6, to: ef(47) + 28, C: Spec07},
 	{id: 'read08', from: ef(47) + 6, to: ef(49) + 26, C: Read08},
 	{id: 'belief09', from: ef(49) + 4, to: ef(52) + 24, C: Belief09},
@@ -462,4 +480,5 @@ export const act2: SceneDef[] = [
 	{id: 'later14', from: ef(63) + 4, to: sf(66) + 6, C: Later14},
 	{id: 'ta15', from: sf(66) - 8, to: ef(69) + 28, C: Ta15},
 	{id: 'gone16', from: ef(69) + 6, to: sf(72) - 8, C: Gone16},
+	{id: 'eye16b', from: sf(71) - 6, to: sf(72) - 8, C: Eye16b},
 ];

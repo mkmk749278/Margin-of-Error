@@ -12,6 +12,7 @@ import {ef, FILM_FRAMES, sf, wf} from '../timing';
 import {SEG} from './act3';
 import {SceneDef} from './types';
 import R from '../data/act5_rects.json';
+import R2 from '../data/r2_rects.json';
 
 // ACT V · THE VERDICT (S166–S192) and the outro. The board meeting (the Chair, framed above the placard: role only);
 // the probable cause and contributing factors whole and in the NTSB's order on p. 330 (fairness locks C16, C17, C89);
@@ -168,9 +169,6 @@ const Open05: React.FC = () => {
 			<Pop f={f} at={wf(185, 'Reuters')} until={ef(186) + 4} style={{right: 96, top: 300}}>
 				<Chip text="NTSB · SEP 2026 · AS REPORTED BY REUTERS" tone={colors.ink} size={30} />
 			</Pop>
-			<Pop f={f} at={wf(186, 'ten')} until={ef(186) + 4} style={{right: 96, top: 360}}>
-				<Chip text="HELICOPTER ROUTES · 10 CITIES" tone={colors.ink} size={30} />
-			</Pop>
 			<Pop f={f} at={wf(187, 'seventeenth')} style={{right: 96, top: 96}}>
 				<Chip text="17 NOV 2026 · ADS-B IN · AGREEMENT IN PRINCIPLE" tone={colors.amber} size={36} />
 			</Pop>
@@ -181,6 +179,27 @@ const Open05: React.FC = () => {
 				<Chip text="STATUS · PENDING" tone={colors.red} size={36} />
 			</Pop>
 		</GateBoard>
+	);
+};
+
+// ── 5a · Thirty-three to the FAA (S185, picture gate r1 #9): the report's recommendations page, then the board ────
+const Recs05a: React.FC = () => {
+	const f = useCurrentFrame();
+	return <Page f={f} page={331} start={ef(184) + 4} end={wf(185, 'reported') + 4} wide={{x: 100, y: 200, w: 1700, h: 900}} focus={{x: 180, y: 520, w: 1500, h: 200}} pushAt={wf(185, 'recommendations')} hl={R2.p331faa.rects.map((r) => ({r, at: wf(185, 'went')}))} tag="§4.1 · NEW RECOMMENDATIONS · TO THE FAA" />;
+};
+
+// ── 5b · Ten cities (S186, picture gate r1 #9): the NTSB animation's route map under the Reuters-reported review ────
+const Routes05b: React.FC = () => {
+	const f = useCurrentFrame();
+	return (
+		<Footage f={f} start={wf(186, 'reporting') - 6} end={ef(186) + 8} clip="routes" from={20} focus={[0.55, 0.55]} push={[1.0, 1.08]}>
+			<Pop f={f} at={wf(186, 'reporting')} style={{left: 96, top: 860}}>
+				<Chip text="FAA ROUTE REVIEW · AS REPORTED BY REUTERS" tone={colors.ink} size={30} />
+			</Pop>
+			<Pop f={f} at={wf(186, 'ten')} style={{left: 96, top: 920}}>
+				<Chip text="HELICOPTER ROUTES · 10 CITIES" tone={colors.amber} size={36} />
+			</Pop>
+		</Footage>
 	);
 };
 
@@ -248,6 +267,8 @@ export const act5: SceneDef[] = [
 	{id: 'army03', from: ef(178) + 4, to: ef(180) + 24, C: Army03},
 	{id: 'changed04', from: ef(180) + 4, to: ef(184) + 24, C: Changed04},
 	{id: 'open05', from: ef(184) + 4, to: ef(188) + 24, C: Open05},
+	{id: 'recs05a', from: ef(184) + 4, to: wf(185, 'reported') + 6, C: Recs05a},
+	{id: 'routes05b', from: wf(186, 'reporting') - 6, to: ef(186) + 10, C: Routes05b},
 	{id: 'civil06', from: ef(188) + 4, to: ef(190) + 22, C: Civil06},
 	{id: 'signoff07', from: ef(190) + 4, to: wf(192, 'chart') + 52, C: SignOff07},
 	{id: 'outro08', from: wf(192, 'chart') - 10, to: FILM_FRAMES, C: Outro08},

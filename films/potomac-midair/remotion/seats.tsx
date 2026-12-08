@@ -28,7 +28,7 @@ const CLOCK = (t: number): string => {
  * The rail. `focus` keys which lane the narration is in (the rest dim). `open` = [a, b]: grows from the compact strip
  * (top of frame) to the full board between two frames. `zero` = the frame the 20:47:59 line draws.
  */
-export const SeatRail: React.FC<{f: number; start: number; end: number; events: SeatEvent[]; focus?: {from: number; lane: Lane | undefined}[]; open?: [number, number]; zero?: number; o?: number; pulses?: {at: number; idx: number[]}[]}> = ({f, start, end, events, focus: keys = [], open, zero, o: oIn = 1, pulses = []}) => {
+export const SeatRail: React.FC<{f: number; start: number; end: number; events: SeatEvent[]; focus?: {from: number; lane: Lane | undefined}[]; open?: [number, number]; zero?: number; sweep?: number; o?: number; pulses?: {at: number; idx: number[]}[]}> = ({f, start, end, events, focus: keys = [], open, zero, sweep, o: oIn = 1, pulses = []}) => {
 	const {fps} = useVideoConfig();
 	const o = Math.min(vis(f, start, end - 12, 12, 12), oIn);
 	if (o <= 0) return null;
@@ -73,6 +73,10 @@ export const SeatRail: React.FC<{f: number; start: number; end: number; events: 
 						</g>
 					);
 				})}
+				{/* the playhead (picture gate r1 #1): from `sweep` the clock runs from −20 s to the zero line, landing on its word */}
+				{sweep !== undefined && zero !== undefined && k > 0.5 && f >= sweep && f < zero + 6 ? (
+					<line x1={tx(interpolate(f, [sweep, zero], [-20, 0], clamp))} y1={ly(0) - 40} x2={tx(interpolate(f, [sweep, zero], [-20, 0], clamp))} y2={axisY} stroke={colors.amber} strokeWidth={3} strokeDasharray="10 8" opacity={k * (1 - interpolate(f, [zero - 4, zero + 6], [0, 1], clamp))} />
+				) : null}
 				{zero !== undefined && f >= zero - 12 ? <line x1={tx(0)} y1={ly(0) - 40} x2={tx(0)} y2={ly(0) - 40 + (axisY - ly(0) + 40) * prog(f, zero - 12, zero + 8)} stroke={colors.red} strokeWidth={4} /> : null}
 			</svg>
 			{LANES.map((n, l) => (

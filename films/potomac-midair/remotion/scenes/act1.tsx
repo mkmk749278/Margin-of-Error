@@ -9,6 +9,7 @@ import {at, Cam, EAST_BANK, pathAlt, X, Y} from '../xsection3d';
 import {ef, sf, wf} from '../timing';
 import {SceneDef} from './types';
 import R from '../data/act1_rects.json';
+import R2 from '../data/act2_rects.json';
 
 // ACT I · THE INCIDENT (S0–S24 and the released advisory). Cold open "the drawing" (treatment, chosen): frame 0 is the
 // cross-section in 3D over the night river; the real Fig. 72 on "drawing", legible; lifted back into 3D; the bracket
@@ -201,10 +202,10 @@ const Loop05: React.FC = () => {
 					<Pop f={f} at={wf(6, 'best')} until={sf(7)} style={{left: 96, top: 96}}>
 						<Chip text="BEST CASE · BOTH ON THE CHARTED LINES" tone={colors.amber} size={36} />
 					</Pop>
-					<Pop f={f} at={wf(7, 'found')} style={{left: 96, top: 96}}>
+					<Pop f={f} at={UP - 8} style={{left: 96, top: 96}}>
 						<Chip text="NTSB FINDING 31 · AIR-26-02 · PDF P. 324" tone={colors.ink} size={36} />
 					</Pop>
-					<Tag3D f={f} cam={cam} p={at(BANK + 120, 200)} at={wf(7, 'altimeter')} until={UP} dx={70} dy={70} tone={colors.cyan}>
+					<Tag3D f={f} cam={cam} p={at(BANK + 120, 200)} at={UP - 8} until={UP + 30} dx={70} dy={70} tone={colors.cyan}>
 						IF IT READS 200 FT
 					</Tag3D>
 					<Tag3D f={f} cam={cam} p={at(BANK + 120, heliAlt(f))} at={wf(7, 'feet')} dx={-90} dy={-70} tone={colors.amber}>
@@ -220,6 +221,13 @@ const Loop05: React.FC = () => {
 			)}
 		/>
 	);
+};
+
+// ── 5b · Finding 31 on the desk (S7, picture gate r1 #2): the record while the narrator cites it, then back to 3D ──
+const Find05b: React.FC = () => {
+	const f = useCurrentFrame();
+	const hl = R2.f31a.rects.map((r, i) => ({r, at: [wf(7, "helicopter's"), wf(7, 'altimeter')][Math.min(i, 1)]}));
+	return <Page f={f} page={324} start={sf(7) - 6} end={UP - 2} wide={{x: 150, y: 1100, w: 1600, h: 700}} focus={{x: 300, y: 1200, w: 1380, h: 280}} pushAt={wf(7, 'found')} hl={hl} tag="NTSB FINDING 31 · AIR-26-02" />;
 };
 
 // ── 6 · The pattern (S8): Fig. 70, the heat map, 4,067 within 1,000 ft ────────────────────────────────────────────
@@ -418,6 +426,16 @@ const Meet13: React.FC = () => {
 	);
 };
 
+/** S23–S24 (picture gate r1 #3): the NTSB animation's own profile view for the question, between the 3D meeting and the column. */
+const Track13b: React.FC = () => {
+	const f = useCurrentFrame();
+	return (
+		// clip04 588.5 s ≈ 20:47:53; plays about 4 s, stops before 594.2 s (20:47:59): the meeting is never shown here.
+		// Cropped to the map's two tracks: the animation's cockpit-text panel (top left) stays out of frame
+		<Footage f={f} start={wf(23, 'seventy-eight') + 30} end={wf(24, 'feet') + 10} clip="profile" from={210.5} focus={[1.0, 0.5]} push={[1.95, 2.0]} />
+	);
+};
+
 // ── 14 · The question (S24) and the act turn: the column alone ────────────────────────────────────────────────────
 const Question14: React.FC = () => {
 	const f = useCurrentFrame();
@@ -443,6 +461,7 @@ export const act1: SceneDef[] = [
 	{id: 'black', from: CUT, to: CUT + 52, C: Black},
 	{id: 'river04', from: CUT + 50, to: sf(6) + 22, C: River04},
 	{id: 'loop05', from: sf(6) - 10, to: ef(7) + 32, C: Loop05},
+	{id: 'find05b', from: sf(7) - 6, to: UP, C: Find05b},
 	{id: 'heat06', from: ef(7) + 6, to: ef(8) + 42, C: Heat06},
 	{id: 'method07', from: ef(8) + 20, to: sf(11) + 12, C: Method07},
 	{id: 'routes08', from: sf(11) - 10, to: ef(12) + 32, C: Routes08},
@@ -451,5 +470,6 @@ export const act1: SceneDef[] = [
 	{id: 'beneath11', from: ef(18) + 10, to: sf(20) + 12, C: Beneath11},
 	{id: 'visual12', from: sf(20) - 14, to: ef(21) + 32, C: Visual12},
 	{id: 'meet13', from: ef(21) + 10, to: ef(23) + 52, C: Meet13},
-	{id: 'question14', from: ef(23) + 30, to: sf(25) + 12, C: Question14},
+	{id: 'question14', from: wf(24, 'feet') - 4, to: sf(25) + 12, C: Question14},
+	{id: 'track13b', from: wf(23, 'seventy-eight') + 30, to: wf(24, 'feet') + 12, C: Track13b},
 ];
