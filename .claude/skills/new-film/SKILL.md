@@ -47,7 +47,7 @@ Only finished work goes to the owner. At session start: unmerged branches check 
 7. **Exhibits and footage** (`/source-exhibits`): the record first; recordings from the scout downloaded whole by
    one Termux line and cut by us; every file looked at and logged.
 8. **Choreography** (`/choreograph`): scene handoffs, code, stills at every cue, `sync_audit.py`, the sentence pass.
-9. **Render** (`/parallel-render`): 720p first, at most 15 runners (check what is already running).
+9. **Render** (`/parallel-render`): 720p first, at most 18 runners (owner, 08 DEC 2026) (check what is already running).
 10. **Sound** (PLAYBOOK §12): library beds per act, cues exported from the picture, `mix_film.py`, −14 LUFS / −1 dBTP.
 
 **Phase E: review and finish**

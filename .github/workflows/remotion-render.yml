@@ -1,5 +1,5 @@
 # A film's Remotion render on GitHub's runners (PLAYBOOK §10.5). Restored by the owner's decision of 28 NOV 2026:
-# render on GitHub's runners, at most 15 at once (the plan job refuses more). Free and
+# render on GitHub's runners, at most 18 at once since 08 DEC 2026 (was 15; the plan job refuses more). Free and
 # unlimited on a public repo; up to 20 runners at once (6 by default: the account's 20 are shared), each a fresh 4-CPU / 16 GB VM with up to 6 h per job. One
 # Remotion workspace serves every film (repo root). Each runner pulls the film's media from Drive
 # (Margin-of-Error/<film>/render-media → public/films/<film>/), renders its block of 30 s shards with
@@ -20,11 +20,11 @@ on:
         description: "2/3 = 720p review cut (always first), 1 = 1080p, 2 = 4K master (only after the owner approves)"
         default: "2/3"
       runners:
-        description: "blocks to split the film into (1-48, one 30 s shard each at most; default 15). More blocks = shorter jobs"
-        default: "15"
+        description: "blocks to split the film into (1-48, one 30 s shard each at most; default 18). More blocks = shorter jobs"
+        default: "18"
       max_parallel:
-        description: "at most this many blocks render at once (at most 15: owner, 28 NOV 2026)"
-        default: "15"
+        description: "at most this many blocks render at once (at most 18: owner, 08 DEC 2026; was 15 from 28 NOV)"
+        default: "18"
       crf:
         description: "x264 CRF"
         default: "16"
@@ -66,10 +66,10 @@ jobs:
         env:
           T: ${{ secrets.GDRIVE_RCLONE_TOKEN }}
         run: '[ -n "$T" ] || { echo "::error::repo secret GDRIVE_RCLONE_TOKEN is missing"; exit 1; }'
-      - name: At most 15 runners (owner, 28 NOV 2026)
+      - name: At most 18 runners (owner, 08 DEC 2026)
         env:
           MP: ${{ inputs.max_parallel }}
-        run: '[ "$MP" -le 15 ] || { echo "::error::max_parallel $MP is over the owner''s cap of 15"; exit 1; }'
+        run: '[ "$MP" -le 18 ] || { echo "::error::max_parallel $MP is over the owner''s cap of 18"; exit 1; }'
       - id: p
         env:
           FILM: ${{ inputs.film }}

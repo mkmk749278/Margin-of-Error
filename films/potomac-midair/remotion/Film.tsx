@@ -10,6 +10,7 @@ import {act2} from './scenes/act2';
 import {act3} from './scenes/act3';
 import {act4, Act4Rail} from './scenes/act4';
 import {act5} from './scenes/act5';
+import {autoCues} from './cues_auto';
 import {SceneDef} from './scenes/types';
 import timing from '../vo/timing.json';
 import {FILM_FRAMES, s2f} from './timing';
@@ -85,4 +86,8 @@ export const Potomac: React.FC = () => (
 );
 
 /** Every hand-placed sound cue of the film, in film frames. */
-export const allCues = (): SfxCue[] => scenes.flatMap((s) => s.cues ?? []).filter((c) => c.frame >= 0 && c.frame < FILM_FRAMES).sort((a, b) => a.frame - b.frame);
+export const allCues = (): SfxCue[] => {
+	const hand = scenes.flatMap((s) => s.cues ?? []);
+	const auto = autoCues().filter((a) => !hand.some((h) => Math.abs(h.frame - a.frame) < 10));
+	return [...hand, ...auto].filter((c) => c.frame >= 0 && c.frame < FILM_FRAMES).sort((a, b) => a.frame - b.frame);
+};
