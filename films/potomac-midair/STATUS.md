@@ -1,4 +1,28 @@
-# Potomac Midair Collision: status and handoff (2026-12-06)
+# Potomac Midair Collision: status and handoff (2026-12-08)
+
+## Picture build, phase 3 (08 DEC 2026): Act III built and checked
+- **Act III** (`scenes/act3.tsx`, 5:53–11:42, 16 scenes): the hero changes mode (`gates.tsx`): the margin column stays
+  red at −25 FT (OUR SUM) beside **six gates**, each opening on its spoken number and locking shut on its record line
+  (1 · 2013 MOVE ROUTE 4, shut on "stayed"; 2 · THE DATA; 3 · MARK THE CHART, shut after the chart manager's own
+  words; 4 · SLOW THE FLOW, shut on the night's 36; 5 · HC POSITION, shut on "reason"; 6 · ADS-B IN, shut on
+  "collision", with the 2007 → 29 JAN 2025 rail). Between gates, the record: the NTSB animation's own route map with
+  Route 4's segment lit and the 2013 proposal drawn east over I-295 (ILLUSTRATION · AFTER NTSB P. 48), p. 48 (PDF 79),
+  Fig. 70 with 4,067 and 348 (PDF 231, 230), ARIA 874 / 0 NMAC (PDF 306), finding 71, Fig. 16 with hotspot 3 ringed
+  (PDF 81), PDF 80, the May 2023 memo and Table 10 36 → 32 (PDF 104–105), "too political" always with the OM's
+  attribution chip, the TRACON manager and "violated" (PDF 279–280), the SOP (PDF 101), finding 11, 1540 (PDF 100),
+  PDF 259, ADS-B In 2007/2008/2012/2018 (PDF 246–247), no regulation (PDF 58), 59 s (PDF 300), the CRJ700 (PDF 175),
+  ADS SQTR OFF (PDF 133), finding 55.
+- **The three sworn hearing lines** play on the NTSB hearing video (`Hearing` in `gates.tsx`): lip-synced to the audio
+  cut (3 s picture pad either side, `render_media.sh` h06_/h08_ excerpts), role-only lower thirds, captions by
+  sentence. **The desk placards show names, so each shot is framed on the speaker with the placards outside the crop**
+  (fairness_v1: individuals unnamed, role only; the footage is not altered, only framed). The ADS-B answer is heard off
+  camera on the Chair's shot, so its lower third reads "ANSWER · … (OFF CAMERA)".
+- **Media:** clip06/clip08 are 1.7–2.5 GB; `render_media.sh` reads only the spans with
+  `FOOTAGE_SRC=http://127.0.0.1:8099` and `rclone serve http gd:potomac-midair/footage` (seconds, not an hour).
+- **Checked:** tsc clean; `sync_audit` 0 fails (`review/sync_audit_act3.md`); choreography `scenes/choreography/act3.md`
+  (144 cues); claims gate 95/95; highlights from `act3_spec.json` (44 phrases located; Table 10's row by hand from
+  the PDF word boxes, the table's words read out of order).
+- **Next:** Act IV (three seats, the 0.8 s signature), Act V, outro; then `cues_gen`, music, the mix, the 720p render.
 
 ## Picture build, phase 2 (06 DEC 2026): Act II built and checked
 - **Act II** (`scenes/act2.tsx`, 2:14–5:53, 17 scenes): the four layers (`layers.tsx`, ILLUSTRATION), the ceiling in 3D,
@@ -94,11 +118,7 @@ alerts" and no "its tone" (C37, C88); probable cause and contributing factors al
 (C83, C85); never "blame" (p. 419); no victims' faces, no re-voiced audio; the crew's voice only as the owner decides.
 
 ## Housekeeping
-- Branch `ccr-37853296-nnthet` (this session) and `potomac-fairness-v1` can be deleted once merged.
+- Branches `ccr-37853296-nnthet`, `potomac-fairness-v1`, `ccr-479e707e-ymhqqx` and `ccr-a49ee005-ntdmnk` (this session) can be deleted once merged.
 
 ## Owner reminders
-- **Google Drive upload speed (owner, 03 DEC: "we optimise that Google steps later, make sure to remind me").** Our
-  rclone uses the shared public client, so every upload is throttled (13 min for 400 MB in the enhance run, about 3 min
-  for two 9 MB files from a session). The fix: a free Google Cloud OAuth client of our own (about 10 minutes for the
-  owner), then `rclone authorize` again in Termux and new `GDRIVE_RCLONE_TOKEN` secrets. Then drop the throttle in
-  `scripts/upload_gdrive.sh`. Remind the owner at each phase report until it is done.
+- None open. (The Drive OAuth client of our own was set up on 06 DEC 2026; uploads are no longer throttled.)

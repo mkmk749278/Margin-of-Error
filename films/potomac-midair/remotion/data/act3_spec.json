@@ -1,0 +1,178 @@
+{
+ "f66": {
+  "page": 328,
+  "phrase": "was made aware of, and had multiple opportunities to identify, the risk of a midair collision"
+ },
+ "hwg": {
+  "page": 79,
+  "phrase": "in 2013, controllers at DCA ATCT formed a helicopter working group"
+ },
+ "nmac": {
+  "page": 79,
+  "phrase": "near midair collision (NMAC) between a military helicopter and a regional jet in 2013"
+ },
+ "move": {
+  "page": 79,
+  "phrase": "relocate Route 4 between Hains Point and the Wilson Bridge east over Interstate 295, away from the runway 33 approach path"
+ },
+ "three": {
+  "page": 79,
+  "phrase": "Three previous participants in the HWG described, in postaccident interviews and testimony during the NTSB's investigative hearing"
+ },
+ "cog": {
+  "page": 79,
+  "phrase": "the route could not be removed “due to continuity of government operations or security.”"
+ },
+ "nodoc": {
+  "page": 79,
+  "phrase": "The NTSB was unable to obtain documentation of any of the HWG's requests to move Route 4 nor of any responses to the requests"
+ },
+ "pdars": {
+  "page": 230,
+  "phrase": "4,067 encounters (65.6 encounters per month) in which separation was less than or equal to 1,000 ft"
+ },
+ "p500": {
+  "page": 230,
+  "phrase": "348 encounters (5.6 encounters per month) in which separation was less than or equal to 500 ft"
+ },
+ "aria": {
+  "page": 306,
+  "phrase": "ARIA generated 874 PARs for the area surrounding DCA between June 2022 and May 2025"
+ },
+ "none": {
+  "page": 306,
+  "phrase": "but ATO classified none of them as NMACs"
+ },
+ "calls": {
+  "page": 306,
+  "phrase": "even though pilots and controllers made multiple reports of close calls during that period"
+ },
+ "ack": {
+  "page": 306,
+  "phrase": "FAA officials acknowledged that the ATO had missed these indicators of risk"
+ },
+ "f71": {
+  "page": 329,
+  "phrase": "The Army did not have a flight safety data monitoring program for helicopters, and as a result, was unaware of routine altitude exceedances"
+ },
+ "hot": {
+  "page": 80,
+  "phrase": "three “hotspots” to the helicopter route chart"
+ },
+ "hot4": {
+  "page": 80,
+  "phrase": "the area of Route 4 and the runway 33 final approach path (where both the 2013 NMAC and this accident occurred)"
+ },
+ "rcv": {
+  "page": 80,
+  "phrase": "did receive a request for multiple changes to the Baltimore-Washington Helicopter Route Chart in 2023"
+ },
+ "zones": {
+  "page": 80,
+  "phrase": "the changes to zone boundaries proposed by the HWG were implemented"
+ },
+ "memo": {
+  "page": 104,
+  "phrase": "According to an internal FAA memorandum from May 2023, the Potomac TRACON requested a decrease to the existing AARs"
+ },
+ "aar36": {
+  "page": 104,
+  "phrase": "was 36 arrivals per hour"
+ },
+ "om": {
+  "page": 105,
+  "phrase": "district management stated the request to reduce the AARs was “too political,” and that they were to “stand down on the memo.”"
+ },
+ "omwho": {
+  "page": 105,
+  "phrase": "The DCA ATCT OM at the time of the accident said in postaccident interviews"
+ },
+ "atm": {
+  "page": 279,
+  "phrase": "was not forwarded to higher levels because it was “too political.”"
+ },
+ "viol": {
+  "page": 279,
+  "phrase": "without feedback to the requester effectively"
+ },
+ "viol2": {
+  "page": 280,
+  "phrase": "violated their established review process"
+ },
+ "sop23": {
+  "page": 101,
+  "phrase": "A June 2023 change to the DCA ATCT SOP removed a previous requirement for the OS or CIC to document in the daily facility log when the HC position was combined or de-combined"
+ },
+ "sop24": {
+  "page": 101,
+  "phrase": "The June 2024 iteration of the DCA ATCT SOP eliminated a requirement"
+ },
+ "sop24b": {
+  "page": 101,
+  "phrase": "document in the daily facility log the reason that the HC position was combined/de-combined"
+ },
+ "f11": {
+  "page": 322,
+  "phrase": "The decision to combine the helicopter control and local control positions was not the result of insufficient staffing, and personnel were available to staff the helicopter control and local control positions separately"
+ },
+ "since": {
+  "page": 100,
+  "phrase": "The LC/HC positions had been combined since 1540 on the day of the accident"
+ },
+ "why": {
+  "page": 259,
+  "phrase": "Why the positions were combined earlier that day was not determined, as facility SOP had been revised in June 2024 to remove the requirement"
+ },
+ "nprm": {
+  "page": 246,
+  "phrase": "October 2007 notice of proposed rulemaking to require ADS-B Out, the FAA stated that it did not plan to also require ADS-B In capability"
+ },
+ "notreq": {
+  "page": 246,
+  "phrase": "“has not been identified as a requirement for maintaining the safety and efficiency of NAS operations.”"
+ },
+ "ntsb08": {
+  "page": 246,
+  "phrase": "In a letter dated February 14, 2008"
+ },
+ "subst": {
+  "page": 246,
+  "phrase": "“provide an immediate and substantial contribution to safety"
+ },
+ "cong12": {
+  "page": 246,
+  "phrase": "to initiate rulemaking to require aircraft operating in capacity-constrained airspace"
+ },
+ "by2020": {
+  "page": 246,
+  "phrase": "be equipped with ADS-B In technology by 2020"
+ },
+ "repeal": {
+  "page": 247,
+  "phrase": "the FAA Reauthorization Act of 2018 repealed the requirement that the FAA initiate rulemaking"
+ },
+ "noreg": {
+  "page": 58,
+  "phrase": "At the time of the accident—and through the date of this report's publication—the FAA has no regulation requiring aircraft to receive ADS-B In"
+ },
+ "sim59": {
+  "page": 300,
+  "phrase": "The first aural and visual alert would have occurred 59 seconds before the collision"
+ },
+ "crj": {
+  "page": 175,
+  "phrase": "there was not a certified ADS-B In product approved for installation into the CRJ700 at the time of the accident"
+ },
+ "notreq2": {
+  "page": 175,
+  "phrase": "Therefore, flight 5342 was not equipped with such a"
+ },
+ "f55": {
+  "page": 327,
+  "phrase": "did not contribute to this accident, as the helicopter was still being tracked by radar"
+ },
+ "sqtr": {
+  "page": 133,
+  "phrase": "the ADS-B squitter is set not to broadcast"
+ }
+}

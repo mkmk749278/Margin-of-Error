@@ -5,7 +5,7 @@
 # All NTSB material is a US government work (public domain): media_manifest.csv.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-SRC=films/potomac-midair/assets/footage; OUT=public/films/potomac-midair/footage; mkdir -p "$OUT"
+SRC=${FOOTAGE_SRC:-films/potomac-midair/assets/footage}; OUT=public/films/potomac-midair/footage; mkdir -p "$OUT"
 enc() { # name src start end
   [[ -s $OUT/$1.mp4 ]] && { echo "$1 (kept)"; return; }
   ffmpeg -v error -y -ss "$3" -to "$4" -i "$SRC/$2" -an -vf "scale=1920:1080:flags=lanczos,fps=30" \
@@ -20,8 +20,13 @@ enc c04_shore   clip04.mp4 600 671.6
 # visibility studies: PAT25 and flight 5342 seats (clip02), the tower (clip03)
 enc c02_vis     clip02.mp4 0 530
 enc c03_tower   clip03.mp4 0 162
+# sworn hearing lines (Act III; holds.json clips), 3 s of picture either side of the audio cut. clip06/clip08 are
+# 1.7-2.5 GB: FOOTAGE_SRC=http://127.0.0.1:8099 with `rclone serve http gd:potomac-midair/footage` reads only the span.
+enc h06_charting clip06.mp4 13765.97 13786.05
+enc h08_coo      clip08.mp4 26417.5  26430.45
+enc h08_adsb     clip08.mp4 14580.9  14602.45
 PG=public/films/potomac-midair/pages; mkdir -p "$PG"
-for p in ${PAGES:-1 23 62 77 79 81 83 84 105 108 109 117 152 230 274 300 324 175 176 177 231 232 238 246 247 273 279 280 303 306 330}; do
+for p in ${PAGES:-1 23 62 77 79 81 83 84 105 108 109 117 152 230 274 300 324 175 176 177 231 232 238 246 247 273 279 280 303 306 330 58 80 100 101 104 105 259 296 322 327 328 329 133 81}; do
   [[ -s $PG/p$(printf %03d $p).jpg ]] || pdftoppm -f $p -l $p -scale-to-x 1870 -scale-to-y -1 -jpeg -jpegopt quality=90 -singlefile films/potomac-midair/assets/records/AIR2602.pdf "$PG/p$(printf %03d $p)"
 done
 echo done

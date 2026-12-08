@@ -63,6 +63,9 @@ export const CLIPS = {
 	shore: {file: 'c04_shore', secs: 71.6, what: 'SURVEILLANCE CAMERA · EAST SHORE · AS RELEASED BY THE NTSB', source: 'NTSB · PUBLIC DOMAIN'},
 	vis: {file: 'c02_vis', secs: 530, what: 'NTSB AIRCRAFT VISIBILITY STUDY', source: 'NTSB · PUBLIC DOMAIN'},
 	tower: {file: 'c03_tower', secs: 162, what: 'NTSB / FAA TOWER VISIBILITY STUDY', source: 'NTSB · FAA TGF · PUBLIC DOMAIN'},
+	h06_charting: {file: 'h06_charting', secs: 20.1, what: 'NTSB INVESTIGATIVE HEARING · DAY 1 · 30 JUL 2025', source: 'NTSB · PUBLIC DOMAIN'},
+	h08_coo: {file: 'h08_coo', secs: 12.9, what: 'NTSB INVESTIGATIVE HEARING · DAY 3 · 01 AUG 2025', source: 'NTSB · PUBLIC DOMAIN'},
+	h08_adsb: {file: 'h08_adsb', secs: 21.5, what: 'NTSB INVESTIGATIVE HEARING · DAY 3 · 01 AUG 2025', source: 'NTSB · PUBLIC DOMAIN'},
 } satisfies Record<string, Clip>;
 export type ClipId = keyof typeof CLIPS;
 
