@@ -1,0 +1,147 @@
+{
+ "_doc": "Mix plan for scripts/mix_film.py (PLAYBOOK §12). Times in film seconds (vo/timing.json). Music: the channel's own library (Music-Library/forensic, PLAYBOOK §12.1), continuous from 0:01 to the end, overlapping 4 s crossfades: Act I fx08 (the clock), Act II fx02 then fx09 as the margin goes below zero, Act III fx03 (the gates and the boardroom) then fx07 (the documents), Act IV fx04 then fx09 for the profile, Act V fx05 to the end. The six real recordings (three released ATC calls from the NTSB animation, three sworn NTSB hearing lines) play their own sound on the frames vo/timing.json gives them, unaltered, with the music ducked 14 dB under them and no effect cue inside them (remotion/cues_auto.ts). Effects: the channel's bank (ElevenLabs effects from Drive four-missing-bolts/assets/el, the seeded synth bank from assets/sfx), reused.",
+ "target_lufs": -14.0,
+ "max_tp": -1.0,
+ "voice": {
+  "comp_threshold_db": -34,
+  "comp_ratio": 4,
+  "makeup_db": 4,
+  "peak_dbtp": -2.8,
+  "target_lufs": -14.3
+ },
+ "music_duck_db": 7,
+ "clip_duck_db": 14,
+ "room": {
+  "file": "assets/el/room_tone.mp3",
+  "rms_db": -31
+ },
+ "clips": [
+  {
+   "file": "assets/clips/atc_advisory.wav",
+   "frame": 0,
+   "lufs": -15.5,
+   "why": "released ATC, DCA tower 20:46:01 (NTSB animation clip04), unaltered"
+  },
+  {
+   "file": "assets/clips/hearing_mcintosh.wav",
+   "frame": 0,
+   "lufs": -15.5,
+   "why": "NTSB hearing day 3, unaltered"
+  },
+  {
+   "file": "assets/clips/hearing_murphy.wav",
+   "frame": 0,
+   "lufs": -15.5,
+   "why": "NTSB hearing day 1, unaltered"
+  },
+  {
+   "file": "assets/clips/hearing_adsb.wav",
+   "frame": 0,
+   "lufs": -15.5,
+   "why": "NTSB hearing day 3, unaltered"
+  },
+  {
+   "file": "assets/clips/atc_passbehind.wav",
+   "frame": 0,
+   "lufs": -15.5,
+   "why": "released ATC 20:47:39-20:47:42 (NTSB animation clip04), unaltered"
+  },
+  {
+   "file": "assets/clips/atc_reply.wav",
+   "frame": 0,
+   "lufs": -15.5,
+   "why": "released ATC 20:47:44-20:47:47 (NTSB animation clip04), unaltered; played once, as released (owner 03 DEC)"
+  }
+ ],
+ "music": [
+  {
+   "file": "assets/music/fx08_countdown.wav",
+   "start": 1.0,
+   "end": 136.3,
+   "rms_db": -25,
+   "fade_in": 3,
+   "fade_out": 4,
+   "why": "Act I, the incident: the last two minutes and the count of close calls"
+  },
+  {
+   "file": "assets/music/fx02_mechanism.wav",
+   "start": 132.3,
+   "end": 300.0,
+   "rms_db": -24,
+   "fade_in": 4,
+   "fade_out": 4,
+   "why": "Act II, the four layers and how each was meant to work"
+  },
+  {
+   "file": "assets/music/fx09_aftermath.wav",
+   "start": 296.0,
+   "end": 355.3,
+   "rms_db": -25,
+   "fade_in": 4,
+   "fade_out": 4,
+   "why": "Act II close: the altimeter error takes the margin below zero (column red at -25 ft)",
+   "from": 20
+  },
+  {
+   "file": "assets/music/fx03_boardroom.wav",
+   "start": 351.3,
+   "end": 528.0,
+   "rms_db": -24,
+   "fade_in": 4,
+   "fade_out": 4,
+   "why": "Act III, the six gates: the 2013 route decision, the data, the chart"
+  },
+  {
+   "file": "assets/music/fx07_evidence.wav",
+   "start": 524.0,
+   "end": 704.3,
+   "rms_db": -25,
+   "fade_in": 4,
+   "fade_out": 4,
+   "why": "Act III, the memo, the flow rate, the SOP and ADS-B In: documents on the desk"
+  },
+  {
+   "file": "assets/music/fx04_cascade.wav",
+   "start": 700.3,
+   "end": 830.0,
+   "rms_db": -25,
+   "fade_in": 3,
+   "fade_out": 4,
+   "why": "Act IV, three seats on one clock, closing to the 0.8 s key (ducked 14 dB under the ATC clips)"
+  },
+  {
+   "file": "assets/music/fx09_aftermath.wav",
+   "start": 826.0,
+   "end": 871.9,
+   "rms_db": -25,
+   "fade_in": 4,
+   "fade_out": 4,
+   "why": "Act IV close: the profile view, about 278 ft",
+   "from": 60
+  },
+  {
+   "file": "assets/music/fx05_verdict.wav",
+   "start": 867.9,
+   "end": 1022.149,
+   "rms_db": -24,
+   "fade_in": 4,
+   "fade_out": 6,
+   "why": "Act V, the verdict, what changed, what is still open; the sign-off and outro"
+  }
+ ],
+ "silences": [],
+ "sfx_trim_db": 0,
+ "sfx_files": {
+  "paper_slide": "assets/el/paper_slide.mp3",
+  "stamp": "assets/el/stamp.mp3",
+  "highlighter": "assets/el/highlighter.mp3",
+  "relay_click": "assets/el/relay_click.mp3",
+  "metal_snap_sub": "assets/el/metal_crack.mp3",
+  "pressure_drop": "assets/el/decompression.mp3",
+  "quartz_tick": "assets/sfx/quartz_tick.wav",
+  "pen_scratch": "assets/sfx/pen_scratch.wav",
+  "whoosh": "assets/sfx/whoosh.wav",
+  "cockpit_chime": "assets/sfx/cockpit_chime.wav",
+  "transformer_hum": "assets/sfx/transformer_hum.wav"
+ }
+}
