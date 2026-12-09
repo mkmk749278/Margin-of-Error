@@ -46,7 +46,7 @@ fill any gap the scene cues leave (`remotion/beats.ts`, `scenes/beats_gen.py`). 
 
 | Spoken trigger | Frame | Film time | On-screen mutation (code) |
 | :--- | ---: | ---: | :--- |
-| s106 `denying` | 32871 | 547.85 s | `return <Footage f={f} start={sf(105) - 6} end={wf(106, 'denying') - 10} clip="c01_tfc2" from={50} focus={[0.6, 0.5]} push={[1.0, 1.05]} />;` |
+| s106 `denying` | 32871 | 547.85 s | `return <Footage f={f} start={sf(105) - 6} end={wf(106, 'denying') - 10} clip="c01_tfc2" from={50} focus={[1, 0.66]} push={[1.86, 1.92]} />;` |
 
 ## III · "built from the traffic data recorded that night" (S126): the NTSB animation of that night's traffic
 
@@ -93,8 +93,8 @@ fill any gap the scene cues leave (`remotion/beats.ts`, `scenes/beats_gen.py`). 
 
 | Spoken trigger | Frame | Film time | On-screen mutation (code) |
 | :--- | ---: | ---: | :--- |
-| s53 `commercial` | 15486 | 258.10 s | `return <Mount f={f} start={wf(53, 'commercial') - 6} end={wf(53, 'hundred') - 14} clip="b_tablet" r={TABLET} from={10} />;` |
-| s53 `hundred` | 15914 | 265.23 s | `return <Mount f={f} start={wf(53, 'commercial') - 6} end={wf(53, 'hundred') - 14} clip="b_tablet" r={TABLET} from={10} />;` |
+| s53 `commercial` | 15486 | 258.10 s | `return <Footage f={f} start={wf(53, 'commercial') - 6} end={wf(53, 'hundred') - 14} clip="c01_alt" from={10} focus={[0.5, 0.45]} push={[1.04, 1.1]}…` |
+| s53 `hundred` | 15914 | 265.23 s | `return <Footage f={f} start={wf(53, 'commercial') - 6} end={wf(53, 'hundred') - 14} clip="c01_alt" from={10} focus={[0.5, 0.45]} push={[1.04, 1.1]}…` |
 | s57 `five` | 16742 | 279.03 s | `return <Footage f={f} start={sf(56) - 6} end={wf(57, 'five') - 12} clip="c01_r4" from={5} focus={[0.6, 0.6]} push={[1.04, 1.1]} />;` |
 | s118 `broadcast` | 35951 | 599.18 s | `<Footage f={f} start={wf(118, 'broadcast') - 4} end={wf(118, 'require') - 12} clip="c01_tfc2" from={10} focus={[0.6, 0.5]} push={[1.0, 1.05]}>` |
 | s118 `Out` | 36179 | 602.98 s | `<Pop f={f} at={wf(118, 'Out')} style={chipAt}>` |

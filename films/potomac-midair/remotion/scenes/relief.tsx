@@ -131,7 +131,8 @@ const R102: React.FC = () => {
 // ── III · "no account from district management" (S105): the traffic the arrival rate governs ─────────────────────────
 const R105: React.FC = () => {
 	const f = useCurrentFrame();
-	return <Footage f={f} start={sf(105) - 6} end={wf(106, 'denying') - 10} clip="c01_tfc2" from={50} focus={[0.6, 0.5]} push={[1.0, 1.05]} />;
+	// the map alone: the animation's transcript panel (left) carried an unrelated takeoff clearance here (Gemini r4 cut audit)
+	return <Footage f={f} start={sf(105) - 6} end={wf(106, 'denying') - 10} clip="c01_tfc2" from={50} focus={[1, 0.66]} push={[1.86, 1.92]} />;
 };
 
 // ── III · "built from the traffic data recorded that night" (S126): the NTSB animation of that night's traffic ──────
@@ -226,7 +227,9 @@ const R182: React.FC = () => {
 // II · "both require a pilot to hold altitude" (S53): an Army pilot at the controls (NTSB slide, UH-60L simulator)
 const R53: React.FC = () => {
 	const f = useCurrentFrame();
-	return <Mount f={f} start={wf(53, 'commercial') - 6} end={wf(53, 'hundred') - 14} clip="b_tablet" r={TABLET} from={10} />;
+	// the route altitudes go on (Gemini r4 cut audit: the tablet shot here hinted at distraction before the record raises
+	// the tablets at S144; the tablet is first seen there)
+	return <Footage f={f} start={wf(53, 'commercial') - 6} end={wf(53, 'hundred') - 14} clip="c01_alt" from={10} focus={[0.5, 0.45]} push={[1.04, 1.1]} />;
 };
 // II · "Was this one crew?" (S56): Route 4 in the NTSB animation, before Fig. 71 counts its flights
 const R56: React.FC = () => {
