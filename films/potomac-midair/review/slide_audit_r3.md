@@ -8,9 +8,9 @@
 | longest card run | 12 s | <= 12 s | pass |
 | first non-card frame | 0:02 | by 0:02 | pass |
 | card share, first 60 s | 35% | <= 25% | **FAIL** |
-| page share, whole film | 42% | <= 45% | pass |
+| page share, whole film | 41% | <= 45% | pass |
 | longest page run | 20 s | <= 20 s | pass |
-| page share, busiest minute | 65% (minute 15) | <= 60% | **FAIL** |
+| page share, busiest minute | 57% (minute 4) | <= 60% | pass |
 
 ## Card runs over 8 s (12)
 
@@ -31,7 +31,7 @@
 
 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 15% | 22% | 8% | 40% | 57% | 33% | 50% | 55% | 53% | 57% | 50% | 42% | 30% | 48% | 52% | 65% | 33% |
+| 15% | 22% | 8% | 40% | 57% | 33% | 50% | 55% | 53% | 57% | 50% | 42% | 30% | 48% | 52% | 55% | 33% |
 
 ## Page runs over 15 s (5)
 

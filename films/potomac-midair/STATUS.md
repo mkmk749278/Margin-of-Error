@@ -1,5 +1,24 @@
 # Potomac Midair Collision: status and handoff (2026-12-08)
 
+
+## r3: breaking the page wall (09 DEC 2026)
+- **Why:**
+  - Gemini's r2 cut-audit was APPROVED, but its note on retention named report-page fatigue.
+  - We measured r2 at 54% full-frame pages, with a 59 s run and minute 4 at 80%. That is where the owner stopped
+    watching.
+  - The owner chose "break the page wall (r3)" (`review/gemini_cut-audit_r2_check.md`).
+- **Built:**
+  - 24 cutaways in `remotion/scenes/relief.tsx`, from the NTSB overview animation (clip01) and the board meeting
+    (clip05), 11 new excerpts in `render_media.sh`.
+  - The polish fixes, and the mix patched with 21 cut cues.
+  - `slide_audit.py` now gates page share, page runs and the busiest minute (PLAYBOOK §6.8 rule 9).
+- **Measured** (`review/picture_gate_r3.md`): 41% pages, longest run 20 s, busiest minute 57%, stillness 0,
+  −14.0 LUFS.
+- **Next:**
+  1. Gemini cut-audit on r3 (handoff pushed on PR #193).
+  2. The independent reviews.
+  3. The owner's cut gate.
+
 ## Sound and the 720p review cuts (08–09 DEC 2026)
 - **Sound:** `scenes/cues_gen.py` derives a cue for every visual event from this film's kit. Each cue copies its
   event's frame expression, and no cue lands inside a real recording. Result: 438 cues, 0 uncued gaps over 11 s outside
