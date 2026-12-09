@@ -258,6 +258,9 @@ shown, so the demand gate, Shorts as doors and the 48-hour reach read are steps,
 - **VO text:** numbers as words (`sixteen thousand feet`, `four point eight billion dollars`), acronyms pre-spaced
   with hyphens (`N - T - S - B`, `F - A - A`), no digits, symbols or brackets. `scripts/vo_lint.py` enforces it.
 - Zero fluff: no "In today's video", "Welcome back", "Imagine if", no hype words, no rhetorical outrage.
+- **Expressive cues, clinical only (owner, 2026-12-09; PLAYBOOK §7.5c):** an em-dash pivot or a rare quiet "Hmm." /
+  "Wait," where the record itself turns, at most one per act; never laughter, stretched spellings or casual fillers,
+  never a filler in a sentence with a number. `vo_lint.py` enforces it.
 - **Recording blocks go in the chat** as click-to-copy code blocks, every time a VO is ready or changes, plus
   `films/<slug>/vo/vo_blocks.md` sent with SendUserFile.
 - Every narration passes the lean-in test, `scripts/vo_lint.py`, a fairness pass (PLAYBOOK §9.6) and an **independent

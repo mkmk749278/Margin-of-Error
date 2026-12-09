@@ -19,6 +19,9 @@
   and anything that looks automated; visible care wins them (the real exhibit, its record id, the other side's reply).
 - **Voice:** "Marcus", clinical, precise, understated. The evidence carries the anger. US spelling, `$` with
   millions/billions, dates on screen as `05 JAN 2024`, units as the record states them with SI beside them.
+  Expressive cues stay clinical (PLAYBOOK §7.5c): an em-dash pivot or a rare quiet "Hmm." / "Wait," where the
+  record turns; in `narration-review` and `audio-audit` flag laughter, stretched words, casual fillers, a cue beside a
+  number, and any cue that sounds acted.
 - **Facts:** only from primary records (NTSB, CSB, FAA, FERC/NERC, DOE, HSE, TSB, ATSB, SEC filings, court records,
   hearing transcripts) or peer-reviewed work, attributed to who found them. Allegations as allegations; pending cases
   as pending; no criminal guilt without a conviction; people only in their public role.
