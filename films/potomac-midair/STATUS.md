@@ -207,5 +207,5 @@ alerts" and no "its tone" (C37, C88); probable cause and contributing factors al
 - r5 (`potomac-midair_review_r5_720p.mp4`): Gemini APPROVED (`review/gemini_cut-audit_r5.md`); picture gate `review/picture_gate_r5.md`.
 - **Owner approved the cut, 09 DEC 2026 11:16 IST, and asked for the 4K master on 18 runners.** No further edits to the cut.
 - 4K master: run 48238798970 (scale 2, 18 runners), → Drive `potomac-midair/renders/potomac-midair_master_4k.mp4`.
-- Forensic review (§14.4) of r5 running in a fresh session at the owner's approval; its findings are read as release
-  checks (facts, fairness, law). Anything critical goes back to the owner before release, since the cut is locked.
+- Forensic review (§14.4) of r5: started, then cancelled by the owner (09 DEC 11:50 IST): facts were checked at max before the
+  narration was final (claims_check passes), fairness pass done; the session was archived with no findings written.
