@@ -497,6 +497,11 @@ const RAW = (): Raw[] => [
 	[Math.round((sf(171) - 6)), 'whoosh', -27, 1], // relief.tsx:198 cut
 	[Math.round((wf(174, 'scheduling') + 24)), 'whoosh', -27, 1], // relief.tsx:209 cut
 	[Math.round((sf(182) - 6)), 'whoosh', -27, 1], // relief.tsx:216 cut
+	[Math.round((wf(53, 'commercial') - 6)), 'whoosh', -27, 1], // relief.tsx:228 cut
+	[Math.round((sf(56) - 6)), 'whoosh', -27, 1], // relief.tsx:233 cut
+	[Math.round((wf(118, 'broadcast') - 4)), 'whoosh', -27, 1], // relief.tsx:239 cut
+	[Math.round((wf(120, 'two') + 20)), 'whoosh', -27, 1], // relief.tsx:250 cut
+	[Math.round((sf(123) - 6)), 'whoosh', -27, 1], // relief.tsx:260 cut
 	[Math.round((wf(67, 'nine'))), 'relay_click', -21, 2], // relief.tsx:80 at
 	[Math.round((wf(87, 'automated'))), 'relay_click', -21, 2], // relief.tsx:104 at
 	[Math.round((wf(126, 'recorded'))), 'relay_click', -21, 2], // relief.tsx:141 at
@@ -505,6 +510,7 @@ const RAW = (): Raw[] => [
 	[Math.round((wf(156, 'seven'))), 'relay_click', -21, 2], // relief.tsx:184 at
 	[Math.round((wf(156, 'five'))), 'relay_click', -21, 2], // relief.tsx:187 at
 	[Math.round((wf(182, 'collision'))), 'relay_click', -21, 2], // relief.tsx:217 at
+	[Math.round((wf(118, 'Out'))), 'relay_click', -21, 2], // relief.tsx:240 at
 ];
 
 /** The film's cues: none inside a real recording (pad 6 frames), none within 10 frames of a stronger cue. */

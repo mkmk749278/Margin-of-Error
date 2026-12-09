@@ -221,6 +221,45 @@ const R182: React.FC = () => {
 	);
 };
 
+// ── r3 batch 2 (09 DEC 2026): the runs the first batch left over 20 s (minute 4, the ADS-B history) ─────────────────
+// II · "both require a pilot to hold altitude" (S53): an Army pilot at the controls (NTSB slide, UH-60L simulator)
+const R53: React.FC = () => {
+	const f = useCurrentFrame();
+	return <Mount f={f} start={wf(53, 'commercial') - 6} end={wf(53, 'hundred') - 14} clip="b_tablet" r={TABLET} from={10} />;
+};
+// II · "Was this one crew?" (S56): Route 4 in the NTSB animation, before Fig. 71 counts its flights
+const R56: React.FC = () => {
+	const f = useCurrentFrame();
+	return <Footage f={f} start={sf(56) - 6} end={wf(57, 'five') - 12} clip="c01_r4" from={5} focus={[0.6, 0.6]} push={[1.04, 1.1]} />;
+};
+// III · "make aircraft broadcast their position" (S118): that night's broadcast traffic; the chip rides along
+const R118: React.FC = () => {
+	const f = useCurrentFrame();
+	return (
+		<Footage f={f} start={wf(118, 'broadcast') - 4} end={wf(118, 'require') - 12} clip="c01_tfc2" from={10} focus={[0.6, 0.5]} push={[1.0, 1.05]}>
+			<Pop f={f} at={wf(118, 'Out')} style={chipAt}>
+				<Chip text="OUT = BROADCAST · IN = RECEIVE" tone={colors.cyan} size={36} />
+			</Pop>
+		</Footage>
+	);
+};
+// III · "the NTSB replied that ADS-B In would provide" (S120): what an ADS-B In alert looks like (NTSB slide)
+const R120: React.FC = () => {
+	const f = useCurrentFrame();
+	return (
+		<Mount f={f} start={wf(120, 'two') + 20} end={wf(120, 'immediate') - 14} clip="b_cas" r={ALERTS} from={8} cx={1460}>
+			<div style={{position: 'absolute', ...chipAt}}>
+				<Chip text="14 FEB 2008 · NTSB LETTER" tone={colors.amber} size={36} />
+			</div>
+		</Mount>
+	);
+};
+// III · "The FAA had not yet issued a rule" (S123): the traffic that flew without it
+const R123: React.FC = () => {
+	const f = useCurrentFrame();
+	return <Footage f={f} start={sf(123) - 6} end={wf(124, 'night') - 12} clip="c01_tfc3" from={30} focus={[0.6, 0.5]} push={[1.0, 1.05]} />;
+};
+
 export const relief: SceneDef[] = [
 	{id: 'rl45', from: sf(45) - 6, to: sf(46) + 14, C: R45},
 	{id: 'rl52', from: sf(52) - 6, to: wf(52, 'told') - 2, C: R52},
@@ -238,5 +277,10 @@ export const relief: SceneDef[] = [
 	{id: 'rl156', from: sf(156) - 6, to: ef(156) + 8, C: R156},
 	{id: 'rl171', from: sf(171) - 6, to: ef(171) + 6, C: R171},
 	{id: 'rl174', from: wf(174, 'scheduling') + 24, to: ef(174) + 8, C: R174},
+	{id: 'rl53', from: wf(53, 'commercial') - 6, to: wf(53, 'hundred') - 12, C: R53},
+	{id: 'rl56', from: sf(56) - 6, to: wf(57, 'five') - 10, C: R56},
+	{id: 'rl118', from: wf(118, 'broadcast') - 4, to: wf(118, 'require') - 10, C: R118},
+	{id: 'rl120', from: wf(120, 'two') + 20, to: wf(120, 'immediate') - 12, C: R120},
+	{id: 'rl123', from: sf(123) - 6, to: wf(124, 'night') - 10, C: R123},
 	{id: 'rl182', from: sf(182) - 6, to: ef(182) + 8, C: R182},
 ];

@@ -1,6 +1,6 @@
 # Sync audit: potomac-midair
 
-191 sentences · 954 word cues on 2614 words · 0 sentences fail (longest uncued stretch > 1.5 s, or a spoken number with no cue)
+191 sentences · 955 word cues on 2614 words · 0 sentences fail (longest uncued stretch > 1.5 s, or a spoken number with no cue)
 
 | s | time | cues/words | longest uncued | numbers with no cue | sentence |
 |---|---|---|---|---|---|
@@ -57,7 +57,7 @@
 | 50 | 4:03.4 | 3/15 | 1.3 s ok |  | The N - T - S - B found the crew likely believed they were under the l |
 | 51 | 4:07.6 | 3/7 | 0.8 s ok |  | The helicopter also had a radar altimeter. |
 | 52 | 4:10.4 | 6/21 | 1.2 s ok |  | But the route's limit was flown on the barometric one: that is how the |
-| 53 | 4:16.5 | 11/30 | 1.1 s ok |  | And the Army's standards, and the commercial pilot standards of the F  |
+| 53 | 4:16.5 | 12/30 | 1.1 s ok |  | And the Army's standards, and the commercial pilot standards of the F  |
 | 54 | 4:27.0 | 3/14 | 1.3 s ok |  | The N - T - S - B found the route altitudes did not account for that. |
 | 55 | 4:30.9 | 6/14 | 1.0 s ok |  | Seventy-five feet of margin, against a hundred feet the instrument was |
 | 56 | 4:36.1 | 1/4 | 0.6 s ok |  | Was this one crew? |

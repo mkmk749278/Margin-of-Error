@@ -54,7 +54,23 @@ RECONSTRUCTION. They carry the mechanism, as the rule intends (owner, 15 NOV 202
 **B4. 7:15–7:30: the 874 / 0 counters cover the report text. CONFIRMED.** Frame 7:25: both counter cards sit on
 the p. 306 paragraph they quote, and so does the 227 card at 4:20. Move them off the text.
 
-## The lesson (goes to the playbook)
+## The lesson (now in PLAYBOOK §6.8 rule 9)
 The slide gate measured the wrong thing. A white report page is a real exhibit, but a wall of pages reads as a slide
-deck. Add a page-share measure to `slide_audit.py`, with two lines: no page run over about 15 s, and no minute over
-about 50% pages, unless the treatment says why.
+deck. `slide_audit.py` now measures page frames, with three gates:
+
+| Gate | Limit |
+|---|---|
+| Page share of the film | ≤ 45% |
+| Longest page run | ≤ 20 s |
+| Busiest minute | ≤ 60% pages |
+
+## The owner's call (09 DEC 2026)
+The owner chose "break the page wall (r3)". The narration and the audio stay locked.
+
+| r3 change | What it does |
+|---|---|
+| 17 cutaways (`scenes/relief.tsx`) | NTSB footage only: the overview animation, the board meeting's staff and its presentation graphics |
+| A2 | The metres readout keeps its minus sign |
+| A4 | The 13:21 chips move off the TWR-A row |
+| B4 | A dark band behind the 874 / 0 and 260 counters |
+| Mix | 15 cut cues patched in (−14.0 LUFS, −1.4 dBTP) |
