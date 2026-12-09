@@ -107,10 +107,10 @@ fill any gap the scene cues leave (`remotion/beats.ts`, `scenes/beats_gen.py`). 
 
 | Spoken trigger | Frame | Film time | On-screen mutation (code) |
 | :--- | ---: | ---: | :--- |
-| s152 `Nineteen` | 48023 | 800.38 s | `<Pop f={f} at={wf(152, 'Nineteen')} style={{left: 120, top: TOP + 40}}>` |
+| s152 `Nineteen` | 48023 | 800.38 s | `<Pop f={f} at={wf(152, 'Nineteen')} style={{left: 120, top: TOP + 620}}>` |
 | s152 `Tee-cas` | 48111 | 801.85 s | `<Page f={f} page={33} img="t033" {...TX} pageLabel="PG 33 OF 34" start={ef(151) + 4} end={ef(153) + 20} wide={{x: 1200, y: 400, w: 670, h: 420}} fo…` |
 | s152 `traffic` | 48213 | 803.55 s | `<Page f={f} page={33} img="t033" {...TX} pageLabel="PG 33 OF 34" start={ef(151) + 4} end={ef(153) + 20} wide={{x: 1200, y: 400, w: 670, h: 420}} fo…` |
-| s153 `nine` | 48333 | 805.55 s | `<Pop f={f} at={wf(153, 'nine')} style={{left: 120, top: TOP + 110}}>` |
+| s153 `nine` | 48333 | 805.55 s | `<Pop f={f} at={wf(153, 'nine')} style={{left: 120, top: TOP + 690}}>` |
 
 ## 9 · About one second (S154): the jet's right seat to 20:47:49; the finding's words on p. 277
 
@@ -164,4 +164,18 @@ fill any gap the scene cues leave (`remotion/beats.ts`, `scenes/beats_gen.py`). 
 | Spoken trigger | Frame | Film time | On-screen mutation (code) |
 | :--- | ---: | ---: | :--- |
 | s165 `seventy-eight` | 52032 | 867.20 s | `<Pop f={f} at={wf(165, 'seventy-eight')} style={{left: 96, top: 140}}>` |
+
+## 0a · "Now the last two minutes" (S133, picture gate r1 #6): the NTSB animation at 20:46:00 under the act chip
+
+| Spoken trigger | Frame | Film time | On-screen mutation (code) |
+| :--- | ---: | ---: | :--- |
+| s133 `three` | 42263 | 704.38 s | `return <Footage f={f} start={sf(133) - 24} end={wf(133, 'three') - 4} clip="profile" from={96} focus={[0.6, 0.5]} push={[1.0, 1.06]} />;` |
+
+## 5b · The helicopter's own recorder (S148, picture gate r1 #7): Exhibit 23-A's PAT-25 column at 20:47:41.9
+
+| Spoken trigger | Frame | Film time | On-screen mutation (code) |
+| :--- | ---: | ---: | :--- |
+| s133 `three` | 42263 | 704.38 s | `{id: 'last00a', from: sf(133) - 24, to: wf(133, 'three') - 2, C: Last00a},` |
+| s148 `recorder` | 46584 | 776.40 s | `<Page f={f} page={33} img="t033" {...TX} pageLabel="PG 33 OF 34" start={sf(148) - 6} end={ef(148) + 10} wide={{x: 100, y: 560, w: 640, h: 340}} foc…` |
+| s148 `recorder` | 46584 | 776.40 s | `<Page f={f} page={33} img="t033" {...TX} pageLabel="PG 33 OF 34" start={sf(148) - 6} end={ef(148) + 10} wide={{x: 100, y: 560, w: 640, h: 340}} foc…` |
 

@@ -167,6 +167,7 @@ const Aria4: React.FC = () => {
 						<Pop f={f} at={wf(87, 'automated')} until={sf(89)} style={{right: 96, top: 110}}>
 							<Chip text="ARIA · AVIATION RISK IDENTIFICATION AND ASSESSMENT" tone={colors.ink} size={30} />
 						</Pop>
+						<div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 330, background: 'linear-gradient(to bottom, rgba(10,13,18,0.94) 0%, rgba(10,13,18,0.9) 75%, rgba(10,13,18,0))', opacity: vis(f, wf(88, 'eight') - 10, ef(90) + 22)}} />
 						<div style={{position: 'absolute', left: 120, top: 120, opacity: vis(f, wf(88, 'eight') - 10, ef(90) + 22)}}>
 							<Readout tone={colors.amber} sub="FLAGS · JUN 2022 – MAY 2025">
 								<Num f={f} keys={[{frame: wf(88, 'eight') - 10, value: 0}, {frame: wf(88, 'seventy-four') + 6, value: 874}]} fmt={comma} size={100} tone={colors.amber} step />

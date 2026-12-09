@@ -59,6 +59,7 @@ fill any gap the scene cues leave (`remotion/beats.ts`, `scenes/beats_gen.py`). 
 | s87 `automated` | 25709 | 428.48 s | `<Page f={f} page={306} start={ef(86) + 4} end={ef(90) + 22} wide={{x: 100, y: 1300, w: 1700, h: 800}} focus={{x: 190, y: 1680, w: 1500, h: 200}} pu…` |
 | s87 `automated` | 25709 | 428.48 s | `<Pop f={f} at={wf(87, 'automated')} until={sf(89)} style={{right: 96, top: 110}}>` |
 | s88 `flagged` | 26084 | 434.73 s | `<Page f={f} page={306} start={ef(86) + 4} end={ef(90) + 22} wide={{x: 100, y: 1300, w: 1700, h: 800}} focus={{x: 190, y: 1680, w: 1500, h: 200}} pu…` |
+| s88 `eight` | 26104 | 435.07 s | `<div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 330, background: 'linear-gradient(to bottom, rgba(10,13,18,0.94) 0%, rgba(…` |
 | s88 `eight` | 26104 | 435.07 s | `<div style={{position: 'absolute', left: 120, top: 120, opacity: vis(f, wf(88, 'eight') - 10, ef(90) + 22)}}>` |
 | s88 `eight` | 26104 | 435.07 s | `<Num f={f} keys={[{frame: wf(88, 'eight') - 10, value: 0}, {frame: wf(88, 'seventy-four') + 6, value: 874}]} fmt={comma} size={100} tone={colors.am…` |
 | s88 `seventy-four` | 26163 | 436.05 s | `<Num f={f} keys={[{frame: wf(88, 'eight') - 10, value: 0}, {frame: wf(88, 'seventy-four') + 6, value: 874}]} fmt={comma} size={100} tone={colors.am…` |

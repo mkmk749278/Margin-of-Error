@@ -233,10 +233,10 @@ const Tcas08: React.FC = () => {
 		<Page f={f} page={33} img="t033" {...TX} pageLabel="PG 33 OF 34" start={ef(151) + 4} end={ef(153) + 20} wide={{x: 1200, y: 400, w: 670, h: 420}} focus={{x: 1210, y: 560, w: 650, h: 130}} pushAt={wf(152, 'Tee-cas')} hl={[{r: {x: 1319, y: 607, w: 216, h: 24}, at: wf(152, 'traffic')}]} tag="JIA5342 (FLIGHT 5342) CVR · TCAS">
 			{() => (
 				<>
-					<Pop f={f} at={wf(152, 'Nineteen')} style={{left: 120, top: TOP + 40}}>
+					<Pop f={f} at={wf(152, 'Nineteen')} style={{left: 120, top: TOP + 620}}>
 						<Chip text="TRAFFIC ADVISORY · 19.2 S · NTSB P. 277" tone={colors.amber} size={36} />
 					</Pop>
-					<Pop f={f} at={wf(153, 'nine')} style={{left: 120, top: TOP + 110}}>
+					<Pop f={f} at={wf(153, 'nine')} style={{left: 120, top: TOP + 690}}>
 						<Chip text="BELOW 900 FT AGL (274 m): TA ONLY · NTSB P. 62" tone={colors.red} size={36} />
 					</Pop>
 				</>

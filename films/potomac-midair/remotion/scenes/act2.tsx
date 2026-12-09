@@ -344,12 +344,15 @@ const Crew12: React.FC = () => {
 			</Page>
 			<Page f={f} page={274} start={ef(57) + 4} end={ef(59) + 26} wide={{x: 100, y: 1500, w: 1700, h: 700}} focus={{x: 180, y: 1640, w: 1500, h: 180}} pushAt={wf(58, 'Two')} hl={hls('f71t', [wf(58, 'sixty'), wf(58, 'limit')])} tag="§2.2.2.3 · 1 JAN 2024 – 30 JAN 2025">
 				{() => (
+					<>
+					<div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 330, background: 'linear-gradient(to bottom, rgba(10,13,18,0.94) 0%, rgba(10,13,18,0.9) 75%, rgba(10,13,18,0))', opacity: lead(f, wf(58, 'Two') - 10, 10)}} />
 					<div style={{position: 'absolute', left: 120, top: 120}}>
 						<Readout tone={colors.amber} sub={<span style={{opacity: lead(f, wf(59, 'half'), 10)}}>49% · ALMOST HALF</span>}>
 							<Num f={f} keys={[{frame: wf(58, 'Two') - 10, value: 0}, {frame: wf(58, 'sixty') + 6, value: 260}]} fmt={comma} size={100} tone={colors.amber} step />
 							<div style={T(30, {color: colors.ink})}>OF 523 WENT ABOVE THE LIMIT</div>
 						</Readout>
 					</div>
+					</>
 				)}
 			</Page>
 		</>

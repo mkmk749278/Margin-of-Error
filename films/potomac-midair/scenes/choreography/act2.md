@@ -69,8 +69,8 @@ fill any gap the scene cues leave (`remotion/beats.ts`, `scenes/beats_gen.py`). 
 | s41 `twenty` | 12019 | 200.32 s | `{ft: 20, label: 'INSTRUMENT · 20–45 FT', at: wf(41, 'twenty')},` |
 | s41 `forty-five` | 12055 | 200.92 s | `<Pop f={f} at={wf(41, 'forty-five')} until={wf(44, 'fifty') - 10} style={{left: 96, top: 96}}>` |
 | s43 `Downwash` | 12284 | 204.73 s | `<Tag3D f={f} cam={cam} p={at(HF, 186)} at={wf(43, 'Downwash')} until={sf(44)} dx={-130} dy={110} tone={colors.amber}>` |
-| s44 `tanks` | 12701 | 211.68 s | `<Tag3D f={f} cam={cam} p={at(HF + 20, 196)} at={wf(44, 'tanks')} dx={-140} dy={120} tone={colors.amber}>` |
 | s44 `fifty` | 12910 | 215.17 s | `{ft: 50, label: 'POSITION ERROR · ESSS · 50 FT', at: wf(44, 'fifty'), tone: colors.red},` |
+| s44 `fifty` | 12910 | 215.17 s | `<Tag3D f={f} cam={cam} p={at(HF + 20, 196)} at={wf(44, 'fifty') - 12} dx={-140} dy={120} tone={colors.amber}>` |
 | s44 `fifty` | 12910 | 215.17 s | `<Pop f={f} at={wf(41, 'forty-five')} until={wf(44, 'fifty') - 10} style={{left: 96, top: 96}}>` |
 | s44 `fifty` | 12910 | 215.17 s | `<Pop f={f} at={wf(44, 'fifty') + 24} style={{left: 96, top: 96}}>` |
 
@@ -149,6 +149,7 @@ fill any gap the scene cues leave (`remotion/beats.ts`, `scenes/beats_gen.py`). 
 | s57 `five` | 16742 | 279.03 s | `<Num f={f} keys={[{frame: wf(57, 'five') - 20, value: 0}, {frame: wf(57, 'twenty-three') + 6, value: 523}]} fmt={comma} size={100} tone={colors.cya…` |
 | s57 `twenty-three` | 16790 | 279.83 s | `<Num f={f} keys={[{frame: wf(57, 'five') - 20, value: 0}, {frame: wf(57, 'twenty-three') + 6, value: 523}]} fmt={comma} size={100} tone={colors.cya…` |
 | s58 `Two` | 17072 | 284.53 s | `<Page f={f} page={274} start={ef(57) + 4} end={ef(59) + 26} wide={{x: 100, y: 1500, w: 1700, h: 700}} focus={{x: 180, y: 1640, w: 1500, h: 180}} pu…` |
+| s58 `Two` | 17072 | 284.53 s | `<div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 330, background: 'linear-gradient(to bottom, rgba(10,13,18,0.94) 0%, rgba(…` |
 | s58 `Two` | 17072 | 284.53 s | `<Num f={f} keys={[{frame: wf(58, 'Two') - 10, value: 0}, {frame: wf(58, 'sixty') + 6, value: 260}]} fmt={comma} size={100} tone={colors.amber} step />` |
 | s58 `sixty` | 17119 | 285.32 s | `<Page f={f} page={274} start={ef(57) + 4} end={ef(59) + 26} wide={{x: 100, y: 1500, w: 1700, h: 700}} focus={{x: 180, y: 1640, w: 1500, h: 180}} pu…` |
 | s58 `sixty` | 17119 | 285.32 s | `<Num f={f} keys={[{frame: wf(58, 'Two') - 10, value: 0}, {frame: wf(58, 'sixty') + 6, value: 260}]} fmt={comma} size={100} tone={colors.amber} step />` |
@@ -204,5 +205,20 @@ fill any gap the scene cues leave (`remotion/beats.ts`, `scenes/beats_gen.py`). 
 | s70 `gone` | 20648 | 344.13 s | `state={(fr) => ({jetFt: interpolate(fr, [ef(69), end], [5600, 4600], clamp), heliFt: HF, heliAlt: 200, rotor: rot(fr), ceilingRed: lead(fr, wf(70, …` |
 | s70 `gone` | 20648 | 344.13 s | `<MarginColumn f={f} x={900} y={700} start={ef(69) + 6} end={end} takes={[{ft: 100, label: 'ALTIMETER ERROR ≈100 FT', at: wf(70, 'gone'), tone: colo…` |
 | s70 `radio` | 20740 | 345.67 s | `<Pop f={f} at={wf(70, 'radio')} style={{left: 96, top: 96}}>` |
-| s71 `eye` | 20876 | 347.93 s | `<Pop f={f} at={wf(71, 'eye')} style={{left: 96, top: 160}}>` |
+
+## 6b · The Army's own figure (S44, picture gate r1 #4): p. 152's tolerance stack on the desk, then the column takes 50
+
+| Spoken trigger | Frame | Film time | On-screen mutation (code) |
+| :--- | ---: | ---: | :--- |
+| s44 `external` | 12651 | 210.85 s | `const hl = R2.p152esss.rects.map((r, i) => ({r, at: [wf(44, 'external'), wf(44, 'tanks')][Math.min(i, 1)]}));` |
+| s44 `tanks` | 12701 | 211.68 s | `const hl = R2.p152esss.rects.map((r, i) => ({r, at: [wf(44, 'external'), wf(44, 'tanks')][Math.min(i, 1)]}));` |
+| s44 `Army` | 12816 | 213.60 s | `return <Page f={f} page={152} start={sf(44) - 6} end={wf(44, 'fifty') - 10} wide={{x: 100, y: 150, w: 1700, h: 900}} focus={{x: 180, y: 380, w: 150…` |
+| s44 `fifty` | 12910 | 215.17 s | `return <Page f={f} page={152} start={sf(44) - 6} end={wf(44, 'fifty') - 10} wide={{x: 100, y: 150, w: 1700, h: 900}} focus={{x: 180, y: 380, w: 150…` |
+
+## 16b · The eye and the radio (S71, picture gate r1 #5): the NTSB visibility study from the helicopter's seat
+
+| Spoken trigger | Frame | Film time | On-screen mutation (code) |
+| :--- | ---: | ---: | :--- |
+| s44 `fifty` | 12910 | 215.17 s | `{id: 'esss06b', from: sf(44) - 6, to: wf(44, 'fifty') - 8, C: Esss06b},` |
+| s71 `eye` | 20876 | 347.93 s | `<Pop f={f} at={wf(71, 'eye')} style={{left: 96, top: 200}}>` |
 
