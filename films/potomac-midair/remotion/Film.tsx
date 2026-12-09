@@ -10,6 +10,7 @@ import {act2} from './scenes/act2';
 import {act3} from './scenes/act3';
 import {act4, Act4Rail} from './scenes/act4';
 import {act5} from './scenes/act5';
+import {relief} from './scenes/relief';
 import {autoCues} from './cues_auto';
 import {SceneDef} from './scenes/types';
 import timing from '../vo/timing.json';
@@ -57,6 +58,22 @@ const stepCam = (f: number, s: {from: number; to: number}, i: number): string =>
 	const A = Math.min(56, Math.max(30, ((s.to - s.from) / 60) * 6));
 	return `translate(${(ux * A * (p - 0.5)).toFixed(2)}px, ${(uy * A * 0.45 * (p - 0.5)).toFixed(2)}px) scale(${(1.03 + 0.02 * p).toFixed(4)})`;
 };
+/** The r3 cutaways (scenes/relief.tsx), one layer above every act so a page that starts under one never shows through. */
+const Relief: React.FC = () => {
+	const f = useCurrentFrame();
+	return (
+		<>
+			{relief
+				.filter((s) => f >= s.from && f < s.to)
+				.map((s) => (
+					<AbsoluteFill key={s.id}>
+						<s.C />
+					</AbsoluteFill>
+				))}
+		</>
+	);
+};
+
 const ORDER = [...scenes].sort((a, b) => a.from - b.from).map((s) => s.id);
 
 const Scenes: React.FC = () => {
@@ -79,6 +96,7 @@ export const Potomac: React.FC = () => (
 	<AbsoluteFill style={{background: colors.void}}>
 		<Desk duration={FILM_FRAMES} coords={false}>
 			<Scenes />
+			<Relief />
 			<Act4Rail />
 			<ActChip />
 		</Desk>
@@ -87,7 +105,7 @@ export const Potomac: React.FC = () => (
 
 /** Every hand-placed sound cue of the film, in film frames. */
 export const allCues = (): SfxCue[] => {
-	const hand = scenes.flatMap((s) => s.cues ?? []);
+	const hand = [...scenes, ...relief].flatMap((s) => s.cues ?? []);
 	const auto = autoCues().filter((a) => !hand.some((h) => Math.abs(h.frame - a.frame) < 10));
 	return [...hand, ...auto].filter((c) => c.frame >= 0 && c.frame < FILM_FRAMES).sort((a, b) => a.frame - b.frame);
 };

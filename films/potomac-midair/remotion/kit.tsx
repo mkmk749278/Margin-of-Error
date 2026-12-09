@@ -68,6 +68,18 @@ export const CLIPS = {
 	h06_charting: {file: 'h06_charting', secs: 20.1, what: 'NTSB INVESTIGATIVE HEARING · DAY 1 · 30 JUL 2025', source: 'NTSB · PUBLIC DOMAIN'},
 	h08_coo: {file: 'h08_coo', secs: 12.9, what: 'NTSB INVESTIGATIVE HEARING · DAY 3 · 01 AUG 2025', source: 'NTSB · PUBLIC DOMAIN'},
 	h08_adsb: {file: 'h08_adsb', secs: 21.5, what: 'NTSB INVESTIGATIVE HEARING · DAY 3 · 01 AUG 2025', source: 'NTSB · PUBLIC DOMAIN'},
+	// r3 (09 DEC 2026): cutaways that break the report-page runs (review/gemini_cut-audit_r2_check.md B1)
+	c01_alt: {file: 'c01_alt', secs: 30, what: 'NTSB ANIMATION · HELICOPTER ROUTE ALTITUDES', source: 'NTSB · PUBLIC DOMAIN'},
+	c01_r4: {file: 'c01_r4', secs: 46, what: 'NTSB ANIMATION · HELICOPTER ROUTES 1 AND 4', source: 'NTSB · PUBLIC DOMAIN'},
+	c01_tfc2: {file: 'c01_tfc2', secs: 72, what: 'NTSB ANIMATION · DCA TRAFFIC THAT NIGHT', source: 'NTSB · PUBLIC DOMAIN'},
+	c01_circ: {file: 'c01_circ', secs: 26, what: 'NTSB ANIMATION · RELEASED ATC TEXT', source: 'NTSB · PUBLIC DOMAIN'},
+	c01_tfc3: {file: 'c01_tfc3', secs: 52, what: 'NTSB ANIMATION · DCA TRAFFIC · 20:46:50 – 20:47:40', source: 'NTSB · PUBLIC DOMAIN'},
+	b_staff: {file: 'b_staff', secs: 34, what: 'NTSB BOARD MEETING · 27 JAN 2026 · INVESTIGATIVE STAFF', source: 'NTSB · PUBLIC DOMAIN'},
+	b_tcas: {file: 'b_tcas', secs: 28, what: 'NTSB BOARD MEETING PRESENTATION · TCAS II TRAFFIC ADVISORY', source: 'NTSB · PUBLIC DOMAIN'},
+	b_cas: {file: 'b_cas', secs: 38, what: 'NTSB BOARD MEETING PRESENTATION · HELICOPTER TABLET ALERTS', source: 'NTSB · PUBLIC DOMAIN'},
+	b_tablet: {file: 'b_tablet', secs: 26, what: 'NTSB BOARD MEETING PRESENTATION · TABLET IN A UH-60L SIMULATOR', source: 'NTSB · PUBLIC DOMAIN'},
+	b_helmet: {file: 'b_helmet', secs: 36, what: 'NTSB BOARD MEETING PRESENTATION · NIGHT VISION GOGGLES', source: 'NTSB · PUBLIC DOMAIN'},
+	b_runway: {file: 'b_runway', secs: 44, what: 'NTSB BOARD MEETING PRESENTATION · DCA RUNWAY 01/19 TRAFFIC', source: 'NTSB · PUBLIC DOMAIN'},
 } satisfies Record<string, Clip>;
 export type ClipId = keyof typeof CLIPS;
 

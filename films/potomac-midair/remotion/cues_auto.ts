@@ -27,19 +27,19 @@ const RAW = (): Raw[] => [
 	[Math.round((ADV.gapEndFrame - 30)), 'whoosh', -27, 1], // act1.tsx:152 cut
 	[Math.round((sf(6) - 10)), 'whoosh', -27, 1], // act1.tsx:193 cut
 	[Math.round((sf(7) - 6)), 'paper_slide', -15, 5], // act1.tsx:230 page
-	[Math.round((ef(7) + 6)), 'paper_slide', -15, 5], // act1.tsx:237 page
-	[Math.round((ef(8) + 20)), 'whoosh', -27, 1], // act1.tsx:257 cut
-	[Math.round((sf(11) - 10)), 'whoosh', -27, 1], // act1.tsx:281 cut
-	[Math.round((sf(12) - 18)), 'whoosh', -27, 1], // act1.tsx:292 cut
-	[Math.round((ef(12) + 6)), 'whoosh', -27, 1], // act1.tsx:309 cut
-	[Math.round((sf(14) - 18)), 'whoosh', -27, 1], // act1.tsx:317 cut
-	[Math.round((ef(14) + 8)), 'paper_slide', -15, 5], // act1.tsx:336 page
-	[Math.round((ef(18) + 10)), 'whoosh', -27, 1], // act1.tsx:364 cut
-	[Math.round((sf(20) - 14)), 'whoosh', -27, 1], // act1.tsx:386 cut
-	[Math.round((ef(21) + 10)), 'whoosh', -27, 1], // act1.tsx:411 cut
-	[Math.round((wf(23, 'seventy-eight') + 30)), 'whoosh', -27, 1], // act1.tsx:435 cut
-	[Math.round((ef(23) + 30)), 'whoosh', -27, 1], // act1.tsx:446 cut
-	[Math.round((wf(8, 'sixty-seven') + 10)), 'quartz_tick', -17, 6], // act1.tsx:242 num
+	[Math.round((sf(8) + 20)), 'paper_slide', -15, 5], // act1.tsx:238 page
+	[Math.round((ef(8) + 20)), 'whoosh', -27, 1], // act1.tsx:258 cut
+	[Math.round((sf(11) - 10)), 'whoosh', -27, 1], // act1.tsx:282 cut
+	[Math.round((sf(12) - 18)), 'whoosh', -27, 1], // act1.tsx:293 cut
+	[Math.round((ef(12) + 6)), 'whoosh', -27, 1], // act1.tsx:310 cut
+	[Math.round((sf(14) - 18)), 'whoosh', -27, 1], // act1.tsx:318 cut
+	[Math.round((ef(14) + 8)), 'paper_slide', -15, 5], // act1.tsx:337 page
+	[Math.round((ef(18) + 10)), 'whoosh', -27, 1], // act1.tsx:365 cut
+	[Math.round((sf(20) - 14)), 'whoosh', -27, 1], // act1.tsx:387 cut
+	[Math.round((ef(21) + 10)), 'whoosh', -27, 1], // act1.tsx:412 cut
+	[Math.round((wf(23, 'seventy-eight') + 30)), 'whoosh', -27, 1], // act1.tsx:436 cut
+	[Math.round((ef(23) + 30)), 'whoosh', -27, 1], // act1.tsx:447 cut
+	[Math.round((wf(8, 'sixty-seven') + 10)), 'quartz_tick', -17, 6], // act1.tsx:243 num
 	[Math.round((wf(0, 'Potomac'))), 'relay_click', -21, 2], // act1.tsx:53 at
 	[Math.round((wf(0, 'helicopter'))), 'relay_click', -21, 2], // act1.tsx:63 at
 	[Math.round((wf(0, 'route'))), 'relay_click', -21, 2], // act1.tsx:66 at
@@ -59,26 +59,26 @@ const RAW = (): Raw[] => [
 	[Math.round((wf(6, 'best'))), 'relay_click', -21, 2], // act1.tsx:202 at
 	[Math.round((wf(7, 'feet'))), 'relay_click', -21, 2], // act1.tsx:211 at
 	[Math.round((wf(7, 'low') + 14)), 'relay_click', -21, 2], // act1.tsx:214 at
-	[Math.round((wf(10, 'subtract'))), 'relay_click', -21, 2], // act1.tsx:264 at
-	[Math.round((wf(9, 'engineer'))), 'relay_click', -21, 2], // act1.tsx:267 at
-	[Math.round((wf(11, 'Pat'))), 'relay_click', -21, 2], // act1.tsx:282 at
-	[Math.round((wf(11, 'check'))), 'relay_click', -21, 2], // act1.tsx:285 at
-	[Math.round((wf(11, 'goggles'))), 'relay_click', -21, 2], // act1.tsx:288 at
-	[Math.round((wf(12, 'one'))), 'relay_click', -21, 2], // act1.tsx:293 at
-	[Math.round((wf(12, 'four'))), 'relay_click', -21, 2], // act1.tsx:296 at
-	[Math.round((wf(13, 'P'))), 'relay_click', -21, 2], // act1.tsx:310 at
-	[Math.round((wf(13, 'one'))), 'relay_click', -21, 2], // act1.tsx:313 at
-	[Math.round((wf(14, 'three'))), 'relay_click', -21, 2], // act1.tsx:318 at
-	[Math.round((wf(14, 'circling'))), 'relay_click', -21, 2], // act1.tsx:321 at
-	[Math.round((wf(15, 'declined'))), 'relay_click', -21, 2], // act1.tsx:341 at
-	[Math.round((wf(16, 'accepted'))), 'relay_click', -21, 2], // act1.tsx:346 at
-	[Math.round((wf(18, 'departures'))), 'relay_click', -21, 2], // act1.tsx:349 at
-	[Math.round((wf(19, 'beneath'))), 'relay_click', -21, 2], // act1.tsx:370 at
-	[Math.round((wf(19, 'final'))), 'relay_click', -21, 2], // act1.tsx:373 at
-	[Math.round((wf(20, 'sight'))), 'relay_click', -21, 2], // act1.tsx:387 at
-	[Math.round((wf(20, 'visual'))), 'relay_click', -21, 2], // act1.tsx:390 at
-	[Math.round((wf(21, 'approved'))), 'relay_click', -21, 2], // act1.tsx:393 at
-	[Math.round((wf(22, 'two'))), 'relay_click', -21, 2], // act1.tsx:417 at
+	[Math.round((wf(10, 'subtract'))), 'relay_click', -21, 2], // act1.tsx:265 at
+	[Math.round((wf(9, 'engineer'))), 'relay_click', -21, 2], // act1.tsx:268 at
+	[Math.round((wf(11, 'Pat'))), 'relay_click', -21, 2], // act1.tsx:283 at
+	[Math.round((wf(11, 'check'))), 'relay_click', -21, 2], // act1.tsx:286 at
+	[Math.round((wf(11, 'goggles'))), 'relay_click', -21, 2], // act1.tsx:289 at
+	[Math.round((wf(12, 'one'))), 'relay_click', -21, 2], // act1.tsx:294 at
+	[Math.round((wf(12, 'four'))), 'relay_click', -21, 2], // act1.tsx:297 at
+	[Math.round((wf(13, 'P'))), 'relay_click', -21, 2], // act1.tsx:311 at
+	[Math.round((wf(13, 'one'))), 'relay_click', -21, 2], // act1.tsx:314 at
+	[Math.round((wf(14, 'three'))), 'relay_click', -21, 2], // act1.tsx:319 at
+	[Math.round((wf(14, 'circling'))), 'relay_click', -21, 2], // act1.tsx:322 at
+	[Math.round((wf(15, 'declined'))), 'relay_click', -21, 2], // act1.tsx:342 at
+	[Math.round((wf(16, 'accepted'))), 'relay_click', -21, 2], // act1.tsx:347 at
+	[Math.round((wf(18, 'departures'))), 'relay_click', -21, 2], // act1.tsx:350 at
+	[Math.round((wf(19, 'beneath'))), 'relay_click', -21, 2], // act1.tsx:371 at
+	[Math.round((wf(19, 'final'))), 'relay_click', -21, 2], // act1.tsx:374 at
+	[Math.round((wf(20, 'sight'))), 'relay_click', -21, 2], // act1.tsx:388 at
+	[Math.round((wf(20, 'visual'))), 'relay_click', -21, 2], // act1.tsx:391 at
+	[Math.round((wf(21, 'approved'))), 'relay_click', -21, 2], // act1.tsx:394 at
+	[Math.round((wf(22, 'two'))), 'relay_click', -21, 2], // act1.tsx:418 at
 	[Math.round((sf(26) - 8)), 'whoosh', -27, 1], // act2.tsx:50 cut
 	[Math.round((ef(27) + 4)), 'whoosh', -27, 1], // act2.tsx:77 cut
 	[Math.round((sf(30) - 6)), 'paper_slide', -15, 5], // act2.tsx:85 page
@@ -97,15 +97,15 @@ const RAW = (): Raw[] => [
 	[Math.round((ef(54) + 4)), 'whoosh', -27, 1], // act2.tsx:309 cut
 	[Math.round((ef(55) + 4)), 'paper_slide', -15, 5], // act2.tsx:335 page
 	[Math.round((ef(57) + 4)), 'paper_slide', -15, 5], // act2.tsx:345 page
-	[Math.round((ef(59) + 4)), 'paper_slide', -15, 5], // act2.tsx:364 page
-	[Math.round((ef(60) + 4)), 'paper_slide', -15, 5], // act2.tsx:365 page
-	[Math.round((ef(61) + 4)), 'paper_slide', -15, 5], // act2.tsx:366 page
-	[Math.round((sf(66) - 8)), 'paper_slide', -15, 5], // act2.tsx:398 page
-	[Math.round((sf(67) - 6)), 'paper_slide', -15, 5], // act2.tsx:405 page
-	[Math.round((ef(68) + 4)), 'paper_slide', -15, 5], // act2.tsx:417 page
-	[Math.round((ef(69) + 6)), 'whoosh', -27, 1], // act2.tsx:429 cut
-	[Math.round((sf(44) - 6)), 'paper_slide', -15, 5], // act2.tsx:449 page
-	[Math.round((sf(71) - 6)), 'whoosh', -27, 1], // act2.tsx:456 cut
+	[Math.round((ef(59) + 4)), 'paper_slide', -15, 5], // act2.tsx:367 page
+	[Math.round((ef(60) + 4)), 'paper_slide', -15, 5], // act2.tsx:368 page
+	[Math.round((ef(61) + 4)), 'paper_slide', -15, 5], // act2.tsx:369 page
+	[Math.round((sf(66) - 8)), 'paper_slide', -15, 5], // act2.tsx:401 page
+	[Math.round((sf(67) - 6)), 'paper_slide', -15, 5], // act2.tsx:408 page
+	[Math.round((ef(68) + 4)), 'paper_slide', -15, 5], // act2.tsx:420 page
+	[Math.round((ef(69) + 6)), 'whoosh', -27, 1], // act2.tsx:432 cut
+	[Math.round((sf(44) - 6)), 'paper_slide', -15, 5], // act2.tsx:452 page
+	[Math.round((sf(71) - 6)), 'whoosh', -27, 1], // act2.tsx:459 cut
 	[Math.round((wf(30, 'gradually')) + -15), 'highlighter', -19, 4], // act2.tsx:85 hl
 	[Math.round((wf(30, 'main')) + -15), 'highlighter', -19, 4], // act2.tsx:85 hl
 	[Math.round((wf(30, 'traffic')) + -15), 'highlighter', -19, 4], // act2.tsx:85 hl
@@ -127,22 +127,22 @@ const RAW = (): Raw[] => [
 	[Math.round((wf(54, 'account')) + -15), 'highlighter', -19, 4], // act2.tsx:293 hl
 	[Math.round((wf(58, 'sixty')) + -15), 'highlighter', -19, 4], // act2.tsx:345 hl
 	[Math.round((wf(58, 'limit')) + -15), 'highlighter', -19, 4], // act2.tsx:345 hl
-	[Math.round((wf(60, 'identify')) + -15), 'highlighter', -19, 4], // act2.tsx:364 hl
-	[Math.round((wf(60, 'incompatibility')) + -15), 'highlighter', -19, 4], // act2.tsx:364 hl
-	[Math.round((wf(60, 'altimeters')) + -15), 'highlighter', -19, 4], // act2.tsx:364 hl
-	[Math.round((wf(61, 'believed')) + -15), 'highlighter', -19, 4], // act2.tsx:365 hl
-	[Math.round((wf(61, 'route')) + -15), 'highlighter', -19, 4], // act2.tsx:365 hl
-	[Math.round((wf(63, 'inherently')) + -15), 'highlighter', -19, 4], // act2.tsx:366 hl
-	[Math.round((wf(67, 'nine')) + -15), 'highlighter', -19, 4], // act2.tsx:405 hl
-	[Math.round((wf(67, 'nuisance')) + -15), 'highlighter', -19, 4], // act2.tsx:405 hl
-	[Math.round((wf(67, 'alerts')) + -15), 'highlighter', -19, 4], // act2.tsx:405 hl
-	[Math.round((wf(69, 'designed')) + -15), 'highlighter', -19, 4], // act2.tsx:417 hl
-	[Math.round((wf(69, 'ineffective')) + -15), 'highlighter', -19, 4], // act2.tsx:417 hl
+	[Math.round((wf(60, 'identify')) + -15), 'highlighter', -19, 4], // act2.tsx:367 hl
+	[Math.round((wf(60, 'incompatibility')) + -15), 'highlighter', -19, 4], // act2.tsx:367 hl
+	[Math.round((wf(60, 'altimeters')) + -15), 'highlighter', -19, 4], // act2.tsx:367 hl
+	[Math.round((wf(61, 'believed')) + -15), 'highlighter', -19, 4], // act2.tsx:368 hl
+	[Math.round((wf(61, 'route')) + -15), 'highlighter', -19, 4], // act2.tsx:368 hl
+	[Math.round((wf(63, 'inherently')) + -15), 'highlighter', -19, 4], // act2.tsx:369 hl
+	[Math.round((wf(67, 'nine')) + -15), 'highlighter', -19, 4], // act2.tsx:408 hl
+	[Math.round((wf(67, 'nuisance')) + -15), 'highlighter', -19, 4], // act2.tsx:408 hl
+	[Math.round((wf(67, 'alerts')) + -15), 'highlighter', -19, 4], // act2.tsx:408 hl
+	[Math.round((wf(69, 'designed')) + -15), 'highlighter', -19, 4], // act2.tsx:420 hl
+	[Math.round((wf(69, 'ineffective')) + -15), 'highlighter', -19, 4], // act2.tsx:420 hl
 	[Math.round((wf(57, 'twenty-three') + 6)), 'quartz_tick', -17, 6], // act2.tsx:339 num
-	[Math.round((wf(58, 'sixty') + 6)), 'quartz_tick', -17, 6], // act2.tsx:349 num
+	[Math.round((wf(58, 'sixty') + 6)), 'quartz_tick', -17, 6], // act2.tsx:351 num
 	[Math.round((sf(25) - 24)), 'relay_click', -21, 2], // act2.tsx:47 at
 	[Math.round((wf(35, 'gaps'))), 'relay_click', -21, 2], // act2.tsx:131 at
-	[Math.round((sf(64) - 20)), 'relay_click', -21, 2], // act2.tsx:385 at
+	[Math.round((sf(64) - 20)), 'relay_click', -21, 2], // act2.tsx:388 at
 	[Math.round((wf(26, 'ceiling'))), 'relay_click', -21, 2], // act2.tsx:56 at
 	[Math.round((wf(27, 'helicopters'))), 'relay_click', -21, 2], // act2.tsx:59 at
 	[Math.round((wf(27, 'airliners'))), 'relay_click', -21, 2], // act2.tsx:62 at
@@ -173,43 +173,43 @@ const RAW = (): Raw[] => [
 	[Math.round((wf(55, 'Seventy-five'))), 'relay_click', -21, 2], // act2.tsx:315 at
 	[Math.round((wf(55, 'hundred'))), 'relay_click', -21, 2], // act2.tsx:318 at
 	[Math.round((wf(57, 'five'))), 'relay_click', -21, 2], // act2.tsx:335 at
-	[Math.round((wf(62, 'not'))), 'relay_click', -21, 2], // act2.tsx:368 at
-	[Math.round((wf(64, 'last'))), 'relay_click', -21, 2], // act2.tsx:386 at
-	[Math.round((wf(66, 'designed'))), 'relay_click', -21, 2], // act2.tsx:398 at
-	[Math.round((wf(66, 'worked'))), 'relay_click', -21, 2], // act2.tsx:400 at
-	[Math.round((wf(67, 'nine'))), 'relay_click', -21, 2], // act2.tsx:408 at
-	[Math.round((wf(68, 'traffic'))), 'relay_click', -21, 2], // act2.tsx:411 at
-	[Math.round((wf(70, 'gone'))), 'relay_click', -21, 2], // act2.tsx:435 at
-	[Math.round((wf(70, 'radio'))), 'relay_click', -21, 2], // act2.tsx:436 at
-	[Math.round((wf(71, 'eye'))), 'relay_click', -21, 2], // act2.tsx:457 at
+	[Math.round((wf(62, 'not'))), 'relay_click', -21, 2], // act2.tsx:371 at
+	[Math.round((wf(64, 'last'))), 'relay_click', -21, 2], // act2.tsx:389 at
+	[Math.round((wf(66, 'designed'))), 'relay_click', -21, 2], // act2.tsx:401 at
+	[Math.round((wf(66, 'worked'))), 'relay_click', -21, 2], // act2.tsx:403 at
+	[Math.round((wf(67, 'nine'))), 'relay_click', -21, 2], // act2.tsx:411 at
+	[Math.round((wf(68, 'traffic'))), 'relay_click', -21, 2], // act2.tsx:414 at
+	[Math.round((wf(70, 'gone'))), 'relay_click', -21, 2], // act2.tsx:438 at
+	[Math.round((wf(70, 'radio'))), 'relay_click', -21, 2], // act2.tsx:439 at
+	[Math.round((wf(71, 'eye'))), 'relay_click', -21, 2], // act2.tsx:460 at
 	[Math.round((sf(73) - 8)), 'paper_slide', -15, 5], // act3.tsx:41 page
 	[Math.round((ef(76) + 4)), 'paper_slide', -15, 5], // act3.tsx:100 page
 	[Math.round((ef(78) + 4)), 'paper_slide', -15, 5], // act3.tsx:110 page
 	[Math.round((sf(84) - 8)), 'paper_slide', -15, 5], // act3.tsx:132 page
 	[Math.round((ef(85) + 4)), 'paper_slide', -15, 5], // act3.tsx:146 page
-	[Math.round((ef(86) + 4)), 'paper_slide', -15, 5], // act3.tsx:164 page
-	[Math.round((ef(90) + 4)), 'paper_slide', -15, 5], // act3.tsx:183 page
-	[Math.round((sf(92) - 10)), 'paper_slide', -15, 5], // act3.tsx:192 page
-	[Math.round((sf(95) - 8)), 'paper_slide', -15, 5], // act3.tsx:201 page
-	[Math.round((wf(96, 'Route') - 10)), 'paper_slide', -15, 5], // act3.tsx:208 page
-	[Math.round((ef(96) + 4)), 'paper_slide', -15, 5], // act3.tsx:234 page
-	[Math.round((sf(101) - 8)), 'paper_slide', -15, 5], // act3.tsx:247 page
-	[Math.round((ef(101) + 4)), 'paper_slide', -15, 5], // act3.tsx:254 page
-	[Math.round((ef(102) + 4)), 'paper_slide', -15, 5], // act3.tsx:273 page
-	[Math.round((ef(103) + 4)), 'paper_slide', -15, 5], // act3.tsx:280 page
-	[Math.round((sf(109) - 8)), 'paper_slide', -15, 5], // act3.tsx:311 page
-	[Math.round((ef(110) + 4)), 'whoosh', -27, 1], // act3.tsx:323 cut
-	[Math.round((ef(111) + 4)), 'paper_slide', -15, 5], // act3.tsx:328 page
-	[Math.round((ef(113) + 4)), 'paper_slide', -15, 5], // act3.tsx:329 page
-	[Math.round((ef(114) + 4)), 'paper_slide', -15, 5], // act3.tsx:336 page
-	[Math.round((sf(118) - 8)), 'paper_slide', -15, 5], // act3.tsx:352 page
-	[Math.round((ef(120) + 4)), 'paper_slide', -15, 5], // act3.tsx:367 page
-	[Math.round((ef(121) + 4)), 'paper_slide', -15, 5], // act3.tsx:374 page
-	[Math.round((ef(123) + 4)), 'paper_slide', -15, 5], // act3.tsx:381 page
-	[Math.round((ADS.gapEndFrame - 4)), 'paper_slide', -15, 5], // act3.tsx:392 page
-	[Math.round((ef(126) + 4)), 'paper_slide', -15, 5], // act3.tsx:406 page
-	[Math.round((ef(127) + 4)), 'paper_slide', -15, 5], // act3.tsx:407 page
-	[Math.round((ef(128) + 4)), 'paper_slide', -15, 5], // act3.tsx:414 page
+	[Math.round((ef(86) + 4)), 'paper_slide', -15, 5], // act3.tsx:165 page
+	[Math.round((ef(90) + 4)), 'paper_slide', -15, 5], // act3.tsx:185 page
+	[Math.round((sf(92) - 10)), 'paper_slide', -15, 5], // act3.tsx:194 page
+	[Math.round((sf(95) - 8)), 'paper_slide', -15, 5], // act3.tsx:203 page
+	[Math.round((wf(96, 'Route') - 10)), 'paper_slide', -15, 5], // act3.tsx:210 page
+	[Math.round((ef(96) + 4)), 'paper_slide', -15, 5], // act3.tsx:236 page
+	[Math.round((sf(101) - 8)), 'paper_slide', -15, 5], // act3.tsx:249 page
+	[Math.round((ef(101) + 4)), 'paper_slide', -15, 5], // act3.tsx:256 page
+	[Math.round((ef(102) + 4)), 'paper_slide', -15, 5], // act3.tsx:275 page
+	[Math.round((ef(103) + 4)), 'paper_slide', -15, 5], // act3.tsx:282 page
+	[Math.round((sf(109) - 8)), 'paper_slide', -15, 5], // act3.tsx:313 page
+	[Math.round((ef(110) + 4)), 'whoosh', -27, 1], // act3.tsx:325 cut
+	[Math.round((ef(111) + 4)), 'paper_slide', -15, 5], // act3.tsx:330 page
+	[Math.round((ef(113) + 4)), 'paper_slide', -15, 5], // act3.tsx:331 page
+	[Math.round((ef(114) + 4)), 'paper_slide', -15, 5], // act3.tsx:338 page
+	[Math.round((sf(118) - 8)), 'paper_slide', -15, 5], // act3.tsx:354 page
+	[Math.round((ef(120) + 4)), 'paper_slide', -15, 5], // act3.tsx:369 page
+	[Math.round((ef(121) + 4)), 'paper_slide', -15, 5], // act3.tsx:376 page
+	[Math.round((ef(123) + 4)), 'paper_slide', -15, 5], // act3.tsx:383 page
+	[Math.round((ADS.gapEndFrame - 4)), 'paper_slide', -15, 5], // act3.tsx:394 page
+	[Math.round((ef(126) + 4)), 'paper_slide', -15, 5], // act3.tsx:408 page
+	[Math.round((ef(127) + 4)), 'paper_slide', -15, 5], // act3.tsx:409 page
+	[Math.round((ef(128) + 4)), 'paper_slide', -15, 5], // act3.tsx:416 page
 	[Math.round((wf(73, 'aware')) + -15), 'highlighter', -19, 4], // act3.tsx:41 hl
 	[Math.round((wf(73, 'opportunities')) + -15), 'highlighter', -19, 4], // act3.tsx:41 hl
 	[Math.round((wf(77, 'working')) + -15), 'highlighter', -19, 4], // act3.tsx:100 hl
@@ -222,62 +222,62 @@ const RAW = (): Raw[] => [
 	[Math.round((ef(85) + 10) + -15), 'highlighter', -19, 4], // act3.tsx:146 hl
 	[Math.round((wf(86, 'forty-eight')) + -15), 'highlighter', -19, 4], // act3.tsx:146 hl
 	[Math.round((wf(86, 'five')) + -15), 'highlighter', -19, 4], // act3.tsx:146 hl
-	[Math.round((wf(88, 'flagged')) + -15), 'highlighter', -19, 4], // act3.tsx:164 hl
-	[Math.round((wf(88, 'Reagan')) + -15), 'highlighter', -19, 4], // act3.tsx:164 hl
-	[Math.round((wf(89, 'none')) + -15), 'highlighter', -19, 4], // act3.tsx:164 hl
-	[Math.round((wf(90, 'reports')) + -15), 'highlighter', -19, 4], // act3.tsx:164 hl
-	[Math.round((wf(90, 'calls')) + -15), 'highlighter', -19, 4], // act3.tsx:164 hl
-	[Math.round((wf(91, 'acknowledged')) + -15), 'highlighter', -19, 4], // act3.tsx:183 hl
-	[Math.round((wf(91, 'missed')) + -15), 'highlighter', -19, 4], // act3.tsx:183 hl
-	[Math.round((wf(92, 'program')) + -15), 'highlighter', -19, 4], // act3.tsx:192 hl
-	[Math.round((wf(93, 'unaware')) + -15), 'highlighter', -19, 4], // act3.tsx:192 hl
-	[Math.round((wf(97, 'received')) + -15), 'highlighter', -19, 4], // act3.tsx:234 hl
-	[Math.round((wf(97, 'twenty-three')) + -15), 'highlighter', -19, 4], // act3.tsx:234 hl
-	[Math.round((wf(98, 'zone')) + -15), 'highlighter', -19, 4], // act3.tsx:234 hl
-	[Math.round((wf(101, 'memo')) + -15), 'highlighter', -19, 4], // act3.tsx:247 hl
-	[Math.round((wf(101, 'request')) + -15), 'highlighter', -19, 4], // act3.tsx:247 hl
-	[Math.round((wf(103, 'operations')) + -15), 'highlighter', -19, 4], // act3.tsx:273 hl
-	[Math.round((wf(103, 'political')) + -15), 'highlighter', -19, 4], // act3.tsx:273 hl
-	[Math.round((wf(103, 'memo')) + -15), 'highlighter', -19, 4], // act3.tsx:273 hl
-	[Math.round((wf(104, 'higher')) + -15), 'highlighter', -19, 4], // act3.tsx:280 hl
-	[Math.round((wf(104, 'political')) + -15), 'highlighter', -19, 4], // act3.tsx:280 hl
-	[Math.round((wf(106, 'denying')) + -15), 'highlighter', -19, 4], // act3.tsx:280 hl
-	[Math.round((wf(109, 'June')) + -15), 'highlighter', -19, 4], // act3.tsx:311 hl
-	[Math.round((wf(109, 'log')) + -15), 'highlighter', -19, 4], // act3.tsx:311 hl
-	[Math.round((wf(109, 'combined')) + -15), 'highlighter', -19, 4], // act3.tsx:311 hl
-	[Math.round((wf(110, 'June')) + -15), 'highlighter', -19, 4], // act3.tsx:311 hl
-	[Math.round((wf(110, 'reason')) + -15), 'highlighter', -19, 4], // act3.tsx:311 hl
-	[Math.round((wf(112, 'lack')) + -15), 'highlighter', -19, 4], // act3.tsx:328 hl
-	[Math.round((wf(113, 'available')) + -15), 'highlighter', -19, 4], // act3.tsx:328 hl
-	[Math.round((wf(113, 'split')) + -15), 'highlighter', -19, 4], // act3.tsx:328 hl
-	[Math.round((wf(114, 'combined')) + -15), 'highlighter', -19, 4], // act3.tsx:329 hl
-	[Math.round((wf(114, 'four')) + -15), 'highlighter', -19, 4], // act3.tsx:329 hl
-	[Math.round((wf(115, 'Why')) + -15), 'highlighter', -19, 4], // act3.tsx:336 hl
-	[Math.round((wf(115, 'determined')) + -15), 'highlighter', -19, 4], // act3.tsx:336 hl
-	[Math.round((wf(118, 'proposing')) + -15), 'highlighter', -19, 4], // act3.tsx:352 hl
-	[Math.round((wf(118, 'require')) + -15), 'highlighter', -19, 4], // act3.tsx:352 hl
-	[Math.round((wf(119, 'identified')) + -15), 'highlighter', -19, 4], // act3.tsx:352 hl
-	[Math.round((wf(120, 'February')) + -15), 'highlighter', -19, 4], // act3.tsx:352 hl
-	[Math.round((wf(120, 'immediate')) + -15), 'highlighter', -19, 4], // act3.tsx:352 hl
-	[Math.round((wf(120, 'safety')) + -15), 'highlighter', -19, 4], // act3.tsx:352 hl
-	[Math.round((wf(121, 'begin')) + -15), 'highlighter', -19, 4], // act3.tsx:367 hl
-	[Math.round((wf(121, 'congested')) + -15), 'highlighter', -19, 4], // act3.tsx:367 hl
-	[Math.round((wf(121, 'twenty', 2)) + -15), 'highlighter', -19, 4], // act3.tsx:367 hl
-	[Math.round((wf(122, 'Congress')) + -15), 'highlighter', -19, 4], // act3.tsx:374 hl
-	[Math.round((wf(122, 'repealed')) + -15), 'highlighter', -19, 4], // act3.tsx:374 hl
-	[Math.round((wf(124, 'night')) + -15), 'highlighter', -19, 4], // act3.tsx:381 hl
-	[Math.round((wf(124, 'regulation')) + -15), 'highlighter', -19, 4], // act3.tsx:381 hl
-	[Math.round((wf(126, 'fifty-nine')) + -15), 'highlighter', -19, 4], // act3.tsx:392 hl
-	[Math.round((wf(127, 'approved')) + -15), 'highlighter', -19, 4], // act3.tsx:406 hl
-	[Math.round((wf(127, 'required')) + -15), 'highlighter', -19, 4], // act3.tsx:406 hl
-	[Math.round((wf(128, 'setting')) + -15), 'highlighter', -19, 4], // act3.tsx:407 hl
-	[Math.round((wf(129, 'contribute')) + -15), 'highlighter', -19, 4], // act3.tsx:414 hl
-	[Math.round((wf(130, 'Radar')) + -15), 'highlighter', -19, 4], // act3.tsx:414 hl
+	[Math.round((wf(88, 'flagged')) + -15), 'highlighter', -19, 4], // act3.tsx:165 hl
+	[Math.round((wf(88, 'Reagan')) + -15), 'highlighter', -19, 4], // act3.tsx:165 hl
+	[Math.round((wf(89, 'none')) + -15), 'highlighter', -19, 4], // act3.tsx:165 hl
+	[Math.round((wf(90, 'reports')) + -15), 'highlighter', -19, 4], // act3.tsx:165 hl
+	[Math.round((wf(90, 'calls')) + -15), 'highlighter', -19, 4], // act3.tsx:165 hl
+	[Math.round((wf(91, 'acknowledged')) + -15), 'highlighter', -19, 4], // act3.tsx:185 hl
+	[Math.round((wf(91, 'missed')) + -15), 'highlighter', -19, 4], // act3.tsx:185 hl
+	[Math.round((wf(92, 'program')) + -15), 'highlighter', -19, 4], // act3.tsx:194 hl
+	[Math.round((wf(93, 'unaware')) + -15), 'highlighter', -19, 4], // act3.tsx:194 hl
+	[Math.round((wf(97, 'received')) + -15), 'highlighter', -19, 4], // act3.tsx:236 hl
+	[Math.round((wf(97, 'twenty-three')) + -15), 'highlighter', -19, 4], // act3.tsx:236 hl
+	[Math.round((wf(98, 'zone')) + -15), 'highlighter', -19, 4], // act3.tsx:236 hl
+	[Math.round((wf(101, 'memo')) + -15), 'highlighter', -19, 4], // act3.tsx:249 hl
+	[Math.round((wf(101, 'request')) + -15), 'highlighter', -19, 4], // act3.tsx:249 hl
+	[Math.round((wf(103, 'operations')) + -15), 'highlighter', -19, 4], // act3.tsx:275 hl
+	[Math.round((wf(103, 'political')) + -15), 'highlighter', -19, 4], // act3.tsx:275 hl
+	[Math.round((wf(103, 'memo')) + -15), 'highlighter', -19, 4], // act3.tsx:275 hl
+	[Math.round((wf(104, 'higher')) + -15), 'highlighter', -19, 4], // act3.tsx:282 hl
+	[Math.round((wf(104, 'political')) + -15), 'highlighter', -19, 4], // act3.tsx:282 hl
+	[Math.round((wf(106, 'denying')) + -15), 'highlighter', -19, 4], // act3.tsx:282 hl
+	[Math.round((wf(109, 'June')) + -15), 'highlighter', -19, 4], // act3.tsx:313 hl
+	[Math.round((wf(109, 'log')) + -15), 'highlighter', -19, 4], // act3.tsx:313 hl
+	[Math.round((wf(109, 'combined')) + -15), 'highlighter', -19, 4], // act3.tsx:313 hl
+	[Math.round((wf(110, 'June')) + -15), 'highlighter', -19, 4], // act3.tsx:313 hl
+	[Math.round((wf(110, 'reason')) + -15), 'highlighter', -19, 4], // act3.tsx:313 hl
+	[Math.round((wf(112, 'lack')) + -15), 'highlighter', -19, 4], // act3.tsx:330 hl
+	[Math.round((wf(113, 'available')) + -15), 'highlighter', -19, 4], // act3.tsx:330 hl
+	[Math.round((wf(113, 'split')) + -15), 'highlighter', -19, 4], // act3.tsx:330 hl
+	[Math.round((wf(114, 'combined')) + -15), 'highlighter', -19, 4], // act3.tsx:331 hl
+	[Math.round((wf(114, 'four')) + -15), 'highlighter', -19, 4], // act3.tsx:331 hl
+	[Math.round((wf(115, 'Why')) + -15), 'highlighter', -19, 4], // act3.tsx:338 hl
+	[Math.round((wf(115, 'determined')) + -15), 'highlighter', -19, 4], // act3.tsx:338 hl
+	[Math.round((wf(118, 'proposing')) + -15), 'highlighter', -19, 4], // act3.tsx:354 hl
+	[Math.round((wf(118, 'require')) + -15), 'highlighter', -19, 4], // act3.tsx:354 hl
+	[Math.round((wf(119, 'identified')) + -15), 'highlighter', -19, 4], // act3.tsx:354 hl
+	[Math.round((wf(120, 'February')) + -15), 'highlighter', -19, 4], // act3.tsx:354 hl
+	[Math.round((wf(120, 'immediate')) + -15), 'highlighter', -19, 4], // act3.tsx:354 hl
+	[Math.round((wf(120, 'safety')) + -15), 'highlighter', -19, 4], // act3.tsx:354 hl
+	[Math.round((wf(121, 'begin')) + -15), 'highlighter', -19, 4], // act3.tsx:369 hl
+	[Math.round((wf(121, 'congested')) + -15), 'highlighter', -19, 4], // act3.tsx:369 hl
+	[Math.round((wf(121, 'twenty', 2)) + -15), 'highlighter', -19, 4], // act3.tsx:369 hl
+	[Math.round((wf(122, 'Congress')) + -15), 'highlighter', -19, 4], // act3.tsx:376 hl
+	[Math.round((wf(122, 'repealed')) + -15), 'highlighter', -19, 4], // act3.tsx:376 hl
+	[Math.round((wf(124, 'night')) + -15), 'highlighter', -19, 4], // act3.tsx:383 hl
+	[Math.round((wf(124, 'regulation')) + -15), 'highlighter', -19, 4], // act3.tsx:383 hl
+	[Math.round((wf(126, 'fifty-nine')) + -15), 'highlighter', -19, 4], // act3.tsx:394 hl
+	[Math.round((wf(127, 'approved')) + -15), 'highlighter', -19, 4], // act3.tsx:408 hl
+	[Math.round((wf(127, 'required')) + -15), 'highlighter', -19, 4], // act3.tsx:408 hl
+	[Math.round((wf(128, 'setting')) + -15), 'highlighter', -19, 4], // act3.tsx:409 hl
+	[Math.round((wf(129, 'contribute')) + -15), 'highlighter', -19, 4], // act3.tsx:416 hl
+	[Math.round((wf(130, 'Radar')) + -15), 'highlighter', -19, 4], // act3.tsx:416 hl
 	[Math.round((wf(85, 'sixty-seven') + 6)), 'quartz_tick', -17, 6], // act3.tsx:140 num
-	[Math.round((wf(86, 'forty-eight') + 6)), 'quartz_tick', -17, 6], // act3.tsx:150 num
-	[Math.round((wf(88, 'seventy-four') + 6)), 'quartz_tick', -17, 6], // act3.tsx:172 num
-	[Math.round((wf(102, 'thirty-two') + 4)), 'quartz_tick', -17, 6], // act3.tsx:258 num
-	[Math.round((wf(126, 'fifty-nine') + 6)), 'quartz_tick', -17, 6], // act3.tsx:400 num
+	[Math.round((wf(86, 'forty-eight') + 6)), 'quartz_tick', -17, 6], // act3.tsx:151 num
+	[Math.round((wf(88, 'seventy-four') + 6)), 'quartz_tick', -17, 6], // act3.tsx:174 num
+	[Math.round((wf(102, 'thirty-two') + 4)), 'quartz_tick', -17, 6], // act3.tsx:260 num
+	[Math.round((wf(126, 'fifty-nine') + 6)), 'quartz_tick', -17, 6], // act3.tsx:402 num
 	[Math.round((wf(75, 'first'))), 'relay_click', -14, 7], // act3.tsx:26 open
 	[Math.round((wf(82, 'stayed'))), 'stamp', -12, 8], // act3.tsx:26 shut
 	[Math.round((wf(83, 'second'))), 'relay_click', -14, 7], // act3.tsx:27 open
@@ -290,35 +290,35 @@ const RAW = (): Raw[] => [
 	[Math.round((wf(116, 'reason'))), 'stamp', -12, 8], // act3.tsx:30 shut
 	[Math.round((wf(117, 'sixth'))), 'relay_click', -14, 7], // act3.tsx:31 open
 	[Math.round((wf(131, 'collision'))), 'stamp', -12, 8], // act3.tsx:31 shut
-	[Math.round((wf(132, 'none'))), 'relay_click', -21, 2], // act3.tsx:422 at
+	[Math.round((wf(132, 'none'))), 'relay_click', -21, 2], // act3.tsx:424 at
 	[Math.round((wf(76, 'here'))), 'relay_click', -21, 2], // act3.tsx:92 at
 	[Math.round((wf(76, 'near'))), 'relay_click', -21, 2], // act3.tsx:95 at
 	[Math.round((wf(78, 'part'))), 'relay_click', -21, 2], // act3.tsx:102 at
 	[Math.round((wf(78, 'interstate'))), 'relay_click', -21, 2], // act3.tsx:105 at
 	[Math.round((wf(80, 'recalled'))), 'relay_click', -21, 2], // act3.tsx:112 at
 	[Math.round((wf(84, 'January'))), 'relay_click', -21, 2], // act3.tsx:135 at
-	[Math.round((wf(87, 'automated'))), 'relay_click', -21, 2], // act3.tsx:167 at
-	[Math.round((wf(89, 'none'))), 'relay_click', -21, 2], // act3.tsx:175 at
-	[Math.round((wf(95, 'three'))), 'relay_click', -21, 2], // act3.tsx:203 at
-	[Math.round((wf(96, 'crosses'))), 'relay_click', -21, 2], // act3.tsx:218 at
-	[Math.round((wf(101, 'regional'))), 'relay_click', -21, 2], // act3.tsx:249 at
-	[Math.round((wf(102, 'runway'))), 'relay_click', -21, 2], // act3.tsx:254 at
-	[Math.round((wf(102, 'thirty-six'))), 'relay_click', -21, 2], // act3.tsx:254 at
-	[Math.round((wf(102, 'thirty-two'))), 'relay_click', -21, 2], // act3.tsx:254 at
-	[Math.round((wf(103, 'According'))), 'relay_click', -21, 2], // act3.tsx:275 at
-	[Math.round((wf(104, 'manager'))), 'relay_click', -21, 2], // act3.tsx:282 at
-	[Math.round((wf(107, 'thirty-six'))), 'relay_click', -21, 2], // act3.tsx:297 at
-	[Math.round((wf(109, 'June'))), 'relay_click', -21, 2], // act3.tsx:314 at
-	[Math.round((wf(110, 'June'))), 'relay_click', -21, 2], // act3.tsx:317 at
-	[Math.round((wf(111, 'one'))), 'relay_click', -21, 2], // act3.tsx:324 at
-	[Math.round((wf(114, 'four'))), 'relay_click', -21, 2], // act3.tsx:331 at
-	[Math.round((wf(118, 'seven'))), 'relay_click', -21, 2], // act3.tsx:355 at
-	[Math.round((wf(118, 'Out'))), 'relay_click', -21, 2], // act3.tsx:358 at
-	[Math.round((wf(120, 'February'))), 'relay_click', -21, 2], // act3.tsx:361 at
-	[Math.round((wf(121, 'twelve'))), 'relay_click', -21, 2], // act3.tsx:369 at
-	[Math.round((wf(122, 'eighteen'))), 'relay_click', -21, 2], // act3.tsx:376 at
-	[Math.round((wf(126, 'recorded'))), 'relay_click', -21, 2], // act3.tsx:395 at
-	[Math.round((wf(128, 'off'))), 'relay_click', -21, 2], // act3.tsx:409 at
+	[Math.round((wf(87, 'automated'))), 'relay_click', -21, 2], // act3.tsx:168 at
+	[Math.round((wf(89, 'none'))), 'relay_click', -21, 2], // act3.tsx:177 at
+	[Math.round((wf(95, 'three'))), 'relay_click', -21, 2], // act3.tsx:205 at
+	[Math.round((wf(96, 'crosses'))), 'relay_click', -21, 2], // act3.tsx:220 at
+	[Math.round((wf(101, 'regional'))), 'relay_click', -21, 2], // act3.tsx:251 at
+	[Math.round((wf(102, 'runway'))), 'relay_click', -21, 2], // act3.tsx:256 at
+	[Math.round((wf(102, 'thirty-six'))), 'relay_click', -21, 2], // act3.tsx:256 at
+	[Math.round((wf(102, 'thirty-two'))), 'relay_click', -21, 2], // act3.tsx:256 at
+	[Math.round((wf(103, 'According'))), 'relay_click', -21, 2], // act3.tsx:277 at
+	[Math.round((wf(104, 'manager'))), 'relay_click', -21, 2], // act3.tsx:284 at
+	[Math.round((wf(107, 'thirty-six'))), 'relay_click', -21, 2], // act3.tsx:299 at
+	[Math.round((wf(109, 'June'))), 'relay_click', -21, 2], // act3.tsx:316 at
+	[Math.round((wf(110, 'June'))), 'relay_click', -21, 2], // act3.tsx:319 at
+	[Math.round((wf(111, 'one'))), 'relay_click', -21, 2], // act3.tsx:326 at
+	[Math.round((wf(114, 'four'))), 'relay_click', -21, 2], // act3.tsx:333 at
+	[Math.round((wf(118, 'seven'))), 'relay_click', -21, 2], // act3.tsx:357 at
+	[Math.round((wf(118, 'Out'))), 'relay_click', -21, 2], // act3.tsx:360 at
+	[Math.round((wf(120, 'February'))), 'relay_click', -21, 2], // act3.tsx:363 at
+	[Math.round((wf(121, 'twelve'))), 'relay_click', -21, 2], // act3.tsx:371 at
+	[Math.round((wf(122, 'eighteen'))), 'relay_click', -21, 2], // act3.tsx:378 at
+	[Math.round((wf(126, 'recorded'))), 'relay_click', -21, 2], // act3.tsx:397 at
+	[Math.round((wf(128, 'off'))), 'relay_click', -21, 2], // act3.tsx:411 at
 	[Math.round((sf(133) - 24)), 'whoosh', -27, 1], // act4.tsx:98 cut
 	[Math.round((sf(135) - 8)), 'paper_slide', -15, 5], // act4.tsx:125 page
 	[Math.round((ef(136) - 4)), 'paper_slide', -15, 5], // act4.tsx:132 page
@@ -478,6 +478,42 @@ const RAW = (): Raw[] => [
 	[Math.round((wf(186, 'ten'))), 'relay_click', -21, 2], // act5.tsx:199 at
 	[Math.round((wf(191, 'thirteen'))), 'relay_click', -21, 2], // act5.tsx:233 at
 	[Math.round((wf(192, 'Forty-four'))), 'relay_click', -21, 2], // act5.tsx:236 at
+	[Math.round((sf(45) - 6)), 'whoosh', -27, 1], // relief.tsx:61 cut
+	[Math.round((sf(52) - 6)), 'whoosh', -27, 1], // relief.tsx:67 cut
+	[Math.round((sf(61) - 6)), 'whoosh', -27, 1], // relief.tsx:73 cut
+	[Math.round((sf(67) - 6)), 'whoosh', -27, 1], // relief.tsx:80 cut
+	[Math.round((wf(80, 'route') - 4)), 'whoosh', -27, 1], // relief.tsx:92 cut
+	[Math.round((sf(87) - 6)), 'whoosh', -27, 1], // relief.tsx:104 cut
+	[Math.round((sf(90) - 6)), 'whoosh', -27, 1], // relief.tsx:113 cut
+	[Math.round((sf(102) - 6)), 'whoosh', -27, 1], // relief.tsx:121 cut
+	[Math.round((sf(105) - 6)), 'whoosh', -27, 1], // relief.tsx:135 cut
+	[Math.round((sf(126) - 6)), 'whoosh', -27, 1], // relief.tsx:142 cut
+	[Math.round((sf(130) - 6)), 'whoosh', -27, 1], // relief.tsx:153 cut
+	[Math.round((sf(135) - 6)), 'whoosh', -27, 1], // relief.tsx:159 cut
+	[Math.round((sf(143) - 6)), 'whoosh', -27, 1], // relief.tsx:167 cut
+	[Math.round((ef(143))), 'whoosh', -27, 1], // relief.tsx:172 cut
+	[Math.round((wf(144, 'helmets') - 8)), 'whoosh', -27, 1], // relief.tsx:173 cut
+	[Math.round((sf(156) - 6)), 'whoosh', -27, 1], // relief.tsx:182 cut
+	[Math.round((sf(171) - 6)), 'whoosh', -27, 1], // relief.tsx:200 cut
+	[Math.round((wf(174, 'scheduling') + 24)), 'whoosh', -27, 1], // relief.tsx:211 cut
+	[Math.round((sf(182) - 6)), 'whoosh', -27, 1], // relief.tsx:218 cut
+	[Math.round((wf(53, 'commercial') - 6)), 'whoosh', -27, 1], // relief.tsx:232 cut
+	[Math.round((sf(56) - 6)), 'whoosh', -27, 1], // relief.tsx:237 cut
+	[Math.round((wf(118, 'broadcast') - 4)), 'whoosh', -27, 1], // relief.tsx:243 cut
+	[Math.round((wf(120, 'two') + 20)), 'whoosh', -27, 1], // relief.tsx:254 cut
+	[Math.round((sf(123) - 6)), 'whoosh', -27, 1], // relief.tsx:264 cut
+	[Math.round((sf(172) - 6)), 'whoosh', -27, 1], // relief.tsx:272 cut
+	[Math.round((sf(173) - 6)), 'whoosh', -27, 1], // relief.tsx:283 cut
+	[Math.round((wf(67, 'nine'))), 'relay_click', -21, 2], // relief.tsx:81 at
+	[Math.round((wf(87, 'automated'))), 'relay_click', -21, 2], // relief.tsx:105 at
+	[Math.round((wf(126, 'recorded'))), 'relay_click', -21, 2], // relief.tsx:143 at
+	[Math.round((wf(143, 'forty-eight'))), 'relay_click', -21, 2], // relief.tsx:168 at
+	[Math.round((wf(156, 'combined'))), 'relay_click', -21, 2], // relief.tsx:183 at
+	[Math.round((wf(156, 'seven'))), 'relay_click', -21, 2], // relief.tsx:186 at
+	[Math.round((wf(156, 'five'))), 'relay_click', -21, 2], // relief.tsx:189 at
+	[Math.round((wf(182, 'collision'))), 'relay_click', -21, 2], // relief.tsx:219 at
+	[Math.round((wf(118, 'Out'))), 'relay_click', -21, 2], // relief.tsx:244 at
+	[Math.round((wf(173, "Army's"))), 'relay_click', -21, 2], // relief.tsx:284 at
 ];
 
 /** The film's cues: none inside a real recording (pad 6 frames), none within 10 frames of a stronger cue. */

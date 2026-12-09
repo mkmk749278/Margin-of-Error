@@ -104,7 +104,7 @@ def expr_after(src: str, j: int) -> str:
 def main() -> None:
     cues: list[tuple[str, str, str]] = []  # (kind, expr, where)
     skipped = 0
-    for path in sorted(SCENES.glob("act*.tsx")):
+    for path in sorted([*SCENES.glob("act*.tsx"), SCENES / "relief.tsx"]):
         src = path.read_text()
         used: set[int] = set()
 
@@ -116,7 +116,7 @@ def main() -> None:
             else:
                 skipped += 1
 
-        for m in re.finditer(r"<(Page|Footage|XShot)\b", src):
+        for m in re.finditer(r"<(Page|Footage|XShot|Mount)\b", src):
             tag_end = src.find(">", m.end())
             s = src.find("start={", m.end(), tag_end if tag_end > 0 else None)
             if s > 0:

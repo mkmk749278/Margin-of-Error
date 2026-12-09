@@ -56,8 +56,6 @@ fill any gap the scene cues leave (`remotion/beats.ts`, `scenes/beats_gen.py`). 
 | s6 `Seventy-five` | 2214 |  36.90 s | `<Bracket f={f} cam={cam} lo={at(BANK, 200)} hi={at(BANK, TOP)} from={sf(6) - 10} at={wf(6, 'Seventy-five')} until={UP - 12}>` |
 | s6 `best` | 2301 |  38.35 s | `<Pop f={f} at={wf(6, 'best')} until={sf(7)} style={{left: 96, top: 96}}>` |
 | s6 `charts` | 2474 |  41.23 s | `state={(fr) => ({jetFt: interpolate(fr, [sf(6), wf(6, 'charts')], [4700, BANK], clamp), jet: 1 - lead(fr, sf(7) + 40, 30), heliFt: BANK + 120, heli…` |
-| s7 `found` | 2766 |  46.10 s | `<Pop f={f} at={wf(7, 'found')} style={{left: 96, top: 96}}>` |
-| s7 `altimeter` | 2837 |  47.28 s | `<Tag3D f={f} cam={cam} p={at(BANK + 120, 200)} at={wf(7, 'altimeter')} until={UP} dx={70} dy={70} tone={colors.cyan}>` |
 | s7 `hundred` | 2940 |  49.00 s | `const UP = wf(7, 'hundred');` |
 | s7 `feet` | 2966 |  49.43 s | `<Tag3D f={f} cam={cam} p={at(BANK + 120, heliAlt(f))} at={wf(7, 'feet')} dx={-90} dy={-70} tone={colors.amber}>` |
 | s7 `low` | 2986 |  49.77 s | `const heliAlt = (fr: number): number => interpolate(fr, [UP - 10, wf(7, 'low') + 10], [200, 300], {...clamp, easing: (t) => 1 - Math.pow(1 - t, 3)});` |
@@ -65,12 +63,19 @@ fill any gap the scene cues leave (`remotion/beats.ts`, `scenes/beats_gen.py`). 
 | s7 `low` | 2986 |  49.77 s | `<Bracket f={f} cam={cam} lo={at(BANK, TOP)} hi={at(BANK, heliAlt(f))} from={wf(7, 'low') - 4} at={wf(7, 'low') + 14} tone={colors.red} side={1}>` |
 | s7 `low` | 2986 |  49.77 s | `<Bracket f={f} cam={cam} lo={at(BANK, TOP)} hi={at(BANK, heliAlt(f))} from={wf(7, 'low') - 4} at={wf(7, 'low') + 14} tone={colors.red} side={1}>` |
 
+## 5b · Finding 31 on the desk (S7, picture gate r1 #2): the record while the narrator cites it, then back to 3D
+
+| Spoken trigger | Frame | Film time | On-screen mutation (code) |
+| :--- | ---: | ---: | :--- |
+| s7 `found` | 2766 |  46.10 s | `return <Page f={f} page={324} start={sf(7) - 6} end={UP - 2} wide={{x: 150, y: 1100, w: 1600, h: 700}} focus={{x: 300, y: 1200, w: 1380, h: 280}} p…` |
+| s7 `altimeter` | 2837 |  47.28 s | `const hl = R2.f31a.rects.map((r, i) => ({r, at: [wf(7, "helicopter's"), wf(7, 'altimeter')][Math.min(i, 1)]}));` |
+
 ## 6 · The pattern (S8): Fig. 70, the heat map, 4,067 within 1,000 ft
 
 | Spoken trigger | Frame | Film time | On-screen mutation (code) |
 | :--- | ---: | ---: | :--- |
 | s8 `seven` | 3055 |  50.92 s | `<div style={{position: 'absolute', left: 120, top: 560, opacity: vis(f, wf(8, 'seven'), ef(8) + 40)}}>` |
-| s8 `routes` | 3164 |  52.73 s | `<Page f={f} page={231} start={ef(7) + 6} end={ef(8) + 40} wide={{x: 0, y: 200, w: 1870, h: 1900}} focus={{x: 320, y: 850, w: 1230, h: 900}} pushAt=…` |
+| s8 `routes` | 3164 |  52.73 s | `<Page f={f} page={231} start={sf(8) + 20} end={ef(8) + 40} wide={{x: 0, y: 200, w: 1870, h: 1900}} focus={{x: 320, y: 850, w: 1230, h: 900}} pushAt…` |
 | s8 `four` | 3239 |  53.98 s | `<Num f={f} keys={[{frame: wf(8, 'four') - 30, value: 0}, {frame: wf(8, 'sixty-seven') + 10, value: 4067}]} fmt={comma} size={110} tone={colors.ambe…` |
 | s8 `sixty-seven` | 3299 |  54.98 s | `<Num f={f} keys={[{frame: wf(8, 'four') - 30, value: 0}, {frame: wf(8, 'sixty-seven') + 10, value: 4067}]} fmt={comma} size={110} tone={colors.ambe…` |
 | s8 `encounters` | 3340 |  55.67 s | `<div style={T(30, {color: colors.ink, opacity: lead(f, wf(8, 'encounters'), 10)})}>ENCOUNTERS</div>` |
@@ -137,4 +142,14 @@ fill any gap the scene cues leave (`remotion/beats.ts`, `scenes/beats_gen.py`). 
 | s23 `two` | 7453 | 124.22 s | `const RISE0 = wf(23, 'two') - 30;` |
 | s23 `collided` | 7495 | 124.92 s | `state={(fr) => ({jetFt: jetFt(fr), heliFt: BANK + 120, heliAlt: heliAlt(fr), rotor: rot(fr), jet: gone(fr), heli: gone(fr), ceilingRed: lead(fr, wf…` |
 | s23 `seventy-eight` | 7610 | 126.83 s | `const MEET = wf(23, 'seventy-eight');` |
+| s23 `seventy-eight` | 7610 | 126.83 s | `<Footage f={f} start={wf(23, 'seventy-eight') + 30} end={wf(24, 'feet') + 10} clip="profile" from={210.5} focus={[1.0, 0.5]} push={[1.95, 2.0]} />` |
+| s24 `feet` | 7776 | 129.60 s | `<Footage f={f} start={wf(23, 'seventy-eight') + 30} end={wf(24, 'feet') + 10} clip="profile" from={210.5} focus={[1.0, 0.5]} push={[1.95, 2.0]} />` |
+
+## 14 · The question (S24) and the act turn: the column alone
+
+| Spoken trigger | Frame | Film time | On-screen mutation (code) |
+| :--- | ---: | ---: | :--- |
+| s23 `seventy-eight` | 7610 | 126.83 s | `{id: 'track13b', from: wf(23, 'seventy-eight') + 30, to: wf(24, 'feet') + 12, C: Track13b},` |
+| s24 `feet` | 7776 | 129.60 s | `{id: 'question14', from: wf(24, 'feet') - 4, to: sf(25) + 12, C: Question14},` |
+| s24 `feet` | 7776 | 129.60 s | `{id: 'track13b', from: wf(23, 'seventy-eight') + 30, to: wf(24, 'feet') + 12, C: Track13b},` |
 

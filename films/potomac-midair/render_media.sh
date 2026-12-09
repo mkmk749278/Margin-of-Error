@@ -30,6 +30,19 @@ enc c05_board clip05.mp4 15030 15062
 enc h06_charting clip06.mp4 13765.97 13786.05
 enc h08_coo      clip08.mp4 26417.5  26430.45
 enc h08_adsb     clip08.mp4 14580.9  14602.45
+# r3 cutaways (09 DEC 2026, review/gemini_cut-audit_r2_check.md B1): the overview animation (clip01) and the board
+# meeting (clip05): its staff (framed above the desk placards: role only) and its presentation graphics (cropped)
+enc c01_alt   clip01.mp4 186 216
+enc c01_r4    clip01.mp4 216 262
+enc c01_tfc2  clip01.mp4 448 520
+enc c01_circ  clip01.mp4 560 586
+enc c01_tfc3  clip01.mp4 598 650
+enc b_staff   clip05.mp4 13521 13555
+enc b_tcas    clip05.mp4 12226 12254
+enc b_cas     clip05.mp4 11890 11928
+enc b_tablet  clip05.mp4 11862 11888
+enc b_helmet  clip05.mp4 11420 11456
+enc b_runway  clip05.mp4 4763 4807
 PG=public/films/potomac-midair/pages; mkdir -p "$PG"
 for p in ${PAGES:-1 23 62 77 79 81 83 84 105 108 109 117 152 230 274 300 324 175 176 177 231 232 238 246 247 273 279 280 303 306 330 58 80 100 101 104 105 259 296 322 327 328 329 133 81 24 39 239 251 277 289 323 324 325 330 331 343}; do
   [[ -s $PG/p$(printf %03d $p).jpg ]] || pdftoppm -f $p -l $p -scale-to-x 1870 -scale-to-y -1 -jpeg -jpegopt quality=90 -singlefile films/potomac-midair/assets/records/AIR2602.pdf "$PG/p$(printf %03d $p)"

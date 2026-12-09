@@ -634,6 +634,17 @@ on screen; the hero object was never built in 3D; the real photographs inside th
    pass: card frames ≤ 30% of the film, no card run over 12 s, the first non-card frame by 0:02, card frames ≤ 25% of
    the first 60 s. A declared signature data build (rule 6) may exceed the run gate when the treatment names it and
    says why; nothing else may.
+9. **A wall of white pages is a slide deck too** (owner, 09 DEC 2026). The same audit measures page frames (more than
+   a quarter of the picture near-white: a report page, transcript or scan filling the frame). Gates: pages ≤ 45% of
+   the film, no page run over 20 s, no minute over 60% pages. *Why:* Potomac r2 passed every card gate. Yet 54% of
+   it was full-frame report pages, with a 59 s run, and minute 4 was 80% pages. The owner stopped watching at
+   minute 4, and Gemini named the same spot. **The fix that worked** (r3, `films/potomac-midair/remotion/scenes/relief.tsx`):
+   - Cut away on the sentences whose page beat is not the exhibit line itself.
+   - Use the investigator's own other footage: the overview animation, the board meeting's staff framed above the
+     placards, and its presentation graphics cropped onto a mount.
+   - Carry any attribution chip or number the cutaway covers.
+   - Never cover a highlight that lands on its word.
+   - A counter that sits on a page gets a dark band behind it, so it never covers legible report lines.
 - **Light the hero object like a real thing on a real bench** (2026-11-19). A dark object on a dark set in the void
   scores as a card (≥ 80% dark pixels) and reads as one on a TV. Light it: material tones mid-grey so the texture's
   detail shows, a fill light from the camera side, and a lit floor pool whose alpha falls off into the void (the desk
@@ -1193,6 +1204,10 @@ proxy does not restrict. The owner still sees every job and gets a notification 
   (`scripts/clip_align.py`), then put each in- and out-point in a measured silence between words. *Why
   (2026-11-06):* the approved spans, chosen by timecode from the live captions (which lag the speech by 2–4 s), cut
   into the first word and ended mid-sentence. The transcript alignment also gives the captions their times.
+  **Then transcribe the cut file itself** and check that its first and last words are the caption's first and last
+  words. *Why (Potomac r3, 2026-12-09):* the charting manager's clip was cut "at −45 dB before 'We'", but a whole word
+  ("Three,") sat before that silence; the level reading passed and the viewer heard an orphan word. It was taken out
+  of the master by subtracting the clip's own rebuilt contribution over its first 0.6 s, so no frame moved.
 - **Highlights on an exhibit are located, never guessed** (`scripts/page_phrases.py` for PDFs, `scripts/doc_shots.mjs`
   for HTML). Hearing transcripts: `--min-x 100 --min-y 60 --sort-lines` (line numbers and the running page number
   otherwise break a phrase that wraps; pdftotext emits some lines out of order). Filings: doc_shots turns

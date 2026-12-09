@@ -120,7 +120,7 @@ export const MarginColumn: React.FC<{f: number; x: number; y: number; start: num
 			<div style={{position: 'absolute', left: x - 6, top: zeroY - Math.max(hPx, 0) * (val >= 0 ? 1 : 0) - 120, ...T(26, {color: colors.ink, letterSpacing: 3})}}>{title}</div>
 			<div style={{position: 'absolute', left: x - 6, top: zeroY - Math.max(hPx, 0) * (val >= 0 ? 1 : 0) - 86, fontFamily: mono, fontWeight: 700, fontSize: 64, color: tone, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap'}}>
 				{`${Math.round(val) > 0 ? '' : Math.round(val) < 0 ? '−' : ''}${Math.abs(Math.round(val))} FT`}
-				<span style={{fontSize: 34, marginLeft: 12, color: colors.ink}}>({Math.abs(Math.round(val * 0.3048))} m)</span>
+				<span style={{fontSize: 34, marginLeft: 12, color: colors.ink}}>({Math.round(val * 0.3048) < 0 ? '−' : ''}{Math.abs(Math.round(val * 0.3048))} m)</span>
 			</div>
 			{takes.length && f >= takes[0].at ? <div style={{position: 'absolute', left: x - 6, top: zeroY + 30, ...T(26, {color: colors.ink})}}>OUR SUM · NTSB FIGURES</div> : null}
 		</div>

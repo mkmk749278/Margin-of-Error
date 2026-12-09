@@ -1,47 +1,36 @@
 ---
 repo: Margin-of-Error
 slug: potomac-midair
-task_type: audio-audit
-created_ist: 2026-12-03 16:05 IST
+task_type: cut-audit
+created_ist: 2026-12-09 09:50 IST
 return_path: potomac-midair/handoff/from_gemini.md
 ---
 
-# Request for Gemini: audio-audit round 3, potomac-midair
+# Request for Gemini: cut-audit, potomac-midair review cut **r4** (720p)
 
-## Files in Drive to inspect
-- Final takes (in order), 128k MP3 copies (under 10 MB):
-  - Block 1 final: https://drive.google.com/file/d/1JEEjKhG4usbl6ay8XxAu6_qtAithxrro/view
-  - Block 2 final: https://drive.google.com/file/d/1icehZYpvtc_wzc_L-zuE5S6lX6-YeQgO/view
-- Same links, new files (replaced 03 DEC 16:00 IST). Your round 2 FIX is applied: the three patches you flagged
-  (b01 ~7:30, b02 ~0:54, b02 ~3:26) are **new takes generated inside their paragraph** (with the sentence before and
-  after), so the voice is at the paragraph's own pitch. **No pitch shift or other processing**, only the same enhance
-  and a gain match. b01 ~6:55 (your KEEP) is unchanged. "The third: mark the chart." has ~150 ms more air after it.
-- Script: narration.md (uploaded with this request, link below). The REAL AUDIO lines are released ATC recordings
-  added in the edit; they are not in the takes.
+## File in Drive to watch: please use this exact file
+- **Review cut r4**, 17:02, 720p60, 706 MB, file name `potomac-midair_review_r4_720p.mp4`:
+  https://drive.google.com/file/d/1jzwqV08j-MvXXzQ86UPiKmqX79xGr42T/view
+- Script: narration.md (attached). The narration and voice are unchanged.
+- Note: your last report's header named `potomac_r2_720p.mp4` (701 MB), and some of its notes described r2. Please
+  confirm the file name and size you watched at the top of your answer.
 
-## Why this round matters (owner, 03 DEC 2026)
-The owner has handed the audio decision to you and Claude: the owner does not judge the US accent by ear. So your
-verdict, with Claude's measurements, approves the audio. Be strict: say FIX for anything a US or UK viewer would
-notice.
+## What changed since r3 (from your last report, each checked on our side)
+1. 8:12: the stray "three," before the charting manager's line is gone; her clip now opens on "We implemented".
+2. 10:58: the Chair's question caption now leaves before "Yes, ma'am." appears (same hand-over in all three hearing clips).
+3. 0:49: TRUE: ABOUT 300 FT and LESS THAN ZERO now hold about 1.5 s longer before the Fig. 70 page.
+4. 7:03: the 348 readout moved from bottom right (under the player controls) to top right.
+5. 11:40 and 16:15: the 3D ceiling line and the dashed glidepath behind the gate board are gone; the gates stand clean.
+Not changed, on purpose: the 12:39 tower call is played as released, at the same level as every real recording.
+r3's 24 cutaways are unchanged (41% report pages, longest page run 20 s).
 
 ## Specific checks requested
-**First, the three new patches** (and b01 ~6:55 once more, unchanged) (times in the final files, about ±3 s). For each: does it sound like the same take as
-the sentences either side (pitch, tone, room, loudness, pace)? Any click, jump or unnatural pause at the joins? Does
-the pitch change sound processed (warble, metallic, chipmunk or a lowered "slowed" sound)?
-- Block 1 about 6:55: "From June twenty twenty-two to May twenty twenty-five, it flagged eight hundred and
-  seventy-four possible events around Reagan National."
-- Block 1 about 7:30: "The third: mark the chart."
-- Block 2 about 0:54: "In the N - T - S - B's simulation, … would have sounded in the jet's cockpit fifty-nine
-  seconds before the collision."
-- Block 2 about 3:26: "Conflict alerts were common at Reagan National."
+1. **Confirm the five fixes above**, with times.
+2. **Retention, minutes 3 to 11 and 14:30 to 16:15**, on r4: does anything still drag for a US/UK viewer on a phone?
+3. **The cutaways** (first r4 watch for you if your last pass was on r2): does any feel random, repetitive or
+   unrelated to the words at that moment, or suggest something the record does not say? Are their chips readable?
+4. **Picture against words, legibility, clipping or overlap** anywhere in the film. Give times.
+5. **Sound**: anything distracting, any orphan word or cut-off at the edges of the six real recordings.
 
-Then the full files once more, at the same standard as round 1 (only what is new or still wrong):
-Listen to every file in full against the script. The voice is clinical, precise, understated, never dramatic.
-1. Wrong, skipped, repeated or added words.
-2. Every number, date and decimal read exactly as scripted; acronyms letter by letter as written.
-3. Names and places: any mispronunciation, with how it sounded.
-4. Delivery: uptalk, vocal fry or whisper, breathiness, swallowed endings, robotic or glitchy spots, clicks,
-   loudness, tone or room changes between files.
-5. Pace: rushed numbers, quotes or document lines; missing pause before a key number or after an exhibit line.
-6. Re-take list (exact sentences, in order of importance) and a keep list (5 best moments). Scores 1–10: clarity,
-   naturalness, authority, pace, consistency.
+Answer as a list of leads: time, what you saw or heard, why it matters, suggested fix. Verdict line at the end:
+APPROVED, or FIX with the must-fix items first.

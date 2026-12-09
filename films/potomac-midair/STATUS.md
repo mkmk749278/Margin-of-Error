@@ -1,5 +1,53 @@
 # Potomac Midair Collision: status and handoff (2026-12-08)
 
+
+## r3: breaking the page wall (09 DEC 2026)
+- **Why:**
+  - Gemini's r2 cut-audit was APPROVED, but its note on retention named report-page fatigue.
+  - We measured r2 at 54% full-frame pages, with a 59 s run and minute 4 at 80%. That is where the owner stopped
+    watching.
+  - The owner chose "break the page wall (r3)" (`review/gemini_cut-audit_r2_check.md`).
+- **Built:**
+  - 24 cutaways in `remotion/scenes/relief.tsx`, from the NTSB overview animation (clip01) and the board meeting
+    (clip05), 11 new excerpts in `render_media.sh`.
+  - The polish fixes, and the mix patched with 21 cut cues.
+  - `slide_audit.py` now gates page share, page runs and the busiest minute (PLAYBOOK §6.8 rule 9).
+- **Measured** (`review/picture_gate_r3.md`): 41% pages, longest run 20 s, busiest minute 57%, stillness 0,
+  −14.0 LUFS.
+- **Next:**
+  1. Gemini cut-audit on r3 (handoff pushed on PR #193).
+  2. The independent reviews.
+  3. The owner's cut gate.
+
+## Sound and the 720p review cuts (08–09 DEC 2026)
+- **Sound:** `scenes/cues_gen.py` derives a cue for every visual event from this film's kit. Each cue copies its
+  event's frame expression, and no cue lands inside a real recording. Result: 438 cues, 0 uncued gaps over 11 s outside
+  the two longest hearing clips. `sound/mix.json` lays the library beds:
+
+  | Act | Beds |
+  | --- | --- |
+  | I | fx08 |
+  | II | fx02, then fx09 as the margin goes below zero |
+  | III | fx03, then fx07 |
+  | IV | fx04, then fx09 for the profile |
+  | V | fx05 |
+
+  The six real recordings play on their timeline frames, unaltered, with the music 14 dB under them (ATC at −15.5 LUFS,
+  hearing lines at −15.5). Master −14.00 LUFS, −1.40 dBTP, measured twice (`sound/mix_report.md`). Drive
+  `potomac-midair/mix/mix.wav` (the round-1 mix is beside it as `mix_r1.wav`). The voice track was rebuilt from
+  `vo/final/` and checked against the committed timeline: 191 sentences and 6 clips on identical frames.
+- **Render media** (930 MB, 67 files) is in Drive `potomac-midair/render-media/`. **Runners:** at most 18 at once
+  (owner, 08 DEC 2026), in the workflow, CLAUDE.md, PLAYBOOK §10 and the new-film skill.
+- **r1** (run 48132981691, 18 blocks, about 23 min): length, loudness and black frames pass. Two gates fail: the slide
+  audit (seven dark-card runs over 12 s, the longest 35 s; the first 60 s 45% card) and a 10 s freeze on the open seat
+  board (`review/picture_gate_r1.md`).
+- **r2:** the runs are broken with records the narration cites, and the freeze gets a playhead with the aircraft
+  closing beneath it. Rendering as run 48143126510.
+- **Note on the opening's first 60 s:** the card share stays above the script's 25% line by design. Frame 0 is the 3D
+  hero (the thumbnail's exhibit, required by 0:07), and 0:33 is the owner's black and silence after the shore camera.
+  CLAUDE.md's gate is the three measures (≤ 30% overall, no run over 12 s, a real image by 0:02); the 60 s share is
+  recorded in the picture gate as a known deviation with this reason.
+
 ## Picture build, phase 4 (08–09 DEC 2026): Acts IV, V and the outro built and checked
 - **Act IV** (`scenes/act4.tsx`, 15 scenes; `seats.tsx`): **three seats on one clock**. A three-lane rail (HELICOPTER /
   JET / TOWER, −120 s to impact) rides above the desk from the act chip on. It adds each event on its spoken word,
@@ -153,3 +201,16 @@ alerts" and no "its tone" (C37, C88); probable cause and contributing factors al
 
 ## Owner reminders
 - None open. (The Drive OAuth client of our own was set up on 06 DEC 2026; uploads are no longer throttled.)
+
+## Cut approved (09 DEC 2026)
+- r4: Gemini APPROVED (five optional leads checked: two fixed in r5, `review/gemini_cut-audit_r4_check.md`).
+- r5 (`potomac-midair_review_r5_720p.mp4`): Gemini APPROVED (`review/gemini_cut-audit_r5.md`); picture gate `review/picture_gate_r5.md`.
+- **Owner approved the cut, 09 DEC 2026 11:16 IST, and asked for the 4K master on 18 runners.** No further edits to the cut.
+- 4K master: run 48238798970 (scale 2, 18 runners), → Drive `potomac-midair/renders/potomac-midair_master_4k.mp4`.
+- Forensic review (§14.4) of r5: started, then cancelled by the owner (09 DEC 11:50 IST): facts were checked at max before the
+  narration was final (claims_check passes), fairness pass done; the session was archived with no findings written.
+- **4K master done (09 DEC 2026):** run 48238798970, Drive `potomac-midair/renders/potomac-midair_master_4k.mp4`
+  (2,107,952,882 bytes, 3840×2160, 60 fps, 1022.15 s, −14.0 LUFS); checked at full size, 0 still runs.
+- **YouTube package:** `youtube/package.md` (titles, thumbnails A–C, description with chapters and sources, tags,
+  pinned comment, Studio checklist, release window, predicted outcome), `youtube/potomac-midair.en.srt` (293 cues).
+  Next: release (owner), then the three Shorts doors one a day.

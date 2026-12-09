@@ -145,7 +145,8 @@ const Data3: React.FC = () => {
 			</Page>
 			<Page f={f} page={230} start={ef(85) + 4} end={ef(86) + 22} wide={{x: 100, y: 1300, w: 1700, h: 800}} focus={{x: 190, y: 1700, w: 1500, h: 200}} pushAt={wf(86, 'Three')} hl={[...hls('pdars', [ef(85) + 10]), ...hls('p500', [wf(86, 'forty-eight'), wf(86, 'five')], 'rgba(239,68,68,0.3)')]} tag="PDARS ANALYSIS · JAN 2018 – FEB 2025">
 				{() => (
-					<div style={{position: 'absolute', right: 120, bottom: 130}}>
+					// top right, over the table the narration doesn't point to (r3 cut audit: bottom right sits under the player's controls)
+					<div style={{position: 'absolute', right: 120, top: 96}}>
 						<Readout tone={colors.red} sub="WITHIN 500 FT (152 m) · OF 4,067">
 							<Num f={f} keys={[{frame: wf(86, 'Three') - 6, value: 0}, {frame: wf(86, 'forty-eight') + 6, value: 348}]} fmt={comma} size={100} tone={colors.red} step />
 						</Readout>
@@ -167,6 +168,7 @@ const Aria4: React.FC = () => {
 						<Pop f={f} at={wf(87, 'automated')} until={sf(89)} style={{right: 96, top: 110}}>
 							<Chip text="ARIA · AVIATION RISK IDENTIFICATION AND ASSESSMENT" tone={colors.ink} size={30} />
 						</Pop>
+						<div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 330, background: 'linear-gradient(to bottom, rgba(10,13,18,0.94) 0%, rgba(10,13,18,0.9) 75%, rgba(10,13,18,0))', opacity: vis(f, wf(88, 'eight') - 10, ef(90) + 22)}} />
 						<div style={{position: 'absolute', left: 120, top: 120, opacity: vis(f, wf(88, 'eight') - 10, ef(90) + 22)}}>
 							<Readout tone={colors.amber} sub="FLAGS · JUN 2022 – MAY 2025">
 								<Num f={f} keys={[{frame: wf(88, 'eight') - 10, value: 0}, {frame: wf(88, 'seventy-four') + 6, value: 874}]} fmt={comma} size={100} tone={colors.amber} step />
