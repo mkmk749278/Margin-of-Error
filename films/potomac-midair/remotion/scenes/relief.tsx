@@ -26,7 +26,8 @@ const Mount: React.FC<{f: number; start: number; end: number; clip: ClipId; r: S
 	const fit = Math.min(maxW / (r.w * k), maxH / (r.h * k));
 	const bw = r.w * k * fit;
 	const bh = r.h * k * fit;
-	const push = tween(f, start, end, 1.0, 1.05, ease.camera);
+	// at least ~4.5% scale per 4 s, so the camera reads as motion (PLAYBOOK §6.4; r3 stillness audit: TCAS mount 3 s)
+	const push = tween(f, start, end, 1.0, 1 + Math.max(0.05, (0.045 * (end - start)) / 240), ease.camera);
 	const lift = interpolate(f, [start, start + 18], [24, 0], {...clamp, easing: ease.camera});
 	return (
 		<div style={{position: 'absolute', inset: 0, opacity: o, background: colors.void}}>
@@ -76,7 +77,7 @@ const R61: React.FC = () => {
 const R67: React.FC = () => {
 	const f = useCurrentFrame();
 	return (
-		<Mount f={f} start={sf(67) - 6} end={ef(67) + 6} clip="b_tcas" r={TCAS} from={2} cx={1180}>
+		<Mount f={f} start={sf(67) - 6} end={ef(67) + 6} clip="b_tcas" r={TCAS} from={2} cx={1260}>
 			<Pop f={f} at={wf(67, 'nine')} style={chipAt}>
 				<Chip text="BELOW 900 FT (274 m) · NO CLIMB · NO DESCEND" tone={colors.red} size={36} />
 			</Pop>
@@ -206,7 +207,7 @@ const R171: React.FC = () => {
 // ── V · "strained the tower's workforce" (S174, its tail): the tower visibility study ────────────────────────────────
 const R174: React.FC = () => {
 	const f = useCurrentFrame();
-	return <Footage f={f} start={wf(174, 'scheduling') + 24} end={ef(174) + 6} clip="tower" from={110} focus={[0.5, 0.5]} push={[1.02, 1.08]} />;
+	return <Footage f={f} start={wf(174, 'scheduling') + 24} end={ef(174) + 6} clip="tower" from={110} focus={[0.0, 0.0]} push={[1.0, 1.06]} />;
 };
 
 // ── V · "restricted the airspace" (S182): Route 4 in the NTSB animation ─────────────────────────────────────────────
@@ -260,6 +261,30 @@ const R123: React.FC = () => {
 	return <Footage f={f} start={sf(123) - 6} end={wf(124, 'night') - 12} clip="c01_tfc3" from={30} focus={[0.6, 0.5]} push={[1.0, 1.05]} />;
 };
 
+// ── r3 batch 3 (09 DEC 2026): minute 15 measured 65% pages; probable cause parts 3 and 4 ──────────────────────────
+// V · "The tower team's workload on the combined positions" (S172): inside the tower (NTSB / FAA tower study)
+const R172: React.FC = () => {
+	const f = useCurrentFrame();
+	return (
+		<Footage f={f} start={sf(172) - 6} end={ef(172) + 6} clip="tower" from={125} focus={[0.0, 0.0]} push={[1.0, 1.06]}>
+			<div style={{position: 'absolute', right: 96, top: 110}}>
+				<Chip text="3 · THE TOWER TEAM" tone={colors.amber} size={36} />
+			</div>
+		</Footage>
+	);
+};
+// V · "the Army's failure to make sure its pilots knew" (S173, to "error"): the route altitudes the pilots flew
+const R173: React.FC = () => {
+	const f = useCurrentFrame();
+	return (
+		<Footage f={f} start={sf(173) - 6} end={wf(173, 'error') - 10} clip="c01_alt" from={8} focus={[0.5, 0.45]} push={[1.05, 1.12]}>
+			<Pop f={f} at={wf(173, "Army's")} style={{right: 96, top: 110}}>
+				<Chip text="4 · THE ARMY" tone={colors.amber} size={36} />
+			</Pop>
+		</Footage>
+	);
+};
+
 export const relief: SceneDef[] = [
 	{id: 'rl45', from: sf(45) - 6, to: sf(46) + 14, C: R45},
 	{id: 'rl52', from: sf(52) - 6, to: wf(52, 'told') - 2, C: R52},
@@ -282,5 +307,7 @@ export const relief: SceneDef[] = [
 	{id: 'rl118', from: wf(118, 'broadcast') - 4, to: wf(118, 'require') - 10, C: R118},
 	{id: 'rl120', from: wf(120, 'two') + 20, to: wf(120, 'immediate') - 12, C: R120},
 	{id: 'rl123', from: sf(123) - 6, to: wf(124, 'night') - 10, C: R123},
+	{id: 'rl172', from: sf(172) - 6, to: ef(172) + 8, C: R172},
+	{id: 'rl173', from: sf(173) - 6, to: wf(173, 'error') - 8, C: R173},
 	{id: 'rl182', from: sf(182) - 6, to: ef(182) + 8, C: R182},
 ];

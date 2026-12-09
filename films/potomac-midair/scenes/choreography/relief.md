@@ -81,7 +81,7 @@ fill any gap the scene cues leave (`remotion/beats.ts`, `scenes/beats_gen.py`). 
 
 | Spoken trigger | Frame | Film time | On-screen mutation (code) |
 | :--- | ---: | ---: | :--- |
-| s174 `scheduling` | 54905 | 915.08 s | `return <Footage f={f} start={wf(174, 'scheduling') + 24} end={ef(174) + 6} clip="tower" from={110} focus={[0.5, 0.5]} push={[1.02, 1.08]} />;` |
+| s174 `scheduling` | 54905 | 915.08 s | `return <Footage f={f} start={wf(174, 'scheduling') + 24} end={ef(174) + 6} clip="tower" from={110} focus={[0.0, 0.0]} push={[1.0, 1.06]} />;` |
 
 ## V · "restricted the airspace" (S182): Route 4 in the NTSB animation
 
@@ -93,27 +93,34 @@ fill any gap the scene cues leave (`remotion/beats.ts`, `scenes/beats_gen.py`). 
 
 | Spoken trigger | Frame | Film time | On-screen mutation (code) |
 | :--- | ---: | ---: | :--- |
-| s52 `told` | 15269 | 254.48 s | `{id: 'rl52', from: sf(52) - 6, to: wf(52, 'told') - 2, C: R52},` |
 | s53 `commercial` | 15486 | 258.10 s | `return <Mount f={f} start={wf(53, 'commercial') - 6} end={wf(53, 'hundred') - 14} clip="b_tablet" r={TABLET} from={10} />;` |
-| s53 `commercial` | 15486 | 258.10 s | `{id: 'rl53', from: wf(53, 'commercial') - 6, to: wf(53, 'hundred') - 12, C: R53},` |
 | s53 `hundred` | 15914 | 265.23 s | `return <Mount f={f} start={wf(53, 'commercial') - 6} end={wf(53, 'hundred') - 14} clip="b_tablet" r={TABLET} from={10} />;` |
-| s53 `hundred` | 15914 | 265.23 s | `{id: 'rl53', from: wf(53, 'commercial') - 6, to: wf(53, 'hundred') - 12, C: R53},` |
 | s57 `five` | 16742 | 279.03 s | `return <Footage f={f} start={sf(56) - 6} end={wf(57, 'five') - 12} clip="c01_r4" from={5} focus={[0.6, 0.6]} push={[1.04, 1.1]} />;` |
+| s118 `broadcast` | 35951 | 599.18 s | `<Footage f={f} start={wf(118, 'broadcast') - 4} end={wf(118, 'require') - 12} clip="c01_tfc2" from={10} focus={[0.6, 0.5]} push={[1.0, 1.05]}>` |
+| s118 `Out` | 36179 | 602.98 s | `<Pop f={f} at={wf(118, 'Out')} style={chipAt}>` |
+| s118 `require` | 36351 | 605.85 s | `<Footage f={f} start={wf(118, 'broadcast') - 4} end={wf(118, 'require') - 12} clip="c01_tfc2" from={10} focus={[0.6, 0.5]} push={[1.0, 1.05]}>` |
+| s120 `two` | 36873 | 614.55 s | `<Mount f={f} start={wf(120, 'two') + 20} end={wf(120, 'immediate') - 14} clip="b_cas" r={ALERTS} from={8} cx={1460}>` |
+| s120 `immediate` | 37187 | 619.78 s | `<Mount f={f} start={wf(120, 'two') + 20} end={wf(120, 'immediate') - 14} clip="b_cas" r={ALERTS} from={8} cx={1460}>` |
+| s124 `night` | 38321 | 638.68 s | `return <Footage f={f} start={sf(123) - 6} end={wf(124, 'night') - 12} clip="c01_tfc3" from={30} focus={[0.6, 0.5]} push={[1.0, 1.05]} />;` |
+
+## r3 batch 3 (09 DEC 2026): minute 15 measured 65% pages; probable cause parts 3 and 4
+
+| Spoken trigger | Frame | Film time | On-screen mutation (code) |
+| :--- | ---: | ---: | :--- |
+| s52 `told` | 15269 | 254.48 s | `{id: 'rl52', from: sf(52) - 6, to: wf(52, 'told') - 2, C: R52},` |
+| s53 `commercial` | 15486 | 258.10 s | `{id: 'rl53', from: wf(53, 'commercial') - 6, to: wf(53, 'hundred') - 12, C: R53},` |
+| s53 `hundred` | 15914 | 265.23 s | `{id: 'rl53', from: wf(53, 'commercial') - 6, to: wf(53, 'hundred') - 12, C: R53},` |
 | s57 `five` | 16742 | 279.03 s | `{id: 'rl56', from: sf(56) - 6, to: wf(57, 'five') - 10, C: R56},` |
 | s62 `not` | 18356 | 305.93 s | `{id: 'rl61', from: sf(61) - 6, to: wf(62, 'not') - 4, C: R61},` |
 | s80 `route` | 23626 | 393.77 s | `{id: 'rl80', from: wf(80, 'route') - 4, to: ef(80) + 8, C: R80},` |
 | s106 `denying` | 32871 | 547.85 s | `{id: 'rl105', from: sf(105) - 6, to: wf(106, 'denying') - 8, C: R105},` |
-| s118 `broadcast` | 35951 | 599.18 s | `<Footage f={f} start={wf(118, 'broadcast') - 4} end={wf(118, 'require') - 12} clip="c01_tfc2" from={10} focus={[0.6, 0.5]} push={[1.0, 1.05]}>` |
 | s118 `broadcast` | 35951 | 599.18 s | `{id: 'rl118', from: wf(118, 'broadcast') - 4, to: wf(118, 'require') - 10, C: R118},` |
-| s118 `Out` | 36179 | 602.98 s | `<Pop f={f} at={wf(118, 'Out')} style={chipAt}>` |
-| s118 `require` | 36351 | 605.85 s | `<Footage f={f} start={wf(118, 'broadcast') - 4} end={wf(118, 'require') - 12} clip="c01_tfc2" from={10} focus={[0.6, 0.5]} push={[1.0, 1.05]}>` |
 | s118 `require` | 36351 | 605.85 s | `{id: 'rl118', from: wf(118, 'broadcast') - 4, to: wf(118, 'require') - 10, C: R118},` |
-| s120 `two` | 36873 | 614.55 s | `<Mount f={f} start={wf(120, 'two') + 20} end={wf(120, 'immediate') - 14} clip="b_cas" r={ALERTS} from={8} cx={1460}>` |
 | s120 `two` | 36873 | 614.55 s | `{id: 'rl120', from: wf(120, 'two') + 20, to: wf(120, 'immediate') - 12, C: R120},` |
-| s120 `immediate` | 37187 | 619.78 s | `<Mount f={f} start={wf(120, 'two') + 20} end={wf(120, 'immediate') - 14} clip="b_cas" r={ALERTS} from={8} cx={1460}>` |
 | s120 `immediate` | 37187 | 619.78 s | `{id: 'rl120', from: wf(120, 'two') + 20, to: wf(120, 'immediate') - 12, C: R120},` |
-| s124 `night` | 38321 | 638.68 s | `return <Footage f={f} start={sf(123) - 6} end={wf(124, 'night') - 12} clip="c01_tfc3" from={30} focus={[0.6, 0.5]} push={[1.0, 1.05]} />;` |
 | s124 `night` | 38321 | 638.68 s | `{id: 'rl123', from: sf(123) - 6, to: wf(124, 'night') - 10, C: R123},` |
 | s126 `fifty-nine` | 40219 | 670.32 s | `{id: 'rl126', from: sf(126) - 6, to: wf(126, 'fifty-nine') - 10, C: R126},` |
+| s173 `error` | 54388 | 906.47 s | `<Footage f={f} start={sf(173) - 6} end={wf(173, 'error') - 10} clip="c01_alt" from={8} focus={[0.5, 0.45]} push={[1.05, 1.12]}>` |
+| s173 `error` | 54388 | 906.47 s | `{id: 'rl173', from: sf(173) - 6, to: wf(173, 'error') - 8, C: R173},` |
 | s174 `scheduling` | 54905 | 915.08 s | `{id: 'rl174', from: wf(174, 'scheduling') + 24, to: ef(174) + 8, C: R174},` |
 

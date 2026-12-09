@@ -1,6 +1,6 @@
 # Sync audit: potomac-midair
 
-191 sentences · 955 word cues on 2614 words · 0 sentences fail (longest uncued stretch > 1.5 s, or a spoken number with no cue)
+191 sentences · 956 word cues on 2614 words · 0 sentences fail (longest uncued stretch > 1.5 s, or a spoken number with no cue)
 
 | s | time | cues/words | longest uncued | numbers with no cue | sentence |
 |---|---|---|---|---|---|
@@ -175,7 +175,7 @@
 | 170 | 14:51.0 | 3/9 | 1.1 s ok |  | Then, the air traffic system's overreliance on visual separation. |
 | 171 | 14:55.4 | 6/10 | 1.0 s ok |  | Also causal: the helicopter crew's lack of effective visual separation |
 | 172 | 15:00.1 | 4/8 | 1.1 s ok |  | The tower team's workload on the combined positions. |
-| 173 | 15:03.2 | 6/17 | 1.3 s ok |  | And the Army's failure to make sure its pilots knew what error toleran |
+| 173 | 15:03.2 | 7/17 | 1.3 s ok |  | And the Army's failure to make sure its pilots knew what error toleran |
 | 174 | 15:09.3 | 13/24 | 1.3 s ok |  | Among the contributing factors: an unsustainable arrival rate, growing |
 | 175 | 15:20.4 | 7/19 | 1.1 s ok |  | The F - A - A's failure to implement earlier N - T - S - B recommendat |
 | 176 | 15:26.9 | 4/11 | 1.0 s ok |  | And the Army's lack of a fully implemented safety management system. |
