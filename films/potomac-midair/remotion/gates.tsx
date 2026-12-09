@@ -82,7 +82,9 @@ export const GateBoard: React.FC<{f: number; start: number; end: number; gates: 
 	const focus = [...keys].reverse().find((k) => f >= k.from)?.i;
 	return (
 		<div style={{position: 'absolute', inset: 0, opacity: o}}>
-			<XShot f={f} start={start} end={end} cams={[{frame: start, cam: CAM_BOARD}, {frame: end, cam: {...CAM_BOARD, pos: [X(3700), Y(236), 66]}}]} state={() => ({jetFt: 5600, jet: 0, heliFt: 4340, heli: 0, heliAlt: 200, rotor: 0, ceilingRed: 1, grid: 0.6})} label={label ?? ''} />
+			{/* the ceiling and the path stay off under the board: their lines ran through the gates and read as a strike line that
+			    stopped short of gate 6 (r3 cut audit) */}
+			<XShot f={f} start={start} end={end} cams={[{frame: start, cam: CAM_BOARD}, {frame: end, cam: {...CAM_BOARD, pos: [X(3700), Y(236), 66]}}]} state={() => ({jetFt: 5600, jet: 0, heliFt: 4340, heli: 0, heliAlt: 200, rotor: 0, ceilingRed: 1, ceiling: 0, path: 0, grid: 0.6})} label={label ?? ''} />
 			<div style={{position: 'absolute', inset: 0, background: 'rgba(10,13,18,0.5)'}} />
 			{/* the column, red at −25 FT since Act II */}
 			<div style={{position: 'absolute', left: 150, top: BASE - 180, ...T(26, {color: colors.ink, letterSpacing: 3})}}>MARGIN</div>
@@ -149,8 +151,12 @@ export const Hearing: React.FC<{f: number; c: ClipEntry; clip: HearingClip; role
 			</div>
 			<div style={{position: 'absolute', left: 160, right: 160, bottom: 120, textAlign: 'center'}}>
 				{timed.map((t, i) => {
-					const k = Math.min(lead(f, t.a, 6), 1 - interpolate(f, [t.b + 6, t.b + 14], [0, 1], clamp));
-					if (k <= 0 || (i < timed.length - 1 && f > t.b + 14)) return null;
+					// a caption leaves before the next one arrives (r3 cut audit: the answer was drawn over the question);
+					// only the last one lingers after its words
+					const last = i === timed.length - 1;
+					const out = last ? [t.b + 6, t.b + 14] : [t.b - 14, t.b - 8];
+					const k = Math.min(lead(f, t.a, 6), 1 - interpolate(f, out, [0, 1], clamp));
+					if (k <= 0 || (!last && f > t.b - 8)) return null;
 					return (
 						<div key={i} style={{position: 'absolute', left: 0, right: 0, bottom: 0, opacity: k}}>
 							<span style={{fontFamily: mono, fontSize: 36, lineHeight: 1.35, color: colors.ink, background: 'rgba(10,13,18,0.82)', padding: '4px 14px', boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone'}}>“{t.p}”</span>

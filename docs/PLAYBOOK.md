@@ -1204,6 +1204,10 @@ proxy does not restrict. The owner still sees every job and gets a notification 
   (`scripts/clip_align.py`), then put each in- and out-point in a measured silence between words. *Why
   (2026-11-06):* the approved spans, chosen by timecode from the live captions (which lag the speech by 2–4 s), cut
   into the first word and ended mid-sentence. The transcript alignment also gives the captions their times.
+  **Then transcribe the cut file itself** and check that its first and last words are the caption's first and last
+  words. *Why (Potomac r3, 2026-12-09):* the charting manager's clip was cut "at −45 dB before 'We'", but a whole word
+  ("Three,") sat before that silence; the level reading passed and the viewer heard an orphan word. It was taken out
+  of the master by subtracting the clip's own rebuilt contribution over its first 0.6 s, so no frame moved.
 - **Highlights on an exhibit are located, never guessed** (`scripts/page_phrases.py` for PDFs, `scripts/doc_shots.mjs`
   for HTML). Hearing transcripts: `--min-x 100 --min-y 60 --sort-lines` (line numbers and the running page number
   otherwise break a phrase that wraps; pdftotext emits some lines out of order). Filings: doc_shots turns

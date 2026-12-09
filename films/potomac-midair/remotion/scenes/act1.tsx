@@ -191,7 +191,7 @@ const Loop05: React.FC = () => {
 		<XShot
 			f={f}
 			start={sf(6) - 10}
-			end={ef(7) + 30}
+			end={sf(8) + 34}
 			cams={[{frame: sf(6) - 10, cam: CAM_3Q}, {frame: sf(7), cam: CAM_3Q_IN}, {frame: wf(7, 'low') + 20, cam: {pos: [X(BANK) - 4, Y(275), 40], look: [X(BANK) + 4, Y(265), 0], fov: 32}}]}
 			state={(fr) => ({jetFt: interpolate(fr, [sf(6), wf(6, 'charts')], [4700, BANK], clamp), jet: 1 - lead(fr, sf(7) + 40, 30), heliFt: BANK + 120, heliAlt: heliAlt(fr), rotor: rot(fr), band: lead(fr, UP, 20) * (1 - lead(fr, ef(7) + 20, 10))})}
 			overlay={(cam) => (
@@ -230,11 +230,12 @@ const Find05b: React.FC = () => {
 	return <Page f={f} page={324} start={sf(7) - 6} end={UP - 2} wide={{x: 150, y: 1100, w: 1600, h: 700}} focus={{x: 300, y: 1200, w: 1380, h: 280}} pushAt={wf(7, 'found')} hl={hl} tag="NTSB FINDING 31 · AIR-26-02" />;
 };
 
+// the payoff (TRUE 300 FT, LESS THAN ZERO) holds into S8's first words before the page (r3 cut audit: it left in ~1 s)
 // ── 6 · The pattern (S8): Fig. 70, the heat map, 4,067 within 1,000 ft ────────────────────────────────────────────
 const Heat06: React.FC = () => {
 	const f = useCurrentFrame();
 	return (
-		<Page f={f} page={231} start={ef(7) + 6} end={ef(8) + 40} wide={{x: 0, y: 200, w: 1870, h: 1900}} focus={{x: 320, y: 850, w: 1230, h: 900}} pushAt={wf(8, 'routes')} tag="FIG. 70 · ENCOUNTERS, ROUTES 1 AND 4 · PDARS (FAA DATA)">
+		<Page f={f} page={231} start={sf(8) + 20} end={ef(8) + 40} wide={{x: 0, y: 200, w: 1870, h: 1900}} focus={{x: 320, y: 850, w: 1230, h: 900}} pushAt={wf(8, 'routes')} tag="FIG. 70 · ENCOUNTERS, ROUTES 1 AND 4 · PDARS (FAA DATA)">
 			{() => (
 				<div style={{position: 'absolute', left: 120, top: 560, opacity: vis(f, wf(8, 'seven'), ef(8) + 40)}}>
 					<Readout tone={colors.amber} sub={<span style={{opacity: lead(f, wf(8, 'thousand', 1), 10)}}>WITHIN 1,000 FT (305 m)</span>}>
@@ -460,9 +461,9 @@ export const act1: SceneDef[] = [
 	{id: 'shore03', from: ADV.gapEndFrame - 30, to: CUT, C: Shore03},
 	{id: 'black', from: CUT, to: CUT + 52, C: Black},
 	{id: 'river04', from: CUT + 50, to: sf(6) + 22, C: River04},
-	{id: 'loop05', from: sf(6) - 10, to: ef(7) + 32, C: Loop05},
+	{id: 'loop05', from: sf(6) - 10, to: sf(8) + 36, C: Loop05},
 	{id: 'find05b', from: sf(7) - 6, to: UP, C: Find05b},
-	{id: 'heat06', from: ef(7) + 6, to: ef(8) + 42, C: Heat06},
+	{id: 'heat06', from: sf(8) + 20, to: ef(8) + 42, C: Heat06},
 	{id: 'method07', from: ef(8) + 20, to: sf(11) + 12, C: Method07},
 	{id: 'routes08', from: sf(11) - 10, to: ef(12) + 32, C: Routes08},
 	{id: 'runway09', from: ef(12) + 6, to: ef(14) + 32, C: Runway09},

@@ -145,7 +145,8 @@ const Data3: React.FC = () => {
 			</Page>
 			<Page f={f} page={230} start={ef(85) + 4} end={ef(86) + 22} wide={{x: 100, y: 1300, w: 1700, h: 800}} focus={{x: 190, y: 1700, w: 1500, h: 200}} pushAt={wf(86, 'Three')} hl={[...hls('pdars', [ef(85) + 10]), ...hls('p500', [wf(86, 'forty-eight'), wf(86, 'five')], 'rgba(239,68,68,0.3)')]} tag="PDARS ANALYSIS · JAN 2018 – FEB 2025">
 				{() => (
-					<div style={{position: 'absolute', right: 120, bottom: 130}}>
+					// top right, over the table the narration doesn't point to (r3 cut audit: bottom right sits under the player's controls)
+					<div style={{position: 'absolute', right: 120, top: 96}}>
 						<Readout tone={colors.red} sub="WITHIN 500 FT (152 m) · OF 4,067">
 							<Num f={f} keys={[{frame: wf(86, 'Three') - 6, value: 0}, {frame: wf(86, 'forty-eight') + 6, value: 348}]} fmt={comma} size={100} tone={colors.red} step />
 						</Readout>
