@@ -209,3 +209,8 @@ alerts" and no "its tone" (C37, C88); probable cause and contributing factors al
 - 4K master: run 48238798970 (scale 2, 18 runners), → Drive `potomac-midair/renders/potomac-midair_master_4k.mp4`.
 - Forensic review (§14.4) of r5: started, then cancelled by the owner (09 DEC 11:50 IST): facts were checked at max before the
   narration was final (claims_check passes), fairness pass done; the session was archived with no findings written.
+- **4K master done (09 DEC 2026):** run 48238798970, Drive `potomac-midair/renders/potomac-midair_master_4k.mp4`
+  (2,107,952,882 bytes, 3840×2160, 60 fps, 1022.15 s, −14.0 LUFS); checked at full size, 0 still runs.
+- **YouTube package:** `youtube/package.md` (titles, thumbnails A–C, description with chapters and sources, tags,
+  pinned comment, Studio checklist, release window, predicted outcome), `youtube/potomac-midair.en.srt` (293 cues).
+  Next: release (owner), then the three Shorts doors one a day.
