@@ -11,6 +11,8 @@ Fails:
     (MAX in "seven thirty-seven MAX nine")
   - fluff openers and hype words (Zero Fluff, spec §7)
   - paragraphs not separated by a blank line (the acoustic tail needs the double break)
+  - expressive cues outside the clinical register (owner, 2026-12-09; PLAYBOOK §7.5c): typed laughter (Haha),
+    stretched spellings (Okkkk, Buttttt, Sooooo), and "Hmm" or a stretch in a sentence that states a number
 Warns:
   - sentences over 32 words; three sentences in a row within 3 words of each other's length
 """
@@ -33,6 +35,14 @@ FLUFF = ["in today's video", "in this video", "welcome back", "welcome to", "ima
 SPACED = re.compile(r"\b(?:[A-Z] - )+[A-Z]\b")
 ACRONYM = re.compile(r"\b[A-Z]{2,}\b")
 TAG = re.compile(r"\[[^\]]*\]")
+# Expressive cues (PLAYBOOK §7.5c): v4 over-acts typed laughter; stretches are a casual register this channel never uses.
+LAUGH = re.compile(r"\b(h+a+h+[ah]*|he+he+|lol)\b", re.I)
+STRETCH = re.compile(r"\b(?![Hh]m+\b)[A-Za-z]*([A-Za-z])\1\1[A-Za-z]*\b")
+HMM = re.compile(r"\bhm+\b", re.I)
+WAIT = re.compile(r"\bwait(?=[,.?])", re.I)
+CASUAL = re.compile(r"\b(okay|ok|gonna|wanna|kinda|yeah|guys)\b", re.I)
+NUMBER = re.compile(r"\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\w+teen|twenty|thirty|"
+                    r"forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion|point|percent)\b", re.I)
 
 
 def main():
@@ -63,6 +73,20 @@ def main():
         for f in FLUFF:
             if f in low:
                 fails.append(f"line {n}: fluff or hype: {f!r}")
+        for m in LAUGH.finditer(line):
+            fails.append(f"line {n}: typed laughter {m.group(0)!r}: the voice over-acts it; never in this channel")
+        for m in STRETCH.finditer(line):
+            fails.append(f"line {n}: stretched spelling {m.group(0)!r}: casual register; write the word once, plainly")
+        for m in CASUAL.finditer(line):
+            warns.append(f"line {n}: casual word {m.group(0)!r}: keep it only inside a quoted record")
+    for sent in re.split(r"(?<=[.?])\s+", re.sub(r"\s+", " ", text)):
+        if HMM.search(sent) and NUMBER.search(sent):
+            fails.append(f"'Hmm' in a sentence with a number (numbers stay crisp): {sent[:70]}")
+    hmm, wait = len(HMM.findall(text)), len(WAIT.findall(text))
+    if hmm > 2:
+        warns.append(f"'Hmm' {hmm} times: rare and quiet, at most one or two per film, before a contradiction")
+    if wait > 3:
+        warns.append(f"'Wait,' {wait} times: keep it for the strongest contradictions")
     # paragraphs: a non-empty line directly after another non-empty line means a single break
     for n in range(1, len(lines)):
         if lines[n].strip() and lines[n - 1].strip():

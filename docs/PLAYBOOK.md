@@ -765,6 +765,21 @@ documentary narrator. MP3s to Drive `Margin-of-Error/_voice/`; we measure them w
 picks. *Why:* the default voices are the most-heard on YouTube, and trust is where AI voices lose; for a channel whose
 edge is trust, the voice must not sound like a template.
 
+### 7.5c Expressive cues: the clinical register (owner, 2026-12-09)
+Expressive v4 voices breathe and stress more like a person at a structural turn, and over-act anything that reads
+as a performance. This channel takes only the quiet end of that, as a refinement of §7.5 and §7.5b (which still win:
+no `...`, no tags, pauses from dashes, colons and paragraph breaks, the enhance and its A/B check unchanged).
+- **Allowed, rarely:** a sharp pivot on an em-dash before a contradiction in the record ("The log says the valve
+  closed — the sensor says it never moved."); a quiet "Hmm." or "Wait," at most once or twice a film, only where the
+  record itself turns (two documents disagree, a date doesn't fit). One cue per act at most.
+- **Never:** typed laughter ("Haha"), stretched spellings ("Okkkk", "Buttttt", "Sooooo"), casual fillers ("okay",
+  "yeah", "gonna") outside a quoted record, sarcasm.
+- **The clean zone:** no "Hmm" or other filler in a sentence that states a number, a part name, a record id or a date.
+  The number lands on a plain sentence, with the pause before it (§7.5b).
+- **Gate:** `vo_lint.py` fails on laughter, stretches and a "Hmm" beside a number, and warns on more than two "Hmm"
+  or more than three "Wait,". Listen to each cue in the take; one that sounds acted is rewritten plain. New narration
+  only: approved and recorded films are not touched.
+
 ### 7.6 Recording blocks
 Whenever a VO is ready or changes, the reply carries every block as its own fenced code block (one-tap copy on the
 phone), headed with block number, character count, voice, model, settings and file name; plus `vo/vo_blocks.md` sent
