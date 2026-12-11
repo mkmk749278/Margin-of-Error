@@ -18,3 +18,5 @@ films/*/youtube/*_168.png
 assets/*/records/
 assets/*/
 # large media and fetched records stay on Drive (CLAUDE.md "Large media stays out of git")
+# Opportunity Radar copies and the rclone cache (scripts/radar.sh)
+radar/
