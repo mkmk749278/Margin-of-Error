@@ -8,7 +8,7 @@ record we have not opened (the docket, footage).
 ## The locked promise (locked 20 DEC 2026: the owner approved the treatment, title and thumbnails)
 **The NTSB found Bering Air 445 took off about 736 lb over its weight limit on paperwork that showed it within limits,
 and the rule that would have made that paperwork a required record inspectors could audit had been asked for four
-times since 1989.** (v3 wording, fact-check item 2: Bering Air already kept manifests voluntarily, so the rule adds a
+times since 1989.** (v3 wording, approved by the owner 20 DEC 2026; fact-check item 2: Bering Air already kept manifests voluntarily, so the rule adds a
 required standard to audit against, not a first check; the NTSB's own frame for the paper is "within weight
 limitations", p. 44.)
 

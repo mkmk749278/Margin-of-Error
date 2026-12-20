@@ -33,7 +33,7 @@ then research (step 2). Every line below is a lead until it has a `claims.csv` r
 ## The promise (to be locked with the treatment)
 **The NTSB found Bering Air 445 took off about 736 lb over its weight limit on paperwork that showed it within limits,
 and the rule that would have made that paperwork a required record inspectors could audit had been asked for four
-times since 1989.** (wording corrected 20 DEC 2026 after the fact-check, item 2; titles and thumbnails unchanged) Every package keeps
+times since 1989.** (wording corrected 20 DEC 2026 after the fact-check, item 2, and approved by the owner the same day; titles and thumbnails unchanged) Every package keeps
 it; sentence 1 confirms it on the record (the pilot flight report beside the G1000 numbers, on screen by 0:07).
 
 | | Title | Thumbnail words | Composition (to Gemini) |
