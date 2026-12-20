@@ -4,6 +4,7 @@
 #
 # Usage: scripts/gdrive_pull.sh <slug>/footage films/<slug>/assets/footage
 #   GDRIVE_LS=1 scripts/gdrive_pull.sh <slug>/vo/enhanced -   lists the file names only (no download)
+#   GDRIVE_INCLUDE=<name> scripts/gdrive_pull.sh <slug>/renders DIR   pulls that one file only
 # Needs GDRIVE_RCLONE_TOKEN, exactly like scripts/upload_gdrive.sh (PLAYBOOK §1); reuses its pinned rclone.
 set -euo pipefail
 SRC="${1:?Drive path under Margin-of-Error/, e.g. <slug>/footage}"; DST="${2:?local folder}"
@@ -45,5 +46,6 @@ if [[ -n ${GDRIVE_CLIENT_ID:-} && -n ${GDRIVE_CLIENT_SECRET:-} ]]; then
 fi
 mkdir -p "$DST"
 if [[ -n ${GDRIVE_LS:-} ]]; then "$RCLONE" lsf --files-only "gd:$PREFIX$SRC" 2>/dev/null || true; exit 0; fi
-"$RCLONE" copy --retries 4 --stats-one-line --stats 30s "gd:$PREFIX$SRC" "$DST"
+INC=(); [[ -n ${GDRIVE_INCLUDE:-} ]] && INC=(--include "$GDRIVE_INCLUDE")   # one file name (or pattern) only
+"$RCLONE" copy --retries 4 --stats-one-line --stats 30s "${INC[@]}" "gd:$PREFIX$SRC" "$DST"
 ls -la "$DST"

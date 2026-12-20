@@ -1,0 +1,36 @@
+{
+ "film": "potomac-midair",
+ "master": "assets/shorts_src/potomac-midair_master_4k.mp4",
+ "shorts": [
+  {
+   "id": "pm_s1_altimeter",
+   "from": 46,
+   "to": 50,
+   "chip": "POTOMAC MIDAIR · NTSB AIR-26-02",
+   "hook": [["ALTIMETER LIKELY"], ["~100 FT LOW", "amber"], ["ROUTE CEILING 200 FT"], ["COLLISION ~278 FT", "red"]],
+   "record": "C14, C54 (NTSB AIR-26-02)",
+   "cover": 8.0,
+   "coverLine": ["SAME ERROR ON 3 MORE HELICOPTERS", "amber"]
+  },
+  {
+   "id": "pm_s2_almost_half",
+   "from": 56,
+   "to": 63,
+   "chip": "ROUTE 4 · REAGAN NATIONAL · NTSB",
+   "hook": [["260 OF 523", "amber"], ["HELICOPTER FLIGHTS"], ["WENT ABOVE"], ["THE LIMIT", "red"]],
+   "record": "C15, C76 (NTSB AIR-26-02)",
+   "cover": 9.0,
+   "coverLine": ["ALMOST HALF", "red"]
+  },
+  {
+   "id": "pm_s3_request_denied",
+   "from": 101,
+   "to": 107,
+   "chip": "FAA MEMO · MAY 2023 · NTSB DOCKET",
+   "hook": [["A REQUEST TO SLOW"], ["DCA ARRIVALS", "amber"], ["36 → 32 AN HOUR"], ["DENIED", "red"]],
+   "record": "C05, C06, C60, C81 (NTSB AIR-26-02); attribution inside the clip per fairness v1 F32",
+   "cover": 2.0,
+   "coverLine": ["ON THE NIGHT: 36", "red"]
+  }
+ ]
+}
