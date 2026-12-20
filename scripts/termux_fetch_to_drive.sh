@@ -86,6 +86,12 @@ for e in "${entries[@]}"; do
   fi
 done
 echo "$ok of $n ready. Uploading to Drive: Margin-of-Error/$SLUG/footage/"
+# A Drive sign-in can expire with no refresh token (20 DEC 2026: every upload failed with "token expired and there's
+# no refresh token"). Check before copying and reconnect once (a browser opens: same account, tap Allow).
+if ! rclone lsd moe: --max-depth 1 >/dev/null 2>&1; then
+  echo "Drive sign-in has expired: reconnecting (a browser opens; choose the account that owns the Margin-of-Error folder, tap Allow)."
+  rclone config reconnect moe: || { echo "Drive reconnect failed: run  rclone config reconnect moe:  then this command again (finished files are kept)." >&2; exit 3; }
+fi
 rclone copy --drive-chunk-size 64M --retries 4 --stats-one-line --stats 20s \
   --exclude "list.txt" --exclude "meta.txt" --exclude "*.part" --exclude "*.ytdl" . "moe:$SLUG/footage" && {
   echo "Done. Tell Claude: footage is in Drive, Margin-of-Error/$SLUG/footage ($ok of $n)."
