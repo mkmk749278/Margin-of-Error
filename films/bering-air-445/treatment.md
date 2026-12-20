@@ -1,9 +1,9 @@
 # Bering Air 445: treatment (v2, 20 DEC 2026)
 
-Status: v2 after the independent review (`review/treatment_review_v1_check.md`) and the Gemini research (`review/gemini_research_check.md`: none of the three big films tells the 1989–2024 chain); for the owner. Facts: `claims.csv` C01–C30 (all from NTSB AIR-26-05,
+Status: v2 after the independent review (`review/treatment_review_v1_check.md`) and the Gemini research (`review/gemini_research_check.md`: none of the three big films tells the 1989–2024 chain); **approved by the owner 20 DEC 2026** with the package as below. Facts: `claims.csv` C01–C30 (all from NTSB AIR-26-05,
 page in `note`); anything marked **(to confirm)** waits on the Gemini research handoff or a record we have not opened.
 
-## The locked promise (to lock with the owner's approval)
+## The locked promise (locked 20 DEC 2026: the owner approved the treatment, title and thumbnails)
 **The NTSB found Bering Air 445 took off about 736 lb over its weight limit on paperwork that said it was legal, and
 the rule that would have made that paperwork checkable had been asked for four times since 1989.**
 
