@@ -150,3 +150,48 @@ Source: NTSB final report AIR-25-04.
 
 #Alaska1282 #Boeing #NTSB
 ```
+
+---
+
+# Potomac midair Shorts (20 DEC 2026; doors to https://youtu.be/l_C3iosfGrY)
+Cut by `.github/workflows/shorts-build.yml` from the approved 4K master (spans in `films/potomac-midair/shorts/shorts.json`),
+scheduled by API at 17:00 UTC (10:30 PM IST, noon ET), one a day.
+
+## PM1 · `pm_s1_altimeter.mp4`
+```
+Potomac Midair: 3 More Black Hawks Had the Same 100-Foot Altimeter Error
+```
+```
+Potomac midair collision, 29 January 2025: the NTSB found the Army helicopter's barometric altimeter likely showed about 100 feet less than its true height. The route's ceiling was 200 feet; the collision happened at about 278. Tests found the same 100-foot discrepancy on three other helicopters from the same battalion.
+
+Full investigation: https://youtu.be/l_C3iosfGrY
+Source: NTSB final report AIR-26-02.
+
+#PotomacMidair #DCA #NTSB
+```
+
+## PM2 · `pm_s2_almost_half.mp4`
+```
+Potomac Midair: 260 of 523 Helicopter Flights Went Above Route 4's Limit
+```
+```
+Potomac midair collision: the NTSB looked at 523 helicopter flights on the northern stretch of Route 4 at Reagan National over 13 months. 260 of them went above the route's 200-foot limit at least once. In the NTSB's words, Route 4 did not inherently provide the minimum required separation.
+
+Full investigation: https://youtu.be/l_C3iosfGrY
+Source: NTSB final report AIR-26-02.
+
+#PotomacMidair #DCA #NTSB
+```
+
+## PM3 · `pm_s3_request_denied.mp4`
+```
+Potomac Midair: The 2023 Request to Slow Reagan National's Arrivals
+```
+```
+Potomac midair collision: an internal FAA memo from May 2023 records a request to cut Reagan National's runway 1 arrival rate from 36 an hour to 32. The NTSB found that denying it, without telling those who made it, violated the FAA's own review process. On the night of the collision, the rate was 36.
+
+Full investigation: https://youtu.be/l_C3iosfGrY
+Source: NTSB final report AIR-26-02. Accounts of the decision are from postaccident interviews in the NTSB record.
+
+#PotomacMidair #DCA #FAA
+```
