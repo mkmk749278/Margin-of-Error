@@ -10,7 +10,7 @@ on 20 DEC 2026. The rest of the narration follows only once this passes. VO text
 >
 > **[0:03]** Bering Air flight four four five took off from Unalakleet, Alaska, about seven hundred and thirty-six
 > pounds over its maximum weight. That is the N-T-S-B's estimate. The paperwork said nine thousand and forty-four
-> pounds, within limits.
+> pounds, under the limit it listed.
 >
 > **[0:16]** The airplane's own avionics logged one thousand, four hundred and sixty-four pounds of fuel. The flight
 > report said one thousand.
@@ -76,7 +76,7 @@ beside the airplane) ✓.
 | Flight 445 took off from Unalakleet, Alaska | C43 (Unalakleet to Nome), C01 |
 | about 736 lb over its maximum weight | C02 (over the 9,062 lb STC limit; 991 over the icing limit, said in Act II) |
 | That is the NTSB's estimate | C03 ("about 9,798") |
-| The paperwork said 9,044 lb, within limits | C03 (9,044), C77 ("indicated both flights were within weight limitations", p. 44; the report listed 9,062 as the limit) |
+| The paperwork said 9,044 lb, under the limit it listed | C03 (9,044), C77 (the report listed 9,062; changed from "within limits" after the audience review, which heard it contradict the icing limit) ("indicated both flights were within weight limitations", p. 44; the report listed 9,062 as the limit) |
 | The airplane's own avionics logged 1,464 lb of fuel. The flight report said 1,000. | C04 (G1000 recorded fuel quantity, p. 16, 51) |
 | It went down on the sea ice, short of Nome | C44 (32 miles east of Nome), p. 73 ("found the wreckage on a large floating ice pack") |
 | The pilot and nine passengers died | C01 |
