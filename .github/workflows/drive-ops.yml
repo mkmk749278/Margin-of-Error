@@ -83,7 +83,8 @@ jobs:
             handoff-push)
               [[ $SLUG =~ ^[a-z0-9-]+$ && -n $TASK ]] || { echo "::error::slug and task needed"; exit 1; }
               args=(push "$SLUG" "$TASK"); [[ -z $PR ]] || args+=(--pr "$PR")
-              for a in $ATTACH; do [[ -f $a ]] || { echo "::error::no file $a"; exit 1; }; args+=(--attach "$a"); done
+              [[ -z $ATTACH ]] || args+=(--attach)
+              for a in $ATTACH; do [[ -f $a ]] || { echo "::error::no file $a"; exit 1; }; args+=("$a"); done
               bash scripts/gemini_handoff.sh "${args[@]}" ;;
             handoff-pull)
               [[ $SLUG =~ ^[a-z0-9-]+$ ]] || { echo "::error::slug needed"; exit 1; }

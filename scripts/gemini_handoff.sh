@@ -114,7 +114,7 @@ case "$cmd" in
     if [[ ${1:-} && ${1:-} != --attach && ${1:-} != --pr ]]; then req=$1; shift; fi
     pr=""; if [[ ${1:-} == --pr ]]; then pr=${2:?PR number}; [[ $pr =~ ^[0-9]+$ ]] || { echo "bad PR number: $pr" >&2; exit 2; }; shift 2; fi
     [[ -f $req ]] || { echo "no request file $req (run: $0 new $slug $task)" >&2; exit 2; }
-    att=(); if [[ ${1:-} == --attach ]]; then shift; att=("$@"); fi
+    att=(); if [[ ${1:-} == --attach ]]; then shift; for a in "$@"; do [[ $a == --attach ]] || att+=("$a"); done; fi   # "--attach A B" or "--attach A --attach B"
     python3 - "$req" "$REPO" "$slug" "$task" "${BAN_SHA:-}" <<'PY'
 import hashlib, re, sys
 req, repo, slug, task, ban = sys.argv[1:]
