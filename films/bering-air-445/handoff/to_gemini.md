@@ -34,3 +34,12 @@ Also confirm "two-oh-eight B" (b01 1:32), "one thirty-five point six three" (b01
 "ninety-seven and a half" (b01 3:02) are read as scripted.
 Our own measurements: b01 99.4% of words heard as written, 153 wpm; b02 99.8%, 149 wpm; no flat windows; both
 about -25 LUFS (we normalise in the mix). Verdict line `APPROVED` or `CHANGES` with the re-take sentences.
+
+## Claude's addition, round 2 (20 DEC 2026, 22:15 IST): the enhancement A/B, check 6 is back on
+Resemble Enhance has now run. Enhanced takes are in `Margin-of-Error/bering-air-445/vo/enhanced/`
+(`bering-air-445_vo_b02_enh.mp3`, 8.0 MB; b01's MP3 is 11 MB, over your reader's limit, so A/B on block 2).
+Please compare `vo/raw/bering-air-445_vo_b02.mp3` with `vo/enhanced/bering-air-445_vo_b02_enh.mp3` in full, and
+answer check 6: enhanced better, same, or worse, with the times of anything Resemble made worse (metallic or watery
+sound, smeared s/sh/f/th, cut breaths, a changed voice). Our measurements: same length to the millisecond, same
+noise floor (about -84 dB), enhanced 2.3 dB brighter above 6 kHz and 1 dB lighter below 300 Hz. The priority check
+(how the flight number is read) still comes first.
