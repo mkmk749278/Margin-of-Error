@@ -16,3 +16,18 @@ Gemini's reply (`gemini_media-scout.md`) gives 18 sources. Each one was opened o
 **Gemini did not answer** the round-1 add-on about the five blocked records (FAA letter of 04 NOV 2024; NTSB letters A-89-135, A-99-61, A-15-29 and the 2024 SIR; Bering Air's public response in two outlets; the USCG photo licence; docket passages). Re-asked in round 2.
 
 **Lesson:** a scout's "public domain" is a lead too. A real, licence-clean clip can still mislead (survivors, a different crash, a different airframe), so every clip is judged against what the film's beat would make a viewer believe.
+
+## The owner's Termux fetch (20 DEC 2026, 17:19 IST): what came back
+11 of 13 arrived (YouTube refused clip01, the Nome pack-ice video, and clip03, NASA's SLD tunnel; both stay listed
+for a later re-run). Every file was opened and looked at; rows in `media_manifest.csv`.
+- **Kept, pending its licence: clip13, the Coast Guard's photo of the 445 wreck** on the ice pack (N321BA legible, two
+  responders). It is the opening's consequence shot at 0:24 once the file page's licence is read (Gemini round 2
+  item 4; Commons still refuses us). The dark objects in its lower third are cropped out.
+- **Kept, pending its licence: clip09**, a Bering Air Caravan (N215BA) on a snowy ramp, labelled as not the accident
+  aircraft.
+- **Rejected:** the FAA's three videos (slides, a cartoon, a web-portal screen recording: PLAYBOOK §6.8); NASA's
+  intern feature; the 320x240 Coast Guard C-130 clip; the airport aerial (Alaska DOT credit, text overlay); the
+  summer river photo. **On hold:** the hangar photo (its "public domain" is doubtful).
+- **Licences:** every YouTube `.info.json` has an empty licence field (YouTube's standard licence). The federal
+  agencies' own works are public domain by law, but each span used is checked for third-party material first.
+**Lesson:** Gemini's list was 18 sources; 3 survive for the film so far. A scout's list is where looking starts.
