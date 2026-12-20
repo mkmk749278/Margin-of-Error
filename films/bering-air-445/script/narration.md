@@ -1,7 +1,7 @@
 # Bering Air 445: narration v1 (20 DEC 2026)
 
 **What this is:** the full narration as Marcus will read it, built on the approved treatment v3, the promise the owner
-approved on 20 DEC 2026, and the opening (`opening.md`, promise check passed). About 2230 words: about 13:10 of
+approved on 20 DEC 2026, and the opening (`opening.md`, promise check passed). About 2,020 words: about 13:10 of
 voice at Marcus's measured pace (about 155 a minute, slower on the numbers), plus the holds and the act turns, so
 **about 14:30–15:00** (target 14–18 minutes). Voice text: `vo.txt` (`vo_lint` passes).
 
