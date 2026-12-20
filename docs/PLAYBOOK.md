@@ -1749,7 +1749,9 @@ the legal risk.
    already in Drive) and add the film's own checks.
 2. `scripts/gemini_handoff.sh push <slug> <task> [--attach FILE …]` lints it (no placeholders, secrets, email
    addresses or names from outside this channel), uploads it to `Margin-of-Error/<slug>/handoff/to_gemini.md` and
-   prints the wake-up email.
+   prints the wake-up email. **One request file per film on Drive (20 DEC 2026):** a second task pushed the same
+   day replaces the first before Gemini may have read it. Send two tasks as one request (the second as an "Also in
+   this request" part, one reply in two parts), and keep the earlier local file as `to_gemini_<task>.md`.
 3. The session sends that email with the **Gmail connector** (`send_message`, plain text, to the owner's own address:
    the account the connector is signed in to; never written in this public repo). Subject
    `[GEMINI-HANDOFF] Margin-of-Error <slug> <task>`. Gemini's Gmail monitor wakes on it; a twice-daily scheduled
