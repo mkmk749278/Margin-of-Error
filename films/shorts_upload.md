@@ -155,9 +155,10 @@ Source: NTSB final report AIR-25-04.
 
 # Potomac midair Shorts (20 DEC 2026; doors to https://youtu.be/l_C3iosfGrY)
 Cut by `.github/workflows/shorts-build.yml` from the approved 4K master (spans in `films/potomac-midair/shorts/shorts.json`),
-scheduled by API at 17:00 UTC (10:30 PM IST, noon ET), one a day.
+scheduled by API at 17:00 UTC (10:30 PM IST, noon ET), one a day. Checked 20 DEC: captions frame by frame, covers, −13.5/−13.6 LUFS, −1.5/−1.6 dBFS. **Owner: set Related video → the film on each in Studio.**
 
 ## PM1 · `pm_s1_altimeter.mp4`
+**Scheduled by API 20 DEC 2026:** https://youtu.be/-R6mOrbxQY4, public 20 DEC 17:00 UTC (10:30 PM IST).
 ```
 Potomac Midair: 3 More Black Hawks Had the Same 100-Foot Altimeter Error
 ```
@@ -171,6 +172,7 @@ Source: NTSB final report AIR-26-02.
 ```
 
 ## PM2 · `pm_s2_almost_half.mp4`
+**Scheduled by API 20 DEC 2026:** https://youtu.be/YpnbEwYiKhE, public 21 DEC 17:00 UTC (10:30 PM IST).
 ```
 Potomac Midair: 260 of 523 Helicopter Flights Went Above Route 4's Limit
 ```
@@ -184,6 +186,7 @@ Source: NTSB final report AIR-26-02.
 ```
 
 ## PM3 · `pm_s3_request_denied.mp4`
+**Scheduled by API 20 DEC 2026:** https://youtu.be/kX50oyVTE3k, public 22 DEC 17:00 UTC (10:30 PM IST).
 ```
 Potomac Midair: The 2023 Request to Slow Reagan National's Arrivals
 ```
