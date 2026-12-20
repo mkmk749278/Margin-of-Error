@@ -76,7 +76,8 @@ export const Short: React.FC<ShortProps> = ({clip, chip, hook, words: rawWords, 
 		const out: ShortWord[] = [];
 		for (const w of rawWords) {
 			const prev = out[out.length - 1];
-			if (prev && prev.acr && /^[A-Z]$/.test(w.w) && prev.s === w.s && w.t0 - prev.t1 < 0.4) {
+			// 0.6 s: the voice can pause near half a second inside "N - T - S - B" (Potomac PM1, 20 DEC 2026); the last letter may carry 's
+			if (prev && prev.acr && /^[A-Z](['’]s)?$/.test(w.w) && prev.s === w.s && w.t0 - prev.t1 < 0.6) {
 				out[out.length - 1] = {...prev, w: prev.w + w.w, t1: w.t1};
 			} else out.push({...w, acr: /^[A-Z]$/.test(w.w) && w.w !== 'I'});
 		}
