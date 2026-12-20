@@ -8,6 +8,8 @@
 #   handoff-status  scripts/gemini_handoff.sh status <slug>
 #   pull            scripts/gemini_handoff.sh pull is text only; this copies Drive Margin-of-Error/<slug>/<path> (files, e.g.
 #                   thumbnails) into the artifact "drive-ops"; path in `task`
+#   studio-job      scripts/studio_job.sh <task> <slug> <attach...>: queues a job for the phone's Termux worker
+#                   (studio_job.sh checks every field against the worker's allowlist)
 # No secret value is printed. Inputs go through env, never into the shell text.
 name: drive-ops
 on:
@@ -16,7 +18,7 @@ on:
       op:
         description: radar-pull | radar-note | handoff-push | handoff-pull | handoff-status | pull
         type: choice
-        options: [radar-pull, radar-note, handoff-push, handoff-pull, handoff-status, pull]
+        options: [radar-pull, radar-note, handoff-push, handoff-pull, handoff-status, pull, studio-job]
       slug:
         description: film slug (handoff ops)
         default: ""
@@ -100,6 +102,10 @@ jobs:
             pull)
               [[ $SLUG =~ ^[a-z0-9-]+$ && $TASK =~ ^[A-Za-z0-9._/-]+$ && $TASK != *..* ]] || { echo "::error::slug and a path in task needed"; exit 1; }
               bash scripts/gdrive_pull.sh "$SLUG/$TASK" "out/$TASK" ;;
+            studio-job)
+              [[ $SLUG =~ ^[a-z0-9-]+$ && $TASK =~ ^(fetch_media|fetch_transcript|fetch_clip|ping)$ ]] || { echo "::error::slug and a studio action in task needed"; exit 1; }
+              read -r -a jargs <<< "$ATTACH"
+              if [[ $TASK == ping ]]; then bash scripts/studio_job.sh ping; else bash scripts/studio_job.sh "$TASK" "$SLUG" "${jargs[@]}"; fi ;;
           esac
       - uses: actions/upload-artifact@v4.6.2
         if: always()
