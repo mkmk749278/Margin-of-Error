@@ -1,0 +1,103 @@
+# Drive jobs on a runner (20 DEC 2026, PLAYBOOK §1): when a session's own Drive token is missing or cut short by the
+# app's environment field, the session dispatches this with the repo's Drive secrets instead of stopping.
+#   radar-pull      scripts/radar.sh pull; the three radar files are kept as the artifact "drive-ops"
+#   radar-note      pull, add `note` as a dated line at the end of this project's section of where_we_are.md, push
+#   handoff-push    scripts/gemini_handoff.sh push <slug> <task> --pr <pr> --attach <each path in attach>
+#                   (films/<slug>/handoff/to_gemini.md as committed on `ref`); the wake-up email is in the log
+#   handoff-pull    scripts/gemini_handoff.sh pull <slug>; the reply is in the artifact "drive-ops"
+#   handoff-status  scripts/gemini_handoff.sh status <slug>
+# No secret value is printed. Inputs go through env, never into the shell text.
+name: drive-ops
+on:
+  workflow_dispatch:
+    inputs:
+      op:
+        description: radar-pull | radar-note | handoff-push | handoff-pull | handoff-status
+        type: choice
+        options: [radar-pull, radar-note, handoff-push, handoff-pull, handoff-status]
+      slug:
+        description: film slug (handoff ops)
+        default: ""
+      task:
+        description: Gemini task (handoff-push)
+        default: ""
+      pr:
+        description: the session's open PR number (handoff-push)
+        default: ""
+      attach:
+        description: space-separated repo paths to attach (handoff-push)
+        default: ""
+      note:
+        description: one line for where_we_are.md (radar-note)
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: drive-ops
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GDRIVE_RCLONE_TOKEN: ${{ secrets.GDRIVE_RCLONE_TOKEN }}
+      GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+      GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+      OP: ${{ inputs.op }}
+      SLUG: ${{ inputs.slug }}
+      TASK: ${{ inputs.task }}
+      PR: ${{ inputs.pr }}
+      ATTACH: ${{ inputs.attach }}
+      NOTE: ${{ inputs.note }}
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - name: Run
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          case $OP in
+            radar-pull) RADAR_DIR=out bash scripts/radar.sh pull ;;
+            radar-note)
+              [[ -n $NOTE ]] || { echo "::error::note is empty"; exit 1; }
+              RADAR_DIR=out bash scripts/radar.sh pull > /dev/null
+              [[ -f out/where_we_are.md ]] || { echo "::error::where_we_are.md was not pulled"; exit 1; }
+              python3 - out/where_we_are.md "Margin of Error" <<'PY'
+          import os, sys
+          path, proj = sys.argv[1:]
+          lines = open(path, encoding="utf-8").read().splitlines()
+          start = next((i for i, l in enumerate(lines) if l.startswith("=== PROJECT: ") and proj in l), None)
+          if start is None:
+              sys.exit(f"no section for {proj}")
+          end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith("=== ")), len(lines))
+          while end > start + 1 and not lines[end - 1].strip():
+              end -= 1
+          lines.insert(end, "- " + os.environ["NOTE"].strip())
+          open(path, "w", encoding="utf-8").write("\n".join(lines) + "\n")
+          PY
+              RADAR_DIR=out bash scripts/radar.sh push
+              awk -v p="Margin of Error" '/^=== PROJECT: /{on=(index($0,p)>0)} on' out/where_we_are.md | tail -8 ;;
+            handoff-push)
+              [[ $SLUG =~ ^[a-z0-9-]+$ && -n $TASK ]] || { echo "::error::slug and task needed"; exit 1; }
+              args=(push "$SLUG" "$TASK"); [[ -z $PR ]] || args+=(--pr "$PR")
+              for a in $ATTACH; do [[ -f $a ]] || { echo "::error::no file $a"; exit 1; }; args+=(--attach "$a"); done
+              bash scripts/gemini_handoff.sh "${args[@]}" ;;
+            handoff-pull)
+              [[ $SLUG =~ ^[a-z0-9-]+$ ]] || { echo "::error::slug needed"; exit 1; }
+              rc=0; bash scripts/gemini_handoff.sh pull "$SLUG" || rc=$?
+              cp -r "films/$SLUG/review" out/ 2>/dev/null || true
+              [[ $rc == 0 || $rc == 4 ]] || exit $rc
+              [[ $rc == 0 ]] || echo "NO REPLY YET (exit 4)" ;;
+            handoff-status)
+              [[ $SLUG =~ ^[a-z0-9-]+$ ]] || { echo "::error::slug needed"; exit 1; }
+              bash scripts/gemini_handoff.sh status "$SLUG" ;;
+          esac
+      - uses: actions/upload-artifact@v4.6.2
+        if: always()
+        with:
+          name: drive-ops
+          path: out/
+          if-no-files-found: ignore
+          retention-days: 3

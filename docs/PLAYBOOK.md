@@ -39,6 +39,13 @@ carried over from earlier production work are written as our own, with the measu
   shared public client is rate-limited across all its users, so every upload crawled. A token refreshes only with the
   client that minted it: the three values always change together. The client's Cloud project needs the Drive API
   enabled and its consent screen "In production" (in "Testing" refresh tokens die after 7 days).
+  **When the session's own token fails (20 DEC 2026):** the Claude app's environment field can cut the pasted token
+  (that day it held only `{"access_token":"","token_type":"Bearer",...}`, no refresh token), while the GitHub secrets
+  were fine. Check the shape without printing it (keys and lengths only), then run the Drive step on a runner:
+  `.github/workflows/drive-ops.yml` (radar pull / note, Gemini handoff push / pull / status), dispatched with
+  `gh api`, the email read from its log, a pulled reply from its `drive-ops` artifact. *Why:* waiting for the owner
+  to re-paste stops the whole day; the runner already holds working secrets. Tell the owner to re-paste the three
+  lines into the environment for the next session.
 - **Git:** all work lands on `main`. Each session uses its own branch, opens a PR to `main` and merges it the same
   day. Sessions can't delete branches: tell the owner which ones to delete. *Why:* stale session branches hide work.
 - **Phases:** at the end of each, stop and report in plain words: what was built, what was checked, what is left.
