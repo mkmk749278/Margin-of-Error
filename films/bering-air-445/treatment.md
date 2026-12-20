@@ -14,8 +14,8 @@ limitations", p. 44.)
 
 | | Title | Thumbnail (Gemini, finished by us) |
 |---|---|---|
-| Main | Bering Air 445: The Paperwork Said 9,044 lb. The NTSB Estimated 9,798. | `736 LB OVER`: the turboprop on an Arctic ramp at dusk, rime on the wing, a load sheet with one weight circled |
-| Challenger 1 | Bering Air 445: The Weight Rule the NTSB Has Asked For Since 1989 | `ASKED 4 TIMES`: four plain letters with year tabs 1989 / 1999 / 2015 / 2024 |
+| Main | Bering Air 445: The Paperwork Said 9,044 lb. The NTSB Estimated 9,798. | `736 LB OVER`: the turboprop on an Arctic ramp at dusk, rime on the wing, a printed load sheet with one typed weight circled (owner, 20 DEC 2026) |
+| Challenger 1 | Bering Air 445: The Manifest Rule the NTSB Has Asked For Since 1989 | `ASKED 4 TIMES`: four plain letters with year tabs 1989 / 1999 / 2015 / 2024 |
 | Challenger 2 | Bering Air 445: The Fuel Gauge That Contradicted the Paperwork | `1,000 vs 1,464`: a glowing fuel readout beside a printed form field with the lower number (no handwriting: a pen points at one man) |
 
 All three keep one promise (the case, the paper against the airplane, the rule), and the opening confirms each:

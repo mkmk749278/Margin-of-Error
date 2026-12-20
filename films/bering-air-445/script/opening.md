@@ -62,7 +62,7 @@ numbers instead. Said here, not hidden.
 | 2 | Is sentence 1 on the record, not a topic statement? | **PASS.** It is the NTSB's estimate, with its "about" (C02, C03). |
 | 3 | Exhibit by 0:07, new hook by ~0:30, method by 0:45? | **PASS on 1 and 2, about 1–2 s late on 3, to be measured.** `736 LB OVER` locks at about 0:06. The open loop (seven flights and a rule asked for four times) starts at about 0:31. The method starts at about 0:44 and ends near 0:50. |
 | 4 | Confirms without answering? Every word on a confirmed claim? | **PASS.** It shows the gap, the fuel, the loss, the other flights and the four requests; it says nothing about why the paper was wrong, who should have checked, or what the FAA answered. Every sentence is mapped below. |
-| 5 | Matches both challengers? | **PASS.** Challenger 1 (*The Weight Rule the NTSB Has Asked For Since 1989*, `ASKED 4 TIMES`): "asked for four times since nineteen eighty-nine" at about 0:38, with the four letters on screen. Challenger 2 (*The Fuel Gauge That Contradicted the Paperwork*, `1,464 LB` / `1,000`): the two fuel numbers are sentences 4 and 5, at about 0:16–0:23. |
+| 5 | Matches both challengers? | **PASS.** Challenger 1 (*The Manifest Rule the NTSB Has Asked For Since 1989*, `ASKED 4 TIMES`): "asked for four times since nineteen eighty-nine" at about 0:38, with the four letters on screen. Challenger 2 (*The Fuel Gauge That Contradicted the Paperwork*, `1,464 LB` / `1,000`): the two fuel numbers are sentences 4 and 5, at about 0:16–0:23. |
 
 **Picture test (§5.1):** frame 0 in motion (real ice, the track drawing) ✓ · a real human by about 0:20 ✗ (above) ·
 no hold on type: every number sits on the 3D airplane, the fuel readout or a real page ✓ · the consequence on a real

@@ -58,16 +58,18 @@ Read this first in a new session, then `CLAUDE.md`, `brief.md` and the playbook 
   letters and Bering Air's response are now settled by the fact-check).
 - Owner's Termux line sent: 8 YouTube videos + 4 Commons stills to Drive `bering-air-445/footage/`.
 
-## Next, in order (17:30 IST)
-- Done since: owner approved the corrected promise; Termux footage in (11 of 13; the USCG photo of the 445 wreck
-  found, licence pending; most of Gemini's list rejected on sight); opening written, promise check passes; narration
-  v1 (about 2,020 words, about 14:30-15:00) in `script/narration.md`, `vo.txt`, vo_lint passes; claims C96-C97.
-1. Running: audience review (no-repo session session_014NUgNh5yRa2ier45DpUY52) and fairness pass at max
-   (session_014NUgNjHjfQa5m3Mgu74f9j, pushes `claude/bering-fairness-r1`). Check each, fix, v2.
-2. Gemini: round 2 research (docket, the wreck photo's licence) pending; then the `narration-review` handoff on v2
-   (one request file at a time: wait for round 2 first).
-3. Owner approves the narration (v2), with the recording blocks.
+## Next, in order (18:45 IST, 20 DEC 2026)
+- Done since: audience review (9 of 10 applied) and fairness pass at max (F01-F21 applied, F22 kept as a picture rule)
+  → narration v3, about 2,310 words, about 16:15-16:45 (`review/fairness_v1_check.md`); claims C99-C104, gate passes
+  (104: 99 confirmed). Gemini round 2 research APPROVED. Owner chose (20 DEC): thumbnail A a printed, typed weight
+  field (image to be remade); challenger 1 "The Manifest Rule the NTSB Has Asked For Since 1989"; no "knowingly".
+1. Owner phone step: the three docket PDFs and the Commons licence into Drive `bering-air-445/records/`, then
+   "docket done". Then pull (drive-ops op=pull task=records), confirm the FAA party submission (AVP-110 supports the
+   rule), the weight-and-balance sheet (fly kit 80 + TKS 92 = the 172 lb gap) and the photo licence; fold into v4.
+2. Gemini `narration-review` on v3 (then a `thumbnail` round for A's printed field; one request file at a time).
+3. Owner approves the narration, with the recording blocks.
 4. In parallel: hero builds (Caravan in 3D, airspeed tape with the AOA trace, the Table 3 ledger).
+5. Before release: court-record check of the suits' status (moves "as of August twenty twenty-six").
 
 ## Watch
 - Potomac 48-hour read after PM1 (Tue 22 DEC afternoon IST): Browse impressions, CTR; 7-day read 27 DEC.
