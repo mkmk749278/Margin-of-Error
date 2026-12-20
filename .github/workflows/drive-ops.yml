@@ -11,6 +11,7 @@
 #   studio-job      scripts/studio_job.sh <task> <slug> <attach...>: queues a job for the phone's Termux worker
 #                   (studio_job.sh checks every field against the worker's allowlist)
 #   pull-folder     copies a Drive folder by its id (task = the id, e.g. from a shared link) into the artifact
+#   drive-copy      copies files inside Margin-of-Error/<slug>/ (attach = "from:to from:to", paths under the slug); never deletes
 #   ls              lists every file under Margin-of-Error/<slug>/ (recursive, names and sizes)
 #   studio-cancel   moves Studio-Queue/pending/<task> (a job file this session queued) to failed/
 #   studio-status   lists Studio-Queue pending/done/failed and pulls the logs whose name holds `slug` into the artifact
@@ -22,7 +23,7 @@ on:
       op:
         description: radar-pull | radar-note | handoff-push | handoff-pull | handoff-status | pull
         type: choice
-        options: [radar-pull, radar-note, handoff-push, handoff-pull, handoff-status, pull, studio-job, studio-status, studio-cancel, ls, pull-folder]
+        options: [radar-pull, radar-note, handoff-push, handoff-pull, handoff-status, pull, studio-job, studio-status, studio-cancel, ls, pull-folder, drive-copy]
       slug:
         description: film slug (handoff ops)
         default: ""
@@ -117,6 +118,13 @@ jobs:
             pull-folder)
               [[ $TASK =~ ^[A-Za-z0-9_-]{10,}$ ]] || { echo "::error::a Drive folder id in task needed"; exit 1; }
               GDRIVE_FOLDER_ID=$TASK GDRIVE_PREFIX= bash scripts/gdrive_pull.sh "." "out/folder" ;;
+            drive-copy)
+              [[ $SLUG =~ ^[a-z0-9-]+$ ]] || { echo "::error::slug needed"; exit 1; }
+              for pair in $ATTACH; do
+                from=${pair%%:*}; to=${pair#*:}
+                [[ $from =~ ^[A-Za-z0-9._/-]+$ && $to =~ ^[A-Za-z0-9._/-]+$ && $from != *..* && $to != *..* ]] || { echo "::error::bad pair $pair"; exit 1; }
+                GDRIVE_COPY=1 bash scripts/gdrive_move.sh "Margin-of-Error/$SLUG/$from" "Margin-of-Error/$SLUG/$to"
+              done ;;
             ls)
               [[ $SLUG =~ ^[a-z0-9-]+$ ]] || { echo "::error::slug needed"; exit 1; }
               GDRIVE_LS_RECURSIVE=1 GDRIVE_LS=1 bash scripts/gdrive_pull.sh "$SLUG" - ;;

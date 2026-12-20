@@ -45,4 +45,5 @@ export RCLONE_CONFIG_GD_ROOT_FOLDER_ID="$FOLDER_ID" RCLONE_CONFIG=/dev/null
 if [[ -n ${GDRIVE_CLIENT_ID:-} && -n ${GDRIVE_CLIENT_SECRET:-} ]]; then
   export RCLONE_CONFIG_GD_CLIENT_ID="$GDRIVE_CLIENT_ID" RCLONE_CONFIG_GD_CLIENT_SECRET="$GDRIVE_CLIENT_SECRET"
 fi
-"$RCLONE" moveto --retries 4 "gd:$SRC" "gd:$DST" && echo "moved $SRC -> $DST"
+VERB=moveto; [[ -n ${GDRIVE_COPY:-} ]] && VERB=copyto   # GDRIVE_COPY=1 copies, keeping the source
+"$RCLONE" $VERB --retries 4 "gd:$SRC" "gd:$DST" && echo "$VERB $SRC -> $DST"
