@@ -1,4 +1,4 @@
-# Bering Air 445: status and handoff (20 DEC 2026, 15:25 IST)
+# Bering Air 445: status and handoff (20 DEC 2026, 16:35 IST)
 
 Read this first in a new session, then `CLAUDE.md`, `brief.md` and the playbook parts it names.
 
@@ -37,13 +37,22 @@ Read this first in a new session, then `CLAUDE.md`, `brief.md` and the playbook 
   three Shorts doors.
 - Independent treatment review running in a no-repo session (`review/treatment_review_packet_v1.md`).
 
+- **Gemini research and thumbnails back and checked** (`review/gemini_research_check.md`, `review/gemini_thumbnail_check.md`):
+  no rival film tells the 1989–2024 chain; claims C31–C42; thumbnails A, B, C v2 finished in `youtube/thumbnails/`
+  (`thumb_finish.py` now finds the mark on 2560×1440). Treatment v2 after the independent review.
+- **Owner approved treatment v2, title and thumbnails (20 DEC 2026, ~16:25 IST).**
+- Gemini `media-scout` pushed 16:30 IST (wake-up on PR #206; Gemini may save without commenting: check
+  `drive-ops handoff-status`). Fact-check at max running in session `session_014NUgNjcRosLTHCPuB1iwEe`, pushing to
+  branch `claude/bering-factcheck-r1` (owner may delete it after it is folded in).
+- Cowork request r1 written (`scenes/cowork_request_r1.md`: docket files, CAROL letters, KTOO, USCG photo), given to the owner.
+
 ## Next, in order
-1. Gemini reply: `drive-ops` op `handoff-pull` (slug bering-air-445) → `review/gemini_research.md` →
-   `review/gemini_research_check.md`; thumbnails from Drive `bering-air-445/thumbnails/` → remove the mark, check
-   words and numbers, 1280×720 JPG.
-2. Treatment review → `review/treatment_review_v1.md` and its check → treatment v2.
-3. Owner: approve treatment, title and thumbnails. Same day: Gemini `media-scout`.
-4. Fact-check at max in a fresh context; then the opening (0:00–0:45) through the promise check.
+1. Fold in the fact-check (`review/factcheck_r1.md`, claims.csv) → treatment fixes if any.
+2. Gemini media-scout reply → `review/gemini_media-scout_check.md` → the owner's Termux line (whole videos).
+3. Cowork files → look at each, `media_manifest.csv`; docket interviews and flight report scans into claims.
+4. Narration: the opening (0:00–0:45) first, promise check (PLAYBOOK §5.1), then the rest; vo_lint, fairness pass
+   (fresh session, max), audience review → **owner approves the narration**.
+5. In parallel from approval: hero builds (Caravan in 3D, airspeed tape, the Table 3 ledger).
 
 ## Watch
 - Potomac 48-hour read after PM1 (Tue 22 DEC afternoon IST): Browse impressions, CTR; 7-day read 27 DEC.
