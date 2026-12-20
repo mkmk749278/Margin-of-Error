@@ -59,10 +59,11 @@ jobs:
           set -euo pipefail
           mkdir -p out
           case $OP in
-            radar-pull) RADAR_DIR=out bash scripts/radar.sh pull ;;
+            # radar.sh pull ends in `| head` under pipefail: a SIGPIPE (141) there is not a failure
+            radar-pull) rc=0; RADAR_DIR=out bash scripts/radar.sh pull || rc=$?; [[ $rc == 0 || $rc == 141 ]] ;;
             radar-note)
               [[ -n $NOTE ]] || { echo "::error::note is empty"; exit 1; }
-              RADAR_DIR=out bash scripts/radar.sh pull > /dev/null
+              rc=0; RADAR_DIR=out bash scripts/radar.sh pull > /dev/null || rc=$?; [[ $rc == 0 || $rc == 141 ]]
               [[ -f out/where_we_are.md ]] || { echo "::error::where_we_are.md was not pulled"; exit 1; }
               python3 - out/where_we_are.md "Margin of Error" <<'PY'
           import os, sys
