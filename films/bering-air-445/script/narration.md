@@ -1,9 +1,9 @@
-# Bering Air 445: narration v4 (20 DEC 2026)
+# Bering Air 445: narration v5 (20 DEC 2026)
 
 **What this is:** the full narration as Marcus will read it, built on the approved treatment v3, the promise the owner
-approved on 20 DEC 2026, and the opening (`opening.md`, promise check passed). About 2,310 words: about 14:55 of
+approved on 20 DEC 2026, and the opening (`opening.md`, promise check passed). About 2,390 words: about 15:25 of
 voice at Marcus's measured pace (about 155 a minute, slower on the numbers), plus the holds and the act turns, so
-**about 16:15–16:45** (target 14–18 minutes). Voice text: `vo.txt` (`vo_lint` passes).
+**about 16:45–17:15** (target 14–18 minutes). Voice text: `vo.txt` (`vo_lint` passes).
 
 **Locked promise:** the NTSB found Bering Air 445 took off about 736 lb over its weight limit on paperwork that
 showed it within limits, and the rule that would have made that paperwork a required record inspectors could audit
@@ -11,7 +11,7 @@ had been asked for four times since 1989. Paid: the 736 and 9,044 in sentence 1 
 at 0:16 and 3:50; the four requests at 0:31 and 8:00–9:45; "under the limit it listed" at 0:03 and the icing limit at 2:20; "a required record inspectors
 could audit" at 9:50 and the sign-off.
 
-**Status: v4 after the audience review, the fairness pass and Gemini's narration review** (`review/gemini_narration-review_check.md`); (`review/audience_review_v1_check.md`; `review/fairness_v1_check.md`, F01–F21 applied, F22 kept as a picture rule). Still to come before the owner: Gemini's `narration-review`, and the docket records (FAA party submission, weight-and-balance sheet) once the owner saves them.
+**Status: v5: v4 plus two facts from the NTSB docket (FAA party submission, weight-and-balance sheet; originals in Drive `records/`)** — after the audience review, the fairness pass and Gemini's narration review (`review/gemini_narration-review_check.md`); (`review/audience_review_v1_check.md`; `review/fairness_v1_check.md`, F01–F21 applied, F22 kept as a picture rule). Still to come before the owner: Gemini's `narration-review`, and the docket records (FAA party submission, weight-and-balance sheet) once the owner saves them.
 
 **One row stays `claim` (marked \*):** C61, the president's email, carried by the Nome Nugget alone and said as its words. C63 and C64 are confirmed (two outlets each). The suits' status is said "as of August twenty twenty-six"; before release, a court-record check moves that date.
 
@@ -112,9 +112,9 @@ could audit" at 9:50 and the sign-off.
 
 <sub>C76 C04 C14 C03 C77</sub>
 
-**[4:25]** It was not one flight. On the airplane's first leg that day, out of Nome, the paper said one thousand, two hundred pounds of fuel. The avionics recorded one thousand, eight hundred and forty-two. Every manifest the N - T - S - B reviewed for this airplane used the same empty weight, five thousand, five hundred pounds. By the company's own formula, it should have been about a hundred and eighteen pounds more. The N - T - S - B built its estimate from the company's manifest, F - A - A data and the avionics. It names two gaps: fuel, and empty weight. The report does not break down the rest.
+**[4:25]** It was not one flight. On the airplane's first leg that day, out of Nome, the paper said one thousand, two hundred pounds of fuel. The avionics recorded one thousand, eight hundred and forty-two. Every manifest the N - T - S - B reviewed for this airplane used the same empty weight, five thousand, five hundred pounds. By the company's own formula, it should have been about a hundred and eighteen pounds more. The N - T - S - B built its estimate from the company's manifest, F - A - A data and the avionics. It names two gaps: fuel, and empty weight. Its weight sheet, in the public docket, adds the rest: a fly kit of about eighty pounds, and about ninety-two pounds of de-icing fluid, both estimated.
 
-<sub>C04 (first leg) C15; p. 16 ('operator flight manifest, FAA data, and G1000 data')</sub>
+<sub>C04 (first leg) C15; p. 16 ('operator flight manifest, FAA data, and G1000 data') C107</sub>
 
 **[5:05]** So the N - T - S - B went back through the airplane's records: thirty-five legs, over ten days. Seven were flown overweight, over both limits. On every one of the seven, the fuel on the paper was less than the fuel the avionics recorded. The worst was not four four five. It was flight four four four zero, on the third of February. Its paper showed seven hundred and thirty-nine pounds less fuel than the avionics recorded. It flew one thousand, one hundred and sixty pounds over the higher limit. For the other twenty-eight legs, the report publishes no figures. The N - T - S - B's words: a pattern of Bering Air manifests having weights underreported by pilots. The report does not find that it was deliberate. Its finding: a normalization of deviance.
 
@@ -202,9 +202,9 @@ could audit" at 9:50 and the sign-off.
 
 <sub>C38</sub>
 
-**[13:45]** Since the crash, Bering Air has changed how its flights are released. Its new system, the N - T - S - B reports, removes the ability to release an overweight flight, or to manipulate load weights. The F - A - A's inspector now conducts an in-depth review of all archived pilot records. The N - T - S - B issued two new recommendations to the F - A - A, on upset recovery training and on oversight of fast-growing operators. It also reiterated the fourth request: passengers on a single-engine commuter flight, it wrote, are entitled to the same level of safety as those on multiengine aircraft. As of mid-December twenty twenty-six, no F - A - A reply on those three is listed in the N - T - S - B's records.
+**[13:45]** Since the crash, Bering Air has changed how its flights are released. Its new system, the N - T - S - B reports, removes the ability to release an overweight flight, or to manipulate load weights. The F - A - A's inspector now conducts an in-depth review of all archived pilot records. In April twenty twenty-six, the F - A - A's accident investigation division sent its submission to the N - T - S - B, as a party to the investigation. It recommended extending the manifest rule to single-engine aircraft. And it wrote that it supported the N - T - S - B's earlier requests, the origins of which began over thirty-five years ago. In July, with its final report, the N - T - S - B issued two new recommendations to the F - A - A, on upset recovery training and on oversight of fast-growing operators. It also reiterated the fourth request: passengers on a single-engine commuter flight, it wrote, are entitled to the same level of safety as those on multiengine aircraft. As of mid-December twenty twenty-six, no F - A - A reply on those three is listed in the N - T - S - B's records.
 
-<sub>C40 C41 C93 C86 C30 C59 C58</sub>
+<sub>C40 C41 C93 C86 C30 C59 C58 C106</sub>
 
 **[14:30]** On the day the report was released, Bering Air declined to comment. Less than a week later, its president told Nome's local newspaper, the Nome Nugget, in an email, that safety has always been and will continue to be the company's highest priority. The company's hearts, the email said, remain with the families. The families of several victims have sued Bering Air for wrongful death. Their suits allege the company was negligent, and flew an overloaded airplane into known icing conditions. Those are allegations, in cases that were pending as of August twenty twenty-six. Bering Air has said it would be inappropriate to comment, out of respect for the legal process and the families involved.
 
