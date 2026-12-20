@@ -1,4 +1,4 @@
-# Bering Air 445: status and handoff (20 DEC 2026, 16:35 IST)
+# Bering Air 445: status and handoff (20 DEC 2026, 17:35 IST)
 
 Read this first in a new session, then `CLAUDE.md`, `brief.md` and the playbook parts it names.
 
@@ -46,15 +46,27 @@ Read this first in a new session, then `CLAUDE.md`, `brief.md` and the playbook 
   branch `claude/bering-factcheck-r1` (owner may delete it after it is folded in).
 - Cowork request r1 written (`scenes/cowork_request_r1.md`: docket files, CAROL letters, KTOO, USCG photo), given to the owner.
 
+## Done later in the second session (17:35 IST)
+- Gemini media-scout checked (`review/gemini_media-scout_check.md`): DVIDS 996283 (4K Jayhawk exercise) and 9497959
+  (HC-130J still) fetched in the cloud and kept; the Chefornak rescue (living survivors) and the Kivalina clip rejected;
+  the St. Mary's NTSB briefing left out (another crash). `media_manifest.csv` started. DVIDS files are in `assets/` of
+  this container only; they re-download from the URLs in the manifest.
+- Fact-check r1 (fresh session, max) merged: claims C01–C95, gate passes. All 20 items confirmed by us
+  (`review/factcheck_r1_check.md`) and applied: **treatment v3**. The promise's wording changed ("within limits",
+  "a required record inspectors could audit"); titles and thumbnails unchanged.
+- Gemini research round 2 pushed (the docket and the Coast Guard wreck photo are the parts still open; the CAROL
+  letters and Bering Air's response are now settled by the fact-check).
+- Owner's Termux line sent: 8 YouTube videos + 4 Commons stills to Drive `bering-air-445/footage/`.
+
 ## Next, in order
-1. Fold in the fact-check (`review/factcheck_r1.md`, claims.csv) → treatment fixes if any.
-2. Gemini media-scout reply → `review/gemini_media-scout_check.md` → the owner's Termux line (whole videos).
-3. Cowork files → look at each, `media_manifest.csv`; docket interviews and flight report scans into claims.
-4. Narration: the opening (0:00–0:45) first, promise check (PLAYBOOK §5.1), then the rest; vo_lint, fairness pass
+1. Gemini round 2 reply → `review/gemini_research_r2_check.md` (the docket items, the USCG wreck photo).
+2. The owner's Termux files: pull with drive-ops (`pull`, task `footage/...`), look at each, licence in `.info.json`,
+   `media_manifest.csv`.
+3. Narration: the opening (0:00–0:45) first, promise check (PLAYBOOK §5.1), then the rest; vo_lint, fairness pass
    (fresh session, max), audience review → **owner approves the narration**.
-5. In parallel from approval: hero builds (Caravan in 3D, airspeed tape, the Table 3 ledger).
+4. In parallel: hero builds (Caravan in 3D, airspeed tape, the Table 3 ledger).
 
 ## Watch
 - Potomac 48-hour read after PM1 (Tue 22 DEC afternoon IST): Browse impressions, CTR; 7-day read 27 DEC.
 - FAA nationwide ground stop of 13 NOV 2026: a film once the root-cause record is public. UPS 2976: board 18 MAY 2027.
-- Session branches to delete: `claude/peaceful-davinci-hh2nsq`.
+- Session branches to delete: `claude/peaceful-davinci-hh2nsq`, `claude/bering-factcheck-r1`.
