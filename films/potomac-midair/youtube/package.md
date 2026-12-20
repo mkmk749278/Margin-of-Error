@@ -144,3 +144,9 @@ Upload as English, "Upload file → With timing". Rebuild: `python3 films/potoma
 ## Predicted outcome at 7 days (written before upload, §13.6; an estimate)
 Impressions 3,000–8,000 (a big, searched case; the channel's long films so far drew 10–850 views); click-through 3–5%;
 average view duration 4:30–5:30 (26–32% of 17:02); TV share 10–20%. Judged against the reads at 7 days.
+
+## Title change (20 DEC 2026, owner-approved)
+Live title changed by API from "Potomac Midair Collision: A Margin of 75 Feet" to **"Potomac Midair Collision: The
+Black Hawk's Altimeter Likely Read 100 Feet Low"** (C14). Why: 11 days, 1 view, 0 Browse impressions; Titan's
+exhibit-and-fact title is the one the home feed pushed (`docs/research/2026-12-20_demand_scan.md`). The 75 FT
+thumbnail still fits (the margin against the 100 ft error). Read again at 48 h and 7 days.
