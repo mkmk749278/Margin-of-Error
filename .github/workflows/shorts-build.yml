@@ -1,6 +1,6 @@
 # Cut a film's Shorts from its approved master on a runner (PLAYBOOK §13.5): pulls the master from Drive
 # <film>/renders/<master>, runs scripts/shorts_build.py on films/<film>/shorts/shorts.json, renders each through the
-# `Short` composition (1080x1920, 60 fps), measures loudness, writes a 1 fps contact sheet per Short, and puts the
+# `Short` composition (1080x1920, 60 fps), and puts the
 # files in Drive <film>/shorts/ and in a run artifact. Needs the repo secret GDRIVE_RCLONE_TOKEN.
 name: shorts-build
 on:
@@ -59,7 +59,7 @@ jobs:
       - name: Cut spans
         run: |
           if [[ -n $ONLY ]]; then python3 scripts/shorts_build.py "films/$FILM" --only "$ONLY"; else python3 scripts/shorts_build.py "films/$FILM"; fi
-      - name: Render, measure, contact sheets
+      - name: Render
         shell: bash
         run: |
           set -eo pipefail
@@ -69,10 +69,9 @@ jobs:
             [[ -z $ONLY || $id == "$ONLY" ]] || continue
             npx remotion render src/index.ts Short "out/$id.mp4" --props="$p" --crf 16 --concurrency 4 \
               2>&1 | grep --line-buffered -vE "differing memory|CGroup|MemAvailable|--memory flag|lower amount of memory" | tail -5
-            ffmpeg -hide_banner -nostats -i "out/$id.mp4" -af ebur128=peak=true -f null - 2>&1 | grep -E "^\s+(I|Peak):" | tr -s ' ' > "out/$id.loudness.txt"
-            ffmpeg -v error -y -i "out/$id.mp4" -vf "fps=1,scale=270:-1,tile=10x6" -frames:v 1 "out/$id.sheet.jpg"
-            ffmpeg -v error -y -i "out/$id.mp4" -frames:v 1 -q:v 2 "out/$id.frame0.jpg"
-            echo "$id: $(ffprobe -v error -show_entries format=duration -of csv=p=0 "out/$id.mp4") s; $(cat "out/$id.loudness.txt" | xargs)"
+            # Remotion's compositor ffmpeg is a slim build (no ebur128/tile): loudness and contact sheets are measured
+            # in the session from the artifact. Only the duration is read here.
+            echo "$id: $(ffprobe -v error -show_entries format=duration -of csv=p=0 "out/$id.mp4" || echo '?') s"
           done
       - uses: actions/upload-artifact@v4.6.2
         with:
