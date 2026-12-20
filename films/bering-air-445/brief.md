@@ -37,7 +37,7 @@ it; sentence 1 confirms it on the record (the pilot flight report beside the G10
 
 | | Title | Thumbnail words | Composition (to Gemini) |
 |---|---|---|---|
-| Main | Bering Air 445: The Paperwork Said 9,044 lb. The NTSB Found 9,798. | 736 LB OVER (red) | A generic white single-engine turboprop commuter (no livery, no registration) parked on a snowy Arctic ramp at dusk, ice on the wing's leading edge; in the foreground a clipboard load sheet, a handwritten weight circled in amber. No crash, no people's faces. |
+| Main | Bering Air 445: The Paperwork Said 9,044 lb. The NTSB Estimated 9,798. | 736 LB OVER (red) | A generic white single-engine turboprop commuter (no livery, no registration) parked on a snowy Arctic ramp at dusk, ice on the wing's leading edge; in the foreground a clipboard load sheet, a handwritten weight circled in amber. No crash, no people's faces. |
 | Challenger 1 | Bering Air 445: The Weight Rule the NTSB Has Asked For Since 1989 | ASKED 4 TIMES (amber) | Four stacked official-looking letters on a desk (no real letterhead, no seals), dates 1989 / 1999 / 2015 / 2024 legible on the tabs, the top one stamped in red; the turboprop's silhouette faint behind through a frosted window. |
 | Challenger 2 | Bering Air 445: The Fuel Gauge That Contradicted the Paperwork | 1,000 vs 1,464 (amber, red) | A close crop of a generic glass-cockpit fuel readout glowing at night beside a paper form with a lower number written in pen; frost on the windscreen. |
 

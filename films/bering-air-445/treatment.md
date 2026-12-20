@@ -1,6 +1,6 @@
-# Bering Air 445: treatment (v1, 20 DEC 2026)
+# Bering Air 445: treatment (v2, 20 DEC 2026)
 
-Status: for the independent treatment review, then the owner. Facts: `claims.csv` C01–C30 (all from NTSB AIR-26-05,
+Status: v2 after the independent review (`review/treatment_review_v1_check.md`); for the owner. Facts: `claims.csv` C01–C30 (all from NTSB AIR-26-05,
 page in `note`); anything marked **(to confirm)** waits on the Gemini research handoff or a record we have not opened.
 
 ## The locked promise (to lock with the owner's approval)
@@ -9,26 +9,29 @@ the rule that would have made that paperwork checkable had been asked for four t
 
 | | Title | Thumbnail (Gemini, finished by us) |
 |---|---|---|
-| Main | Bering Air 445: The Paperwork Said 9,044 lb. The NTSB Found 9,798. | `736 LB OVER`: the turboprop on an Arctic ramp at dusk, rime on the wing, a load sheet with one weight circled |
+| Main | Bering Air 445: The Paperwork Said 9,044 lb. The NTSB Estimated 9,798. | `736 LB OVER`: the turboprop on an Arctic ramp at dusk, rime on the wing, a load sheet with one weight circled |
 | Challenger 1 | Bering Air 445: The Weight Rule the NTSB Has Asked For Since 1989 | `ASKED 4 TIMES`: four plain letters with year tabs 1989 / 1999 / 2015 / 2024 |
-| Challenger 2 | Bering Air 445: The Fuel Gauge That Contradicted the Paperwork | `1,000 vs 1,464`: a glowing fuel readout beside a pen-written lower number |
+| Challenger 2 | Bering Air 445: The Fuel Gauge That Contradicted the Paperwork | `1,000 vs 1,464`: a glowing fuel readout beside a printed form field with the lower number (no handwriting: a pen points at one man) |
 
 All three keep one promise (the case, the paper against the airplane, the rule), and the opening confirms each:
 sentence 1 says the 736 lb and the paper's figure; the fuel readout is on screen by 0:12; the four requests are named
 by 0:35.
+
+**Thumbnail C note:** the Gemini request (sent before the review) asked for a pen-written number; when finishing, we
+replace the handwriting with a printed field or drop C (review point 10).
 
 ## Logline
 On the day it crashed, the airplane's own avionics knew how much fuel it carried. The paperwork said less, as it had on
 other flights that week. This film runs the check that no rule required anyone to run.
 
 ## The margin, in one line
-Six knots: the excess weight raised the stall speed about 6 kt above the book's 78 kt (C10; "about 84" is our sum, said as ours), on an airplane whose crew paperwork
+Six knots: the excess weight raised the stall speed about 6 kt above the book's 78 kt in level flight (C10, C34; never "84", which is the book's 30° bank figure), on an airplane whose crew paperwork
 said it was under a limit it was in fact 736 lb over, and 991 lb over the icing limit it should have used (C02, C14).
 
 ## Our edge (landscape §3)
 The big films ask why one pilot wrote the wrong numbers. The NTSB's report shows why nobody was required to check them:
 single-engine commuter aircraft are outside the federal load-manifest rule, a gap the NTSB asked the FAA to close in
-1989, 1999, 2015 and 2024, the last refusal on data and cost three months before the crash (C05–C07, C29), while the
+1989, 1999, 2015 and 2024; declined three times, and the fourth answered in NOV 2024 that data and cost would not support a rule, three months before the crash (C05–C07, C29, C37), while the
 G1000 recorded the true fuel on every leg (C04, C16, C24). We keep the pilot exactly where the NTSB put him, first in
 the probable cause, and show the system the probable cause also names.
 
@@ -42,8 +45,8 @@ the probable cause, and show the system the probable cause also names.
 3. **Two limits on one airplane.** 9,062 lb by STC, 8,807 lb in icing (C14). The cleanest physics; kept as Act II's
    turn and Short 1.
 
-## Run time: about 16:00, argued (14–18 until 1,000 subscribers)
-Act I 2:00 (the flight, the number, the question) · Act II 3:00 (the airplane as designed: two limits, the ice
+## Run time: about 15:30, argued (14–18 until 1,000 subscribers)
+Act I 1:45 (the flight, the number, the question) · Act II 3:00 (the airplane as designed: two limits, the ice
 protection, the stall margin, the autopilot's handover) · Act III 5:00 (the audit: the paper, the ledger, the
 regulator, the rule asked for four times) · Act IV 3:00 (the last ten minutes, to the six knots) · Act V 3:00 (the
 probable cause whole, what changed, what is still open). Every beat names a new fact or exhibit. Mentour runs 35 min
@@ -55,7 +58,7 @@ regulator, the CAA's counterpart) · Part 135 (the US rules for commuter and cha
 operations inspector: the FAA official assigned to watch one airline's flying) · STC (an approved modification) ·
 SLD (supercooled large droplets: freezing drizzle that ices beyond what the protection is certified for) · G1000 (the
 cockpit's glass displays, which also record). **Units:** lb with kg beside (736 lb = 334 kg; 9,798 lb = 4,444 kg;
-9,062 lb = 4,110 kg; 8,807 lb = 3,995 kg), kt with km/h (78 kt = 144 km/h; 84 kt = 156 km/h; 99 kt = 183 km/h), ft
+9,062 lb = 4,110 kg; 8,807 lb = 3,995 kg), kt with km/h (78 kt = 144 km/h; 6 kt = 11 km/h; 97.5 kt = 181 km/h; 99 kt = 183 km/h), ft
 with m (4,000 ft = 1,219 m).
 
 ## Beat sheet (about 16:00)
@@ -64,50 +67,51 @@ with m (4,000 ft = 1,219 m).
 | 0:00 | I | (cold open) | Real aerial of the sea ice off Nome; the ADS-B track draws to its last point, 1520:09, 1,325 ft | USCG footage **(to confirm)**, else report wreckage photo with a push; track from AIR-26-05 fig. (C01) | wind, rotor wash far off |
 | 0:04 | I | What was wrong? | Hard cut to the hero: the Caravan on the Unalakleet ramp, a weight readout rolling past 8,807 (amber line) and 9,062 (red line) to 9,798; "736 LB OVER" locks on its word. S1: the NTSB found it took off about 736 lb over, on paperwork that said 9,044 | hero 3D (RECONSTRUCTION), C02, C03 | the readout ticks; a low hit on "over" |
 | 0:12 | I | How do they know? | The pilot flight report's fuel 1,000 lb beside the G1000's 1,464 lb, the airplane's own record | report p. 16 text and docket flight report scan **(to confirm)** (C04) | one paper sound, one tone |
-| 0:20 | I | (a real human) | The NTSB board meeting, 30 JUL 2026: an investigator presenting the weight finding | NTSB board video **(to confirm; Termux)** | room tone |
+| 0:20 | I | (a real human, 4 s) | The NTSB board meeting, 30 JUL 2026: an investigator presenting the weight finding; if no video exists, the POI's quoted line on the desk instead | NTSB board video **(to confirm; Termux)** | room tone |
 | 0:30 | I | **Open loop** | "It was not the only flight that week. And the rule that would have made anyone check had been asked for four times since 1989." (C08, C05, C06) | the 35-leg ledger flickers in, 7 rows red, gone | bed enters |
-| 0:45 | I | Method | What we read: the 95-page final report, the docket, four recommendation letters and the FAA's replies | the report's cover, the letters fanned (real scans) | |
-| 1:00 | I | Who was aboard? | 06 FEB 2025, Unalakleet to Nome, one pilot, nine passengers; the Caravan as the lifeline of the region; all ten died (C01). No names, no faces | map of Norton Sound, USCG search footage **(to confirm)** | |
-| 1:40 | I | **The question** | "The airplane knew. The paper said otherwise. Where did the margin run out: on the wing, on the paper, or in a rule written in Washington?" | the three, stacked on the desk | act sting, dip |
-| 2:00 | II | How was it built to cope? | The 208B for Alaska: nine seats, one engine, ice protection that weeps fluid through the wing (TKS) | hero 3D, wing section; report §1.3.2.1 | |
-| 2:40 | II | What protects it from ice? | TKS keeps protected surfaces clear but is not approved for SLD; the forecast showed moderate icing, the airplane met worse (C26) | report weather figures | sleet texture |
+| 0:40 | I | Method (5 s) | The 95-page final report, the docket, four recommendation letters | the report's cover, the letters fanned (real scans) | |
+| 0:50 | I | Who was aboard? (25 s) | 06 FEB 2025, Unalakleet to Nome, one pilot, nine passengers, all killed (C01); Bering Air, by then the only passenger-carrying operator in the region (C20). No names, no faces, no search footage under the count | map of Norton Sound, USCG search footage **(to confirm)** | |
+| 1:15 | I | **The question** | "The airplane knew. The paper said otherwise. Where did the margin run out: on the wing, on the paper, or in a rule written in Washington?" | the three, stacked on the desk | act sting, dip |
+| 1:45 | II | How was it built to cope? (one 40 s beat) | Nine seats, one engine, a wing that weeps fluid (TKS); it keeps protected surfaces clear but is not approved for SLD, and the airplane met icing worse than forecast (C26). Mentour covers TKS in depth: we give the one fact the margin needs | hero 3D, wing section; report §1.3.2.1, weather figures | sleet texture |
 | 3:00 | II | **Re-hook: two limits** | One airplane, two maximum weights: 9,062 lb by STC, 8,807 lb whenever ice is known or forecast. The company flew icing flights at the higher one (C14) | hero: two limit lines on the airframe's weight scale; POH supplement text in report p. 16 | |
-| 3:40 | II | What does weight cost? | Stall speed: 78 kt at max weight; about 6 kt more at this weight (C10). The band on the airspeed tape climbs | hero 2: the airspeed tape in 3D, the red band rising as weight loads | the band hums up a semitone |
-| 4:20 | II | Who watches airspeed? | The autopilot flies; the low airspeed awareness system hands over at 99 kt, as designed (C12). Answers the most-liked viewer question | report §1.3.2.2–.3; autopilot logic as a drawn schematic | |
+| 3:40 | II | What does weight cost? | Stall speed: 78 kt at max weight, level flight; about 6 kt more at this weight (C10, C34). The band on the airspeed tape climbs | hero 2: the airspeed tape in 3D, the red band rising as weight loads | the band hums up a semitone |
+| 4:20 | II | Who watches airspeed? | Answers the most-liked viewer question with the record: in icing the low airspeed awareness system is the certified stall warning; below 97.5 kt (± 2.2) it sounds an intermittent horn, flashes a light and disengages the autopilot in the same moment (C33, C12). Its margin is certified for weights within the limits (our reading, said as ours: this airplane was outside them) | report §1.3.2.3, fig. 6 (the panel light, Textron photo in the report: licence to check); schematic | the intermittent tone, recreated, labelled |
 | 4:50 | II | **Finding** | "Six knots of margin, and a handover at ninety-nine. Now the paper." | the tape holds | mid-roll pause |
 | 5:00 | III | (new exhibit) | The pilot flight report, line by line: fuel 1,000 vs 1,464; MGTOW written as 9,062, not 8,807; total 9,044 vs about 9,798 (C03, C04, C14) | docket scan **(to confirm)**, else the report's own table on a lit mount | pen scratch |
-| 5:40 | III | Was it one day? | First leg that morning: 1,200 vs 1,842 lb fuel; 8,873 lb reported, about 9,807 estimated (C16). Empty weight 5,500 on every manifest; the company's own formula gives about 5,618 (C15) | report p. 16, 52 | |
-| 6:00 | III | **Re-hook: the ledger** | We run the audit: 35 legs, 28 JAN–06 FEB 2025, paper fuel against recorded fuel; 7 overweight (C08). The NTSB's words: "normalization of deviance" (finding 15) | hero 3: the ledger, each leg's two numbers rolling, the gap bar growing, 7 rows turning red | a soft click per row |
-| 7:00 | III | Why did no one see it? | The operator: no SMS yet, "infantile stages" (C28); G1000 data on hand, no monitoring; FDM "would have shown the pattern" (C24) | report pp. 50–55 | |
-| 7:40 | III | And the regulator? | Three inspectors in Fairbanks, about 520 miles away; 54 pilots, 40 aircraft after Ravn Alaska's 2020 bankruptcy (C20). Every risk reassessment 2022–2025: no action required (C21) | map, Fairbanks to Nome; report p. 57 | |
-| 8:15 | III | (the human) | The POI's own words: manifests that passed the "smell test", "no reason to dig deeper" (C17); weekly visits, "no indications of overweight operations" (C18) | the report's lines highlighted on the desk; interview transcript page **(to confirm)** | |
-| 8:50 | III | **The turn: the rule** | Single-engine aircraft are outside 14 CFR 135.63(c). A-89-135, DEC 1989: declined, closed JUL 1990 (C29, C05). A-99-61. A-15-29: declined "despite agreeing with the intent" (C06). 2020: "no systemic issues" (C22) | the four letters stack, real scans from CAROL **(to fetch)** | one low note per letter |
-| 9:30 | III | **The dated decision** | JUL 2024, A-24-18. NOV 2024: the FAA "does not believe the accident data and costs … would support a new rulemaking" (C07). 06 FEB 2025: 445 | the FAA reply's line highlighted; a date bar NOV 2024 → 06 FEB 2025 | silence under the quote |
-| 9:50 | III | **Finding** | What a required manifest changes: a standard to audit, and falsifying it becomes an enforcement matter (C23). The FAA's own reasons stated (SAS assessments, guidance) | report pp. 60–61 | mid-roll pause |
-| 10:00 | IV | (the last ten minutes) | Climb to 8,000 ft on autopilot, clean (performance matched a no-ice model) | G1000 track replay from report figures (RECONSTRUCTION) | engine drone |
-| 10:30 | IV | What changed? | Descent; runways closed for deicing; the controller suggests "slow down a little bit"; power back, 160 → 114 kt (C11) | ATC quote as text from the report; released audio only if public **(to confirm)** | radio texture, no fake voice |
+| 5:40 | III | Was it one day? | First leg that morning: 1,200 vs 1,842 lb fuel; 8,873 lb reported, about 9,807 estimated (C16). Empty weight 5,500 on every manifest; the company's own formula gives about 5,618 (C15). The NTSB's estimate used the company's own passenger and cargo figures (fn. 32); we do not reconcile pounds the report does not break down | report pp. 16, 27, 52 | |
+| 6:00 | III | **Re-hook: the ledger** | We run the audit on Table 3: 35 legs, 7 overweight, every one with less fuel on paper than in the tanks (C08). The worst was not 445: flight 4440, 03 FEB, 850 lb entered, 1,589 recorded, 1,160 lb over (C35). Flown by the company's line pilots (C36). The NTSB's words: "normalization of deviance" (finding 15) | hero 3 on the hero airplane's scale: each row's two numbers roll, the gap block loads onto the airplane, 7 rows red, 28 present but blank (no published figures) | a soft click per row |
+| 7:00 | III | Why did no one see it? | The operator: no SMS yet, "infantile stages", the director of safety's own words (C28); G1000 data on hand, no monitoring; FDM "would have shown the pattern" (C24) | report pp. 50–55; the G1000 readout on the hero, recording | |
+| 7:40 | III | And the regulator? | Three inspectors in Fairbanks, about 520 miles away; 54 pilots, 40 aircraft after Ravn Alaska's 2020 bankruptcy (C20). Every risk reassessment 2022–2025: no action required (C21) | map, Fairbanks to Nome (distance from the report, C20); report p. 57; the ledger returns, "no action required" stamped beside 7 red rows | |
+| 8:15 | III | (the human) | The POI's own words: manifests that passed the "smell test", "no reason to dig deeper" (C17); weekly visits, "no indications of overweight operations" (C18) | the report's lines highlighted on the desk, the workload (C20) beside them; interview transcript page **(to confirm)** | |
+| 8:50 | III | **The turn: the rule** | Single-engine aircraft are outside 14 CFR 135.63(c). A-89-135, DEC 1989: declined, closed JUL 1990 (C29, C05). A-99-61. A-99-61, A-15-29: declined "despite agreeing with the intent" (C37). 2020: the FAA's review found "no systemic issues" and said its inspectors' assessments did as much, sooner (C22) | the four letters stack, real scans from CAROL **(to fetch)** | one low note per letter |
+| 9:30 | III | **The dated decision** | JUL 2024, A-24-18. NOV 2024: the FAA "does not believe the accident data and costs … would support a new rulemaking", pointing instead to its 2018 safety alert and 2019 guidance on accurate weights (C07). 06 FEB 2025: 445; the airspeed tape flashes back once | the FAA reply's line highlighted with its alternatives beside it; a date bar NOV 2024 → 06 FEB 2025 | a held low note |
+| 9:50 | III | **Finding** | Why a required manifest differs from the flight report he already filled in: a standard inspectors must audit, and a falsified one becomes an enforcement matter (C23) | report pp. 60–61 | mid-roll pause |
+| 10:00 | IV | (the last ten minutes) | Climb to 8,000 ft on autopilot; performance matched a clean, no-ice model (C31) | G1000 track replay from report figures (RECONSTRUCTION) | engine drone |
+| 10:30 | IV | What changed? | Descent; both runways closing for deicing (C32); the controller suggests "slow down a little bit"; power back, 160 → 114 kt (C11) | ATC quote as text from the report; released audio only if public **(to confirm)** | radio texture, no fake voice |
 | 11:05 | IV | Where was the ice? | At 6,250 ft the angle of attack runs 0.5° above the clean model: ice on unprotected surfaces, likely SLD (report p. 44) | hero 2: AOA trace peeling from the model line | sleet |
 | 11:35 | IV | The two power cuts | Power up, 126 kt; then level at 4,000 ft and power back a second time; airspeed falls (report p. 45) | airspeed trace against the risen stall band | |
-| 12:10 | IV | **Signature: the crossing** | 99 kt: autopilot off (C12). 89 kt: the elevator input, pitch 10–12°, past the critical angle (C13). The band sits at about 84, not 78 (C10). 70 kt; 5,000 fpm | hero 2: trace meets band, the six knots bracketed in amber, then red | engine drone thins; one hit |
+| 12:10 | IV | **Signature: the crossing** | 99 kt: horn, light, autopilot off (C12, C33). 89 kt: the elevator input, pitch 10–12°, past the critical angle (C13). The band sits about six knots above the book's 78 (C10). 70 kt; 5,000 fpm | hero 2: trace meets band, the six knots bracketed in amber, then red | engine drone thins; one hit |
 | 12:45 | IV | What did the pilot do? | As found: the pitch input was against FAA guidance (finding 4); airspeed not monitored, likely workload (finding 9); his qualifications and medical not factors (C25) | finding text on the desk | |
-| 13:00 | V | What did the NTSB decide? | The probable cause, whole (C09), read slowly, three parts lit in turn | AIR-26-05 p. 69 real page | bed low |
+| 13:00 | V | What did the NTSB decide? (25 s) | The probable cause, whole (C09), three parts lit in turn | AIR-26-05 p. 69 real page | bed low |
 | 13:40 | V | What changed? | New: A-26-64 (upset training), A-26-65 (surveillance of fast-growing operators); A-24-18 reiterated, classed Open—Unacceptable Response (C30). The FAA's reply **(to confirm)** | report pp. 70–71 | |
 | 14:20 | V | The other side | Bering Air's response **(to confirm)**; wrongful-death suits by families, allegations, pending; the company declined comment while they proceed (brief) | news line attributed on screen | |
 | 14:50 | V | Is it still in service? | As of the report, single-engine commuter aircraft are still outside 135.63(c) **(to confirm at fresh facts)** | the CFR text, live | |
-| 15:20 | V | (sign-off) | Below | | |
-| 15:50 | | Outro | Channel name only | | |
+| 15:10 | V | (sign-off, 20 s) | Below | | |
+| 15:30 | | Outro | Channel name only | | |
 
 ## Signature moments in full
 1. **The two fuel numbers (0:12, paid at 5:00).** The paper's "1,000 lb" in the pilot's hand (only if the docket holds
    the scan; else the report's text), and beside it the avionics readout settling on 1,464. The 464 lb gap lifts off
    as a block and lands on the 3D airplane's scale, which ticks over the line. Said: "The airplane recorded one
-   thousand, four hundred and sixty-four pounds of fuel. The paper said one thousand."
+   thousand, four hundred and sixty-four pounds of fuel. The paper said one thousand." The scan, if the docket has it, is shown only beside the
+   ledger of other flights, never alone.
 2. **The six knots (3:40, paid at 12:10).** One airspeed tape in 3D for the whole film. In Act II the red stall band
-   climbs from 78 to about 84 as the weight loads; in Act IV the recorded airspeed falls into it: 99, the autopilot
-   lets go; 89, the nose comes up; the band is six knots higher than the book's figure. The amber bracket on the six
+   climbs about six knots above the book's 78 as the weight loads; in Act IV the recorded airspeed falls into it: 99,
+   the horn and the autopilot letting go; 89, the nose comes up; the band is six knots higher than the book's figure. The amber bracket on the six
    knots is the channel's name made literal.
 3. **The fourth letter (9:30).** Four real recommendation letters stack on the desk, 1989 to 2024; the FAA's NOV 2024
-   line is highlighted; a date bar runs from it to 06 FEB 2025. No comment from us; the dates carry it.
+   line is highlighted with the alternatives it named beside it; a date bar runs from it to 06 FEB 2025. No comment
+   from us; the dates carry it.
 
 ## Hero builds (start at treatment approval)
 1. **The Caravan in 3D** (generic 208B form from public drawings, no livery, no registration): on the snowy ramp, its
@@ -115,15 +119,17 @@ with m (4,000 ft = 1,219 m).
    leading edge for TKS. Used at 0:04, 2:00, 3:00, 5:00.
 2. **The airspeed tape** (G1000-like, our own design, no brand marks; labelled RECONSTRUCTION, values from AIR-26-05):
    the stall band, the AOA trace against the clean model, the airspeed trace replayed from the report's figures.
-3. **The ledger:** 35 rows, each leg's reported and recorded fuel rolling in, a gap bar, 7 rows red. Values only from
-   the report's Table 3 (to transcribe) and the text; any row without a published number is left blank, not guessed.
+3. **The ledger:** Table 3 exactly (7 flights: date, flight number, G1000 fuel, pilot-entered fuel, over each limit;
+   C35 and p. 27–28), the other 28 legs present but blank, and a last column "what a required manifest or FDM would
+   compare" (our framing, labelled). Built on the hero airplane's scale so the film never leaves the airplane.
 
 ## The viewers' real questions (comments, landscape §1) and where they are answered
-1. Why does the autopilot hand over only at 99 kt, with no warning? → 4:20 and 12:10 (the design as the NTSB
-   describes it; we do not argue the threshold).
-2. Do they weigh passengers? → 5:40 (the gap was fuel and empty weight, per the report).
+1. Why does the autopilot hand over only at 99 kt, with no warning? → 4:20 and 12:10: there is a warning, the
+   horn and light come with the handover (C33); its margin is certified within the weight limits.
+2. Do they weigh passengers? → 5:40: the gaps the NTSB names are fuel and empty weight; its estimate used the
+   company's own passenger and cargo figures. We do not claim more.
 3. "If you make waves you get fired" / is this the culture? → 6:00–8:50, with the record, not anecdotes: the ledger,
-   finding 15, the oversight findings.
+   flown by line pilots (C36), finding 15, the oversight findings.
 4. Why did he pull back? → 12:10–12:45, as found, without speculation.
 5. Was the company otherwise safe? → 14:20, its own response; the NTSB found no mechanical factor (C25).
 
@@ -133,8 +139,9 @@ with m (4,000 ft = 1,219 m).
 - 6:00–7:40, 14:20: **Bering Air.** Findings as the NTSB's; "normalization of deviance" attributed; its response and
   the pending suits as allegations, pending.
 - 7:40–9:50, 13:40: **the FAA and the POI.** Public role only, no name; the FAA's reasons in its words (SAS
-  assessments "equal, more immediate"; SAFO 18012; AC 120-27F) in the same beat as the refusal.
-- 1:00, 14:20: the communities and the families: no names, no faces, no grief footage; the airline as a lifeline.
+  assessments "equal, more immediate"; SAFO 18012; AC 120-27F) in the same beat as each decline.
+- 0:50, 14:20: the communities and the families: no names, no faces, no grief footage; the region's only passenger
+  carrier (C20), never our own "lifeline".
 - Thumbnail B's letters are generic props, not real documents; the film shows the real scans.
 
 ## What was cut (and why)
