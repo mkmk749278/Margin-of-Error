@@ -1,4 +1,4 @@
-# Bering Air 445: status and handoff (20 DEC 2026, 14:40 IST)
+# Bering Air 445: status and handoff (20 DEC 2026, 15:25 IST)
 
 Read this first in a new session, then `CLAUDE.md`, `brief.md` and the playbook parts it names.
 
@@ -23,25 +23,27 @@ Read this first in a new session, then `CLAUDE.md`, `brief.md` and the playbook 
 - Drive login re-minted by the owner (new client, GitHub secrets saved; Claude environment variables pasted after this
   session started, so this session never saw them).
 
+## Done in the second session (20 DEC 2026, PR #206 open)
+- **Drive:** this session's `GDRIVE_RCLONE_TOKEN` arrived cut (73 chars, no refresh token); the GitHub secrets work
+  (drive-check passed). New `.github/workflows/drive-ops.yml` (PR #205, merged) runs radar and Gemini handoff steps on
+  a runner; dispatch it with `gh api ... dispatches -f ref=<branch>`. **Owner: re-paste the three Drive lines into the
+  Claude environment** before the next session.
+- Radar read and our dated line pushed (Gemini still had "repackage or pause" open; closed as decided).
+- **Gemini:** one request on Drive carrying `research` (docket items, rival transcripts, both sides' responses, USCG
+  footage) and the `thumbnail` task (one `to_gemini.md` per film: a second push replaces the first, PLAYBOOK §14.6).
+  Emails sent 15:14 and 15:20 IST. Wake-ups land on PR #206.
+- `claims.csv` C10–C30 from AIR-26-05 (gate passes, 30 confirmed). `research/landscape.md` (rivals via the API, top
+  comments, edge). `treatment.md` v1: "the audit nobody ran", 16:00, three signature moments, three hero builds,
+  three Shorts doors.
+- Independent treatment review running in a no-repo session (`review/treatment_review_packet_v1.md`).
+
 ## Next, in order
-1. Check Drive works in the session: `GDRIVE_LS=1 scripts/gdrive_pull.sh bering-air-445 -` (errors are hidden in LS
-   mode; if empty, test with `rclone lsf` as in the script, showing stderr).
-2. `scripts/bridge_inbox.sh`; `scripts/radar.sh pull`, add a dated line under this project in `radar/where_we_are.md`
-   ("20 DEC: demand scan → Bering Air 445 next; Potomac retitled, 3 Shorts doors scheduled"), `radar.sh push`.
-3. Open the session's PR, then push the thumbnail handoff with it:
-   `scripts/gemini_handoff.sh push bering-air-445 thumbnail --pr <N> --attach films/bering-air-445/brief.md --attach films/bering-air-445/claims.csv`,
-   send the printed `[GEMINI-HANDOFF]` email (Gmail connector, owner's own address), `subscribe_pr_activity`, one
-   `send_later` check-in 10 min later.
-4. Same day: a Gemini **research** handoff: (a) list the NTSB docket ANC25MA018 items with their docBLOB ids
-   (data.ntsb.gov/Docket now redirects to the my.ntsb.gov app; direct docBLOB links still work), especially the POI,
-   director of safety and president interviews, the weight-and-balance study, photos; (b) transcripts or summaries
-   of the three biggest films (Mentour Pilot 07 NOV 2026, Pilot Debrief 02 AUG 2026, Taking Off 05 OCT 2026): does
-   any tell the A-89-135 → A-24-18 chain? (c) Bering Air's and the FAA's public responses to the report.
-   If Gemini can't open the docket, a one-tap Cowork request (PLAYBOOK §11.1).
-5. `research/landscape.md` (what everyone says vs the record, our edge), then `treatment.md` (3+ angles, 3+ cold
-   opens, beat sheet, signature moments, hero build: the Caravan's two weight limits and the stall margin in 3D,
-   Shorts plan) → independent treatment review → **owner approves treatment, title and thumbnails**.
-6. Target 15–17 min. Fact-check at max in a fresh context before narration.
+1. Gemini reply: `drive-ops` op `handoff-pull` (slug bering-air-445) → `review/gemini_research.md` →
+   `review/gemini_research_check.md`; thumbnails from Drive `bering-air-445/thumbnails/` → remove the mark, check
+   words and numbers, 1280×720 JPG.
+2. Treatment review → `review/treatment_review_v1.md` and its check → treatment v2.
+3. Owner: approve treatment, title and thumbnails. Same day: Gemini `media-scout`.
+4. Fact-check at max in a fresh context; then the opening (0:00–0:45) through the promise check.
 
 ## Watch
 - Potomac 48-hour read after PM1 (Tue 22 DEC afternoon IST): Browse impressions, CTR; 7-day read 27 DEC.
