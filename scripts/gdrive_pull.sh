@@ -8,6 +8,7 @@
 # Needs GDRIVE_RCLONE_TOKEN, exactly like scripts/upload_gdrive.sh (PLAYBOOK §1); reuses its pinned rclone.
 set -euo pipefail
 SRC="${1:?Drive path under Margin-of-Error/, e.g. <slug>/footage}"; DST="${2:?local folder}"
+[[ $SRC == "." ]] && SRC=""   # "." = the root folder itself (pull-folder)
 RCLONE_VER=v1.71.1
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 CACHE="$ROOT/.cache/rclone"
