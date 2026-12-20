@@ -1,6 +1,6 @@
 # Bering Air 445: treatment (v2, 20 DEC 2026)
 
-Status: v2 after the independent review (`review/treatment_review_v1_check.md`); for the owner. Facts: `claims.csv` C01–C30 (all from NTSB AIR-26-05,
+Status: v2 after the independent review (`review/treatment_review_v1_check.md`) and the Gemini research (`review/gemini_research_check.md`: none of the three big films tells the 1989–2024 chain); for the owner. Facts: `claims.csv` C01–C30 (all from NTSB AIR-26-05,
 page in `note`); anything marked **(to confirm)** waits on the Gemini research handoff or a record we have not opened.
 
 ## The locked promise (to lock with the owner's approval)
@@ -17,8 +17,8 @@ All three keep one promise (the case, the paper against the airplane, the rule),
 sentence 1 says the 736 lb and the paper's figure; the fuel readout is on screen by 0:12; the four requests are named
 by 0:35.
 
-**Thumbnail C note:** the Gemini request (sent before the review) asked for a pen-written number; when finishing, we
-replace the handwriting with a printed field or drop C (review point 10).
+**Thumbnails:** all three finished at 1280×720 in `youtube/thumbnails/` (A, B, and C v2: only "1,464 LB" on the screen,
+"1,000" typed, no handwriting, after review point 10).
 
 ## Logline
 On the day it crashed, the airplane's own avionics knew how much fuel it carried. The paperwork said less, as it had on
@@ -67,7 +67,7 @@ with m (4,000 ft = 1,219 m).
 | 0:00 | I | (cold open) | Real aerial of the sea ice off Nome; the ADS-B track draws to its last point, 1520:09, 1,325 ft | USCG footage **(to confirm)**, else report wreckage photo with a push; track from AIR-26-05 fig. (C01) | wind, rotor wash far off |
 | 0:04 | I | What was wrong? | Hard cut to the hero: the Caravan on the Unalakleet ramp, a weight readout rolling past 8,807 (amber line) and 9,062 (red line) to 9,798; "736 LB OVER" locks on its word. S1: the NTSB found it took off about 736 lb over, on paperwork that said 9,044 | hero 3D (RECONSTRUCTION), C02, C03 | the readout ticks; a low hit on "over" |
 | 0:12 | I | How do they know? | The pilot flight report's fuel 1,000 lb beside the G1000's 1,464 lb, the airplane's own record | report p. 16 text and docket flight report scan **(to confirm)** (C04) | one paper sound, one tone |
-| 0:20 | I | (a real human, 4 s) | The NTSB board meeting, 30 JUL 2026: an investigator presenting the weight finding; if no video exists, the POI's quoted line on the desk instead | NTSB board video **(to confirm; Termux)** | room tone |
+| 0:20 | I | (a real human, 4 s) | The NTSB board meeting, 30 JUL 2026: Homendy on scene in Nome, FEB 2025 (no board meeting was held: report dated 03 JUL, released 30 JUL 2026, C42); if no public video, Coast Guard footage of the search crew | NTSB Nome media briefing **(to confirm; Termux)** | room tone |
 | 0:30 | I | **Open loop** | "It was not the only flight that week. And the rule that would have made anyone check had been asked for four times since 1989." (C08, C05, C06) | the 35-leg ledger flickers in, 7 rows red, gone | bed enters |
 | 0:40 | I | Method (5 s) | The 95-page final report, the docket, four recommendation letters | the report's cover, the letters fanned (real scans) | |
 | 0:50 | I | Who was aboard? (25 s) | 06 FEB 2025, Unalakleet to Nome, one pilot, nine passengers, all killed (C01); Bering Air, by then the only passenger-carrying operator in the region (C20). No names, no faces, no search footage under the count | map of Norton Sound, USCG search footage **(to confirm)** | |
@@ -93,8 +93,8 @@ with m (4,000 ft = 1,219 m).
 | 12:10 | IV | **Signature: the crossing** | 99 kt: horn, light, autopilot off (C12, C33). 89 kt: the elevator input, pitch 10–12°, past the critical angle (C13). The band sits about six knots above the book's 78 (C10). 70 kt; 5,000 fpm | hero 2: trace meets band, the six knots bracketed in amber, then red | engine drone thins; one hit |
 | 12:45 | IV | What did the pilot do? | As found: the pitch input was against FAA guidance (finding 4); airspeed not monitored, likely workload (finding 9); his qualifications and medical not factors (C25) | finding text on the desk | |
 | 13:00 | V | What did the NTSB decide? (25 s) | The probable cause, whole (C09), three parts lit in turn | AIR-26-05 p. 69 real page | bed low |
-| 13:40 | V | What changed? | New: A-26-64 (upset training), A-26-65 (surveillance of fast-growing operators); A-24-18 reiterated, classed Open—Unacceptable Response (C30). The FAA's reply **(to confirm)** | report pp. 70–71 | |
-| 14:20 | V | The other side | Bering Air's response **(to confirm)**; wrongful-death suits by families, allegations, pending; the company declined comment while they proceed (brief) | news line attributed on screen | |
+| 13:40 | V | What changed? | Bering Air's own changes: a release system that no longer lets an overweight flight go or load weights be altered (C40); the POI now reviews every archived record "in-depth" (C41). New: A-26-64, A-26-65; A-24-18 reiterated, Open—Unacceptable Response (C30). The NTSB asked the FAA to reply within 90 days; no public reply found (to confirm at fresh facts). Homendy: "a series of preventable breakdowns that eroded critical safety margins" (C38) | report pp. 70–71 | |
+| 14:20 | V | The other side | Bering Air's response to the report ("declined to provide a statement", KTOO, **to confirm**); wrongful-death suits by families, allegations, pending; the company declined comment while they proceed (brief) | news line attributed on screen | |
 | 14:50 | V | Is it still in service? | As of the report, single-engine commuter aircraft are still outside 135.63(c) **(to confirm at fresh facts)** | the CFR text, live | |
 | 15:10 | V | (sign-off, 20 s) | Below | | |
 | 15:30 | | Outro | Channel name only | | |

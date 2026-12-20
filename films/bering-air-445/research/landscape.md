@@ -2,8 +2,7 @@
 
 What everyone says vs what the record says, and our edge. Record: NTSB **AIR-26-05** (adopted and released 30 JUL
 2026; 95 pp; local text `assets/bering-air-445/records/AIR-26-05.txt`). Every fact below has a row in `claims.csv`
-(C01–C30, all `confirmed` from the report, page in `note`). Pending: the Gemini `research` handoff (docket items,
-rival transcripts, both sides' public responses); this file is updated when it lands.
+(C01–C30, all `confirmed` from the report, page in `note`). Gemini `research` reply checked in `review/gemini_research_check.md` (20 DEC 2026).
 
 ## 1. What everyone says
 **The films** (YouTube Data API, 20 DEC 2026; titles containing "Bering" or "445", 8 min+):
@@ -18,7 +17,9 @@ rival transcripts, both sides' public responses); this file is updated when it l
 
 **The common line:** a pilot under-reported the weight, flew slow in ice and pulled back in a stall. The two big films
 are pilot-commentary films told from the cockpit; both titles put the blame word on one man ("LIE", "Mistakes").
-Whether either tells the 1989–2024 recommendation chain is the open check (Gemini handoff, item 3).
+Gemini's transcript audit (lead, `review/gemini_research_check.md` #1): none of Mentour, Pilot Debrief or Taking Off (05 OCT 2026,
+18 min, 60,720 views) mentions the 1989–2024 recommendation chain or the NOV 2024 reply; Pilot Debrief says it will not "get
+into the weeds" of the FAA oversight.
 
 **What viewers ask** (top comments by likes, the two big films and the first news film):
 1. *The autopilot hides the problem, then hands over with no warning* (766 likes, Mentour): "the autopilot is
