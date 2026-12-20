@@ -1186,6 +1186,9 @@ proxy does not restrict. The owner still sees every job and gets a notification 
   refuses: send `docBLOB?ID=<n>#<name>.pdf` (the fragment never leaves the phone; the `.pdf` ending makes the fetch
   script use curl). Auto-numbered names skip any `clipNN` already in the phone's folder, so pad the list past them.
   *Why:* the owner's phone ran the raw links as shell commands; the queue keeps the phone out of it.
+  **Result (20 DEC 2026): the docket serves its app page (477 bytes of HTML) to the phone's curl too.** A docket PDF
+  needs a real browser (Gemini, or the owner's phone browser); the worker is still right for Commons (`?action=raw`
+  gives the licence wikitext) and any direct file link. Check every fetched "PDF" with `file` before reading it.
 - **Status:** the job moves to `Studio-Queue/done/` or `failed/`; the log is `Studio-Queue/logs/<job>.log` (the Drive
   connector reads both). Read the log, pull the files, look at every one. A failed job is reported to the owner in one
   line with the log's reason; never resubmitted blind (the owner's Studio-Retry widget re-queues failed jobs). No log
