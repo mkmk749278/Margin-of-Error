@@ -1,0 +1,84 @@
+# Cut a film's Shorts from its approved master on a runner (PLAYBOOK §13.5): pulls the master from Drive
+# <film>/renders/<master>, runs scripts/shorts_build.py on films/<film>/shorts/shorts.json, renders each through the
+# `Short` composition (1080x1920, 60 fps), measures loudness, writes a 1 fps contact sheet per Short, and puts the
+# files in Drive <film>/shorts/ and in a run artifact. Needs the repo secret GDRIVE_RCLONE_TOKEN.
+name: shorts-build
+on:
+  workflow_dispatch:
+    inputs:
+      film:
+        description: "films/<film> with shorts/shorts.json"
+        required: true
+      master:
+        description: "file name in Drive <film>/renders/ (copied to the path shorts.json names)"
+        required: true
+      only:
+        description: "one Short id (empty = all)"
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  shorts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      GDRIVE_RCLONE_TOKEN: ${{ secrets.GDRIVE_RCLONE_TOKEN }}
+      GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+      GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+      FILM: ${{ inputs.film }}
+      MASTER: ${{ inputs.master }}
+      ONLY: ${{ inputs.only }}
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-node@v4.1.0
+        with:
+          node-version: "22.11.0"
+      - name: Install
+        run: npm ci --no-audit --no-fund && npx remotion browser ensure
+      - name: ffmpeg and ffprobe from Remotion's own compositor (no apt; PLAYBOOK §10.5)
+        run: |
+          D="$PWD/node_modules/@remotion/compositor-linux-x64-gnu"
+          mkdir -p "$HOME/bin"
+          for b in ffmpeg ffprobe; do
+            printf '#!/bin/sh\nLD_LIBRARY_PATH="%s" exec "%s/%s" "$@"\n' "$D" "$D" "$b" > "$HOME/bin/$b"
+            chmod +x "$HOME/bin/$b"
+          done
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+      - name: Master from Drive
+        run: |
+          set -euo pipefail
+          [[ $FILM =~ ^[a-z0-9-]+$ && $MASTER =~ ^[A-Za-z0-9._-]+$ ]] || { echo "::error::bad input"; exit 1; }
+          DEST=$(python3 -c "import json;print(json.load(open('films/$FILM/shorts/shorts.json'))['master'])")
+          mkdir -p "$(dirname "$DEST")" pull
+          GDRIVE_INCLUDE="$MASTER" scripts/gdrive_pull.sh "$FILM/renders" pull > /dev/null || true
+          ls -la pull
+          [[ -f "pull/$MASTER" ]] || { echo "::error::pull/$MASTER missing"; exit 1; }
+          mv "pull/$MASTER" "$DEST"
+      - name: Cut spans
+        run: |
+          if [[ -n $ONLY ]]; then python3 scripts/shorts_build.py "films/$FILM" --only "$ONLY"; else python3 scripts/shorts_build.py "films/$FILM"; fi
+      - name: Render, measure, contact sheets
+        shell: bash
+        run: |
+          set -eo pipefail
+          mkdir -p out
+          for p in films/$FILM/shorts/*.props.json; do
+            id=$(basename "$p" .props.json)
+            [[ -z $ONLY || $id == "$ONLY" ]] || continue
+            npx remotion render src/index.ts Short "out/$id.mp4" --props="$p" --crf 16 --concurrency 4 \
+              2>&1 | grep --line-buffered -vE "differing memory|CGroup|MemAvailable|--memory flag|lower amount of memory" | tail -5
+            ffmpeg -hide_banner -nostats -i "out/$id.mp4" -af ebur128=peak=true -f null - 2>&1 | grep -E "^\s+(I|Peak):" | tr -s ' ' > "out/$id.loudness.txt"
+            ffmpeg -v error -y -i "out/$id.mp4" -vf "fps=1,scale=270:-1,tile=10x6" -frames:v 1 "out/$id.sheet.jpg"
+            ffmpeg -v error -y -i "out/$id.mp4" -frames:v 1 -q:v 2 "out/$id.frame0.jpg"
+            echo "$id: $(ffprobe -v error -show_entries format=duration -of csv=p=0 "out/$id.mp4") s; $(cat "out/$id.loudness.txt" | xargs)"
+          done
+      - uses: actions/upload-artifact@v4.6.2
+        with:
+          name: shorts
+          path: out/
+          compression-level: 0
+          retention-days: 7
+      - name: To Drive
+        run: scripts/upload_gdrive.sh --sub "$FILM/shorts" out/*.mp4
