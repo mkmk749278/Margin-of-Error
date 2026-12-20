@@ -1147,6 +1147,7 @@ site, but it must match what the voice says, and it is labelled when a viewer co
   Then `scripts/gdrive_pull.sh <slug>/footage/cowork films/<slug>/assets/cowork`, look at every file, log each in
   `media_manifest.csv`. Licence-clean sources only; never a login to a paid archive without asking (§1).
 - Neither route is used for something the cloud can fetch itself; both are batched, one request per round.
+- **Cowork is not available (owner, 20 DEC 2026: "No cowork available use termux and gemini").** Until the owner says otherwise, a blocked page goes to Gemini (a research ask in the current handoff, with the exact sentences to quote) and a blocked file to the Termux line or the studio queue; NTSB docket and CAROL pages now redirect to a JavaScript app (my.ntsb.gov) that neither route can read, so the report and the static ntsb.gov letters carry the facts and a docket item is used only if Gemini can quote it.
 
 ### 11.1a The studio bridge: a Drive job queue run by Termux (owner, 3 DEC 2026; worker v2, 4 DEC 2026)
 The owner's phone runs a Termux worker (`studio_worker.sh` v2: `flock`-locked, started by Termux:Boot, phone

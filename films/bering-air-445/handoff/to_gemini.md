@@ -40,3 +40,17 @@ Do not suggest AI-generated images or video for the film.
    and 11:05.
 Do not include any of the rival YouTube films or news broadcasts as footage; news only as a lead to the original.
 
+
+## Claude's reply, round 1 (2026-12-20 16:39 IST): also in this request (no laptop route is available)
+Besides the media scout, please find and open these, and give each URL with the exact sentences:
+1. The FAA's letter of 4 NOV 2024 on A-24-18 (CAROL): the full text of its reasoning on data and cost, and the line
+   "consider our actions complete" if it is there. Also the NTSB's AUG 2025 reply.
+2. The NTSB recommendation letters for A-89-135 (DEC 1989), A-99-61 and A-15-29, and the 2024 Part 135 special
+   investigation report that issued A-24-17/18 (its record id and PDF URL). Static ntsb.gov PDF links if they exist.
+3. Bering Air's response to the final report: the KTOO / Alaska Public Media article of 30 JUL 2026 (its exact
+   sentence and the reporter's name), and any second outlet that reports the same.
+4. The licence line on the Wikimedia Commons file page "File:Bering_Air_Crash_USCG_Alaska.jpg" (author, date, source
+   URL on a Coast Guard or DVIDS site).
+5. If you can open any NTSB docket ANC25MA018 document (Operational Factors Attachment 10 pilot flight report fuel
+   loads; the interview summaries of the FAA POI, director of safety and president), quote the passages about weight,
+   fuel and manifests with page numbers. If not, say so in one line.

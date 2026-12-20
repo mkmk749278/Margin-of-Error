@@ -1,4 +1,7 @@
-# Cowork request, round 1 (20 DEC 2026)
+# Cowork request, round 1 (20 DEC 2026): NOT SENT
+
+The owner has no Cowork (20 DEC 2026). Items 1-4 went to Gemini (media-scout request, reply round 1); item 5 to the
+owner's Termux line. Kept for the record.
 
 ```text
 Download these files and save them to Google Drive, folder Margin-of-Error/bering-air-445/footage/cowork/ (create it if missing). Keep the original file names, the highest quality offered, no re-encoding.
