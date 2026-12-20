@@ -58,18 +58,17 @@ Read this first in a new session, then `CLAUDE.md`, `brief.md` and the playbook 
   letters and Bering Air's response are now settled by the fact-check).
 - Owner's Termux line sent: 8 YouTube videos + 4 Commons stills to Drive `bering-air-445/footage/`.
 
-## Next, in order (18:45 IST, 20 DEC 2026)
-- Done since: audience review (9 of 10 applied) and fairness pass at max (F01-F21 applied, F22 kept as a picture rule)
-  → narration v3, about 2,310 words, about 16:15-16:45 (`review/fairness_v1_check.md`); claims C99-C104, gate passes
-  (104: 99 confirmed). Gemini round 2 research APPROVED. Owner chose (20 DEC): thumbnail A a printed, typed weight
-  field (image to be remade); challenger 1 "The Manifest Rule the NTSB Has Asked For Since 1989"; no "knowingly".
-1. Owner phone step: the three docket PDFs and the Commons licence into Drive `bering-air-445/records/`, then
-   "docket done". Then pull (drive-ops op=pull task=records), confirm the FAA party submission (AVP-110 supports the
-   rule), the weight-and-balance sheet (fly kit 80 + TKS 92 = the 172 lb gap) and the photo licence; fold into v4.
-2. Gemini `narration-review` on v3 (then a `thumbnail` round for A's printed field; one request file at a time).
-3. Owner approves the narration, with the recording blocks.
-4. In parallel: hero builds (Caravan in 3D, airspeed tape with the AOA trace, the Table 3 ledger).
-5. Before release: court-record check of the suits' status (moves "as of August twenty twenty-six").
+## Next, in order (20:45 IST, 20 DEC 2026)
+- Done since 18:45: Gemini narration review (v4); docket originals in by Cowork (7 PDFs, Drive `records/`,
+  local `assets/bering-air-445/records/`); narration v5 with the FAA party submission (AVP-110 supports the three
+  requests) and the weight sheet (fly kit 80 + TKS 92; the 754 lb gap closes exactly); C106-C107; USCG wreck photo
+  licence confirmed (public domain). About 2,390 words, about 16:45-17:15. Recording blocks in `vo/vo_blocks.md`.
+1. **Owner approves narration v5** (sent 20 DEC). Then the owner records the two blocks in ElevenLabs (Marcus) and
+   uploads them (studio `upload_vo`), or the session generates them if the API has credits.
+2. Audio checks: vo_review, Resemble Enhance A/B, Gemini `audio-audit`.
+3. In parallel: hero builds (Caravan in 3D, airspeed tape with the AOA trace, the Table 3 ledger from Att 16),
+   Gemini `thumbnail` round for A's printed field.
+4. Before release: court-record check of the suits' status.
 
 ## Watch
 - Potomac 48-hour read after PM1 (Tue 22 DEC afternoon IST): Browse impressions, CTR; 7-day read 27 DEC.
