@@ -58,15 +58,18 @@ Read this first in a new session, then `CLAUDE.md`, `brief.md` and the playbook 
   letters and Bering Air's response are now settled by the fact-check).
 - Owner's Termux line sent: 8 YouTube videos + 4 Commons stills to Drive `bering-air-445/footage/`.
 
-## Next, in order
-1. Gemini round 2 reply → `review/gemini_research_r2_check.md` (the docket items, the USCG wreck photo).
-2. The owner's Termux files: pull with drive-ops (`pull`, task `footage/...`), look at each, licence in `.info.json`,
-   `media_manifest.csv`.
-3. Narration: the opening (0:00–0:45) first, promise check (PLAYBOOK §5.1), then the rest; vo_lint, fairness pass
-   (fresh session, max), audience review → **owner approves the narration**.
-4. In parallel: hero builds (Caravan in 3D, airspeed tape, the Table 3 ledger).
+## Next, in order (17:30 IST)
+- Done since: owner approved the corrected promise; Termux footage in (11 of 13; the USCG photo of the 445 wreck
+  found, licence pending; most of Gemini's list rejected on sight); opening written, promise check passes; narration
+  v1 (about 2,020 words, about 14:30-15:00) in `script/narration.md`, `vo.txt`, vo_lint passes; claims C96-C97.
+1. Running: audience review (no-repo session session_014NUgNh5yRa2ier45DpUY52) and fairness pass at max
+   (session_014NUgNjHjfQa5m3Mgu74f9j, pushes `claude/bering-fairness-r1`). Check each, fix, v2.
+2. Gemini: round 2 research (docket, the wreck photo's licence) pending; then the `narration-review` handoff on v2
+   (one request file at a time: wait for round 2 first).
+3. Owner approves the narration (v2), with the recording blocks.
+4. In parallel: hero builds (Caravan in 3D, airspeed tape with the AOA trace, the Table 3 ledger).
 
 ## Watch
 - Potomac 48-hour read after PM1 (Tue 22 DEC afternoon IST): Browse impressions, CTR; 7-day read 27 DEC.
 - FAA nationwide ground stop of 13 NOV 2026: a film once the root-cause record is public. UPS 2976: board 18 MAY 2027.
-- Session branches to delete: `claude/peaceful-davinci-hh2nsq`, `claude/bering-factcheck-r1`.
+- Session branches to delete: `claude/peaceful-davinci-hh2nsq`, `claude/bering-factcheck-r1`, later `claude/bering-fairness-r1`.
