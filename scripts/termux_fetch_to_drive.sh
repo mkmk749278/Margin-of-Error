@@ -64,7 +64,7 @@ for e in "${entries[@]}"; do
   if [[ -n "$done_file" ]]; then echo "   already here ($done_file), skipped"; ok=$((ok + 1)); continue; fi
   if [[ "$url" =~ \.(jpe?g|png|tiff?|webp|pdf|mp3|wav|flac|m4a|mp4|mov|webm)(\?.*)?$ ]]; then
     ext="${BASH_REMATCH[1]}"
-    if curl -sfL --retry 3 -A "Mozilla/5.0 (Linux; Android 14) Mozilla" -o "$name.$ext" "$url"; then
+    if curl -sfL --retry 3 --connect-timeout 20 -m 300 -A "Mozilla/5.0 (Linux; Android 14) Mozilla" -o "$name.$ext" "$url"; then
       echo "$name,$name.$ext,$url,,,,"  >> fetched.csv; ok=$((ok + 1))
     else
       rm -f "$name.$ext"; echo "$name,,$url,,FAILED,," >> fetched.csv; echo "   failed" >&2
