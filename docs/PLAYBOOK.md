@@ -1180,6 +1180,12 @@ proxy does not restrict. The owner still sees every job and gets a notification 
   for the spans (with 3 s of handle each side), `fetch_media` only when the whole video is needed. A clip is still looked
   at frame by frame before use (§11.2); licence rules unchanged. `gh_workflow` dispatches are still counted against
   the 15-runner cap and start only what the session would start itself.
+- **From the session without a Drive token (20 DEC 2026):** `drive-ops.yml` op `studio-job` (task = the action,
+  attach = the arguments) queues the job from a runner, and op `studio-status` lists pending/done/failed for the slug
+  and pulls its logs. A docket link (`docBLOB?ID=…&FileExtension=pdf&FileName=…`) carries `&`, which the worker
+  refuses: send `docBLOB?ID=<n>#<name>.pdf` (the fragment never leaves the phone; the `.pdf` ending makes the fetch
+  script use curl). Auto-numbered names skip any `clipNN` already in the phone's folder, so pad the list past them.
+  *Why:* the owner's phone ran the raw links as shell commands; the queue keeps the phone out of it.
 - **Status:** the job moves to `Studio-Queue/done/` or `failed/`; the log is `Studio-Queue/logs/<job>.log` (the Drive
   connector reads both). Read the log, pull the files, look at every one. A failed job is reported to the owner in one
   line with the log's reason; never resubmitted blind (the owner's Studio-Retry widget re-queues failed jobs). No log
