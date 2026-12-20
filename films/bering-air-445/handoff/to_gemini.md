@@ -1,33 +1,33 @@
 ---
 repo: Margin-of-Error
 slug: bering-air-445
-task_type: research
-created_ist: 2026-12-20 17:20 IST
+task_type: narration-review
+created_ist: 2026-12-20 18:01 IST
 return_path: bering-air-445/handoff/from_gemini.md
 ---
 
-# Request for Gemini: research round 2, bering-air-445
+# Request for Gemini: narration-review, bering-air-445
 
-Thank you for the media scout. It is checked and logged. Five records from the round-1 add-on came back unanswered.
-These pages are blocked from our side (NTSB CAROL and docket are a JavaScript app; KTOO refuses us), so you are the
-route for them. For each one, give the URL you opened and **the exact sentences, copied word for word**. If you
-cannot open a page, say so in one line rather than summarising from memory or from a news story.
+## Files in Drive to inspect
+- Narration: `Margin-of-Error/bering-air-445/handoff/narration.md` (v3, attached with this request; claim ids under each paragraph), the exact voice text `vo.txt`, and `claims.csv` (attached).
+- Locked promise: the NTSB found Bering Air 445 took off about 736 lb over its weight limit on paperwork that showed it within limits, and the rule that would have made that paperwork a required record inspectors could audit had been asked for four times since 1989. Main title "Bering Air 445: The Paperwork Said 9,044 lb. The NTSB Estimated 9,798.", thumbnail `736 LB OVER`.
 
 ## Specific checks requested
-1. **FAA letter of 04 NOV 2024 on NTSB recommendation A-24-18** (CAROL, sr-details/A-24-018 or the letters tab): the
-   FAA's reasoning on data and cost, and the line "consider our actions complete" if it is there. Also the NTSB's
-   reply of AUG 2025 and the status it gives A-24-18.
-2. **NTSB recommendation letters A-89-135 (DEC 1989), A-99-61 and A-15-29**, and the 2024 Part 135 special
-   investigation report that issued A-24-17 and A-24-18 (its report number and PDF URL). Static ntsb.gov PDF links
-   if they exist.
-3. **Bering Air's response to the final report** (30 JUL 2026): the KTOO / Alaska Public Media article, the exact
-   sentence quoted from Bering Air and the reporter's name, plus any second outlet that reports the same response.
-4. **The Coast Guard photo of the 445 wreck site**: the Wikimedia Commons file page
-   "File:Bering_Air_Crash_USCG_Alaska.jpg" if it exists (author, date, licence line, source URL on a Coast Guard or
-   DVIDS site), or the original release on uscg.mil, news.uscg.mil or dvidshub.net.
-5. **NTSB docket ANC25MA018**: if you can open any document (Operational Factors attachment with the pilot flight
-   report fuel loads; interview summaries of the FAA principal operations inspector, the director of safety, the
-   president), quote the passages on weight, fuel and manifests with page numbers. If not, say so in one line.
+Read it as five viewers: a US airline pilot, a UK civil engineer, a Canadian finance analyst, an Australian
+mechanic, and a curious German software developer watching in English.
+1. Does sentence 1 keep the thumbnail's promise? Open loop by 0:30, the question by 2:30, re-hooks near 3 and 6 min?
+2. Where would each viewer stop watching? Quote the line.
+3. Any line that sounds like commentary, outrage, PR or an AI voice-over script; any partisan word; any US body not
+   glossed for UK viewers or UK body not glossed for US viewers.
+4. Scores 1–10 per viewer: watch to the end, trust, subscribe.
 
-## Reply format
-One section per item: URL, verbatim quote(s), the date on the document. No footage this round.
+5. Fairness, as a viewer would feel it: does any line still read as blaming the pilot (never named), the FAA
+   inspector or the controller beyond what the NTSB found? Does the FAA's side (its reasons in 1990, 2014, 2015,
+   2020, 2024) come through fairly? Does Bering Air's side (its president's email, its changes since the crash)?
+6. Pace: v3 is about 2,310 words (about 16:15-16:45). Name any paragraph a viewer would feel as slow, and the one
+   sentence you would cut from it.
+7. Numbers: is any spoken number hard to follow by ear (several in one sentence)? Quote it.
+
+Context: this narration has already passed our fact-check, an independent audience review and a fairness pass;
+`review/fairness_v1_check.md` lists what changed. Facts are not to be re-researched here: flag, do not rewrite.
+Answer with a verdict line `APPROVED` or `CHANGES`, then the points, each quoting the line.
