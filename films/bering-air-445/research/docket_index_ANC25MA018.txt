@@ -1,0 +1,282 @@
+        Aviation Investigation - ANC25MA018                                                                                                               Last Modified
+                                                                                                                                                            07/31/2026
+
+
+
+
+      Project Summary
+
+      NTSB #                                    Mode                                               Date of Accident                         City
+      ANC25MA018                                Aviation                                           02/06/2025                               Nome
+
+
+      State/Region                              Country                                            Published Release Date
+      Alaska                                    United States                                      02/11/2026
+
+
+
+
+Docket Items: 80
+
+
+
+ #             Title                                                                                                                               Type
+
+
+ 1             Operational Factors Group Chair's Factual Report                                                                                    PDF
+
+
+ 2             Operational Factors Attachment 1 - Bering Air Personnel Interview Transcripts                                                       PDF
+
+
+ 3             Operational Factors Attachment 2 - FlightSafety International Personnel Transcripts                                                 PDF
+
+
+ 4             Operational Factors Attachment 3 - FAA Personnel Interview Transcripts                                                              PDF
+
+
+ 5             Operational Factors Attachment 4 - Flight and Duty Records                                                                          PDF
+
+
+ 6             Operational Factors Attachment 5 -Bering Air Training Records                                                                       PDF
+
+
+ 7             Operational Factors Attachment 6 - Passenger Memorandum of Records Bering Air Flight 445                                            PDF
+
+
+ 8             Operational Factors Attachment 7 - Pilot Operating Handbook and Aircraft Flying Handbook {Excerpts]                                 PDF
+
+
+ 9             Operational Factors Attachment 8 - Bering Air General Operations Manual [Excerpts]                                                  PDF
+
+
+ 10            Operational Factors Attachment 9 - Bering Air GOM Postaccident Changes                                                              PDF
+
+
+ 11            Operational Factors Attachment 10 - Pilot Flight Report Fuel Loads                                                                  PDF
+
+
+ 12            Operational Factors Attachment 11 - January 2025 ADS-B Overwater Flights                                                            PDF
+
+
+ 13            Operational Factors Attachment 12 - Aviation Safety Reporting Data                                                                  PDF
+
+
+ 14            Operational Factors Attachment 13 - N321BA Airplane Weight and Balance                                                              PDF
+
+
+ 15            Operational Factors Attachment 14 - Pilot Flight Reports for February 6, 2025                                                       PDF
+
+
+ 16            Operational Factors Attachment 15 - Accident Flight Exemplar Weight and Balance [G1000 Data]                                        PDF
+
+
+               Operational Factors Attachment 16 - N321BA Exemplar Weight and Balance January 28, 2025, to February 5,
+ 17                                                                                                                                                PDF
+               2025
+
+ 18            Operational Factors Attachment 17 - Exemplar Weight and Balance February 6, 2025, Flight 830 OME - SMK                              PDF
+
+
+ 19            Weather Factual Report                                                                                                              PDF
+
+
+ 20            Weather Attachment 1 - PAOM ASOS Edit Logs                                                                                          PDF
+
+
+ 21            Weather Attachment 2 - PAOM Maintenance Logs                                                                                        PDF
+
+
+ 22            Weather Attachment 3 - PAOM Maintenance Documentation                                                                               PDF
+
+
+ 23            Weather Attachment 4 - GOES-18 Visible Satellite Imagery Animation - 1330 to 1700 AKST                                              GIF
+
+
+ 24            Weather Attachment 5 - GOES-18 Infrared Satellite Imagery Animation - 1330 to 1700 AKS                                              GIF
+
+
+ 25            Weather Attachment 6 - JPSS Cross Section Imagery Reference Document                                                                PDF
+
+
+               Weather Attachment 7 - Animation of the PAEC WSR-88D Base Reflectivity Imagery - 1503 to 1539 AKST - 0.88°
+ 26                                                                                                                                                GIF
+               Elevation Scan
+
+                                                       National Transportation Safety Board • Docket printed December 20, 2026 • ntsb.gov
+
+https://web.ntsb.gov/Docket/?NTSBNumber=ANC25MA018                                                                                                         Total Pages: 3
+ #          Title                                                                                                                         Type
+
+
+            Weather Attachment 8 - Animation of the PAEC WSR-88D Base Reflectivity Imagery - 1503 to 1539 AKST - 1.32°
+ 27                                                                                                                                       GIF
+            Elevation Scan
+
+ 28         Weather Attachment 9 - ZAN CWSU PDWB Valid on the Day of the Accident                                                         ZIP
+
+
+ 29         Weather Attachment 10 - Transcript of Interview with AAWU Forecaster Responsible for the Weather Forecast                     PDF
+
+
+ 30         Weather Attachment 11 - Transcript of Interview with AAWU SOO                                                                 PDF
+
+
+ 31         Weather Attachment 12 - AAWU Graphics Valid at the Accident Time                                                              ZIP
+
+
+ 32         Weather Attachment 13 - AAWU Historical Knowledge on the Icing Graphic Categories                                             PDF
+
+
+ 33         Weather Attachment 14 - FAA Weather Camera Data                                                                               ZIP
+
+
+ 34         Weather Attachment 15 - NCAR Alaska Icing Output Information                                                                  PDF
+
+
+ 35         Weather Attachment 16 - Full Range of NCAR Icing Graphics                                                                     ZIP
+
+
+ 36         Weather Attachment 17 - Accident Flight Specific Icing Graphics                                                               PDF
+
+
+ 37         Weather Attachment 18 - ForeFlight Information                                                                                PDF
+
+
+ 38         Weather Attachment 19 - FAA’s Legal Interpretation of FIKI                                                                    PDF
+
+
+ 39         Weather Attachment 20 - PAMK AWOS Observations                                                                                PDF
+
+
+ 40         ATC - Group Chairman's Factual Report                                                                                         PDF
+
+
+ 41         ATC - Attachment 1 - Interview Transcripts                                                                                    PDF
+
+
+ 42         ATC - Attachment 2 - FAA Aircraft Accident Package                                                                            PDF
+
+
+ 43         ATC - Attachment 3 - ZAN ATC Audio Recordings                                                                                 ZIP
+
+
+ 44         ATC - Attachment 4 - OME ATC Audio Recordings                                                                                 ZIP
+
+
+ 45         ATC - Attachment 5 - ADS-B Data                                                                                               ZIP
+
+
+ 46         ATC - Attachment 6 - Record of Conversation – Vehicle Drivers                                                                 PDF
+
+
+ 47         ATC - Attachment 7 - ZAN Training and Staffing Documents                                                                      PDF
+
+
+ 48         ATC - Attachment 8 - ZAN Facility Administration and Operations Documents                                                     PDF
+
+
+ 49         ATC - Attachment 9 - OME Facility Administration and Operations Documents                                                     PDF
+
+
+ 50         Personal Electronic Devices - Specialist's Factual Report                                                                     PDF
+
+
+ 51         Attachment 1 to Personal Electronic Devices - Specialist's Factual Report                                                     PDF
+
+
+ 52         Attachment 2 to Personal Electronic Devices - Specialist's Factual Report                                                     PDF
+
+
+ 53         Airworthiness Factual Report                                                                                                  PDF
+
+
+ 54         Airworthiness Attachment 1 - Airplane Equipment List                                                                          PDF
+
+
+ 55         Airworthiness Attachment 2 - Maintenance Records -- 24 Month-Pitot Static Inspection                                          PDF
+
+
+ 56         Airworthiness Attachment 3 - Maintenance Records -- 100 Hour-12 Month Inspection                                              PDF
+
+
+ 57         Airworthiness Attachment 4 - Maintenance Records -- 200 Hour Inspection                                                       PDF
+
+
+ 58         Airworthiness Attachment 5 - Maintenance Records -- 800-400 Hour Inspection                                                   PDF
+
+
+ 59         Airworthiness Attachment 6 - Maintenance Records -- 1600 Hour Inspection                                                      PDF
+
+
+ 60         Airworthiness Attachment 7 - Maintenance Records -- AD Compliance                                                             PDF
+
+
+ 61         Airworthiness Attachment 8 - Maintenance Records -- Discrepancy Log (Jul2024-Jan2025)                                         PDF
+
+
+ 62         Airworthiness Attachment 9 - Maintenance Records -- Engine Power Console Discrepancy                                          PDF
+
+
+ 63         Airworthiness Attachment 10 - Weight & Balance Documentation (11 Seat Config)                                                 PDF
+
+
+ 64         Airworthiness Attachment 11 - Airplane Flight Record (Jun2024-Jan2025)                                                        PDF
+
+                                                     National Transportation Safety Board • Docket printed December 20, 2026 • ntsb.gov
+ 65         Airworthiness Attachment 12 - NTSB Material Lab Examination Summary                                                           PDF
+https://web.ntsb.gov/Docket/?NTSBNumber=ANC25MA018                                                                                               Total Pages: 3
+ #          Title                                                                                                                         Type
+
+
+ 66         Powerplants Factual Report                                                                                                    PDF
+
+
+ 67         Airplane Performance Study                                                                                                    PDF
+
+
+ 68         Propeller Factual Report                                                                                                      PDF
+
+
+ 69         Aircraft Systems - Specialist's Factual Report - DEC 2025                                                                     PDF
+
+
+ 70         Cockpit Display - Recorded Flight Data - Group Chair's Factual Report                                                         PDF
+
+
+ 71         Cockpit Display - Recorded Flight Data - Group Chair's Factual Report - Attachment 1                                          CSV
+
+
+ 72         Cockpit Display - Recorded Flight Data - Group Chair's Factual Report - Attachment 2                                          CSV
+
+
+ 73         Pilot/Operator Aircraft Accident Report, NTSB Form 6120.1                                                                     PDF
+
+
+ 74         McCauley_MPS-25-018 Teardown Inspection of Propeller from Cessna 208EX N321BA                                                 PDF
+
+
+ 75         Next of Kin Interview Transcripts Cox                                                                                         PDF
+
+
+ 76         Next of Kin Interview Transcripts Giebel                                                                                      PDF
+
+
+ 77         Statement of Party Representatives to NTSB Investigation                                                                      PDF
+
+
+ 78         Toxicological Report                                                                                                          PDF
+
+
+ 79         Party Submission -- Textron Aviation                                                                                          PDF
+
+
+ 80         Party Submission -- Federal Aviation Administration                                                                           PDF
+
+
+
+
+                                                     National Transportation Safety Board • Docket printed December 20, 2026 • ntsb.gov
+
+https://web.ntsb.gov/Docket/?NTSBNumber=ANC25MA018                                                                                               Total Pages: 3
+
