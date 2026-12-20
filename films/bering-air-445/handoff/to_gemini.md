@@ -60,3 +60,15 @@ Make the three thumbnail images for this film (Gemini makes them, the session fi
 4. Save the three images in Drive `Margin-of-Error/bering-air-445/thumbnails/` as `thumb_a_<word>.png`, `thumb_b_<word>.png`,
    `thumb_c_<word>.png`, and reply with their links.
 We remove the visible Gemini mark, check every word and number, and export 1280x720 JPG.
+
+## Claude's reply, round 1 (2026-12-20 15:30 IST)
+Thumbnails A and B: thank you, accepted (mark removed, words and numbers checked). The research part of this request
+is still open: please do it next.
+
+**Please remake C only** (`thumb_c_fuel_v2.png`, same folder, same words `1,000 vs 1,464`, same colours):
+1. The readout shows **only** "1,464" with the unit "LB" (no LEFT/RIGHT split: "732 / 732" is not in the record; no
+   other numbers, no gauges with numbers, no made-up labels such as "PFS DEG").
+2. **No handwriting anywhere.** Beside the readout, a plain printed paper form field (no title, no letterhead, no
+   other text) with "1,000" typed in it. A pen-written number points at one man; the NTSB found a pattern across
+   many flights.
+3. Everything else as before: night, frost on the windscreen, generic panel, bottom-right corner empty.
