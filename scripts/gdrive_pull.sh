@@ -46,6 +46,7 @@ if [[ -n ${GDRIVE_CLIENT_ID:-} && -n ${GDRIVE_CLIENT_SECRET:-} ]]; then
   export RCLONE_CONFIG_GD_CLIENT_ID="$GDRIVE_CLIENT_ID" RCLONE_CONFIG_GD_CLIENT_SECRET="$GDRIVE_CLIENT_SECRET"
 fi
 mkdir -p "$DST"
+if [[ -n ${GDRIVE_LS_RECURSIVE:-} ]]; then "$RCLONE" lsf -R --files-only --format "sp" --separator "  " "gd:$PREFIX$SRC" 2>/dev/null || true; exit 0; fi
 if [[ -n ${GDRIVE_LS:-} ]]; then "$RCLONE" lsf --files-only "gd:$PREFIX$SRC" 2>/dev/null || true; exit 0; fi
 INC=(); [[ -n ${GDRIVE_INCLUDE:-} ]] && INC=(--include "$GDRIVE_INCLUDE")   # one file name (or pattern) only
 "$RCLONE" copy --retries 4 --stats-one-line --stats 30s "${INC[@]}" "gd:$PREFIX$SRC" "$DST"
