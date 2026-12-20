@@ -6,15 +6,17 @@
 #                   (films/<slug>/handoff/to_gemini.md as committed on `ref`); the wake-up email is in the log
 #   handoff-pull    scripts/gemini_handoff.sh pull <slug>; the reply is in the artifact "drive-ops"
 #   handoff-status  scripts/gemini_handoff.sh status <slug>
+#   pull            scripts/gemini_handoff.sh pull is text only; this copies Drive Margin-of-Error/<slug>/<path> (files, e.g.
+#                   thumbnails) into the artifact "drive-ops"; path in `task`
 # No secret value is printed. Inputs go through env, never into the shell text.
 name: drive-ops
 on:
   workflow_dispatch:
     inputs:
       op:
-        description: radar-pull | radar-note | handoff-push | handoff-pull | handoff-status
+        description: radar-pull | radar-note | handoff-push | handoff-pull | handoff-status | pull
         type: choice
-        options: [radar-pull, radar-note, handoff-push, handoff-pull, handoff-status]
+        options: [radar-pull, radar-note, handoff-push, handoff-pull, handoff-status, pull]
       slug:
         description: film slug (handoff ops)
         default: ""
@@ -95,6 +97,9 @@ jobs:
             handoff-status)
               [[ $SLUG =~ ^[a-z0-9-]+$ ]] || { echo "::error::slug needed"; exit 1; }
               bash scripts/gemini_handoff.sh status "$SLUG" ;;
+            pull)
+              [[ $SLUG =~ ^[a-z0-9-]+$ && $TASK =~ ^[A-Za-z0-9._/-]+$ && $TASK != *..* ]] || { echo "::error::slug and a path in task needed"; exit 1; }
+              bash scripts/gdrive_pull.sh "$SLUG/$TASK" "out/$TASK" ;;
           esac
       - uses: actions/upload-artifact@v4.6.2
         if: always()
