@@ -1,26 +1,36 @@
 ---
 repo: Margin-of-Error
 slug: bering-air-445
-task_type: research
-created_ist: 2026-12-20 18:36 IST
+task_type: audio-audit
+created_ist: 2026-12-20 21:29 IST
 return_path: bering-air-445/handoff/from_gemini.md
 ---
 
-# Request for Gemini: research, bering-air-445
+# Request for Gemini: audio-audit, bering-air-445
 
 ## Files in Drive to inspect
-- Your round 2 reply (`handoff/from_gemini_round2.md`), which quoted these documents.
+- Takes (in order): `Margin-of-Error/bering-air-445/vo/raw/bering-air-445_vo_b01.mp3` (8.8 MB, 9:08) and `..._vo_b02.mp3` (6.4 MB, 6:41), the owner's ElevenLabs takes (Marcus). Raw only: no enhanced take this round (the enhancement service is paused), so skip check 6.
+- Script: `Margin-of-Error/bering-air-445/handoff/vo.txt` (attached again with this request, v5; block 1 ends at "...a manifest requirement for single-engine aircraft.", block 2 starts at "In July twenty twenty-four...").
 
-## Specific checks requested (round 3: save the primary files, no new research)
-Our container and the phone's download script cannot open the NTSB docket (it serves its app page, or holds the
-connection). You read these in round 2. Please save each original file, unaltered, into Drive
-`Margin-of-Error/bering-air-445/records/`, named as below:
-1. `FAA_party_submission.pdf`: https://data.ntsb.gov/Docket/Document/docBLOB?ID=20242745&FileExtension=pdf&FileName=Party%20Submission%20Letter%20--%20FAA-Rel.pdf
-2. `Ops_Att15_weight_balance.pdf`: https://data.ntsb.gov/Docket/Document/docBLOB?ID=19625940&FileExtension=pdf&FileName=Operational%20Factors%20Attachment%2015%20-%20Accident%20Flight%20Exemplar%20Weight%20and%20Balance%20%5BG1000%20Data%5D_Redacted-Rel.pdf
-3. `Ops_Att10_fuel_loads.pdf`: https://data.ntsb.gov/Docket/Document/docBLOB?ID=19871157&FileExtension=pdf&FileName=Operational%20Factors%20Attachment%2010%20-%20Pilot%20Flight%20Report%20Fuel%20Loads_Redacted-Rel.pdf
-4. `commons_wreck_photo_licence.txt`: the full "Summary" and "Licensing" sections of
-   https://commons.wikimedia.org/wiki/File:Bering_Air_Crash_USCG_Alaska.jpg copied as text (author, source URL, date,
-   licence template), and the original image saved as `USCG_wreck_photo.jpg`.
-If a file will not save as the original PDF, say so in your reply. Do not retype a document as if it were the
-original; a text extract is fine only when labelled as one. Reply `APPROVED` when the files are in Drive, with the
-list of what was saved.
+## Specific checks requested
+Listen to every file in full against the script. The voice is clinical, precise, understated, never dramatic.
+1. Wrong, skipped, repeated or added words.
+2. Every number, date and decimal read exactly as scripted; acronyms letter by letter as written.
+3. Names and places: any mispronunciation, with how it sounded.
+4. Delivery: uptalk, vocal fry or whisper, breathiness, swallowed endings, robotic or glitchy spots, clicks,
+   loudness, tone or room changes between files.
+5. Pace: rushed numbers, quotes or document lines; missing pause before a key number or after an exhibit line.
+6. Enhancement A/B: compare each enhanced take with its raw take. Anything Resemble made worse (metallic or watery
+   sound, smeared s/sh/f/th, cut breaths, pumping, a changed voice)? Say: enhanced better, same, or worse.
+7. Re-take list (exact sentences, in order of importance) and a keep list (5 best moments). Scores 1–10: clarity,
+   naturalness, authority, pace, consistency.
+
+**Priority check (please answer first):** the flight number is scripted "four four five" (three separate words) and
+flight "four four four zero". Our speech-to-text writes these as digits, so it cannot tell "four four five" from
+"four forty-five". Listen at these times and say exactly what is spoken at each:
+- b01: 0:01, 3:25, 4:54 ("four four five"); 4:57 ("four four four zero")
+- b02: 0:59, 1:02 ("four four five"); and every later "four four five" in b02
+Also confirm "two-oh-eight B" (b01 1:32), "one thirty-five point six three" (b01 about 7:24) and
+"ninety-seven and a half" (b01 3:02) are read as scripted.
+Our own measurements: b01 99.4% of words heard as written, 153 wpm; b02 99.8%, 149 wpm; no flat windows; both
+about -25 LUFS (we normalise in the mix). Verdict line `APPROVED` or `CHANGES` with the re-take sentences.
