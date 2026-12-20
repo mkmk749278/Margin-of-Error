@@ -1,4 +1,4 @@
-# Bering Air 445: narration v3 (20 DEC 2026)
+# Bering Air 445: narration v4 (20 DEC 2026)
 
 **What this is:** the full narration as Marcus will read it, built on the approved treatment v3, the promise the owner
 approved on 20 DEC 2026, and the opening (`opening.md`, promise check passed). About 2,310 words: about 14:55 of
@@ -11,7 +11,7 @@ had been asked for four times since 1989. Paid: the 736 and 9,044 in sentence 1 
 at 0:16 and 3:50; the four requests at 0:31 and 8:00–9:45; "under the limit it listed" at 0:03 and the icing limit at 2:20; "a required record inspectors
 could audit" at 9:50 and the sign-off.
 
-**Status: v3 after the audience review and the fairness pass** (`review/audience_review_v1_check.md`; `review/fairness_v1_check.md`, F01–F21 applied, F22 kept as a picture rule). Still to come before the owner: Gemini's `narration-review`, and the docket records (FAA party submission, weight-and-balance sheet) once the owner saves them.
+**Status: v4 after the audience review, the fairness pass and Gemini's narration review** (`review/gemini_narration-review_check.md`); (`review/audience_review_v1_check.md`; `review/fairness_v1_check.md`, F01–F21 applied, F22 kept as a picture rule). Still to come before the owner: Gemini's `narration-review`, and the docket records (FAA party submission, weight-and-balance sheet) once the owner saves them.
 
 **One row stays `claim` (marked \*):** C61, the president's email, carried by the Nome Nugget alone and said as its words. C63 and C64 are confirmed (two outlets each). The suits' status is said "as of August twenty twenty-six"; before release, a court-record check moves that date.
 
@@ -85,9 +85,9 @@ could audit" at 9:50 and the sign-off.
 
 ### Act II · The mechanism
 
-**[1:45]** Start with the airplane as it was built. A Textron two-oh-eight B: one engine, nine passenger seats. Along the leading edges of its wings and tail run porous titanium panels. A pump pushes fluid through them, to prevent and remove ice. The N - T - S - B found the system worked that day, and kept the protected surfaces free of significant ice. But it was not approved for supercooled large droplets: freezing drizzle or freezing rain, beyond what icing certification covers. The airplane met icing worse than forecast.
+**[1:45]** Start with the airplane as it was built. A Textron two-oh-eight B, a Caravan: one engine, nine passenger seats. Along the leading edges of its wings and tail run porous titanium panels. A pump pushes fluid through them, to prevent and remove ice. The N - T - S - B found the system worked that day, and kept the protected surfaces free of significant ice. But it was not approved for supercooled large droplets: freezing drizzle or freezing rain, beyond what icing certification covers. The airplane met icing worse than forecast.
 
-<sub>C45 C97 C26 C87</sub>
+<sub>C45 C97 C26 C87 C105</sub>
 
 **[2:20]** This airplane had two maximum weights. A modification approved by the F - A - A raised it to nine thousand and sixty-two pounds. But whenever ice was known or forecast, the airplane's handbook kept the original limit: eight thousand, eight hundred and seven pounds. Company staff and the F - A - A's inspector told investigators that Bering Air flew icing flights at the higher one. That afternoon, icing was forecast. Against that lower limit, even the paperwork's own figure was two hundred and thirty-seven pounds over.
 
@@ -116,11 +116,11 @@ could audit" at 9:50 and the sign-off.
 
 <sub>C04 (first leg) C15; p. 16 ('operator flight manifest, FAA data, and G1000 data')</sub>
 
-**[5:05]** So the N - T - S - B went back through the airplane's records: thirty-five legs, over ten days. Seven were flown overweight, over both limits. On every one of the seven, the fuel on the paper was less than the fuel the avionics recorded. The worst was not four four five. It was flight four four four zero, on the third of February: seven hundred and thirty-nine pounds less fuel on paper than the avionics recorded, and one thousand, one hundred and sixty pounds over the higher limit. For the other twenty-eight legs, the report publishes no figures. The N - T - S - B's words: a pattern of Bering Air manifests having weights underreported by pilots. The report does not find that it was deliberate. Its finding: a normalization of deviance.
+**[5:05]** So the N - T - S - B went back through the airplane's records: thirty-five legs, over ten days. Seven were flown overweight, over both limits. On every one of the seven, the fuel on the paper was less than the fuel the avionics recorded. The worst was not four four five. It was flight four four four zero, on the third of February. Its paper showed seven hundred and thirty-nine pounds less fuel than the avionics recorded. It flew one thousand, one hundred and sixty pounds over the higher limit. For the other twenty-eight legs, the report publishes no figures. The N - T - S - B's words: a pattern of Bering Air manifests having weights underreported by pilots. The report does not find that it was deliberate. Its finding: a normalization of deviance.
 
 <sub>C08 C89 C35 (739 = 1,589 − 850) C66 C98 C90</sub>
 
-**[5:50]** Why didn't the company's own checks catch it? Part one thirty-five, the U - S rules for commuter and charter flights, would require a safety management system from May twenty twenty-seven. Bering Air's director of safety described safety management at the company as in its infantile stages. The avionics data that held the recorded fuel existed because the company had switched the recording on. But its procedures and tools, the N - T - S - B wrote, could not detect the latent pattern. A flight data monitoring programme would have shown it. No rule required one.
+**[5:50]** Why didn't the company's own checks catch it? Part one thirty-five, the U - S rules for commuter and charter flights, would require a safety management system from May twenty twenty-seven. Bering Air's director of safety described safety management at the company as in its infantile stages. The avionics data that held the recorded fuel existed because the company had switched the recording on. But its procedures and tools, the N - T - S - B wrote, could not detect the latent pattern. A flight data monitoring program, a routine review of the airplane's recorded data, would have shown it. No rule required one.
 
 <sub>C71 C28 C68 C96 C24 C95</sub>
 
@@ -136,11 +136,11 @@ could audit" at 9:50 and the sign-off.
 
 <sub>C57 C69</sub>
 
-**[8:00]** In December nineteen eighty-nine, the N - T - S - B asked the F - A - A to extend that rule to single-engine aircraft. The F - A - A replied that operators were already required to check, before every takeoff, that an aircraft was within its maximum weight. A manifest, it said, would not enhance the effectiveness or the efficiency of weight and balance programmes.
+**[8:00]** In December nineteen eighty-nine, the N - T - S - B asked the F - A - A to extend that rule to single-engine aircraft. The F - A - A replied that operators were already required to check, before every takeoff, that an aircraft was within its maximum weight. A manifest, it said, would not enhance the effectiveness or the efficiency of weight and balance programs.
 
 <sub>C05 C84 C101</sub>
 
-**[8:15]** In nineteen ninety-nine, after a Caravan crash in Colorado killed the pilot and eight passengers, the N - T - S - B asked again. This time the F - A - A agreed with the intent. In twenty ten it proposed the rule for every commuter and charter aircraft. In twenty fourteen the final rule left it out, citing the F - A - A's further review and industry concerns about cost, justification and operational impact. The F - A - A's own estimate for the requirement had put its cost at eighty-two million dollars in present value, against about twenty million in benefits.
+**[8:15]** In nineteen ninety-nine, after another Caravan crash, in Colorado, killed the pilot and eight passengers, the N - T - S - B asked again. This time the F - A - A agreed with the intent. In twenty ten it proposed the rule for every commuter and charter aircraft. In twenty fourteen the final rule left it out, citing the F - A - A's further review and industry concerns about cost, justification and operational impact. The F - A - A's own estimate for the requirement had put its cost at eighty-two million dollars in present value, against about twenty million in benefits.
 
 <sub>C80 C54 C52 C53</sub>
 
@@ -148,7 +148,7 @@ could audit" at 9:50 and the sign-off.
 
 <sub>C55 C22 C56 C102</sub>
 
-**[9:05]** In July twenty twenty-four, the N - T - S - B asked a fourth time. On the fourth of November, twenty twenty-four, the F - A - A Administrator wrote back. The twenty ten effort, the letter said, had been driven by seven accidents and eleven deaths. The N - T - S - B's latest analysis showed four accidents and one death, and costs had risen. It pointed instead to the agency's own guidance on weight and balance, from twenty eighteen and twenty nineteen, and said it would continue routine surveillance of operators' weight and balance programmes. It remains unlikely, the letter said, that the cost-benefit factors have improved significantly enough to support a new rulemaking. The F - A - A considered its actions complete.
+**[9:05]** In July twenty twenty-four, the N - T - S - B asked a fourth time. On the fourth of November, twenty twenty-four, the F - A - A Administrator wrote back. The twenty ten effort, the letter said, had been driven by seven accidents and eleven deaths. The N - T - S - B's latest analysis showed four accidents and one death, and costs had risen. It pointed instead to the agency's own guidance on weight and balance, from twenty eighteen and twenty nineteen, and said it would continue routine surveillance of operators' weight and balance programs. It remains unlikely, the letter said, that the cost-benefit factors have improved significantly enough to support a new rulemaking. The F - A - A considered its actions complete.
 
 <sub>C06 C50 C51 C07 C103</sub>
 
@@ -175,7 +175,7 @@ could audit" at 9:50 and the sign-off.
 
 <sub>C31 C75</sub>
 
-**[11:10]** The pilot added power, and airspeed recovered to about one hundred and twenty-six knots. Then, on the way down to four thousand feet, he reduced power a second time. As the airplane levelled off, the N - T - S - B found, he did not add power at the right time, possibly because his attention was divided between the deicing system and the approach. The airspeed bled away.
+**[11:10]** The pilot added power, and airspeed recovered to about one hundred and twenty-six knots. Then, on the way down to four thousand feet, he reduced power a second time. As the airplane leveled off, the N - T - S - B found, he did not add power at the right time, possibly because his attention was divided between the deicing system and the approach. The airspeed kept falling.
 
 <sub>C72 C92 (finding 10) C104</sub>
 
@@ -202,11 +202,11 @@ could audit" at 9:50 and the sign-off.
 
 <sub>C38</sub>
 
-**[13:45]** Since the crash, Bering Air has changed how its flights are released. Its new system, the N - T - S - B reports, removes the ability to release an overweight flight, or to manipulate load weights. The F - A - A's inspector now conducts an in-depth review of all archived pilot records. The N - T - S - B issued two new recommendations to the F - A - A, on upset recovery training and on oversight of fast-growing operators. It also reiterated the fourth request: passengers on a single-engine commuter flight, it wrote, are entitled to the same level of safety as those on multiengine aircraft. It asked for a reply within ninety days. As of mid-December twenty twenty-six, no F - A - A reply on those three is listed in the N - T - S - B's records.
+**[13:45]** Since the crash, Bering Air has changed how its flights are released. Its new system, the N - T - S - B reports, removes the ability to release an overweight flight, or to manipulate load weights. The F - A - A's inspector now conducts an in-depth review of all archived pilot records. The N - T - S - B issued two new recommendations to the F - A - A, on upset recovery training and on oversight of fast-growing operators. It also reiterated the fourth request: passengers on a single-engine commuter flight, it wrote, are entitled to the same level of safety as those on multiengine aircraft. As of mid-December twenty twenty-six, no F - A - A reply on those three is listed in the N - T - S - B's records.
 
 <sub>C40 C41 C93 C86 C30 C59 C58</sub>
 
-**[14:30]** On the day the report was released, Bering Air declined to comment. Less than a week later, its president told the Nome Nugget, in an email, that safety has always been and will continue to be the company's highest priority. The company's hearts, the email said, remain with the families. The families of several victims have sued Bering Air for wrongful death. Their suits allege the company was negligent, and flew an overloaded airplane into known icing conditions. Those are allegations, in cases that were pending as of August twenty twenty-six. Bering Air has said it would be inappropriate to comment, out of respect for the legal process and the families involved.
+**[14:30]** On the day the report was released, Bering Air declined to comment. Less than a week later, its president told Nome's local newspaper, the Nome Nugget, in an email, that safety has always been and will continue to be the company's highest priority. The company's hearts, the email said, remain with the families. The families of several victims have sued Bering Air for wrongful death. Their suits allege the company was negligent, and flew an overloaded airplane into known icing conditions. Those are allegations, in cases that were pending as of August twenty twenty-six. Bering Air has said it would be inappropriate to comment, out of respect for the legal process and the families involved.
 
 <sub>C60 C61* C62 C63 C64</sub>
 
