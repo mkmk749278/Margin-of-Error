@@ -53,7 +53,13 @@ views from Browse, 51% average viewed), names one exhibit and one hard fact with
   pilots and a "normalization of deviance" in the company: never "he lied", never a motive. The other side: Bering
   Air's response to the report and to the probable cause, quoted, and its president's account of the growth (p. 28).
 - The FAA's position in its own words (the 2020 review; the NOV 2024 reply; its reply to the new recommendations).
-- Litigation: find any suits by families against Bering Air or Textron; say pending as pending, with date and court.
+- **Litigation (pending; leads from news, 20 DEC 2026, to confirm on the court docket):** wrongful-death suits by
+  several families against Bering Air, filed from early FEB 2026 in Alaska Superior Court (Nome), alleging negligence,
+  overloading and seeking punitive damages ([Alaska Public](https://alaskapublic.org/news/alaska-desk/2026-02-11/3-more-families-sue-bering-air-a-year-after-deadly-crash-near-nome),
+  [Alaska Beacon](https://alaskabeacon.com/2026/02/11/families-of-bering-air-crash-victims-file-wrongful-death-lawsuits-against-airline/)).
+  Bering Air's president said commenting would be inappropriate while the cases proceed. Said only as allegations,
+  pending, with that response; never the plaintiffs' "profit over safety" framing as ours. One widower publicly
+  declined to sue: no family is named or shown.
 - No victims' names or faces; Alaska Native communities served by the airline described with respect and only as the
   record does.
 
