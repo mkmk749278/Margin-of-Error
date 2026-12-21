@@ -485,7 +485,7 @@ const ShotWeight: React.FC = () => {
 const ShotContrib: React.FC = () => {
 	const f = useCurrentFrame();
 	const ps = W / HANGAR.crop; // the source is cropped at x 960 (a person at the right edge stays out of frame)
-	const k = 1 + 0.05 * prog(f, CUT.contrib, CUT.three);
+	const k = 1 + 0.13 * prog(f, CUT.contrib, CUT.three); // ~3% every 4 s (§6.4): a visible push, not a drift
 	return (
 		<AbsoluteFill style={{background: colors.void, opacity: shotO(f, CUT.contrib, CUT.three), overflow: 'hidden'}}>
 			<div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, overflow: 'hidden'}}>
