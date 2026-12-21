@@ -435,10 +435,11 @@ const Windows: React.FC = () => {
 	);
 };
 
+// four blades: "a McCauley 4HFR34C778 ... four-blade, controllable pitch propeller" (NTSB AIR-26-05, 1.3.2)
 const Propeller: React.FC<{angle: number}> = ({angle}) => (
 	<group position={[4.9, 1.62, 0]} rotation={[angle, 0, 0]}>
-		{[0, 1, 2].map((i) => (
-			<mesh key={i} rotation={[(i * Math.PI * 2) / 3, 0, 0]} position={[0, 0, 0]}>
+		{[0, 1, 2, 3].map((i) => (
+			<mesh key={i} rotation={[(i * Math.PI) / 2 + 0.4, 0, 0]} position={[0, 0, 0]}>
 				<group>
 					<mesh position={[0, 0.7, 0]} rotation={[0, 0.5, 0]} castShadow>
 						<boxGeometry args={[0.04, 1.2, 0.17]} />
