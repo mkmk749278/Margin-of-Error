@@ -23,7 +23,7 @@ Gate: `scripts/sync_audit.py`, Act IV 21/21 sentences pass (no uncued stretch ov
 | 117 | `clean` | `F37825` (+3.82 s) | · CLEAN WING joins | chip |
 | 117 | `ice` | `F37913` (+5.28 s) | · NO ICE joins, then · NTSB 1.6 | chip |
 | 118 | `descent` | `F37973` (+0.35 s) | cut to the rear three-quarter; the airplane noses down to -3° | the airplane |
-| 118 | `controller` | `F38019` (+1.12 s) | the Nome airport card arrives (runways by heading, not to scale) | card, top right |
+| 118 | `controller` | `F38019` (+1.12 s) | the Nome airport card arrives, its runways faint (by heading, not to scale) | card, top right |
 | 118 | `advised` | `F38050` (+1.63 s) | 15:12 lands in the card | card header |
 | 118 | `runways` | `F38110` (+2.63 s) | 3/21 and 10/28 draw | card |
 | 118 | `nome` | `F38146` (+3.23 s) | NOME · PAOM lights | card header |

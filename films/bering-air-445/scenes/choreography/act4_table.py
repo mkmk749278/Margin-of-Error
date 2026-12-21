@@ -35,7 +35,7 @@ WHAT = {
     'clean': ('· CLEAN WING joins', 'chip'),
     'noIce': ('· NO ICE joins, then · NTSB 1.6', 'chip'),
     'descent': ('cut to the rear three-quarter; the airplane noses down to -3°', 'the airplane'),
-    'controller': ('the Nome airport card arrives (runways by heading, not to scale)', 'card, top right'),
+    'controller': ('the Nome airport card arrives, its runways faint (by heading, not to scale)', 'card, top right'),
     'advised': ('15:12 lands in the card', 'card header'),
     'runways': ('3/21 and 10/28 draw', 'card'),
     'nome': ('NOME · PAOM lights', 'card header'),

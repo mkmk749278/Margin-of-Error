@@ -334,7 +334,8 @@ const AirportCard: React.FC<{f: number}> = ({f}) => {
 	};
 	const r1 = rw(100, 330); // 10/28
 	const r2 = rw(30, 250); // 3/21
-	const shown = lead(f, F.runways - 4, 10);
+	// the card never arrives empty: the runways come in faint with it, then light on "runways"
+	const shown = 0.3 * lead(f, F.controller, 10) + 0.7 * lead(f, F.runways - 4, 10);
 	const closed = lead(f, F.close, 8);
 	const deice = lead(f, F.deicing, 8);
 	const arrival = lead(f, F.arrival, 8) * (1 + 0.8 * flash(f, F.arriving, 0));
@@ -409,6 +410,28 @@ const altAt = (f: number): {text: string; tone?: string; at: number} | null => {
 };
 const LEVEL_T = at(15, 19, 24);
 
+// The trace never sits on the bare desk: the airplane flies behind it, on the same clock. The cloud streams past at
+// the recorded speed (distance integrated, so it never jumps) and the nose rises as the speed bleeds, to the
+// record's 10–12° at 89 kts (AIR-26-05 1.1). Dimmed to a backdrop; the chart reads over it.
+const BACK_CAM: Cam = {pos: [-17, 5.5, 29], look: [-0.6, 2.4, 0], fov: 34};
+const backPitch = (kts: number): number => interpolate(kts, [70, 89, 99, 114, 160], [11, 11, 7, 3, -2], clamp);
+const FlightBackdrop: React.FC<{from: number; dim?: number}> = ({from, dim = 0.5}) => {
+	const f = useCurrentFrame();
+	let travel = 0;
+	for (let i = from; i < f; i++) travel += ktsAt(clockAt(i)) / 160;
+	const kts = ktsAt(clockAt(f));
+	const cam = camOn(f, [
+		{frame: from, cam: BACK_CAM},
+		{frame: from + 900, cam: {pos: [-15, 5.0, 25.5], look: [-0.6, 2.4, 0], fov: 34}},
+	]);
+	return (
+		<AbsoluteFill style={{filter: `brightness(${dim}) saturate(0.85)`}}>
+			<Caravan3D width={W} height={H} cam={cam} air={{frame: from + travel, pitch: backPitch(kts), speed: 55}} />
+		</AbsoluteFill>
+	);
+};
+const TRACE_TEXT = '.a4trace text{paint-order:stroke;stroke:#0a0d12;stroke-width:6px;stroke-linejoin:round}';
+
 const TraceShot: React.FC<{from: number; to: number}> = ({from, to}) => {
 	const f = useCurrentFrame();
 	const clock = clockAt(f);
@@ -431,7 +454,9 @@ const TraceShot: React.FC<{from: number; to: number}> = ({from, to}) => {
 	const tasks = from === CUT.trace2 ? lead(f, F.possibly - 6, 10) * (1 - lead(f, F.falling - 4, 10)) : 0;
 	const taskRing = pulses(f, [F.attention]);
 	return (
-		<AbsoluteFill style={{background: colors.void, opacity: o}}>
+		<AbsoluteFill className="a4trace" style={{background: colors.void, opacity: o}}>
+			<style>{TRACE_TEXT}</style>
+			<FlightBackdrop from={from} />
 			<SpeedTrace clock={clock} icing={1} laa={Math.min(1, laa)} stall={stall} shift={shift} notes={notes} zoom={zoom} bracket={bracket} pulse={pulse} ring={ring} stallPulse={stallPulse} />
 			{alt ? (
 				<div style={{position: 'absolute', left: 1290, top: 78, ...T(36, {color: alt.tone ?? colors.ink}), background: 'rgba(10,13,18,0.86)', border: `1px solid ${colors.border}`, padding: '6px 14px 4px', textShadow: `0 0 ${(16 * flash(f, alt.at, 0)).toFixed(1)}px ${colors.cyan}`}}>
@@ -520,7 +545,9 @@ const ShotAoa: React.FC = () => {
 	const draw = interpolate(f, [CUT.aoa, F.half - 8, F.model + 20, CUT.fin], [(at(15, 10) - STRIP.t0) / (STRIP.t1 - STRIP.t0), (at(15, 15, 2) - STRIP.t0) / (STRIP.t1 - STRIP.t0), 1, 1], clamp);
 	const stepO = lead(f, F.half - 8, 10);
 	return (
-		<AbsoluteFill style={{background: colors.void, opacity: o}}>
+		<AbsoluteFill className="a4trace" style={{background: colors.void, opacity: o}}>
+			<style>{TRACE_TEXT}</style>
+			<FlightBackdrop from={CUT.aoa} dim={0.45} />
 			<svg width={W} height={H} style={{position: 'absolute'}}>
 				{Array.from({length: 20}, (_, i) => <line key={i} x1={i * 100} x2={i * 100} y1={0} y2={H} stroke={colors.ink} strokeOpacity={0.05} />)}
 			</svg>
