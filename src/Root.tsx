@@ -24,6 +24,8 @@ import {FILM_FRAMES as LPT_FRAMES} from '../films/lpt-goes-steel/remotion/timing
 import {XCheck as PotomacXCheck} from '../films/potomac-midair/remotion/dev';
 import {Potomac} from '../films/potomac-midair/remotion/Film';
 import {FILM_FRAMES as POTOMAC_FRAMES} from '../films/potomac-midair/remotion/timing';
+import {CaravanCheck, SpeedTraceCheck} from '../films/bering-air-445/remotion/dev';
+import {Open as BeringOpen, OPEN_FRAMES as BERING_OPEN_FRAMES} from '../films/bering-air-445/remotion/scenes/open';
 
 // Shorts render with --props films/<slug>/shorts/<id>.props.json (scripts/shorts_build.py writes them).
 const shortDefaults: ShortProps = {id: 'none', clip: 'shorts/none.mp4', duration: 1, chip: '', hook: [], words: [], sentences: [], cover: 0};
@@ -56,6 +58,11 @@ export const Root: React.FC = () => (
 		<Folder name="Potomac">
 			<Composition id="Potomac" component={Potomac} durationInFrames={POTOMAC_FRAMES} fps={video.fps} width={video.width} height={video.height} />
 			<Composition id="PotomacXCheck" component={PotomacXCheck} durationInFrames={3} fps={video.fps} width={video.width} height={video.height} />
+		</Folder>
+		<Folder name="Bering">
+			<Composition id="BeringOpen" component={BeringOpen} durationInFrames={BERING_OPEN_FRAMES} fps={video.fps} width={video.width} height={video.height} />
+			<Composition id="CaravanCheck" component={CaravanCheck} durationInFrames={5} fps={video.fps} width={video.width} height={video.height} />
+			<Composition id="SpeedTraceCheck" component={SpeedTraceCheck} durationInFrames={4} fps={video.fps} width={video.width} height={video.height} />
 		</Folder>
 		<Folder name="Shorts">
 			<Composition id="Short" component={Short} durationInFrames={60} fps={video.fps} width={SHORT_W} height={SHORT_H} defaultProps={shortDefaults} calculateMetadata={calcShortMetadata} />

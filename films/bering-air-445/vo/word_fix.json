@@ -1,0 +1,101 @@
+[
+ {
+  "sentence": 105,
+  "word": "twenty",
+  "start": 552.9,
+  "end": 553.32,
+  "why": "speech runs 552.43-554.03 without a gap (silencedetect -40 dB), then silence 554.04-554.33; Whisper medium.en puts '2024' at 552.88; loudness dip at 553.30 between the two words"
+ },
+ {
+  "sentence": 105,
+  "word": "twenty-four,",
+  "start": 553.38,
+  "end": 554.03,
+  "why": "as above; ends at the silence start 554.04"
+ },
+ {
+  "sentence": 105,
+  "word": "the",
+  "start": 554.38,
+  "end": 554.46,
+  "why": "speech resumes 554.34 (silence end); Whisper 'the' 554.42"
+ },
+ {
+  "sentence": 105,
+  "word": "N",
+  "start": 554.48,
+  "end": 554.68,
+  "why": "Whisper 'NTSB' 554.48-555.32: four letters spread evenly over it"
+ },
+ {
+  "sentence": 105,
+  "word": "T",
+  "start": 554.69,
+  "end": 554.89,
+  "why": "as above"
+ },
+ {
+  "sentence": 105,
+  "word": "S",
+  "start": 554.9,
+  "end": 555.1,
+  "why": "as above"
+ },
+ {
+  "sentence": 105,
+  "word": "B",
+  "start": 555.11,
+  "end": 555.3,
+  "why": "as above; 'asked' 555.32 (Whisper), aligner 555.45"
+ },
+ {
+  "sentence": 93,
+  "word": "nineteen",
+  "start": 465.02,
+  "end": 465.53,
+  "why": "speech 465.00-466.12 then the comma's silence to 466.33 (loudness trace); Whisper '1989' 465.02; dip at 465.55 before 'eighty'"
+ },
+ {
+  "sentence": 93,
+  "word": "eighty-nine,",
+  "start": 465.56,
+  "end": 466.12,
+  "why": "as above; the aligner had it at 466.43, inside the pause"
+ },
+ {
+  "sentence": 93,
+  "word": "N",
+  "start": 466.44,
+  "end": 466.72,
+  "why": "Whisper 'NTSB' 466.44-467.62, aligner crushed N and T into 466.79-466.83: spread evenly"
+ },
+ {
+  "sentence": 93,
+  "word": "T",
+  "start": 466.73,
+  "end": 467.01,
+  "why": "as above"
+ },
+ {
+  "sentence": 93,
+  "word": "S",
+  "start": 467.02,
+  "end": 467.3,
+  "why": "as above"
+ },
+ {
+  "sentence": 93,
+  "word": "B",
+  "start": 467.31,
+  "end": 467.6,
+  "why": "as above"
+ },
+ {
+  "sentence": 93,
+  "word": "the",
+  "nth": 1,
+  "start": 466.36,
+  "end": 466.43,
+  "why": "Whisper 'the' 466.40, before the letters"
+ }
+]

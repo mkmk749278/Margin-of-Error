@@ -828,6 +828,15 @@ and top end (+2.5 dB above 6 kHz in the first run), not repair, and a step that 
   ("boomy", Gemini round 2). So the re-take block carries the sentence before and after, only the middle sentence is cut
   in, and it is gain-matched with no pitch processing. Measured: +0.5 to +1.3 st raw, inside the take's own range.
 
+
+**The accent can switch while the voice stays the same (Bering Air 445, 21 DEC 2026).** ElevenLabs read the last 90 s of
+a block, and then a standalone re-take of it, in British RP with the Marcus timbre unchanged: pitch within 0.5
+semitones, timbre distance 0.001, so `vo_review.py` passed it. Gemini's ear caught it twice. Since then every take
+runs `scripts/rhotic_check.py` (the third formant on each post-vowel "r": American 1,710-1,790 Hz with 74-88% of
+words under 2,000 Hz; the British takes 2,150-2,210 Hz with 22-35%). A re-take is generated with at least one
+paragraph of lead-in that was American in the first take, and cut back to the pause at the joint; a short standalone
+block of regulatory history drifted. Ask for two takes of a re-take and keep the one the check passes.
+*Why:* the first re-take cost an audit round and a second recording because only the ear could hear the accent.
 ### 7.8 Checks before the owner hears a narration
 1. Fact gate: every factual line maps to a confirmed or attributed `claims.csv` row.
 2. Fairness pass (§9.6).
@@ -947,6 +956,11 @@ writes the measured start/end into `vo/timing.json` (`words_source` says so). Al
 *Why (2026-11-03):* the old word spreader was off by a median 65 ms and up to a second; word-level sync (§10.6) needs
 the syllable, not an estimate. `vo/word_align.md` lists low-score words: spoken numbers score low but sit between
 high-score neighbours, so their times hold; check one by ear only if a neighbour is low too.
+**A squeezed run is not a low score (Bering Air 445, 21 DEC 2026).** Look for low-score words whose neighbours are
+also low: there the aligner can push a spoken year into the pause after it ("twenty twenty-four" 1.4 s late) or crush
+spelled letters ("N - T - S - B" into 0.08 s). Measure the span (silencedetect, the loudness trace, Whisper word times
+on `film_vo.wav`) and write the fix in `vo/word_fix.json` with its measurement; `scripts/word_fix.py` applies it, and
+runs again after every `word_align.py`.
 - **Changing a spoken word after the takes are locked** (a promise that names a time, a corrected figure): regenerate
   that **one sentence** with the same voice and settings, sending the sentences either side as `previous_text` /
   `next_text`; generate 3–4 takes and keep the one closest in pitch, range and pace to the line it replaces (measured);
@@ -1147,6 +1161,7 @@ site, but it must match what the voice says, and it is labelled when a viewer co
   Then `scripts/gdrive_pull.sh <slug>/footage/cowork films/<slug>/assets/cowork`, look at every file, log each in
   `media_manifest.csv`. Licence-clean sources only; never a login to a paid archive without asking (§1).
 - Neither route is used for something the cloud can fetch itself; both are batched, one request per round.
+- **Cowork is not available (owner, 20 DEC 2026: "No cowork available use termux and gemini").** Until the owner says otherwise, a blocked page goes to Gemini (a research ask in the current handoff, with the exact sentences to quote) and a blocked file to the Termux line or the studio queue; the NTSB docket now redirects to a JavaScript app (my.ntsb.gov) that neither route can read, so the report and the static ntsb.gov letters carry the facts and a docket item is used only once someone can quote it. **CAROL is readable** from the cloud through the public data endpoint its own pages call, `https://data.ntsb.gov/carol-main-public/api/Query/GetSrRecord/<A-24-018>`: every recommendation's letters and the FAA's replies as text (Bering Air 445 fact-check, 20 DEC 2026). Use that, never the keyed `api.ntsb.gov` app API. *Why:* the first session called CAROL blocked and nearly sent its replies to a slower route. **The phone's Drive sign-in can expire** (20 DEC 2026: 10 files fetched, the upload failed with "token expired and there's no refresh token"): `termux_fetch_to_drive.sh` now checks Drive before the upload and runs `rclone config reconnect moe:` once; the files stay on the phone, so a re-run only uploads. **The investigator's exact frame can still mislead a cold listener** when the film's next act contradicts it (Bering Air 445 v1: "the paperwork said 9,044 lb, within limits" was the NTSB's frame, but Act II then said the icing limit applied, so the panel heard a contradiction): a spoken line must survive being heard once, in order; say the precise version ("under the limit it listed"). **A scout's licence-clean clip can still mislead:** a rescue with survivors, another crash, another airframe; judge every clip against what its beat would make a viewer believe (DVIDS Chefornak rescue rejected for a film where all aboard died).
 
 ### 11.1a The studio bridge: a Drive job queue run by Termux (owner, 3 DEC 2026; worker v2, 4 DEC 2026)
 The owner's phone runs a Termux worker (`studio_worker.sh` v2: `flock`-locked, started by Termux:Boot, phone
@@ -1179,6 +1194,15 @@ proxy does not restrict. The owner still sees every job and gets a notification 
   for the spans (with 3 s of handle each side), `fetch_media` only when the whole video is needed. A clip is still looked
   at frame by frame before use (§11.2); licence rules unchanged. `gh_workflow` dispatches are still counted against
   the 15-runner cap and start only what the session would start itself.
+- **From the session without a Drive token (20 DEC 2026):** `drive-ops.yml` op `studio-job` (task = the action,
+  attach = the arguments) queues the job from a runner, and op `studio-status` lists pending/done/failed for the slug
+  and pulls its logs. A docket link (`docBLOB?ID=…&FileExtension=pdf&FileName=…`) carries `&`, which the worker
+  refuses: send `docBLOB?ID=<n>#<name>.pdf` (the fragment never leaves the phone; the `.pdf` ending makes the fetch
+  script use curl). Auto-numbered names skip any `clipNN` already in the phone's folder, so pad the list past them.
+  *Why:* the owner's phone ran the raw links as shell commands; the queue keeps the phone out of it.
+  **Result (20 DEC 2026): the docket serves its app page (477 bytes of HTML) to the phone's curl too.** A docket PDF
+  needs a real browser (Gemini, or the owner's phone browser); the worker is still right for Commons (`?action=raw`
+  gives the licence wikitext) and any direct file link. Check every fetched "PDF" with `file` before reading it.
 - **Status:** the job moves to `Studio-Queue/done/` or `failed/`; the log is `Studio-Queue/logs/<job>.log` (the Drive
   connector reads both). Read the log, pull the files, look at every one. A failed job is reported to the owner in one
   line with the log's reason; never resubmitted blind (the owner's Studio-Retry widget re-queues failed jobs). No log
@@ -1406,7 +1430,7 @@ the same promise, different composition and angle words) with their 2–3 words 
 (or the owner pastes the same prompt in the Gemini app); the images land in Drive `<slug>/thumbnails/`. We then:
 check each against the brief and `claims.csv`; remove Gemini's visible sparkle mark (inpaint on a flat area, reverse
 alpha-blend on a busy one; the invisible SynthID stays); crop to 16:9; set the words ourselves if Gemini misspelt them;
-export 1280×720 JPG under 2 MB; run the 168 px squint test. Use `scripts/thumb_finish.py IN.png OUT.jpg`: it unblends the measured mark (`config/gemini_mark_alpha.png`, about 28% white, centred near 1256,648 on 1376×768) at that fixed place, then fills a thin rim. *Why (02 DEC 2026, 27 images):* the mark never moved, but brightness detection missed it on pale floors and walls; one image had no mark, and unblending a missing mark leaves a dark star, so look at every corner at 100% and pass `--keep` for an image without one. **Limits that still hold:** the subject is the real kind
+export 1280×720 JPG under 2 MB; run the 168 px squint test. Use `scripts/thumb_finish.py IN.png OUT.jpg`: it unblends the measured mark (`config/gemini_mark_alpha.png`, about 28% white, centred near 1256,648 on 1376×768) at that fixed place, then fills a thin rim. *Why (02 DEC 2026, 27 images):* the mark never moved, but brightness detection missed it on pale floors and walls; one image had no mark, and unblending a missing mark leaves a dark star, so look at every corner at 100% and pass `--keep` for an image without one. **On 2560×1440 images (20 DEC 2026)** the mark is not scaled up: about 43 px, centred near (2446, 1326), ~114 px from both edges; the script now uses that place for this size (the scaled 1376 position missed it by ~110 px and `--detect` misses it on pale snow), so the corner check at 4x is still the gate. **Limits that still hold:** the subject is the real kind
 of aircraft, vessel, part or plant shown generically; never a real person's face, a real operator's livery or logo, a
 fake report page, record id, chart or news screenshot; never an event the record doesn't describe; every number a
 `claims.csv` row. The film stays free of generated images and video, so the upload's "Altered or synthetic content"
@@ -1749,7 +1773,9 @@ the legal risk.
    already in Drive) and add the film's own checks.
 2. `scripts/gemini_handoff.sh push <slug> <task> [--attach FILE …]` lints it (no placeholders, secrets, email
    addresses or names from outside this channel), uploads it to `Margin-of-Error/<slug>/handoff/to_gemini.md` and
-   prints the wake-up email.
+   prints the wake-up email. **One request file per film on Drive (20 DEC 2026):** a second task pushed the same
+   day replaces the first before Gemini may have read it. Send two tasks as one request (the second as an "Also in
+   this request" part, one reply in two parts), and keep the earlier local file as `to_gemini_<task>.md`.
 3. The session sends that email with the **Gmail connector** (`send_message`, plain text, to the owner's own address:
    the account the connector is signed in to; never written in this public repo). Subject
    `[GEMINI-HANDOFF] Margin-of-Error <slug> <task>`. Gemini's Gmail monitor wakes on it; a twice-daily scheduled

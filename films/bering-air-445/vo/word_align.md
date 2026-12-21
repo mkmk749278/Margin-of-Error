@@ -1,0 +1,203 @@
+# Word alignment: bering-air-445
+
+2532 words measured. Shift from the old estimates: median 102 ms, 90th percentile 300 ms, max 1500 ms.
+
+## Words to check by ear (score under 0.35)
+- 1.12s `four` score 0.004: Bering Air flight four four five took off from Unalakleet, Alaska, about seven h
+- 1.38s `four` score 0.014: Bering Air flight four four five took off from Unalakleet, Alaska, about seven h
+- 1.68s `five` score 0.024: Bering Air flight four four five took off from Unalakleet, Alaska, about seven h
+- 4.77s `seven` score 0.016: Bering Air flight four four five took off from Unalakleet, Alaska, about seven h
+- 5.09s `hundred` score 0.003: Bering Air flight four four five took off from Unalakleet, Alaska, about seven h
+- 5.47s `thirty-six` score 0.003: Bering Air flight four four five took off from Unalakleet, Alaska, about seven h
+- 12.49s `nine` score 0.002: The paperwork said nine thousand and forty-four pounds, under the limit it liste
+- 12.80s `thousand` score 0.01: The paperwork said nine thousand and forty-four pounds, under the limit it liste
+- 13.20s `and` score 0.044: The paperwork said nine thousand and forty-four pounds, under the limit it liste
+- 13.38s `forty-four` score 0.003: The paperwork said nine thousand and forty-four pounds, under the limit it liste
+- 18.68s `one` score 0.003: The airplane's own avionics logged one thousand, four hundred and sixty-four pou
+- 18.89s `thousand,` score 0.007: The airplane's own avionics logged one thousand, four hundred and sixty-four pou
+- 19.39s `four` score 0.0: The airplane's own avionics logged one thousand, four hundred and sixty-four pou
+- 19.67s `hundred` score 0.0: The airplane's own avionics logged one thousand, four hundred and sixty-four pou
+- 19.97s `and` score 0.154: The airplane's own avionics logged one thousand, four hundred and sixty-four pou
+- 20.15s `sixty-four` score 0.002: The airplane's own avionics logged one thousand, four hundred and sixty-four pou
+- 44.19s `nineteen` score 0.0: And the rule that would have made its manifests a required record, one inspector
+- 44.59s `eighty-nine.` score 0.0: And the rule that would have made its manifests a required record, one inspector
+- 53.37s `twenty` score 0.0: The sixth of February, twenty twenty-five.
+- 53.67s `twenty-five.` score 0.0: The sixth of February, twenty twenty-five.
+- 75.05s `twenty` score 0.0: The N - T - S - B, America's accident investigator, released its final report in
+- 75.39s `twenty-six.` score 0.0: The N - T - S - B, America's accident investigator, released its final report in
+- 97.19s `two-oh-eight` score 0.17: A Textron two-oh-eight B, a Caravan: one engine, nine passenger seats.
+- 134.43s `nine` score 0.001: A modification approved by the F - A - A raised it to nine thousand and sixty-tw
+- 134.75s `thousand` score 0.005: A modification approved by the F - A - A raised it to nine thousand and sixty-tw
+- 135.16s `and` score 0.073: A modification approved by the F - A - A raised it to nine thousand and sixty-tw
+- 135.32s `sixty-two` score 0.007: A modification approved by the F - A - A raised it to nine thousand and sixty-tw
+- 141.55s `eight` score 0.0: But whenever ice was known or forecast, the airplane's handbook kept the origina
+- 142.21s `thousand,` score 0.001: But whenever ice was known or forecast, the airplane's handbook kept the origina
+- 142.73s `eight` score 0.0: But whenever ice was known or forecast, the airplane's handbook kept the origina
+- 142.91s `hundred` score 0.001: But whenever ice was known or forecast, the airplane's handbook kept the origina
+- 143.21s `and` score 0.307: But whenever ice was known or forecast, the airplane's handbook kept the origina
+- 143.41s `seven` score 0.07: But whenever ice was known or forecast, the airplane's handbook kept the origina
+- 157.79s `two` score 0.003: Against that lower limit, even the paperwork's own figure was two hundred and th
+- 158.01s `hundred` score 0.001: Against that lower limit, even the paperwork's own figure was two hundred and th
+- 158.56s `thirty-seven` score 0.003: Against that lower limit, even the paperwork's own figure was two hundred and th
+- 167.04s `seventy-eight` score 0.014: The handbook puts this airplane's stall speed at seventy-eight knots in level fl
+- 186.97s `ninety-seven` score 0.013: Below ninety-seven and a half knots, give or take two, it sounds an intermittent
+- 206.15s `ninety-nine.` score 0.001: Six knots of margin, gone to weight, and a warning that hands the airplane back 
+- 213.67s `four` score 0.022: The flight report for flight four four five was produced by the company's own so
+- 213.93s `four` score 0.037: The flight report for flight four four five was produced by the company's own so
+- 214.21s `five` score 0.041: The flight report for flight four four five was produced by the company's own so
+- 222.72s `one` score 0.005: The avionics: one thousand, four hundred and sixty-four.
+- 222.88s `thousand,` score 0.016: The avionics: one thousand, four hundred and sixty-four.
+- 223.38s `four` score 0.003: The avionics: one thousand, four hundred and sixty-four.
+- 223.58s `hundred` score 0.001: The avionics: one thousand, four hundred and sixty-four.
+- 223.94s `and` score 0.001: The avionics: one thousand, four hundred and sixty-four.
+- 224.08s `sixty-four.` score 0.001: The avionics: one thousand, four hundred and sixty-four.
+- 226.23s `weight:` score 0.325: Maximum takeoff weight: nine thousand and sixty-two.
+- 226.91s `nine` score 0.001: Maximum takeoff weight: nine thousand and sixty-two.
+- 227.17s `thousand` score 0.011: Maximum takeoff weight: nine thousand and sixty-two.
+- 227.80s `sixty-two.` score 0.003: Maximum takeoff weight: nine thousand and sixty-two.
+- 235.63s `nine` score 0.031: Total: nine thousand and forty-four pounds.
+- 235.89s `thousand` score 0.072: Total: nine thousand and forty-four pounds.
+- 236.52s `forty-four` score 0.044: Total: nine thousand and forty-four pounds.
+- 240.12s `nine` score 0.001: The N - T - S - B's estimate: about nine thousand, seven hundred and ninety-eigh
+- 240.40s `thousand,` score 0.006: The N - T - S - B's estimate: about nine thousand, seven hundred and ninety-eigh
+- 240.92s `seven` score 0.013: The N - T - S - B's estimate: about nine thousand, seven hundred and ninety-eigh
+- 241.24s `hundred` score 0.004: The N - T - S - B's estimate: about nine thousand, seven hundred and ninety-eigh
+- 241.58s `and` score 0.01: The N - T - S - B's estimate: about nine thousand, seven hundred and ninety-eigh
+- 241.66s `ninety-eight.` score 0.004: The N - T - S - B's estimate: about nine thousand, seven hundred and ninety-eigh
+- 248.33s `one` score 0.007: On the airplane's first leg that day, out of Nome, the paper said one thousand, 
+- 248.51s `thousand,` score 0.018: On the airplane's first leg that day, out of Nome, the paper said one thousand, 
+- 249.01s `two` score 0.002: On the airplane's first leg that day, out of Nome, the paper said one thousand, 
+- 249.25s `hundred` score 0.009: On the airplane's first leg that day, out of Nome, the paper said one thousand, 
+- 252.10s `one` score 0.002: The avionics recorded one thousand, eight hundred and forty-two.
+- 252.28s `thousand,` score 0.004: The avionics recorded one thousand, eight hundred and forty-two.
+- 252.82s `eight` score 0.0: The avionics recorded one thousand, eight hundred and forty-two.
+- 252.94s `hundred` score 0.0: The avionics recorded one thousand, eight hundred and forty-two.
+- 253.32s `and` score 0.0: The avionics recorded one thousand, eight hundred and forty-two.
+- 253.44s `forty-two.` score 0.005: The avionics recorded one thousand, eight hundred and forty-two.
+- 259.72s `five` score 0.0: Every manifest the N - T - S - B reviewed for this airplane used the same empty 
+- 260.02s `thousand,` score 0.001: Every manifest the N - T - S - B reviewed for this airplane used the same empty 
+- 260.56s `five` score 0.0: Every manifest the N - T - S - B reviewed for this airplane used the same empty 
+- 260.85s `hundred` score 0.001: Every manifest the N - T - S - B reviewed for this airplane used the same empty 
+- 264.91s `hundred` score 0.019: By the company's own formula, it should have been about a hundred and eighteen p
+- 265.27s `and` score 0.107: By the company's own formula, it should have been about a hundred and eighteen p
+- 265.43s `eighteen` score 0.015: By the company's own formula, it should have been about a hundred and eighteen p
+- 281.44s `eighty` score 0.206: Its weight sheet, in the public docket, adds the rest: a fly kit of about eighty
+- 282.72s `ninety-two` score 0.007: Its weight sheet, in the public docket, adds the rest: a fly kit of about eighty
+- 289.84s `thirty-five` score 0.187: So the N - T - S - B went back through the airplane's records: thirty-five legs,
+- 302.89s `four` score 0.26: The worst was not four four five.
+- 303.16s `four` score 0.247: The worst was not four four five.
+- 303.40s `five.` score 0.153: The worst was not four four five.
+- 304.85s `four` score 0.219: It was flight four four four zero, on the third of February.
+- 305.17s `four` score 0.156: It was flight four four four zero, on the third of February.
+- 305.51s `four` score 0.052: It was flight four four four zero, on the third of February.
+- 305.83s `zero,` score 0.154: It was flight four four four zero, on the third of February.
+- 306.69s `third` score 0.011: It was flight four four four zero, on the third of February.
+- 309.14s `seven` score 0.011: Its paper showed seven hundred and thirty-nine pounds less fuel than the avionic
+- 309.46s `hundred` score 0.001: Its paper showed seven hundred and thirty-nine pounds less fuel than the avionic
+- 309.82s `and` score 0.213: Its paper showed seven hundred and thirty-nine pounds less fuel than the avionic
+- 309.88s `thirty-nine` score 0.0: Its paper showed seven hundred and thirty-nine pounds less fuel than the avionic
+- 314.13s `one` score 0.001: It flew one thousand, one hundred and sixty pounds over the higher limit.
+- 314.33s `thousand,` score 0.007: It flew one thousand, one hundred and sixty pounds over the higher limit.
+- 314.91s `one` score 0.001: It flew one thousand, one hundred and sixty pounds over the higher limit.
+- 315.09s `hundred` score 0.001: It flew one thousand, one hundred and sixty pounds over the higher limit.
+- 315.39s `and` score 0.001: It flew one thousand, one hundred and sixty pounds over the higher limit.
+- 315.59s `sixty` score 0.007: It flew one thousand, one hundred and sixty pounds over the higher limit.
+- 318.50s `twenty-eight` score 0.338: For the other twenty-eight legs, the report publishes no figures.
+- 324.94s `Air` score 0.346: The N - T - S - B's words: a pattern of Bering Air manifests having weights unde
+- 337.53s `Part` score 0.12: Part one thirty-five, the U - S rules for commuter and charter flights, would re
+- 337.93s `one` score 0.001: Part one thirty-five, the U - S rules for commuter and charter flights, would re
+- 338.11s `thirty-five,` score 0.0: Part one thirty-five, the U - S rules for commuter and charter flights, would re
+- 344.73s `twenty` score 0.0: Part one thirty-five, the U - S rules for commuter and charter flights, would re
+- 345.05s `twenty-seven.` score 0.0: Part one thirty-five, the U - S rules for commuter and charter flights, would re
+- 378.79s `five` score 0.0: Bering Air's certificate was overseen by a team of three F - A - A inspectors in
+- 379.05s `hundred` score 0.0: Bering Air's certificate was overseen by a team of three F - A - A inspectors in
+- 379.29s `and` score 0.0: Bering Air's certificate was overseen by a team of three F - A - A inspectors in
+- 379.39s `twenty` score 0.002: Bering Air's certificate was overseen by a team of three F - A - A inspectors in
+- 387.53s `twenty` score 0.179: The airline had grown rapidly, the N - T - S - B found, since its main competito
+- 387.85s `twenty:` score 0.145: The airline had grown rapidly, the N - T - S - B found, since its main competito
+- 389.69s `fifty-four` score 0.067: The airline had grown rapidly, the N - T - S - B found, since its main competito
+- 391.17s `thirty` score 0.213: The airline had grown rapidly, the N - T - S - B found, since its main competito
+- 401.50s `twenty` score 0.0: The F - A - A assessed Bering Air's risk from twenty twenty-two to twenty twenty
+- 401.82s `twenty-two` score 0.0: The F - A - A assessed Bering Air's risk from twenty twenty-two to twenty twenty
+- 402.62s `twenty` score 0.0: The F - A - A assessed Bering Air's risk from twenty twenty-two to twenty twenty
+- 402.92s `twenty-five.` score 0.0: The F - A - A assessed Bering Air's risk from twenty twenty-two to twenty twenty
+- 415.31s `Air.` score 0.312: In the twenty-four months before the crash, the F - A - A took no enforcement ac
+- 420.47s `the` score 0.263: The inspector assigned to Bering Air's flight operations told investigators how 
+- 442.12s `four` score 0.056: After the crash, he told them he did not believe flight four four five was the f
+- 442.36s `four` score 0.069: After the crash, he told them he did not believe flight four four five was the f
+- 442.62s `five` score 0.102: After the crash, he told them he did not believe flight four four five was the f
+- 452.45s `thirty-five` score 0.0: Federal regulation one thirty-five point six three, paragraph c, requires a load
+- 453.07s `point` score 0.031: Federal regulation one thirty-five point six three, paragraph c, requires a load
+- 453.39s `six` score 0.008: Federal regulation one thirty-five point six three, paragraph c, requires a load
+- 453.69s `three,` score 0.0: Federal regulation one thirty-five point six three, paragraph c, requires a load
+- 462.77s `five` score 0.31: Flight four four five had one engine.
+- 465.02s `nineteen` score 0.239: In December nineteen eighty-nine, the N - T - S - B asked the F - A - A to exten
+- 466.43s `eighty-nine,` score 0.099: In December nineteen eighty-nine, the N - T - S - B asked the F - A - A to exten
+- 466.71s `the` score 0.0: In December nineteen eighty-nine, the N - T - S - B asked the F - A - A to exten
+- 466.79s `N` score 0.0: In December nineteen eighty-nine, the N - T - S - B asked the F - A - A to exten
+- 485.08s `and` score 0.303: A manifest, it said, would not enhance the effectiveness or the efficiency of we
+- 486.84s `nineteen` score 0.0: In nineteen ninety-nine, after another Caravan crash, in Colorado, killed the pi
+- 487.26s `ninety-nine,` score 0.0: In nineteen ninety-nine, after another Caravan crash, in Colorado, killed the pi
+- 498.87s `twenty` score 0.033: In twenty ten it proposed the rule for every commuter and charter aircraft.
+- 499.23s `ten` score 0.018: In twenty ten it proposed the rule for every commuter and charter aircraft.
+- 503.40s `twenty` score 0.006: In twenty fourteen the final rule left it out, citing the F - A - A's further re
+- 503.70s `fourteen` score 0.007: In twenty fourteen the final rule left it out, citing the F - A - A's further re
+- 516.93s `eighty-two` score 0.187: The F - A - A's own estimate for the requirement had put its cost at eighty-two 
+- 522.33s `twenty` score 0.098: In twenty fifteen the N - T - S - B asked a third time.
+- 522.65s `fifteen` score 0.02: In twenty fifteen the N - T - S - B asked a third time.
+- 530.45s `and` score 0.324: The F - A - A answered that existing rules on training and testing crews in weig
+- 539.85s `twenty` score 0.007: In twenty twenty, that review found no systemic issues, and the F - A - A said i
+- 540.17s `twenty,` score 0.006: In twenty twenty, that review found no systemic issues, and the F - A - A said i
+- 554.30s `twenty` score 0.331: In July twenty twenty-four, the N - T - S - B asked a fourth time.
+- 554.48s `twenty-four,` score 0.241: In July twenty twenty-four, the N - T - S - B asked a fourth time.
+- 554.99s `the` score 0.001: In July twenty twenty-four, the N - T - S - B asked a fourth time.
+- 555.04s `N` score 0.0: In July twenty twenty-four, the N - T - S - B asked a fourth time.
+- 555.07s `T` score 0.0: In July twenty twenty-four, the N - T - S - B asked a fourth time.
+- 555.09s `S` score 0.0: In July twenty twenty-four, the N - T - S - B asked a fourth time.
+- 558.54s `twenty` score 0.0: On the fourth of November, twenty twenty-four, the F - A - A Administrator wrote
+- 558.97s `twenty-four,` score 0.0: On the fourth of November, twenty twenty-four, the F - A - A Administrator wrote
+- 579.54s `twenty` score 0.0: It pointed instead to the agency's own guidance on weight and balance, from twen
+- 579.86s `eighteen` score 0.0: It pointed instead to the agency's own guidance on weight and balance, from twen
+- 580.46s `twenty` score 0.0: It pointed instead to the agency's own guidance on weight and balance, from twen
+- 580.82s `nineteen,` score 0.0: It pointed instead to the agency's own guidance on weight and balance, from twen
+- 610.41s `Ninety-four` score 0.159: Ninety-four days later, flight four four five took off from Unalakleet.
+- 625.33s `eight` score 0.216: The autopilot was engaged shortly after takeoff, and the airplane climbed to eig
+- 625.51s `thousand` score 0.19: The autopilot was engaged shortly after takeoff, and the airplane climbed to eig
+- 630.80s `wing,` score 0.277: Through the climb and cruise, its performance closely matched a model of a clean
+- 651.92s `one` score 0.002: Airspeed fell from about one hundred and sixty knots to about one hundred and fo
+- 652.08s `hundred` score 0.005: Airspeed fell from about one hundred and sixty knots to about one hundred and fo
+- 652.34s `and` score 0.024: Airspeed fell from about one hundred and sixty knots to about one hundred and fo
+- 652.54s `sixty` score 0.032: Airspeed fell from about one hundred and sixty knots to about one hundred and fo
+- 653.85s `one` score 0.001: Airspeed fell from about one hundred and sixty knots to about one hundred and fo
+- 653.97s `hundred` score 0.001: Airspeed fell from about one hundred and sixty knots to about one hundred and fo
+- 654.23s `and` score 0.001: Airspeed fell from about one hundred and sixty knots to about one hundred and fo
+- 654.37s `fourteen.` score 0.002: Airspeed fell from about one hundred and sixty knots to about one hundred and fo
+- 656.92s `six` score 0.005: Then, descending through six thousand, two hundred and fifty feet, something cha
+- 657.18s `thousand,` score 0.001: Then, descending through six thousand, two hundred and fifty feet, something cha
+- 657.64s `two` score 0.0: Then, descending through six thousand, two hundred and fifty feet, something cha
+- 657.83s `hundred` score 0.0: Then, descending through six thousand, two hundred and fifty feet, something cha
+- 658.15s `and` score 0.0: Then, descending through six thousand, two hundred and fifty feet, something cha
+- 658.27s `fifty` score 0.001: Then, descending through six thousand, two hundred and fifty feet, something cha
+- 677.76s `one` score 0.015: The pilot added power, and airspeed recovered to about one hundred and twenty-si
+- 677.91s `hundred` score 0.017: The pilot added power, and airspeed recovered to about one hundred and twenty-si
+- 678.19s `and` score 0.28: The pilot added power, and airspeed recovered to about one hundred and twenty-si
+- 678.31s `twenty-six` score 0.115: The pilot added power, and airspeed recovered to about one hundred and twenty-si
+- 681.18s `four` score 0.223: Then, on the way down to four thousand feet, he reduced power a second time.
+- 697.26s `ninety-nine` score 0.006: At ninety-nine knots, the low airspeed warning activated, and the autopilot dise
+- 703.79s `eighty-nine` score 0.008: At eighty-nine knots, an elevator input raised the nose to about ten to twelve d
+- 707.29s `ten` score 0.015: At eighty-nine knots, an elevator input raised the nose to about ten to twelve d
+- 707.60s `to` score 0.135: At eighty-nine knots, an elevator input raised the nose to about ten to twelve d
+- 707.75s `twelve` score 0.015: At eighty-nine knots, an elevator input raised the nose to about ten to twelve d
+- 708.12s `degrees.` score 0.246: At eighty-nine knots, an elevator input raised the nose to about ten to twelve d
+- 765.79s `whole.` score 0.174: The N - T - S - B's probable cause, whole.
+- 783.37s `weight,` score 0.324: Also causal was operation of the airplane above maximum gross weight, which redu
+- 841.68s `twenty` score 0.0: In April twenty twenty-six, the F - A - A's accident investigation division sent
+- 842.02s `twenty-six,` score 0.0: In April twenty twenty-six, the F - A - A's accident investigation division sent
+- 860.21s `thirty-five` score 0.064: And it wrote that it supported the N - T - S - B's earlier requests, the origins
+- 885.80s `twenty` score 0.0: As of mid-December twenty twenty-six, no F - A - A reply on those three is liste
+- 886.14s `twenty-six,` score 0.0: As of mid-December twenty twenty-six, no F - A - A reply on those three is liste
+- 926.77s `twenty` score 0.0: Those are allegations, in cases that were pending as of August twenty twenty-six
+- 927.05s `twenty-six.` score 0.0: Those are allegations, in cases that were pending as of August twenty twenty-six
+- 956.82s `nineteen` score 0.0: The N - T - S - B first asked for it in nineteen eighty-nine.
+- 957.36s `eighty-nine.` score 0.0: The N - T - S - B first asked for it in nineteen eighty-nine.
+- 961.76s `one.` score 0.055: It still does not apply to single-engine airplanes like this one.

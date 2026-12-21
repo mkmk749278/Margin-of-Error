@@ -1,4 +1,4 @@
-# Bering Air 445: status and handoff (20 DEC 2026, 14:40 IST)
+# Bering Air 445: status and handoff (20 DEC 2026, 17:35 IST)
 
 Read this first in a new session, then `CLAUDE.md`, `brief.md` and the playbook parts it names.
 
@@ -23,27 +23,58 @@ Read this first in a new session, then `CLAUDE.md`, `brief.md` and the playbook 
 - Drive login re-minted by the owner (new client, GitHub secrets saved; Claude environment variables pasted after this
   session started, so this session never saw them).
 
-## Next, in order
-1. Check Drive works in the session: `GDRIVE_LS=1 scripts/gdrive_pull.sh bering-air-445 -` (errors are hidden in LS
-   mode; if empty, test with `rclone lsf` as in the script, showing stderr).
-2. `scripts/bridge_inbox.sh`; `scripts/radar.sh pull`, add a dated line under this project in `radar/where_we_are.md`
-   ("20 DEC: demand scan → Bering Air 445 next; Potomac retitled, 3 Shorts doors scheduled"), `radar.sh push`.
-3. Open the session's PR, then push the thumbnail handoff with it:
-   `scripts/gemini_handoff.sh push bering-air-445 thumbnail --pr <N> --attach films/bering-air-445/brief.md --attach films/bering-air-445/claims.csv`,
-   send the printed `[GEMINI-HANDOFF]` email (Gmail connector, owner's own address), `subscribe_pr_activity`, one
-   `send_later` check-in 10 min later.
-4. Same day: a Gemini **research** handoff: (a) list the NTSB docket ANC25MA018 items with their docBLOB ids
-   (data.ntsb.gov/Docket now redirects to the my.ntsb.gov app; direct docBLOB links still work), especially the POI,
-   director of safety and president interviews, the weight-and-balance study, photos; (b) transcripts or summaries
-   of the three biggest films (Mentour Pilot 07 NOV 2026, Pilot Debrief 02 AUG 2026, Taking Off 05 OCT 2026): does
-   any tell the A-89-135 → A-24-18 chain? (c) Bering Air's and the FAA's public responses to the report.
-   If Gemini can't open the docket, a one-tap Cowork request (PLAYBOOK §11.1).
-5. `research/landscape.md` (what everyone says vs the record, our edge), then `treatment.md` (3+ angles, 3+ cold
-   opens, beat sheet, signature moments, hero build: the Caravan's two weight limits and the stall margin in 3D,
-   Shorts plan) → independent treatment review → **owner approves treatment, title and thumbnails**.
-6. Target 15–17 min. Fact-check at max in a fresh context before narration.
+## Done in the second session (20 DEC 2026, PR #206 open)
+- **Drive:** this session's `GDRIVE_RCLONE_TOKEN` arrived cut (73 chars, no refresh token); the GitHub secrets work
+  (drive-check passed). New `.github/workflows/drive-ops.yml` (PR #205, merged) runs radar and Gemini handoff steps on
+  a runner; dispatch it with `gh api ... dispatches -f ref=<branch>`. **Owner: re-paste the three Drive lines into the
+  Claude environment** before the next session.
+- Radar read and our dated line pushed (Gemini still had "repackage or pause" open; closed as decided).
+- **Gemini:** one request on Drive carrying `research` (docket items, rival transcripts, both sides' responses, USCG
+  footage) and the `thumbnail` task (one `to_gemini.md` per film: a second push replaces the first, PLAYBOOK §14.6).
+  Emails sent 15:14 and 15:20 IST. Wake-ups land on PR #206.
+- `claims.csv` C10–C30 from AIR-26-05 (gate passes, 30 confirmed). `research/landscape.md` (rivals via the API, top
+  comments, edge). `treatment.md` v1: "the audit nobody ran", 16:00, three signature moments, three hero builds,
+  three Shorts doors.
+- Independent treatment review running in a no-repo session (`review/treatment_review_packet_v1.md`).
+
+- **Gemini research and thumbnails back and checked** (`review/gemini_research_check.md`, `review/gemini_thumbnail_check.md`):
+  no rival film tells the 1989–2024 chain; claims C31–C42; thumbnails A, B, C v2 finished in `youtube/thumbnails/`
+  (`thumb_finish.py` now finds the mark on 2560×1440). Treatment v2 after the independent review.
+- **Owner approved treatment v2, title and thumbnails (20 DEC 2026, ~16:25 IST).**
+- Gemini `media-scout` pushed 16:30 IST (wake-up on PR #206; Gemini may save without commenting: check
+  `drive-ops handoff-status`). Fact-check at max running in session `session_014NUgNjcRosLTHCPuB1iwEe`, pushing to
+  branch `claude/bering-factcheck-r1` (owner may delete it after it is folded in).
+- Cowork request r1 written (`scenes/cowork_request_r1.md`: docket files, CAROL letters, KTOO, USCG photo), given to the owner.
+
+## Done later in the second session (17:35 IST)
+- Gemini media-scout checked (`review/gemini_media-scout_check.md`): DVIDS 996283 (4K Jayhawk exercise) and 9497959
+  (HC-130J still) fetched in the cloud and kept; the Chefornak rescue (living survivors) and the Kivalina clip rejected;
+  the St. Mary's NTSB briefing left out (another crash). `media_manifest.csv` started. DVIDS files are in `assets/` of
+  this container only; they re-download from the URLs in the manifest.
+- Fact-check r1 (fresh session, max) merged: claims C01–C95, gate passes. All 20 items confirmed by us
+  (`review/factcheck_r1_check.md`) and applied: **treatment v3**. The promise's wording changed ("within limits",
+  "a required record inspectors could audit"); titles and thumbnails unchanged.
+- Gemini research round 2 pushed (the docket and the Coast Guard wreck photo are the parts still open; the CAROL
+  letters and Bering Air's response are now settled by the fact-check).
+- Owner's Termux line sent: 8 YouTube videos + 4 Commons stills to Drive `bering-air-445/footage/`.
+
+## Next, in order (11:30 IST, 21 DEC 2026)
+- Done: **audio approved** (Claude's measurements + Gemini audio-audit r4 APPROVED). Block 1's tail re-taken twice (the
+  first re-take stayed British RP, caught by Gemini and confirmed by the new `scripts/rhotic_check.py`); take b with
+  American lead-in, enhanced, joined to b01_enh at 456.25 s / take b 50.71 s (`assets/bering-air-445/vo/enhanced/
+  bering-air-445_vo_b01_final_enh.wav`, 543.8 s). Timing chain run: `script/acts.txt`, `blocks_performance.md`,
+  `holds.json` (7 holds), vo_timing, film_timing, word_align, word_fix (14 words measured and fixed).
+  **Film 16:05.5**; acts at 0:00, 1:34, 3:32, 10:19, 12:43; open loop 249.5 s (window 90-330).
+1. Hero builds and exhibits to the locked timeline: the Caravan in 3D, the airspeed tape with the AOA trace, the
+   Table 3 ledger (Att 16), the four letters; docket PDFs in `assets/bering-air-445/records/`.
+2. Word-level choreography (`/choreograph`), act by act, from `vo/timing.json`.
+3. Gemini `thumbnail` round for A's printed field; fairness pass (fresh session) on the FAA party-submission line.
+4. **Open:** the final b01 and `film_vo.wav` exist only in this session (the session's Drive token is cut short).
+   The render runners pull the mix from Drive `<slug>/mix`: get the mix there before the first render (owner's
+   Termux `rclone` by folder id, or a Drive connector upload).
+5. Before release: court-record check of the suits' status.
 
 ## Watch
 - Potomac 48-hour read after PM1 (Tue 22 DEC afternoon IST): Browse impressions, CTR; 7-day read 27 DEC.
 - FAA nationwide ground stop of 13 NOV 2026: a film once the root-cause record is public. UPS 2976: board 18 MAY 2027.
-- Session branches to delete: `claude/peaceful-davinci-hh2nsq`.
+- Session branches to delete: `claude/peaceful-davinci-hh2nsq`, `claude/bering-factcheck-r1`, later `claude/bering-fairness-r1`.

@@ -12,7 +12,8 @@
 #
 # Arguments: <slug>, then URLs and/or --list <repo path>. List lines: "ID_NAME URL[@MM:SS-MM:SS]  # note"; blank and #
 # lines are skipped. URL@MM:SS-MM:SS downloads only that range. Videos: max 1080p MP4. Links ending in a file extension
-# (.jpg .png .tif .pdf .mp3 .wav .mp4 …) are fetched as files. Files already in the folder are skipped, so a re-run only
+# (.jpg .png .tif .pdf .mp3 .wav .mp4 …) are fetched as files. Bare URLs are named yt_<id>, dvids_<id> or url_<hash>,
+# so a file already in the folder is the same source and is skipped, so a re-run only
 # fetches what failed.
 # First run only: installs python, ffmpeg, nodejs, rclone and a pinned yt-dlp, then creates the rclone remote "moe"
 # (Google Drive): a browser opens, sign in with the account that owns the Margin-of-Error folder, tap Allow.
@@ -23,6 +24,16 @@ RAW=https://raw.githubusercontent.com/mkmk749278/Margin-of-Error/${MOE_BRANCH:-m
 OUT="$HOME/moe_fetch/$SLUG"
 mkdir -p "$OUT" && cd "$OUT" || exit 1
 
+# A bare URL is named after what it points to, never its position in the job: positional names (clip01, clip02…)
+# collided with files from earlier jobs and a whole job was skipped as "already here" (21 DEC 2026).
+name_for() {
+  local u="${1%@*}" id
+  if [[ "$u" =~ (youtube\.com/watch\?(.*&)?v=|youtu\.be/|youtube\.com/shorts/)([A-Za-z0-9_-]{11}) ]]; then id="yt_${BASH_REMATCH[3]}"
+  elif [[ "$u" =~ dvidshub\.net/(video|image)/([0-9]+) ]]; then id="dvids_${BASH_REMATCH[2]}"
+  else id="url_$(printf '%s' "$u" | md5sum | cut -c1-10)"; fi
+  [[ "$1" == *@*:*-* ]] && id="${id}_$(printf '%s' "${1##*@}" | tr -c 'A-Za-z0-9' '-')"
+  printf '%s' "$id"
+}
 entries=()
 while [[ $# -gt 0 ]]; do
   if [[ "$1" == --list ]]; then
@@ -33,7 +44,7 @@ while [[ $# -gt 0 ]]; do
     done < list.txt
     shift 2
   else
-    entries+=("$(printf 'clip%02d' $((${#entries[@]} + 1))) $1"); shift
+    entries+=("$(name_for "$1") $1"); shift
   fi
 done
 [[ ${#entries[@]} -ge 1 ]] || { echo "give at least one URL or --list" >&2; exit 2; }
@@ -64,7 +75,7 @@ for e in "${entries[@]}"; do
   if [[ -n "$done_file" ]]; then echo "   already here ($done_file), skipped"; ok=$((ok + 1)); continue; fi
   if [[ "$url" =~ \.(jpe?g|png|tiff?|webp|pdf|mp3|wav|flac|m4a|mp4|mov|webm)(\?.*)?$ ]]; then
     ext="${BASH_REMATCH[1]}"
-    if curl -sfL --retry 3 -A "Mozilla/5.0 (Linux; Android 14) Mozilla" -o "$name.$ext" "$url"; then
+    if curl -sfL --retry 3 --connect-timeout 20 -m 300 -A "Mozilla/5.0 (Linux; Android 14) Mozilla" -o "$name.$ext" "$url"; then
       echo "$name,$name.$ext,$url,,,,"  >> fetched.csv; ok=$((ok + 1))
     else
       rm -f "$name.$ext"; echo "$name,,$url,,FAILED,," >> fetched.csv; echo "   failed" >&2
@@ -86,6 +97,12 @@ for e in "${entries[@]}"; do
   fi
 done
 echo "$ok of $n ready. Uploading to Drive: Margin-of-Error/$SLUG/footage/"
+# A Drive sign-in can expire with no refresh token (20 DEC 2026: every upload failed with "token expired and there's
+# no refresh token"). Check before copying and reconnect once (a browser opens: same account, tap Allow).
+if ! rclone lsd moe: --max-depth 1 >/dev/null 2>&1; then
+  echo "Drive sign-in has expired: reconnecting (a browser opens; choose the account that owns the Margin-of-Error folder, tap Allow)."
+  rclone config reconnect moe: || { echo "Drive reconnect failed: run  rclone config reconnect moe:  then this command again (finished files are kept)." >&2; exit 3; }
+fi
 rclone copy --drive-chunk-size 64M --retries 4 --stats-one-line --stats 20s \
   --exclude "list.txt" --exclude "meta.txt" --exclude "*.part" --exclude "*.ytdl" . "moe:$SLUG/footage" && {
   echo "Done. Tell Claude: footage is in Drive, Margin-of-Error/$SLUG/footage ($ok of $n)."

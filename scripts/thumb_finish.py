@@ -82,12 +82,19 @@ def template_mark(img: Image.Image):
         return None, (0, 0)
     w, h = img.size
     s = w / 1376
+    if (w, h) == (2560, 1440):
+        # 20 DEC 2026: on Gemini's 2560x1440 images the mark is not scaled up: about 43 px wide, centred near
+        # (2446, 1326), i.e. ~114 px from both edges (measured with --detect on a dark image, confirmed by eye on a
+        # pale one, where --detect misses it). The 1376 position scaled up lands ~110 px too far left.
+        s = 43 / 48
+        cx, cy = w - 113.5, h - 113.5
+    else:
+        cx, cy = MARK_CENTRE[0] * s, MARK_CENTRE[1] * h / 768
     tpl = Image.open(TEMPLATE).convert("L")
     if abs(s - 1) > 0.01:
         tpl = tpl.resize((round(tpl.width * s), round(tpl.height * s)), Image.BILINEAR)
     alpha = np.asarray(tpl, np.float32) / 255 * 0.5
     th, tw = alpha.shape
-    cx, cy = MARK_CENTRE[0] * s, MARK_CENTRE[1] * h / 768
     pos = (round(cx - tw / 2), round(cy - th / 2))   # measured on 27 images: the place never moves
     return alpha, pos
 
