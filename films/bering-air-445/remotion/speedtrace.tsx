@@ -26,7 +26,7 @@ export const POINTS: SpeedPoint[] = [
 	{t: at(15, 14, 55), kts: 114, exact: true, note: 'SLD ICING (EST.)', ny: 470},
 	{t: at(15, 15, 45), kts: 110, exact: true},
 	{t: at(15, 16, 0), kts: 126, exact: false, note: 'POWER UP', ny: 370},
-	{t: at(15, 18, 16), kts: 126, exact: true, note: 'POWER CUT AGAIN', ny: 370},
+	{t: at(15, 18, 16), kts: 126, exact: true, note: 'POWER REDUCED AGAIN', ny: 370},
 	{t: at(15, 19, 24), kts: 118, exact: true, note: 'LEVEL 4,000 FT', ny: 310},
 	{t: at(15, 19, 35), kts: 99, exact: true, note: 'ALERT · AUTOPILOT OFF · 99 KTS', ny: 260},
 	{t: at(15, 19, 46), kts: 89, exact: true, note: 'NOSE UP 10–12° · 89 KTS', ny: 210},
@@ -141,7 +141,7 @@ export const SpeedTrace: React.FC<SpeedTraceProps> = ({clock, icing = 0, laa = 0
 			</g>
 			<g opacity={stall}>
 				<text x={C.x0 + 16} y={Y(stallK) + (shift > 0.5 ? 66 : 40)} fill={colors.red} fontFamily={mono} fontSize={30} fontWeight={700}>
-					{shift > 0.5 ? 'STALL SPEED ≈ 84 KTS · +6 FOR THE WEIGHT' : 'STALL SPEED 78 KTS · 1 G · MAX WEIGHT (POH)'}
+					{shift > 0.5 ? 'STALL SPEED 78 + ABOUT 6 KTS FOR THE WEIGHT · NTSB' : 'STALL SPEED 78 KTS · 1 G · MAX WEIGHT (POH)'}
 				</text>
 			</g>
 			{POINTS.map((p, i) => {

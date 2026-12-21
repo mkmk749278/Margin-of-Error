@@ -523,7 +523,7 @@ const ShotTape: React.FC = () => {
 			<div style={{position: 'absolute', left: LBL, top: ty(84) - 34, opacity: sixO}}>
 				<span style={{display: 'inline-block', background: 'rgba(10,13,18,0.88)', border: `1px solid ${colors.amber}`, padding: '2px 12px 0'}}>
 					<Num f={f} keys={[{frame: F.raised34 - 4, value: 0}, {frame: F.six34 + 10, value: 6}]} fmt={(v) => `+${Math.round(v)}`} size={56} tone={colors.amber} step />
-					<span style={T(30, {color: colors.amber, opacity: lead(f, F.knots34, 8)})}> KTS · ABOUT 84</span>
+					<span style={T(30, {color: colors.amber, opacity: lead(f, F.knots34, 8)})}> KTS · NTSB</span>
 				</span>
 			</div>
 			<div style={{position: 'absolute', left: LBL, top: ty(73), opacity: lead(f, F.performance - 8, 10)}}>
@@ -588,7 +588,7 @@ const ShotMargin: React.FC = () => {
 				<Parts f={f} parts={[{text: 'AUTOPILOT OFF', at: F.hands, tone: colors.ink}, {text: ' → PILOT', at: F.pilot40, tone: colors.ink}, {text: ' · 99 KTS', at: F.ninetyNine, tone: colors.ink}, {text: ' · FLIGHT 445 · NTSB', at: F.ninetyNine + 14, tone: colors.ink}]} border={colors.border} />
 			</div>
 			<div style={{position: 'absolute', left: LBL, top: ty(66) - 20, opacity: lead(f, F.moves - 8, 10) * (1 - lead(f, F.six40 - 10, 10))}}>
-				<Parts f={f} parts={[{text: '78 → ABOUT 84 KTS', at: F.moves, tone: colors.red}, {text: ' · NTSB', at: F.weight39, tone: colors.ink}]} border={colors.red} />
+				<Parts f={f} parts={[{text: '78 + ABOUT 6 KTS', at: F.moves, tone: colors.red}, {text: ' · NTSB', at: F.weight39, tone: colors.ink}]} border={colors.red} />
 			</div>
 			<Honesty text="RECONSTRUCTION" style={{right: 72, bottom: 52}} />
 		</AbsoluteFill>

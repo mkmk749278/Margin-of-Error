@@ -141,8 +141,8 @@ Gate: `scripts/sync_audit.py`, Act III 73/73 sentences pass (no uncued stretch o
 | 69 | `require` | `F20528` (+4.67 s) | ShotHangar: camera move on the photo or desk |
 | 69 | `safety` | `F20568` (+5.33 s) | ShotHangar: label part arrives: 14 CFR PART 1 35  · SMS RULE |
 | 69 | `system` | `F20623` (+6.25 s) | ShotHangar: pulse |
-| 69 | `may` | `F20667` (+6.98 s) | ShotHangar: number rolls |
-| 69 | `twenty-seven` | `F20703` (+7.58 s) | ShotHangar: pulse; ShotHangar: number rolls; sound: stamp |
+| 69 | `may` | `F20667` (+6.98 s) | ShotHangar: state change |
+| 69 | `twenty-seven` | `F20703` (+7.58 s) | ShotHangar: pulse; sound: stamp |
 | 70 | `director` | `F20801` (+0.62 s) | ShotSms: pulse on a line, chip or source tag |
 | 70 | `described` | `F20866` (+1.70 s) | ShotSms: rostrum camera move on the page |
 | 70 | `management` | `F20925` (+2.68 s) | ShotSms: highlight draws on the line |
@@ -167,6 +167,7 @@ Gate: `scripts/sync_audit.py`, Act III 73/73 sentences pass (no uncued stretch o
 | 73 | `shown` | `F22149` (+5.10 s) | ShotFdm: element fades in; sound: relay_click |
 | 74 | `rule` | `F22218` (+0.43 s) | ShotFdm: element fades in |
 | 74 | `one` | `F22271` (+1.32 s) | ShotFdm: element fades in |
+| 75 | `regulator?` | `F22321` (+0.30 s) | ShotFaa: camera move (3D) |
 | 76 | `certificate` | `F22410` (+0.60 s) | ShotFaa: camera move (3D) |
 | 76 | `overseen` | `F22463` (+1.48 s) | ShotFaa: camera move (3D) |
 | 76 | `team` | `F22514` (+2.33 s) | ShotFaa: element fades in; ShotFaa: label part arrives: FAA ·  3 INSPECTORS  · FAIRBANKS FSDO |
@@ -291,7 +292,7 @@ Gate: `scripts/sync_audit.py`, Act III 73/73 sentences pass (no uncued stretch o
 | 95 | `effectiveness` | `F28964` (+2.67 s) | ShotReply90: pulse on a line, chip or source tag |
 | 95 | `efficiency` | `F29035` (+3.85 s) | ShotReply90: pulse on a line, chip or source tag |
 | 95 | `weight` | `F29092` (+4.80 s) | ShotReply90: pulse on a line, chip or source tag |
-| 95 | `programs` | `F29138` (+5.57 s) | ShotReply90: pulse; ShotReply90: pulse on a line, chip or source tag; sound: stamp |
+| 95 | `programs` | `F29138` (+5.57 s) | ShotReply90: pulse; ShotReply90: pulse on a line, chip or source tag; sound: relay_click |
 | 96 | `nineteen` | `F29211` (+0.17 s) | ShotEngine: label part arrives: FINAL RULE · 21 FEB 2014; ShotColorado: highlight draws on the line |
 | 96 | `ninety-nine` | `F29236` (+0.58 s) | ShotColorado: rostrum camera move on the page |
 | 96 | `after` | `F29295` (+1.57 s) | ShotColorado: rostrum camera move on the page |
@@ -401,7 +402,7 @@ Gate: `scripts/sync_audit.py`, Act III 73/73 sentences pass (no uncued stretch o
 | 110 | `enough` | `F35530` (+5.53 s) | ShotUnlikely: pulse on a line, chip or source tag |
 | 110 | `rulemaking` | `F35614` (+6.93 s) | ShotUnlikely: highlight draws on the line |
 | 111 | `considered` | `F35728` (+0.82 s) | ShotUnlikely: highlight draws on the line; sound: highlighter |
-| 111 | `complete` | `F35803` (+2.07 s) | ShotUnlikely: highlight draws on the line; sound: stamp |
+| 111 | `complete` | `F35803` (+2.07 s) | ShotUnlikely: highlight draws on the line; sound: relay_click |
 | 112 | `already` | `F35956` (+0.80 s) | ShotVoluntary: element fades in; ShotVoluntary: label part arrives: PILOT FLIGHT REPORT · 445  · KEPT BY BERING AIR  · SINGLE-ENGINE |
 | 112 | `kept` | `F35983` (+1.25 s) | ShotVoluntary: Mount · at; sound: paper_slide |
 | 112 | `manifests` | `F36001` (+1.55 s) | ShotVoluntary: label part arrives: PILOT FLIGHT REPORT · 445  · KEPT BY BERING AIR  · SINGLE-ENGINE |

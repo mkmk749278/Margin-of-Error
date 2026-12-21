@@ -90,7 +90,7 @@ Gate: `scripts/sync_audit.py`, sentences 136–170 all pass (35/35); the whole f
 | 144 | `first` | `F48379` (+1.65 s) | ShotCause: pulse on a line, chip or source tag |
 | 145 | `weight` | `F48443` (+0.28 s) | ShotCause: ring flashes on the scan; ShotCause: pulse; sound: relay_click |
 | 145 | `causal` | `F48511` (+1.42 s) | ShotCause: pulse |
-| 146 | `company` | `F48571` (+0.27 s) | ShotCause: ring flashes on the scan; ShotCause: pulse; sound: stamp |
+| 146 | `company` | `F48571` (+0.27 s) | ShotCause: ring flashes on the scan; ShotCause: pulse; sound: relay_click |
 | 146 | `f` | `F48629` (+1.23 s) | ShotCause: element fades in |
 | 146 | `contributing` | `F48681` (+2.10 s) | ShotCause: pulse |
 | 147 | `n` | `F48765` (+0.38 s) | ShotChair: pulse on a line, chip or source tag |
@@ -119,8 +119,8 @@ Gate: `scripts/sync_audit.py`, sentences 136–170 all pass (35/35); the whole f
 | 149 | `removes` | `F49808` (+2.98 s) | ShotSince: rostrum camera move on the page; ShotSince: scene · hl; sound: highlighter |
 | 149 | `release` | `F49887` (+4.30 s) | ShotSince: ring flashes on the scan |
 | 149 | `overweight` | `F49924` (+4.92 s) | ShotSince: pulse on a line, chip or source tag |
-| 149 | `manipulate` | `F50017` (+6.47 s) | ShotSince: rostrum camera move on the page; ShotSince: scene · hl |
-| 149 | `weights` | `F50072` (+7.38 s) | ShotSince: scene · hl; ShotSince: ring flashes on the scan |
+| 149 | `manipulate` | `F50017` (+6.47 s) | ShotSince: rostrum camera move on the page; ShotSince: pulse on a line, chip or source tag |
+| 149 | `weights` | `F50072` (+7.38 s) | ShotSince: pulse on a line, chip or source tag |
 | 150 | `f` | `F50135` (+0.42 s) | ShotSince: rostrum camera move on the page |
 | 150 | `inspector` | `F50162` (+0.87 s) | ShotSince: card arrives; ShotSince: label part arrives: FAA POI  · AFTER THE ACCIDENT |
 | 150 | `conducts` | `F50220` (+1.83 s) | ShotSince: label part arrives: FAA POI  · AFTER THE ACCIDENT |
@@ -190,14 +190,14 @@ Gate: `scripts/sync_audit.py`, sentences 136–170 all pass (35/35); the whole f
 | 157 | `released` | `F53595` (+1.22 s) | ShotStatements: label part arrives: 30 JUL 2026  · REPORT  RELEASED  · NO COMMENT  · KNBA VIA KYUK |
 | 157 | `bering` | `F53650` (+2.13 s) | ShotStatements: element fades in |
 | 157 | `declined` | `F53688` (+2.77 s) | ShotStatements: camera move on the photo or desk; ShotStatements: label part arrives: 30 JUL 2026  · REPORT  RELEASED  · NO COMMENT  · KNBA VIA KYUK; sound: relay_click |
-| 158 | `week` | `F53829` (+0.58 s) | ShotStatements: card arrives; ShotStatements: label part arrives: 05 AUG 2026  · BERING AIR’S PRESIDENT  · THE NOME NUGGET  · NOME, ALAS; sound: relay_click |
-| 158 | `president` | `F53892` (+1.63 s) | ShotStatements: camera move on the photo or desk; ShotStatements: label part arrives: 05 AUG 2026  · BERING AIR’S PRESIDENT  · THE NOME NUGGET  · NOME, ALAS |
+| 158 | `week` | `F53829` (+0.58 s) | ShotStatements: card arrives; ShotStatements: label part arrives: THE NOME NUGGET  · PUBLISHED 05 AUG 2026  · BERING AIR’S PRESIDENT  · ; sound: relay_click |
+| 158 | `president` | `F53892` (+1.63 s) | ShotStatements: camera move on the photo or desk; ShotStatements: label part arrives: THE NOME NUGGET  · PUBLISHED 05 AUG 2026  · BERING AIR’S PRESIDENT  ·  |
 | 158 | `told` | `F53925` (+2.18 s) | ShotStatements: pulse on a line, chip or source tag |
-| 158 | `local` | `F53967` (+2.88 s) | ShotStatements: label part arrives: 05 AUG 2026  · BERING AIR’S PRESIDENT  · THE NOME NUGGET  · NOME, ALAS |
+| 158 | `local` | `F53967` (+2.88 s) | ShotStatements: pulse on a line, chip or source tag |
 | 158 | `newspaper` | `F53986` (+3.20 s) | ShotStatements: pulse on a line, chip or source tag |
-| 158 | `nome` | `F54046` (+4.20 s) | ShotStatements: label part arrives: 05 AUG 2026  · BERING AIR’S PRESIDENT  · THE NOME NUGGET  · NOME, ALAS |
+| 158 | `nome` | `F54046` (+4.20 s) | ShotStatements: label part arrives: THE NOME NUGGET  · PUBLISHED 05 AUG 2026  · BERING AIR’S PRESIDENT  ·  |
 | 158 | `nugget` | `F54063` (+4.48 s) | ShotStatements: camera move on the photo or desk; ShotStatements: pulse on a line, chip or source tag |
-| 158 | `email` | `F54111` (+5.28 s) | ShotStatements: label part arrives: 05 AUG 2026  · BERING AIR’S PRESIDENT  · THE NOME NUGGET  · NOME, ALAS |
+| 158 | `email` | `F54111` (+5.28 s) | ShotStatements: label part arrives: THE NOME NUGGET  · PUBLISHED 05 AUG 2026  · BERING AIR’S PRESIDENT  ·  |
 | 158 | `safety` | `F54172` (+6.30 s) | ShotStatements: camera move on the photo or desk; ShotStatements: pulse on a line, chip or source tag |
 | 158 | `always` | `F54216` (+7.03 s) | ShotStatements: pulse on a line, chip or source tag |
 | 158 | `been` | `F54241` (+7.45 s) | ShotStatements: pulse on a line, chip or source tag |
@@ -209,17 +209,17 @@ Gate: `scripts/sync_audit.py`, sentences 136–170 all pass (35/35); the whole f
 | 159 | `email` | `F54566` (+1.57 s) | ShotStatements: pulse on a line, chip or source tag; sound: relay_click |
 | 159 | `remain` | `F54630` (+2.63 s) | ShotStatements: pulse on a line, chip or source tag |
 | 159 | `families` | `F54674` (+3.37 s) | ShotStatements: camera move on the photo or desk |
-| 160 | `families` | `F54763` (+0.27 s) | ShotSuits: card arrives; ShotSuits: label part arrives: NOME SUPERIOR COURT  · FAMILIES OF VICTIMS  · WRONGFUL DEATH  · FILED ; sound: paper_slide |
-| 160 | `victims` | `F54827` (+1.33 s) | ShotSuits: label part arrives: NOME SUPERIOR COURT  · FAMILIES OF VICTIMS  · WRONGFUL DEATH  · FILED  |
-| 160 | `sued` | `F54871` (+2.07 s) | ShotSuits: camera move (3D); ShotSuits: label part arrives: NOME SUPERIOR COURT  · FAMILIES OF VICTIMS  · WRONGFUL DEATH  · FILED  |
-| 160 | `wrongful` | `F54934` (+3.12 s) | ShotSuits: label part arrives: NOME SUPERIOR COURT  · FAMILIES OF VICTIMS  · WRONGFUL DEATH  · FILED  |
-| 161 | `suits` | `F55032` (+0.37 s) | ShotSuits: card arrives; ShotSuits: label part arrives: THE COMPLAINTS  · ALASKA PUBLIC  · KTUU · 11 FEB 2026; sound: relay_click |
+| 160 | `families` | `F54763` (+0.27 s) | ShotSuits: card arrives; ShotSuits: label part arrives: NOME SUPERIOR COURT  · SEVERAL FAMILIES  · WRONGFUL DEATH  · FILED FRO; sound: paper_slide |
+| 160 | `victims` | `F54827` (+1.33 s) | ShotSuits: label part arrives: NOME SUPERIOR COURT  · SEVERAL FAMILIES  · WRONGFUL DEATH  · FILED FRO |
+| 160 | `sued` | `F54871` (+2.07 s) | ShotSuits: camera move (3D); ShotSuits: label part arrives: NOME SUPERIOR COURT  · SEVERAL FAMILIES  · WRONGFUL DEATH  · FILED FRO |
+| 160 | `wrongful` | `F54934` (+3.12 s) | ShotSuits: label part arrives: NOME SUPERIOR COURT  · SEVERAL FAMILIES  · WRONGFUL DEATH  · FILED FRO |
+| 161 | `suits` | `F55032` (+0.37 s) | ShotSuits: card arrives; ShotSuits: label part arrives: THE COMPLAINTS ALLEGE  · KTUU 11 FEB 2026  · NOME NUGGET 18 FEB 2026; sound: relay_click |
 | 161 | `allege` | `F55051` (+0.68 s) | ShotSuits: camera move (3D) |
-| 161 | `negligent` | `F55119` (+1.82 s) | ShotSuits: label part arrives: THE COMPLAINTS  · ALASKA PUBLIC  · KTUU · 11 FEB 2026 |
+| 161 | `negligent` | `F55119` (+1.82 s) | ShotSuits: label part arrives: THE COMPLAINTS ALLEGE  · KTUU 11 FEB 2026  · NOME NUGGET 18 FEB 2026 |
 | 161 | `flew` | `F55176` (+2.77 s) | ShotSuits: camera move (3D) |
 | 161 | `overloaded` | `F55203` (+3.22 s) | ShotSuits: camera move (3D) |
 | 161 | `known` | `F55286` (+4.60 s) | ShotSuits: camera move (3D) |
-| 161 | `icing` | `F55316` (+5.10 s) | ShotSuits: label part arrives: THE COMPLAINTS  · ALASKA PUBLIC  · KTUU · 11 FEB 2026 |
+| 161 | `icing` | `F55316` (+5.10 s) | ShotSuits: label part arrives: THE COMPLAINTS ALLEGE  · KTUU 11 FEB 2026  · NOME NUGGET 18 FEB 2026 |
 | 162 | `allegations` | `F55434` (+0.50 s) | ShotSuits: camera move (3D); ShotSuits: element fades in; ShotSuits: pulse; sound: stamp |
 | 162 | `cases` | `F55499` (+1.58 s) | ShotSuits: pulse |
 | 162 | `pending` | `F55538` (+2.23 s) | ShotSuits: element fades in |

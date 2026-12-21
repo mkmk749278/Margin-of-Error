@@ -8,7 +8,7 @@ import {clamp, Honesty, media, mono, prog, sans, T} from '../kit';
 import {ef, hold, sf, wf} from '../timing';
 import {SceneDef} from './types';
 import {ACT4_TO} from './act4';
-import {B445, chipStyle, DocCam, Ledger, LedgerStage, LETTER, NOSE, P1989, page, Parts, PFR, Pop, pulses, Stage} from './act3';
+import {B445, chipStyle, DocCam, masked, Ledger, LedgerStage, LETTER, NOSE, P1989, page, Parts, PFR, Pop, pulses, Stage} from './act3';
 
 // ACT IV's last findings and ACT V, THE VERDICT: sentences 136–170 (treatment beats 12:45–16:00). Every page is the
 // record: the report's findings and probable cause (AIR-26-05 pp. 67–69), its account of the changes since the crash
@@ -419,9 +419,9 @@ const ShotCause: React.FC = () => {
 				]}
 				rings={[
 					{x: 138, y: 474, w: 310, h: 58, at: F.whole140, tone: colors.ink},
-					{x: 138, y: 568, w: 994, h: 104, at: F.handling144, tone: colors.cyan},
+					{x: 138, y: 568, w: 994, h: 104, at: F.handling144, tone: colors.amber},
 					{x: 138, y: 629, w: 994, h: 104, at: F.weight145, tone: colors.amber},
-					{x: 138, y: 690, w: 994, h: 166, at: F.company146, tone: colors.red},
+					{x: 138, y: 690, w: 994, h: 166, at: F.company146, tone: colors.amber},
 				]}
 				label="3.2 PROBABLE CAUSE"
 				drift={0.03}
@@ -429,10 +429,10 @@ const ShotCause: React.FC = () => {
 				sourcePulse={[F.n140, F.probable140, F.cause140, F.inadequate141, F.awareness141, F.leading141, F.stall141, F.increased141, F.above142, F.weight142, F.accident143, F.inadequate143, F.operators143, F.routine143, F.and143, F.inadequate2143, F.flights143, F.failed143, F.address143]}
 			>
 				<div style={{position: 'absolute', right: 96, bottom: 110, display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 12}}>
-					<span style={{...chipStyle(colors.cyan, 30), fontWeight: 700, opacity: lead(f, F.pilots144, 8), transform: `scale(${bump(f, fps, F.handling144, 0.05).toFixed(4)})`, boxShadow: `0 0 ${(14 * pulses(f, [F.first144])).toFixed(1)}px ${colors.cyan}`}}>PROBABLE CAUSE · THE PILOT</span>
-					<span style={{...chipStyle(colors.amber, 30), fontWeight: 700, opacity: lead(f, F.weight145, 8), transform: `scale(${bump(f, fps, F.causal145, 0.05).toFixed(4)})`}}>ALSO CAUSAL · THE WEIGHT</span>
-					<span style={{...chipStyle(colors.red, 30), fontWeight: 700, opacity: lead(f, F.company146, 8), transform: `scale(${bump(f, fps, F.contributing146, 0.05).toFixed(4)})`}}>
-						CONTRIBUTING · BERING AIR<span style={{opacity: lead(f, F.f146, 6)}}> · THE FAA</span>
+					<span style={{...chipStyle(colors.ink, 30), fontWeight: 700, opacity: lead(f, F.pilots144, 8), transform: `scale(${bump(f, fps, F.handling144, 0.05).toFixed(4)})`, boxShadow: `0 0 ${(14 * pulses(f, [F.first144])).toFixed(1)}px ${colors.amber}`}}>PROBABLE CAUSE · THE PILOT’S HANDLING</span>
+					<span style={{...chipStyle(colors.ink, 30), fontWeight: 700, opacity: lead(f, F.weight145, 8), transform: `scale(${bump(f, fps, F.causal145, 0.05).toFixed(4)})`}}>ALSO CAUSAL · THE WEIGHT</span>
+					<span style={{...chipStyle(colors.ink, 30), fontWeight: 700, opacity: lead(f, F.company146, 8), transform: `scale(${bump(f, fps, F.contributing146, 0.05).toFixed(4)})`}}>
+						CONTRIBUTING · BERING AIR’S SAFETY MANAGEMENT<span style={{opacity: lead(f, F.f146, 6)}}> · THE FAA’S OVERSIGHT</span>
 					</span>
 				</div>
 			</DocCam>
@@ -501,15 +501,14 @@ const ShotSince: React.FC = () => {
 					{x: 130, y: 410, w: 1000, h: 130, at: F.inDepth150},
 					{x: 150, y: 420, w: 940, h: 110, at: F.review150},
 				]}
-				hl={[line(146, 207, 966, F.removes149, wf(149, 'flight')), line(146, 237, 962, F.manipulate149, F.weights149 + 20), line(146, 444, 962, F.inDepth150, F.records150 + 10)]}
+				hl={[line(146, 207, 966, F.removes149, wf(149, 'flight')), line(146, 444, 962, F.inDepth150, F.records150 + 10)]}
 				rings={[
-					{x: 512, y: 202, w: 250, h: 46, at: F.release149, tone: colors.amber},
-					{x: 140, y: 232, w: 330, h: 46, at: F.weights149, tone: colors.red},
-					{x: 470, y: 440, w: 160, h: 46, at: F.archived150, tone: colors.cyan},
+					{x: 512, y: 202, w: 250, h: 46, at: F.release149, tone: colors.cyan},
+										{x: 470, y: 440, w: 160, h: 46, at: F.archived150, tone: colors.cyan},
 				]}
 				label="SINCE THE CRASH"
 				source="NTSB AIR-26-05 · P. 36"
-				sourcePulse={[F.since148, F.crash148, F.bering148, F.n149, F.reports149, F.overweight149]}
+				sourcePulse={[F.since148, F.crash148, F.bering148, F.n149, F.reports149, F.overweight149, F.manipulate149, F.weights149]}
 			>
 				<Pop f={f} at={F.released148} style={{right: 96, bottom: 110}}>
 					<Parts f={f} parts={[{text: 'GOM BULLETINS 90-10 AND -11', at: F.released148}, {text: ' · 29 MAR 2025', at: F.system149, tone: colors.amber}]} />
@@ -625,7 +624,7 @@ const ShotEntitled: React.FC = () => {
 			<DocCam
 				f={f}
 				page={LETTER}
-				content={page('docs/air_p74.png', LETTER.w, LETTER.h)}
+				content={masked('docs/air_p74.png', LETTER.w, LETTER.h, [[960, 1069], [1131, 1650]])}
 				from={CUT.entitled}
 				keys={[
 					{x: 120, y: 1040, w: 1040, h: 260, at: CUT.entitled},
@@ -708,10 +707,10 @@ const ShotStatements: React.FC = () => {
 					<Parts f={f} parts={[{text: '30 JUL 2026', at: F.day157}, {text: ' · REPORT', at: F.report157}, {text: ' RELEASED', at: F.released157}, {text: ' · NO COMMENT', at: F.declined157, tone: colors.amber}, {text: ' · KNBA VIA KYUK', at: F.declined157 + 30}]} />
 				</Pop>
 				<Pop f={f} at={F.week158} style={{position: 'relative'}}>
-					<Parts f={f} parts={[{text: '05 AUG 2026', at: F.week158, tone: colors.amber}, {text: ' · BERING AIR’S PRESIDENT', at: F.president158}, {text: ' · THE NOME NUGGET', at: F.nome158}, {text: ' · NOME, ALASKA', at: F.local158}, {text: ' · BY EMAIL', at: F.email158}]} />
+					<Parts f={f} parts={[{text: 'THE NOME NUGGET', at: F.week158}, {text: ' · PUBLISHED 05 AUG 2026', at: F.president158, tone: colors.amber}, {text: ' · BERING AIR’S PRESIDENT', at: F.nome158}, {text: ' · BY EMAIL', at: F.email158}]} />
 				</Pop>
 			</div>
-			<div style={{position: 'absolute', right: 96, top: 230, opacity: lead(f, F.safety158, 10), boxShadow: `0 0 ${(12 * pulses(f, [F.told158, F.newspaper158, F.been158, F.be158, F.nugget158, F.always158, F.continue158, F.highest158, F.email159, F.remain159])).toFixed(1)}px ${colors.cyan}`}}>
+			<div style={{position: 'absolute', right: 96, top: 230, opacity: lead(f, F.safety158, 10), boxShadow: `0 0 ${(12 * pulses(f, [F.told158, F.local158, F.newspaper158, F.been158, F.be158, F.nugget158, F.always158, F.continue158, F.highest158, F.email159, F.remain159])).toFixed(1)}px ${colors.cyan}`}}>
 				<span style={chipStyle(colors.cyan, 26)}>THE COMPANY’S RESPONSE · ATTRIBUTED</span>
 			</div>
 			<Honesty text="SISTER AIRCRAFT N215BA · NOT THE ACCIDENT AIRPLANE" style={{left: 72, bottom: 96}} o={lead(f, CUT.statements + 6, 10)} />
@@ -745,10 +744,10 @@ const ShotSuits: React.FC = () => {
 			/>
 			<div style={{position: 'absolute', left: 72, top: 64, display: 'flex', flexDirection: 'column', gap: 14}}>
 				<Pop f={f} at={F.families160} style={{position: 'relative'}}>
-					<Parts f={f} parts={[{text: 'NOME SUPERIOR COURT', at: F.families160}, {text: ' · FAMILIES OF VICTIMS', at: F.victims160}, {text: ' · WRONGFUL DEATH', at: F.wrongful160, tone: colors.amber}, {text: ' · FILED FROM FEB 2026', at: F.sued160}]} />
+					<Parts f={f} parts={[{text: 'NOME SUPERIOR COURT', at: F.families160}, {text: ' · SEVERAL FAMILIES', at: F.victims160}, {text: ' · WRONGFUL DEATH', at: F.wrongful160, tone: colors.amber}, {text: ' · FILED FROM FEB 2026', at: F.sued160}]} />
 				</Pop>
 				<Pop f={f} at={F.suits161} style={{position: 'relative'}}>
-					<Parts f={f} parts={[{text: 'THE COMPLAINTS', at: F.suits161}, {text: ' · ALASKA PUBLIC', at: F.negligent161}, {text: ' · KTUU · 11 FEB 2026', at: F.icing161}]} />
+					<Parts f={f} parts={[{text: 'THE COMPLAINTS ALLEGE', at: F.suits161}, {text: ' · KTUU 11 FEB 2026', at: F.negligent161}, {text: ' · NOME NUGGET 18 FEB 2026', at: F.icing161}]} />
 				</Pop>
 			</div>
 			<div style={{position: 'absolute', left: 0, right: 0, top: 470, display: 'flex', justifyContent: 'center', opacity: lead(f, F.allegations162, 10)}}>
@@ -877,7 +876,7 @@ const ShotAudit: React.FC = () => {
 			<DocCam
 				f={f}
 				page={LETTER}
-				content={page('docs/air_p74.png', LETTER.w, LETTER.h)}
+				content={masked('docs/air_p74.png', LETTER.w, LETTER.h, [[960, 1069]])}
 				from={CUT.audit}
 				keys={[
 					{x: 120, y: 940, w: 1040, h: 240, at: CUT.audit},
@@ -970,7 +969,7 @@ export const act5: SceneDef[] = [
 		{frame: F.contributing143, sfx: 'highlighter', gainDb: -14},
 		{frame: F.handling144, sfx: 'relay_click', gainDb: -14},
 		{frame: F.weight145, sfx: 'relay_click', gainDb: -14},
-		{frame: F.company146, sfx: 'stamp', gainDb: -12},
+		{frame: F.company146, sfx: 'relay_click', gainDb: -14},
 	]),
 	sc('a5-chair', CUT.chair, CUT.since, ShotChair, [
 		{frame: CUT.chair, sfx: 'paper_slide', gainDb: -16},

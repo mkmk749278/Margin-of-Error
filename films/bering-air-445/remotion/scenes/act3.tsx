@@ -627,6 +627,25 @@ export const DocCam: React.FC<{
 };
 
 export const page = (src: string, w: number, h: number): React.ReactNode => <Img src={media(src)} style={{width: w, height: h, display: 'block'}} />;
+/** A page with everything outside the kept bands (page px, top to bottom) dimmed to the desk: the shot reads only the
+ *  quoted sentence, never the lines beside it (cropping, PLAYBOOK §9.5; fairness v2 S40). */
+export const masked = (src: string, w: number, h: number, keep: [number, number][]): React.ReactNode => {
+	const gaps: [number, number][] = [];
+	let y = 0;
+	for (const [a, b] of keep) {
+		if (a > y) gaps.push([y, a]);
+		y = Math.max(y, b);
+	}
+	if (y < h) gaps.push([y, h]);
+	return (
+		<div style={{position: 'relative', width: w, height: h}}>
+			<Img src={media(src)} style={{width: w, height: h, display: 'block'}} />
+			{gaps.map(([a, b]) => (
+				<div key={a} style={{position: 'absolute', left: 0, top: a, width: w, height: b - a, background: colors.void}} />
+			))}
+		</div>
+	);
+};
 export const LETTER = {w: 1275, h: 1650};
 export const P1989 = {w: 1296, h: 1650};
 export const PFR = {w: 1953, h: 2528};
@@ -768,7 +787,7 @@ const ShotReport: React.FC = () => {
 				rings={[
 					{...B445.fuel, at: F.thousand43, tone: colors.amber},
 					{...B445.mgtow, at: F.nine45, tone: colors.amber},
-					{...B445.mgtow, at: F.sixtyTwo45, tone: colors.red},
+					{...B445.mgtow, at: F.sixtyTwo45, tone: colors.amber},
 				]}
 				label="PILOT FLIGHT REPORT · 445"
 				source="NTSB DOCKET ANC25MA018 · OPS. ATT. 14"
@@ -1019,10 +1038,10 @@ export const Ledger: React.FC<{f: number; on: number; tiles: number; red: number
 				const sweep = firstSweep !== undefined && l.red && l.flt !== '445' ? flash(f, firstSweep + ri * 7, 0) : 0;
 				const is445 = l.flt === '445' && mark445 !== undefined ? lead(f, mark445, 8) : 0;
 				const isWorst = l.flt === '4440' ? lead(f, worst, 10) : 0;
-				const fill = l.red ? `rgba(239,68,68,${(0.18 + 0.62 * rk + 0.3 * sweep).toFixed(3)})` : `rgba(56,189,248,${(0.16 - 0.08 * hatch).toFixed(3)})`;
+				const fill = l.red ? `rgba(239,68,68,${(0.18 + 0.62 * rk + 0.3 * sweep).toFixed(3)})` : `rgba(100,116,139,${(0.22 - 0.08 * hatch).toFixed(3)})`;
 				return (
 					<g key={i} opacity={k * (1 - 0.55 * (worst > 0 && l.flt !== '4440' ? lead(f, worst, 10) : 0))}>
-						<rect x={p.x} y={p.y + (1 - k) * 10} width={LG.tw} height={LG.th} fill={fill} stroke={l.red && rk > 0 ? colors.red : colors.cyan} strokeWidth={2 + 3 * (isWorst + is445)} strokeDasharray={hatch > 0.5 ? '6 5' : undefined} />
+						<rect x={p.x} y={p.y + (1 - k) * 10} width={LG.tw} height={LG.th} fill={fill} stroke={l.red && rk > 0 ? colors.red : colors.sub} strokeWidth={2 + 3 * (isWorst + is445)} strokeDasharray={hatch > 0.5 ? '6 5' : undefined} />
 						{l.red && rk > 0 ? (
 							<text x={p.x + LG.tw / 2} y={p.y + 28} fill={colors.ink} fontFamily={mono} fontWeight={700} fontSize={26} textAnchor="middle" opacity={rk}>
 								{l.flt}
@@ -1188,7 +1207,7 @@ const ShotWords: React.FC = () => {
 					{x: 146, y: 1292, w: 288, h: 30, at: F.underreported65},
 				]}
 				rings={[{x: 140, y: 1285, w: 300, h: 44, at: F.pilots65, tone: colors.amber}]}
-				label="WHAT WE FOUND"
+				label="NTSB · EXECUTIVE SUMMARY"
 				source="NTSB AIR-26-05 · EXECUTIVE SUMMARY"
 				sourcePulse={[F.words65, F.not66]}
 			/>
@@ -1259,7 +1278,7 @@ const ShotHangar: React.FC = () => {
 			</Pop>
 			<div style={{position: 'absolute', right: 96, top: 150, opacity: lead(f, F.system69, 10), transform: `scale(${bump(f, fps, F.twentySeven69 + 2, 0.06).toFixed(4)})`, transformOrigin: '100% 50%'}}>
 				<span style={{...chipStyle(colors.amber, 44), fontWeight: 700}}>
-					REQUIRED FROM 28 {f >= F.may69 ? 'MAY' : '···'} {Math.round(interpolate(f, [F.may69, F.twentySeven69 + 4], [2024, 2027], clamp))}
+					REQUIRED FROM 28 {f >= F.may69 ? 'MAY' : '···'} {f >= F.twentySeven69 - 4 ? '2027' : '····'}
 				</span>
 			</div>
 			<div style={{position: 'absolute', left: 72, bottom: 52, ...T(26, {color: colors.ink, textShadow: '0 1px 4px #0a0d12'})}}>PHOTO U.S. HOUSE OF REPRESENTATIVES · PUBLIC DOMAIN · VIA WIKIMEDIA COMMONS</div>
@@ -1389,7 +1408,7 @@ const ShotFdm: React.FC = () => {
 			<div style={{position: 'absolute', left: 72, top: 64, opacity: lead(f, F.flight73, 10), ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.86)', border: `1px solid ${colors.border}`, padding: '8px 16px 6px'})}}>
 				FLIGHT DATA MONITORING · THE COMPARISON THE NTSB DESCRIBES · AIR-26-05 P. 55
 			</div>
-			<div style={{position: 'absolute', left: 72, bottom: 64, opacity: lead(f, F.one74, 10), ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.86)', padding: '6px 12px 4px'})}}>NTSB A-16-34 · A-16-35 · OPEN—UNACCEPTABLE RESPONSE</div>
+			<div style={{position: 'absolute', left: 72, bottom: 64, opacity: lead(f, F.one74, 10), ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.86)', padding: '6px 12px 4px'})}}>NTSB A-16-34 · A-16-35 · FDM NOT REQUIRED FOR PART 135</div>
 			<Honesty text="RECONSTRUCTION" style={{right: 72, bottom: 64}} />
 		</AbsoluteFill>
 	);
@@ -1519,7 +1538,7 @@ const ShotChat: React.FC = () => {
 				]}
 				rings={[{x: 942, y: 774, w: 130, h: 44, at: F.one81, tone: colors.amber}]}
 				label="FAA OVERSIGHT · CHAT ASSESSMENTS"
-				source="NTSB AIR-26-05 · P. 40"
+				source="NTSB AIR-26-05 · PP. 40, 57"
 				sourcePulse={[F.assessed79]}
 			>
 				<div style={{position: 'absolute', right: 96, top: 170, opacity: lead(f, F.twentyTwo79, 10)}}>
@@ -1580,7 +1599,7 @@ const ShotPaperwork: React.FC = () => {
 				const top = i === 3;
 				return (
 					<div key={i} style={{position: 'absolute', left: 150 + i * 26, top: 160 + i * 18 - (top ? 60 * lift : 0), width: 420, height: (PFR.h / PFR.w) * 420, opacity: k, transform: `perspective(1000px) rotateY(8deg) rotateZ(${(-3 + i * 1.6).toFixed(1)}deg)`, boxShadow: '0 24px 60px rgba(0,0,0,0.6)', background: colors.paper}}>
-						<Img src={media(i % 2 === 0 ? 'docs/pfr_830.png' : 'pfr_445.png')} style={{width: 420, height: (PFR.h / PFR.w) * 420, display: 'block', filter: top ? undefined : 'brightness(0.85)'}} />
+						<Img src={media(i % 2 === 0 ? 'docs/pfr_830.png' : 'pfr_445.png')} style={{width: 420, height: (PFR.h / PFR.w) * 420, display: 'block', filter: `blur(7px)${top ? '' : ' brightness(0.85)'}`}} />
 					</div>
 				);
 			})}
@@ -1588,7 +1607,7 @@ const ShotPaperwork: React.FC = () => {
 				<Parts f={f} parts={[{text: 'FAA POI', at: F.flight83}, {text: ' · PRINCIPAL OPERATIONS INSPECTOR', at: F.told83, tone: colors.cyan}]} />
 			</div>
 			<div style={{position: 'absolute', left: 96, bottom: 120, opacity: lead(f, F.investigators83, 10), ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.86)', padding: '6px 12px 4px'})}}>NTSB INTERVIEW · AIR-26-05 PP. 37–38</div>
-			<Honesty text="RECONSTRUCTION" style={{right: 72, bottom: 64}} />
+			<Honesty text="ILLUSTRATION · ARCHIVED REPORTS" style={{right: 72, bottom: 64}} />
 		</AbsoluteFill>
 	);
 };
@@ -1827,11 +1846,11 @@ const ShotReply90: React.FC = () => {
 				<Parts f={f} parts={[{text: 'FAA REPLY', at: F.replied94, tone: colors.cyan}, {text: ' · 05 APR 1990', at: F.operators94}, {text: ' · NTSB CAROL A-89-135', at: F.required94}]} />
 			</div>
 			<Pop f={f} at={F.every94} until={F.manifest95 - 8} style={{left: 72, top: 150}}>
-				<span style={chipStyle(colors.ink, 30)}>BEFORE EVERY TAKEOFF · 14 CFR 135</span>
+				<span style={chipStyle(colors.ink, 30)}>BEFORE TAKEOFF · WITHIN MAX GROSS WEIGHT · FAA, 1990</span>
 			</Pop>
-			<Mount f={f} src="pfr_445.png" pg={PFR} x={110} y={230} w={400} at={F.manifest95} tilt={9} />
-			<div style={{position: 'absolute', left: 560, top: 640, opacity: lead(f, F.programs95, 8), transform: `rotate(-6deg) scale(${bump(f, fps, F.programs95 + 2, 0.08).toFixed(4)})`}}>
-				<span style={{fontFamily: mono, fontWeight: 700, fontSize: 46, color: colors.red, border: `4px solid ${colors.red}`, padding: '8px 20px 4px', background: 'rgba(10,13,18,0.85)', letterSpacing: 2}}>CLOSED—UNACCEPTABLE ACTION · JUL 1990</span>
+			<Mount f={f} src="docs/rec_1989.png" pg={P1989} x={110} y={230} w={400} at={F.manifest95} tilt={9} />
+			<div style={{position: 'absolute', left: 560, top: 640, opacity: lead(f, F.programs95, 8), transform: `scale(${bump(f, fps, F.programs95 + 2, 0.04).toFixed(4)})`}}>
+				<span style={{fontFamily: mono, fontWeight: 700, fontSize: 36, color: colors.amber, border: `2px solid ${colors.amber}`, padding: '8px 20px 4px', background: 'rgba(10,13,18,0.85)', letterSpacing: 2}}>NTSB CLASSIFICATION · CLOSED—UNACCEPTABLE ACTION · JUL 1990</span>
 			</div>
 			<div style={{position: 'absolute', left: 560, top: 560, opacity: lead(f, F.not95, 8) * (1 - lead(f, F.programs95, 8)), ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.86)', padding: '6px 12px 4px'}), boxShadow: `0 0 ${(14 * pulses(f, [F.said95, F.enhance95, F.effectiveness95, F.efficiency95, F.weight95])).toFixed(1)}px ${colors.cyan}`}}>
 				NTSB CAROL · FAA LETTER OF 05 APR 1990
@@ -1893,7 +1912,7 @@ const ShotNprm: React.FC = () => {
 		<AbsoluteFill style={{background: colors.void, opacity: shotO(f, CUT.nprm, CUT.third)}}>
 			<Stage f={f} air dim={0.5} keys={[{frame: CUT.nprm, cam: {pos: [-16, 6.0, 27], look: [-0.6, 2.4, 0], fov: 34}}, {frame: F.final99, cam: {pos: [-12, 4.2, 22], look: [-0.6, 2.4, 0], fov: 34}}, {frame: F.own100, cam: {pos: [-18, 7.5, 30], look: [-0.6, 2.0, 0], fov: 36}}]} />
 			<svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0, opacity: tlO}}>
-				<rect x={tl.x0 - 60} y={tl.y - 110} width={tl.x1 - tl.x0 + 120} height={420} fill="rgba(10,13,18,0.7)" opacity={lead(f, F.ten98, 10)} />
+				<rect x={tl.x0 - 60} y={tl.y - 110} width={tl.x1 - tl.x0 + 120} height={490} fill="rgba(10,13,18,0.7)" opacity={lead(f, F.ten98, 10)} />
 				<line x1={tl.x0} x2={tl.x0 + (tl.x1 - tl.x0) * prog(f, F.ten98 - 10, F.fourteen99 + 6)} y1={tl.y} y2={tl.y} stroke={colors.sub} strokeWidth={3} />
 				{[2010, 2011, 2012, 2013, 2014].map((y) => (
 					<g key={y} opacity={lead(f, F.ten98 + (y - 2010) * 10, 8)}>
@@ -1917,11 +1936,11 @@ const ShotNprm: React.FC = () => {
 					<rect width={400} height={46} fill="rgba(239,68,68,0.18)" stroke={colors.red} strokeWidth={2} />
 					<text x={200} y={32} fill={colors.ink} fontFamily={mono} fontSize={26} textAnchor="middle" textDecoration={drop > 0.5 ? 'line-through' : undefined}>SINGLE-ENGINE MANIFEST</text>
 				</g>
-				<text x={(tl.x0 + tl.x1) / 2} y={tl.y + 270} fill={colors.ink} fontFamily={mono} fontSize={26} textAnchor="middle" opacity={lead(f, F.citing99, 10)}>
-					COMMENTS: COST · JUSTIFICATION · OPERATIONAL IMPACT
+				<text x={(tl.x0 + tl.x1) / 2} y={tl.y + 340} fill={colors.ink} fontFamily={mono} fontSize={26} textAnchor="middle" opacity={lead(f, F.citing99, 10)}>
+					FAA: FURTHER REVIEW · COMMENTS ON COST · JUSTIFICATION · OPERATIONAL IMPACT
 				</text>
 				<g opacity={pulses(f, [F.cost99, F.justification99, F.operational99, F.impact99]) * lead(f, F.cost99, 4)}>
-					<rect x={(tl.x0 + tl.x1) / 2 - 420} y={tl.y + 240} width={840} height={44} fill="none" stroke={colors.amber} strokeWidth={2} />
+					<rect x={(tl.x0 + tl.x1) / 2 - 615} y={tl.y + 310} width={1230} height={44} fill="none" stroke={colors.amber} strokeWidth={2} />
 				</g>
 				<circle cx={year(2014.14)} cy={tl.y} r={30} fill="none" stroke={colors.cyan} strokeWidth={2} opacity={pulses(f, [F.f99, F.review99, F.industry99])} />
 			</svg>
@@ -2223,7 +2242,7 @@ const ShotUnlikely: React.FC = () => {
 				rings={[
 					{...trHl(8, 'cost-benefit', F.costBenefit110), tone: colors.amber},
 					{...trHl(9, 'support a new rulemaking.', F.rulemaking110), tone: colors.amber},
-					{...trHl(20, 'complete.', F.complete111), tone: colors.red},
+					{...trHl(20, 'complete.', F.complete111), tone: colors.amber},
 				]}
 				label="FAA LETTER · 04 NOV 2024"
 				source="NTSB CAROL · A-24-018"
@@ -2260,7 +2279,7 @@ const ShotAudit: React.FC = () => {
 			<DocCam
 				f={f}
 				page={LETTER}
-				content={page('docs/air_p74.png', LETTER.w, LETTER.h)}
+				content={masked('docs/air_p74.png', LETTER.w, LETTER.h, [[960, 1069]])}
 				from={CUT.audit}
 				keys={[
 					{x: 120, y: 900, w: 1060, h: 300, at: CUT.audit},
@@ -2292,7 +2311,7 @@ const ShotDays: React.FC = () => {
 				<line x1={x0} x2={x1} y1={880} y2={880} stroke={colors.sub} strokeWidth={2} opacity={lead(f, F.ninetyFour114 - 6, 10)} />
 				<rect x={x0} y={866} width={(x1 - x0) * fill} height={28} fill={colors.amber} />
 				<text x={x0} y={950} fill={colors.ink} fontFamily={mono} fontSize={30} opacity={lead(f, F.ninetyFour114 - 6, 10)}>04 NOV 2024 · FAA LETTER</text>
-				<text x={x1} y={950} fill={colors.red} fontFamily={mono} fontWeight={700} fontSize={30} textAnchor="end" opacity={lead(f, F.later114, 8)}>06 FEB 2025 · FLIGHT 445</text>
+				<text x={x1} y={950} fill={colors.ink} fontFamily={mono} fontWeight={700} fontSize={30} textAnchor="end" opacity={lead(f, F.later114, 8)}>06 FEB 2025 · FLIGHT 445 DEPARTS</text>
 			</svg>
 			<div style={{position: 'absolute', left: (x0 + x1) / 2 - 160, top: 756, width: 320, textAlign: 'center', opacity: lead(f, F.ninetyFour114 - 6, 10), transform: `scale(${bump(f, fps, F.ninetyFour114 + 30, 0.06).toFixed(4)})`}}>
 				<Num f={f} keys={[{frame: F.ninetyFour114 - 16, value: 0}, {frame: F.ninetyFour114 + 30, value: 94}]} fmt={(x) => `${comma(x)} DAYS`} size={72} tone={colors.ink} />
@@ -2416,7 +2435,7 @@ export const act3: SceneDef[] = [
 	sc('a3-reply90', CUT.reply90, CUT.colorado, ShotReply90, [
 		{frame: F.replied94, sfx: 'relay_click', gainDb: -16},
 		{frame: F.manifest95 - 14, sfx: 'paper_slide', gainDb: -14},
-		{frame: F.programs95 + 2, sfx: 'stamp', gainDb: -8},
+		{frame: F.programs95 + 2, sfx: 'relay_click', gainDb: -16},
 	]),
 	sc('a3-colorado', CUT.colorado, CUT.nprm, ShotColorado, [
 		{frame: CUT.colorado, sfx: 'paper_slide', gainDb: -10},
@@ -2455,7 +2474,7 @@ export const act3: SceneDef[] = [
 	sc('a3-unlikely', CUT.unlikely, CUT.voluntary, ShotUnlikely, [
 		{frame: F.remains110 - 8, sfx: 'highlighter', gainDb: -12},
 		{frame: F.considered111 - 14, sfx: 'highlighter', gainDb: -10},
-		{frame: F.complete111, sfx: 'stamp', gainDb: -10},
+		{frame: F.complete111, sfx: 'relay_click', gainDb: -16},
 	]),
 	sc('a3-voluntary', CUT.voluntary, CUT.audit, ShotVoluntary, [{frame: F.kept112 - 14, sfx: 'paper_slide', gainDb: -12}]),
 	sc('a3-audit', CUT.audit, CUT.days, ShotAudit, [{frame: F.required113 - 14, sfx: 'highlighter', gainDb: -12}]),

@@ -37,12 +37,12 @@ Gate: `scripts/sync_audit.py`, Act I 8/8 sentences pass (no uncued stretch over 
 | 14 | `america's` | `F4259` (+1.35 s) | ShotCover: rostrum camera move on the page |
 | 14 | `accident` | `F4294` (+1.93 s) | ShotCover: pulse on a line, chip or source tag |
 | 14 | `investigator` | `F4320` (+2.37 s) | ShotCover: pulse on a line, chip or source tag |
-| 14 | `released` | `F4384` (+3.43 s) | ShotCover: pulse on a line, chip or source tag; ShotCover: card arrives; ShotCover: label part arrives: RELEASED  03 JUL  20 26 |
+| 14 | `released` | `F4384` (+3.43 s) | ShotCover: pulse on a line, chip or source tag; ShotCover: card arrives; ShotCover: label part arrives: RELEASED  30 JUL  20 26  · DATED 03 JUL |
 | 14 | `final` | `F4421` (+4.05 s) | ShotCover: rostrum camera move on the page; ShotCover: highlight draws on the line; sound: highlighter |
 | 14 | `report` | `F4440` (+4.37 s) | ShotCover: highlight draws on the line |
-| 14 | `july` | `F4477` (+4.98 s) | ShotCover: rostrum camera move on the page; ShotCover: highlight draws on the line; ShotCover: label part arrives: RELEASED  03 JUL  20 26; sound: highlighter |
-| 14 | `twenty` | `F4503` (+5.42 s) | ShotCover: label part arrives: RELEASED  03 JUL  20 26 |
-| 14 | `twenty-six` | `F4523` (+5.75 s) | ShotCover: ring flashes on the scan; ShotCover: label part arrives: RELEASED  03 JUL  20 26 |
+| 14 | `july` | `F4477` (+4.98 s) | ShotCover: rostrum camera move on the page; ShotCover: highlight draws on the line; ShotCover: label part arrives: RELEASED  30 JUL  20 26  · DATED 03 JUL; sound: highlighter |
+| 14 | `twenty` | `F4503` (+5.42 s) | ShotCover: label part arrives: RELEASED  30 JUL  20 26  · DATED 03 JUL |
+| 14 | `twenty-six` | `F4523` (+5.75 s) | ShotCover: ring flashes on the scan; ShotCover: label part arrives: RELEASED  30 JUL  20 26  · DATED 03 JUL |
 | 15 | `findings` | `F4607` (+0.18 s) | ShotLetter: ring flashes on the scan |
 | 15 | `reach` | `F4639` (+0.72 s) | ShotLetter: pulse on a line, chip or source tag |
 | 15 | `f` | `F4671` (+1.25 s) | ShotLetter: rostrum camera move on the page; ShotLetter: highlight draws on the line |

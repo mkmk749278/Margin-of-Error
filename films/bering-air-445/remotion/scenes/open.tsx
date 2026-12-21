@@ -235,8 +235,8 @@ const ShotPaper: React.FC = () => {
 			>
 				<Img src={media('pfr_445.png')} style={{width: PFR.w, height: PFR.h, display: 'block'}} />
 			</Exhibit>
-			<div style={{position: 'absolute', right: 96, bottom: 96, opacity: lead(f, F.under, 12), ...T(30, {color: colors.ink, background: 'rgba(10,13,18,0.86)', border: `1px solid ${colors.red}`, padding: '8px 16px 6px'})}}>
-				T.O.W. 9,044 <span style={{color: colors.sub}}>·</span> <span style={{color: colors.red}}>MGTOW 9,062</span>
+			<div style={{position: 'absolute', right: 96, bottom: 96, opacity: lead(f, F.under, 12), ...T(30, {color: colors.ink, background: 'rgba(10,13,18,0.86)', border: `1px solid ${colors.amber}`, padding: '8px 16px 6px'})}}>
+				T.O.W. 9,044 <span style={{color: colors.sub}}>·</span> <span style={{color: colors.amber}}>MGTOW 9,062</span>
 			</div>
 		</AbsoluteFill>
 	);
@@ -295,7 +295,7 @@ const ShotFuelField: React.FC = () => {
 };
 
 // ── F · 0:24 the Coast Guard's photograph of the site; held through the toll ────────────────────────────────────
-const PHOTO = {w: 1200, h: 1600, wreck: [0.47, 0.6] as const};
+const PHOTO = {w: 1200, h: 1600, wreck: [0.47, 0.52] as const}; // the push stops above the photo's lower third (fairness v2 S05)
 const ShotPhoto: React.FC = () => {
 	const f = useCurrentFrame();
 	const end = HOLD_TOLL.from + HOLD_TOLL.frames;

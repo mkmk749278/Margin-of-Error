@@ -335,15 +335,15 @@ const ShotThree: React.FC = () => {
 				<ellipse cx={wx} cy={wy} rx={190 + 20 * flash(f, F.wing18, 0)} ry={70} fill="none" stroke={colors.cyan} strokeWidth={4} />
 			</svg>
 			<div style={{position: 'absolute', left: wx - 420, top: wy + 80, opacity: wk}}>
-				<span style={{...chipStyle(colors.cyan, 34), fontWeight: 700}}>THE WING</span>
+				<span style={{...chipStyle(colors.ink, 34), fontWeight: 700}}>THE WING</span>
 			</div>
 			<Mount f={f} src="pfr_445.png" pg={PFR} x={1170} y={130} w={300} at={F.paper18} tilt={-8} />
 			<div style={{position: 'absolute', left: 1170, top: 540, opacity: lead(f, F.paper18, 8)}}>
-				<span style={{...chipStyle(colors.amber, 26), fontWeight: 700, boxShadow: `0 0 ${(14 * flash(f, F.paper18, 0)).toFixed(1)}px ${colors.amber}`}}>THE PAPER</span>
+				<span style={{...chipStyle(colors.ink, 26), fontWeight: 700, boxShadow: `0 0 ${(14 * flash(f, F.paper18, 0)).toFixed(1)}px ${colors.ink}`}}>THE PAPER</span>
 			</div>
 			<Mount f={f} src="docs/rec_1989.png" pg={P1989} x={1510} y={130} w={300} at={F.rulebook18} tilt={-8} />
 			<div style={{position: 'absolute', left: 1510, top: 540, opacity: lead(f, F.rulebook18, 8)}}>
-				<span style={{...chipStyle(colors.red, 26), fontWeight: 700, boxShadow: `0 0 ${(14 * flash(f, F.rulebook18, 0)).toFixed(1)}px ${colors.red}`}}>THE RULE · 135.63(c)</span>
+				<span style={{...chipStyle(colors.ink, 26), fontWeight: 700, boxShadow: `0 0 ${(14 * flash(f, F.rulebook18, 0)).toFixed(1)}px ${colors.ink}`}}>THE RULE · 135.63(c)</span>
 			</div>
 			<div style={{position: 'absolute', left: 72, top: 64, opacity: lead(f, F.where18, 10), boxShadow: `0 0 ${(12 * pulses(f, [F.margin18, F.out18])).toFixed(1)}px ${colors.amber}`}}>
 				<span style={chipStyle(colors.ink, 26)}>FLIGHT 445 · N321BA · 06 FEB 2025</span>

@@ -467,7 +467,7 @@ const TraceShot: React.FC<{from: number; to: number}> = ({from, to}) => {
 			{noPower > 0 ? (
 				<svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0, opacity: Math.min(1, noPower)}}>
 					<line x1={lx} x2={lx} y1={traceY(150)} y2={traceY(70)} stroke={colors.amber} strokeWidth={2 + 2 * Math.max(0, noPower - 1)} strokeDasharray="6 8" />
-					<text x={lx - 12} y={traceY(80)} fill={colors.amber} fontFamily={mono} fontSize={30} fontWeight={700} textAnchor="end">NO POWER INCREASE AT LEVEL-OFF</text>
+					<text x={lx - 12} y={traceY(80)} fill={colors.amber} fontFamily={mono} fontSize={30} fontWeight={700} textAnchor="end">POWER NOT ADDED IN TIME AT LEVEL-OFF</text>
 					<text x={lx - 12} y={traceY(80) + 36} fill={colors.ink} fontFamily={mono} fontSize={26} textAnchor="end" opacity={lead(f, F.found127, 8)}>NTSB FINDING 10</text>
 				</svg>
 			) : null}
