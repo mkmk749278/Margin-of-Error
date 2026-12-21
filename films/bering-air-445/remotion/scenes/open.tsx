@@ -40,6 +40,8 @@ const F = {
 	report: wf(4, 'report'),
 	oneThousand: wf(4, 'one'),
 	thousandEnd: wef(4, 'thousand'),
+	said: wf(4, 'said'),
+	thousandW: wf(4, 'thousand'),
 	seaIce: wf(5, 'sea'),
 	nome: wf(5, 'nome'),
 	died: wf(6, 'died'),
@@ -68,7 +70,7 @@ const CUT = {
 	paper: sf(2) - 18,
 	cockpit: sf(3) - 12,
 	fuelField: sf(4) - 14,
-	photo: sf(5) - 10,
+	photo: sf(5) - 2,
 	ledger: sf(7) - 20,
 	method: sf(9) - 16,
 	beside: sf(10) - 12,
@@ -82,8 +84,8 @@ const Source: React.FC<{text: string; o?: number; style?: React.CSSProperties}> 
 );
 
 // ── A · 0:00 the NTSB's ground track (Fig. 1), the third leg redrawn in cyan to the last ADS-B point ─────────────────
-// Fig. 1 is 1002×694; PAUN (Unalakleet) at (695, 302), the accident site at (187, 143), read off the figure.
-const FIG1 = {w: 1002, h: 694, paun: [695, 302] as const, site: [187, 143] as const};
+// Fig. 1 is 1002×694; PAUN (Unalakleet) at (966, 411) and the accident site at (259, 198), measured on the figure's own yellow track and red marker.
+const FIG1 = {w: 1002, h: 694, paun: [966, 411] as const, site: [259, 198] as const};
 
 const ShotTrack: React.FC = () => {
 	const f = useCurrentFrame();
@@ -122,7 +124,7 @@ const LIMIT_ICE = 8807;
 const LIMIT_MAX = 9062;
 const EST = 9798;
 const PAPER = 9044;
-const G = {x: 1452, top: 170, bottom: 880, lo: 8600, hi: 10000};
+const G = {x: 1700, top: 420, bottom: 960, lo: 8600, hi: 10000};
 const gy = (lb: number): number => G.bottom - ((lb - G.lo) / (G.hi - G.lo)) * (G.bottom - G.top);
 
 const heroCam = (f: number, from: number, to: number): Cam =>
@@ -142,14 +144,16 @@ const Gauge: React.FC<{f: number; value: number; paper?: number; paperO?: number
 			<rect x={G.x + 6} y={fill} width={32} height={G.bottom - fill} fill={over ? colors.red : colors.amber} opacity={0.85} />
 			{[8600, 9000, 9400, 9800].map((v) => (
 				<g key={v}>
-					<line x1={G.x - 10} x2={G.x} y1={gy(v)} y2={gy(v)} stroke={colors.sub} strokeWidth={2} />
-					<text x={G.x - 18} y={gy(v) + 9} fill={colors.sub} fontFamily={mono} fontSize={26} textAnchor="end">{comma(v)}</text>
+					<line x1={G.x + 44} x2={G.x + 56} y1={gy(v)} y2={gy(v)} stroke={colors.sub} strokeWidth={2} />
+					<text x={G.x + 64} y={gy(v) + 9} fill={colors.sub} fontFamily={mono} fontSize={26}>{comma(v)}</text>
 				</g>
 			))}
-			<line x1={G.x - 4} x2={G.x + 300} y1={gy(LIMIT_ICE)} y2={gy(LIMIT_ICE)} stroke={colors.amber} strokeWidth={3} strokeDasharray="10 7" />
-			<text x={G.x + 58} y={gy(LIMIT_ICE) + 34} fill={colors.amber} fontFamily={mono} fontSize={28}>ICING LIMIT 8,807 LB</text>
-			<line x1={G.x - 4} x2={G.x + 300} y1={gy(LIMIT_MAX)} y2={gy(LIMIT_MAX)} stroke={colors.red} strokeWidth={3 + 3 * maxPulse} />
-			<text x={G.x + 58} y={gy(LIMIT_MAX) - 14} fill={colors.red} fontFamily={mono} fontSize={28}>MAXIMUM 9,062 LB</text>
+			<line x1={G.x - 400} x2={G.x + 48} y1={gy(LIMIT_ICE)} y2={gy(LIMIT_ICE)} stroke={colors.amber} strokeWidth={3} strokeDasharray="10 7" />
+			<rect x={G.x - 400} y={gy(LIMIT_ICE) + 8} width={382} height={44} fill="rgba(10,13,18,0.86)" />
+			<text x={G.x - 30} y={gy(LIMIT_ICE) + 41} fill={colors.amber} fontFamily={mono} fontSize={30} fontWeight={700} textAnchor="end">ICING LIMIT 8,807 LB</text>
+			<line x1={G.x - 400} x2={G.x + 48} y1={gy(LIMIT_MAX)} y2={gy(LIMIT_MAX)} stroke={colors.red} strokeWidth={3 + 3 * maxPulse} />
+			<rect x={G.x - 400} y={gy(LIMIT_MAX) - 52} width={382} height={44} fill="rgba(10,13,18,0.86)" />
+			<text x={G.x - 30} y={gy(LIMIT_MAX) - 19} fill={colors.red} fontFamily={mono} fontSize={30} fontWeight={700} textAnchor="end">MAXIMUM 9,062 LB</text>
 			{paper !== undefined ? (
 				<g opacity={paperO}>
 					<polygon points={`${G.x - 6},${gy(paper)} ${G.x - 30},${gy(paper) - 13} ${G.x - 30},${gy(paper) + 13}`} fill={colors.paper} />
@@ -172,7 +176,9 @@ const ShotHero: React.FC = () => {
 	const out = 1 - interpolate(f, [CUT.paper - 8, CUT.paper], [0, 1], clamp);
 	return (
 		<AbsoluteFill style={{background: colors.void, opacity: Math.min(inO, out)}}>
-			<Caravan3D width={W} height={H} cam={heroCam(f, CUT.hero, CUT.paper)} xray={xray} load={load} snowFrame={f} />
+			<AbsoluteFill style={{transform: 'translateX(-600px)'}}>
+				<Caravan3D width={W + 600} height={H} cam={heroCam(f, CUT.hero, CUT.paper)} xray={xray} load={load} snowFrame={f} />
+			</AbsoluteFill>
 			<Gauge f={f} value={shown} />
 			<div style={{position: 'absolute', right: 96, top: 60, textAlign: 'right'}}>
 				<div style={T(26, {color: colors.sub})}>TAKEOFF WEIGHT</div>
@@ -266,10 +272,10 @@ const ShotFuelField: React.FC = () => {
 			>
 				<Img src={media('pfr_445.png')} style={{width: PFR.w, height: PFR.h, display: 'block'}} />
 			</Exhibit>
-			<div style={{position: 'absolute', right: 120, bottom: 150, opacity: lead(f, F.thousandEnd, 10), transform: `scale(${bump(f, fps, F.thousandEnd + 2, 0.06)})`, transformOrigin: '100% 50%'}}>
+			<div style={{position: 'absolute', right: 60, bottom: 40, opacity: lead(f, F.said, 10), transform: `scale(${bump(f, fps, F.thousandW + 2, 0.06)})`, transformOrigin: '100% 50%'}}>
 				<div style={{background: 'rgba(10,13,18,0.9)', border: `2px solid ${colors.amber}`, padding: '12px 22px 8px', textAlign: 'right'}}>
 					<div style={T(28, {color: colors.cyan})}>AVIONICS 1,464 LB</div>
-					<div style={{fontFamily: mono, fontWeight: 700, fontSize: 60, color: colors.amber}}>464 LB NOT ON PAPER</div>
+					<div style={{fontFamily: mono, fontWeight: 700, fontSize: 60, color: colors.amber, opacity: lead(f, F.thousandW, 8)}}>464 LB NOT ON PAPER</div>
 				</div>
 			</div>
 		</AbsoluteFill>
@@ -321,10 +327,10 @@ const ShotLedger: React.FC = () => {
 	const f = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	const inO = interpolate(f, [CUT.ledger, CUT.ledger + 10], [0, 1], clamp);
-	const out = 1 - interpolate(f, [CUT.method - 8, CUT.method], [0, 1], clamp);
+	const out = 1 - interpolate(f, [CUT.method + 6, CUT.method + 14], [0, 1], clamp);
 	const lift = prog(f, F.rule - 20, F.rule + 30); // the ledger rises to make room for the rule
-	const tableY = 170 - 70 * lift;
-	const tableS = 1 - 0.2 * lift;
+	const tableY = 150 - 56 * lift;
+	const tableS = 1;
 	return (
 		<AbsoluteFill style={{background: colors.void, opacity: Math.min(inO, out)}}>
 			<div style={{position: 'absolute', left: 260, top: tableY, width: 1400, transformOrigin: '50% 0', transform: `scale(${tableS})`, background: colors.card, border: `1px solid ${colors.border}`, padding: '26px 0 20px'}}>
@@ -341,11 +347,11 @@ const ShotLedger: React.FC = () => {
 					const roll = (v: number): string => comma(interpolate(f, [at, at + 26], [0, v], {...clamp, easing: ease.camera}));
 					return (
 						<div key={i} style={{position: 'relative', height: 62, opacity: k, transform: `translateY(${(1 - k) * 12}px)`, background: last ? `rgba(239,68,68,${0.14 * mark})` : 'transparent', outline: last ? `2px solid rgba(239,68,68,${mark})` : 'none'}}>
-							<div style={{position: 'absolute', left: COLS[0] - 90, top: 12, ...T(32, {color: colors.ink})}}>{r.date}</div>
-							<div style={{position: 'absolute', left: COLS[1] - 90, top: 12, ...T(32, {color: last ? colors.red : colors.ink, fontWeight: 700})}}>{r.flt}</div>
-							<div style={{position: 'absolute', left: COLS[2] - 90, width: 260, top: 12, textAlign: 'right', ...T(32, {color: colors.cyan})}}>{roll(r.g1000)}</div>
-							<div style={{position: 'absolute', left: COLS[3] - 90, width: 260, top: 12, textAlign: 'right', ...T(32, {color: colors.ink})}}>{roll(r.paper)}</div>
-							<div style={{position: 'absolute', left: COLS[4] - 90, width: 260, top: 12, textAlign: 'right', ...T(32, {color: colors.red, fontWeight: 700})}}>{roll(r.over)}</div>
+							<div style={{position: 'absolute', left: COLS[0] - 90, top: 12, ...T(34, {color: colors.ink})}}>{r.date}</div>
+							<div style={{position: 'absolute', left: COLS[1] - 90, top: 12, ...T(34, {color: last ? colors.red : colors.ink, fontWeight: 700})}}>{r.flt}</div>
+							<div style={{position: 'absolute', left: COLS[2] - 90, width: 260, top: 12, textAlign: 'right', ...T(34, {color: colors.cyan})}}>{roll(r.g1000)}</div>
+							<div style={{position: 'absolute', left: COLS[3] - 90, width: 260, top: 12, textAlign: 'right', ...T(34, {color: colors.ink})}}>{roll(r.paper)}</div>
+							<div style={{position: 'absolute', left: COLS[4] - 90, width: 260, top: 12, textAlign: 'right', ...T(34, {color: colors.red, fontWeight: 700})}}>{roll(r.over)}</div>
 						</div>
 					);
 				})}
@@ -354,10 +360,10 @@ const ShotLedger: React.FC = () => {
 				</div>
 			</div>
 			{/* the rule, and the four times it was asked for */}
-			<div style={{position: 'absolute', left: 260, top: 760, opacity: lead(f, F.rule, 12), ...T(34, {color: colors.amber, fontWeight: 700})}}>
+			<div style={{position: 'absolute', left: 260, top: 730, opacity: lead(f, F.rule, 12), ...T(34, {color: colors.amber, fontWeight: 700})}}>
 				14 CFR 135.63(c) <span style={{color: colors.ink, fontWeight: 400}}>· LOAD MANIFEST · MULTIENGINE AIRCRAFT ONLY</span>
 			</div>
-			<div style={{position: 'absolute', left: 260, top: 840, display: 'flex', gap: 22}}>
+			<div style={{position: 'absolute', left: 260, top: 810, display: 'flex', gap: 22}}>
 				{RECS.map((r, i) => {
 					const at = F.four - 10 + i * 5;
 					const k = lead(f, at, 9);
@@ -370,7 +376,6 @@ const ShotLedger: React.FC = () => {
 					);
 				})}
 			</div>
-			<Honesty text="FROM THE RECORD" style={{right: 72, bottom: 72, opacity: 0}} />
 		</AbsoluteFill>
 	);
 };
@@ -379,10 +384,11 @@ const ShotLedger: React.FC = () => {
 const COVER = {w: 1700, h: 2200};
 const ShotMethod: React.FC = () => {
 	const f = useCurrentFrame();
+	const inO = interpolate(f, [CUT.method - 16, CUT.method - 2], [0, 1], clamp); // dissolves in over the ledger
 	const out = 1 - interpolate(f, [CUT.beside - 8, CUT.beside], [0, 1], clamp);
 	return (
-		<AbsoluteFill style={{background: colors.void, opacity: out}}>
-			<Exhibit page={COVER} start={CUT.method} push={{from: F.finalReport, to: F.replies + 30, focus: {x: 120, y: 160, w: 1460, h: 760}}} label="FINAL REPORT" source="NTSB AIR-26-05 · ADOPTED 03 JUL 2026">
+		<AbsoluteFill style={{background: colors.void, opacity: Math.min(inO, out)}}>
+			<Exhibit page={COVER} start={CUT.method - 16} push={{from: F.finalReport, to: F.replies + 30, focus: {x: 120, y: 160, w: 1460, h: 760}}} label="FINAL REPORT" source="NTSB AIR-26-05 · ADOPTED 03 JUL 2026">
 				<Img src={media('air2605_cover.png')} style={{width: COVER.w, height: COVER.h, display: 'block'}} />
 			</Exhibit>
 			<div style={{position: 'absolute', right: 96, bottom: 110, opacity: lead(f, F.faa, 12), background: 'rgba(10,13,18,0.9)', border: `2px solid ${colors.cyan}`, padding: '12px 22px 8px'}}>
@@ -432,12 +438,12 @@ export const open: SceneDef[] = [
 	},
 	{id: 'open-paper', from: CUT.paper - 2, to: CUT.cockpit, C: ShotPaper, cues: [{frame: CUT.paper, sfx: 'paper_slide', gainDb: -12}, {frame: F.fortyFour - 15, sfx: 'highlighter', gainDb: -14}, {frame: F.limit - 15, sfx: 'highlighter', gainDb: -14}]},
 	{id: 'open-cockpit', from: CUT.cockpit - 2, to: CUT.fuelField, C: ShotCockpit, cues: [{frame: F.fuelOne - 10, sfx: 'quartz_tick', gainDb: -14}, {frame: F.sixtyFour + 4, sfx: 'relay_click', gainDb: -12}]},
-	{id: 'open-fuel', from: CUT.fuelField - 8, to: CUT.photo, C: ShotFuelField, cues: [{frame: F.oneThousand - 15, sfx: 'highlighter', gainDb: -12}, {frame: F.thousandEnd, sfx: 'stamp', gainDb: -12}]},
+	{id: 'open-fuel', from: CUT.fuelField - 8, to: CUT.photo, C: ShotFuelField, cues: [{frame: F.oneThousand - 15, sfx: 'highlighter', gainDb: -12}, {frame: F.thousandW, sfx: 'stamp', gainDb: -12}]},
 	{id: 'open-photo', from: CUT.photo - 2, to: CUT.ledger, C: ShotPhoto, cues: [{frame: CUT.photo, sfx: 'whoosh', gainDb: -22}]},
 	{
 		id: 'open-ledger',
 		from: CUT.ledger - 2,
-		to: CUT.method,
+		to: CUT.method + 14,
 		C: ShotLedger,
 		cues: [
 			...ROWS.map((_, i) => ({frame: F.sevenFlights - 12 + i * 6, sfx: 'quartz_tick' as const, gainDb: -18})),
@@ -446,7 +452,7 @@ export const open: SceneDef[] = [
 			...RECS.map((_, i) => ({frame: F.four - 10 + i * 5, sfx: 'stamp' as const, gainDb: -16})),
 		],
 	},
-	{id: 'open-method', from: CUT.method - 2, to: CUT.beside, C: ShotMethod, cues: [{frame: CUT.method, sfx: 'paper_slide', gainDb: -12}, {frame: F.faa, sfx: 'relay_click', gainDb: -14}]},
+	{id: 'open-method', from: CUT.method - 16, to: CUT.beside, C: ShotMethod, cues: [{frame: CUT.method, sfx: 'paper_slide', gainDb: -12}, {frame: F.faa, sfx: 'relay_click', gainDb: -14}]},
 	{id: 'open-beside', from: CUT.beside - 2, to: CUT.end + 10, C: ShotBeside, cues: [{frame: F.paper - 14, sfx: 'paper_slide', gainDb: -12}]},
 ];
 
