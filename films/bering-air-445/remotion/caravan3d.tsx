@@ -10,6 +10,19 @@ import * as THREE from 'three';
 // Every value is a pure function of the props: no clock, no randomness (texture noise is a fixed hash).
 
 export type Vec3 = [number, number, number];
+
+/** Baked shading for painted skin: faces turned down go darker (the belly in the snow's shade), as in daylight
+ * photographs of white airframes; `flat` keeps a part uniform (surfaces stood upright, like the fin). */
+const shade = (g: THREE.BufferGeometry, flat = false): THREE.BufferGeometry => {
+	const n = g.getAttribute('normal');
+	const col: number[] = [];
+	for (let i = 0; i < n.count; i++) {
+		const k = flat ? 0.93 : 0.62 + 0.38 * Math.pow((n.getY(i) + 1) / 2, 0.8);
+		col.push(k, k, k * 1.01);
+	}
+	g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+	return g;
+};
 export type Cam = {pos: Vec3; look: Vec3; fov: number};
 
 /** A deterministic 0–1 hash: texture only, never motion. */
@@ -260,11 +273,15 @@ const useSnowTexture = (): THREE.DataTexture =>
 				// two tyre tracks running along X across the texture
 				const tr = Math.abs(((y % 256) - 128) / 128);
 				const track = tr > 0.82 && tr < 0.9 ? 0.86 : 1;
-				const v = (205 + n1 * 22 + drift * 14) * track;
+				const patch = hash(Math.floor(x / 41), Math.floor(y / 41)); // thin-snow patches where gravel shows
+				const stone = patch > 0.55 && hash(x * 3 + 7, y * 5 + 11) > 0.993 - 0.02 * (patch - 0.55) ? 1 : 0;
+				const grey = hash(x + 501, y + 77);
+				const v0 = (205 + n1 * 22 + drift * 14) * track * (1 - 0.06 * patch);
+				const v = stone ? 70 + 60 * grey : v0;
 				const i = (y * W + x) * 4;
-				d[i] = v * 0.93;
-				d[i + 1] = v * 0.96;
-				d[i + 2] = Math.min(255, v * 1.02);
+				d[i] = v * (stone ? 0.98 : 0.93);
+				d[i + 1] = v * (stone ? 0.96 : 0.96);
+				d[i + 2] = Math.min(255, v * (stone ? 0.94 : 1.02));
 				d[i + 3] = 255;
 			}
 		}
@@ -281,7 +298,7 @@ const useSnowTexture = (): THREE.DataTexture =>
 	}, []);
 
 const Wing: React.FC<{side: 1 | -1; tks: number; ice: number; mat: THREE.Material}> = ({side, tks, ice, mat}) => {
-	const g = useMemo(() => surface(WING_ROOT, WING_TIP, WING_HALF, 0.135, 0.035), []);
+	const g = useMemo(() => shade(surface(WING_ROOT, WING_TIP, WING_HALF, 0.135, 0.035)), []);
 	const strip = useMemo(() => leStrip(WING_ROOT, WING_TIP, WING_HALF, 0.06, 0.96, 0.135), []);
 	return (
 		<group position={[0, WING_Y, side * 0.78]} scale={[1, 1, side]} rotation={[side * 0.035, 0, 0]}>
@@ -322,16 +339,11 @@ const Wheel: React.FC<{p: Vec3; r: number; w: number}> = ({p, r, w}) => (
 	<group position={p}>
 		<mesh rotation={[Math.PI / 2, 0, 0]} castShadow>
 			<cylinderGeometry args={[r, r, w, 24]} />
-			<meshStandardMaterial color="#1b1f24" roughness={0.9} />
+			<meshStandardMaterial color="#141619" roughness={0.95} />
 		</mesh>
 		<mesh rotation={[Math.PI / 2, 0, 0]}>
 			<cylinderGeometry args={[r * 0.5, r * 0.5, w * 1.05, 18]} />
 			<meshStandardMaterial color="#8b939c" metalness={0.6} roughness={0.4} />
-		</mesh>
-		{/* wheel fairing */}
-		<mesh position={[0.02, r * 0.35, 0]} scale={[r * 1.7, r * 0.9, w * 0.9]}>
-			<sphereGeometry args={[1, 20, 14, 0, Math.PI * 2, 0, Math.PI / 2]} />
-			<meshStandardMaterial color="#eef1f4" roughness={0.45} />
 		</mesh>
 	</group>
 );
@@ -396,7 +408,7 @@ const Windshield: React.FC = () => {
 		<group>
 			{panes.map((g, i) => (
 				<mesh key={i} geometry={g}>
-					<meshStandardMaterial color="#0d1722" metalness={0.5} roughness={0.12} side={THREE.DoubleSide} />
+					<meshPhysicalMaterial color="#05080b" metalness={0.1} roughness={0.03} clearcoat={1} clearcoatRoughness={0.02} envMapIntensity={0.55} side={THREE.DoubleSide} />
 				</mesh>
 			))}
 		</group>
@@ -404,7 +416,7 @@ const Windshield: React.FC = () => {
 };
 
 const Windows: React.FC = () => {
-	const glass = <meshStandardMaterial color="#0d1722" metalness={0.4} roughness={0.15} />;
+	const glass = <meshPhysicalMaterial color="#05080b" metalness={0.1} roughness={0.03} clearcoat={1} clearcoatRoughness={0.02} envMapIntensity={0.55} />;
 	const cabin = [1.55, 0.85, 0.15, -0.55, -1.25, -1.95, -2.65];
 	return (
 		<group>
@@ -443,24 +455,31 @@ const Propeller: React.FC<{angle: number}> = ({angle}) => (
 );
 
 const Airframe: React.FC<{prop: number; tks: number; ice: number; xray: number; load: number}> = ({prop, tks, ice, xray, load}) => {
-	const fus = useMemo(() => loft(FUSELAGE), []);
-	const pod = useMemo(() => loft(POD), []);
-	const ht = useMemo(() => surface(HT_ROOT, HT_TIP, HT_HALF, 0.11, 0.0), []);
+	const fus = useMemo(() => shade(loft(FUSELAGE)), []);
+	const pod = useMemo(() => shade(loft(POD)), []);
+	const ht = useMemo(() => shade(surface(HT_ROOT, HT_TIP, HT_HALF, 0.11, 0.0)), []);
 	const htStrip = useMemo(() => leStrip(HT_ROOT, HT_TIP, HT_HALF, 0.08, 0.96, 0.11), []);
 	// the fin: a swept surface standing on the tail cone (built as a surface in the X–Z plane, turned upright)
-	const fin = useMemo(() => surface({x: -5.35, c: 2.2}, {x: -6.85, c: 1.05}, 2.05, 0.1, 0.0), []);
-	const dorsal = useMemo(() => surface({x: -4.2, c: 1.4}, {x: -5.4, c: 0.3}, 0.5, 0.06, 0.0), []);
+	const fin = useMemo(() => shade(surface({x: -5.35, c: 2.2}, {x: -6.85, c: 1.05}, 2.05, 0.1, 0.0), true), []);
+	const dorsal = useMemo(() => shade(surface({x: -4.2, c: 1.4}, {x: -5.4, c: 0.3}, 0.5, 0.06, 0.0), true), []);
 	const skin = useMemo(
-		() => new THREE.MeshStandardMaterial({color: '#f1f3f5', roughness: 0.42, metalness: 0.08, side: THREE.DoubleSide, transparent: xray > 0, opacity: 1 - xray * 0.82}),
+		() =>
+			new THREE.MeshPhysicalMaterial({color: '#e4e8ec', roughness: 0.3, metalness: 0.02, clearcoat: 0.6, clearcoatRoughness: 0.18, envMapIntensity: 0.75, vertexColors: true, side: THREE.DoubleSide, transparent: xray > 0, opacity: 1 - xray * 0.82}),
 		[xray],
 	);
+	const podMat = useMemo(() => {
+		const m = (skin as THREE.MeshPhysicalMaterial).clone();
+		m.color = new THREE.Color('#d3d8dd');
+		m.clearcoat = 0.25;
+		return m;
+	}, [skin]);
 	const metal = useMemo(() => new THREE.MeshStandardMaterial({color: '#c9cfd6', roughness: 0.35, metalness: 0.55}), []);
 	const wire = useMemo(() => new THREE.MeshBasicMaterial({color: '#38bdf8', wireframe: true, transparent: true, opacity: xray * 0.35}), [xray]);
 	return (
 		<group>
 			<mesh geometry={fus} material={skin} castShadow receiveShadow />
 			{xray > 0 ? <mesh geometry={fus} material={wire} /> : null}
-			<mesh geometry={pod} material={skin} castShadow />
+			<mesh geometry={pod} material={podMat} castShadow receiveShadow />
 			{/* cowling seam and exhaust stacks */}
 			<mesh position={[3.75, 1.62, 0]} rotation={[0, 0, Math.PI / 2]}>
 				<torusGeometry args={[0.52, 0.012, 6, 40]} />
@@ -510,6 +529,13 @@ const Airframe: React.FC<{prop: number; tks: number; ice: number; xray: number; 
 					<Wheel p={[-0.45, 0.38, s * 1.86]} r={0.38} w={0.2} />
 				</group>
 			))}
+			{/* wheel chocks on the mains, as on any parked airplane */}
+			{[1, -1].map((s) => [-0.88, -0.02].map((dx) => (
+				<mesh key={`${s}${dx}`} position={[dx, 0.08, s * 1.86]} castShadow>
+					<boxGeometry args={[0.16, 0.12, 0.26]} />
+					<meshStandardMaterial color="#1c1e21" roughness={0.85} />
+				</mesh>
+			)))}
 			<Leg a={[3.55, 1.12, 0]} b={[3.62, 0.32, 0]} r={0.045} />
 			<Wheel p={[3.62, 0.3, 0]} r={0.3} w={0.15} />
 			{/* the load in the cabin: an amber block whose size the weight beats drive */}
@@ -572,17 +598,46 @@ const Snow: React.FC<{frame: number}> = ({frame}) => {
 	);
 };
 
+/** Image-based light: an overcast sky with a bright low band, prefiltered once; paint and glass reflect it. */
+const OvercastEnv: React.FC = () => {
+	const {gl, scene} = useThree();
+	const env = useMemo(() => {
+		const sky = new THREE.Scene();
+		const geo = new THREE.SphereGeometry(10, 48, 24);
+		const pos = geo.getAttribute('position');
+		const col: number[] = [];
+		const zen = new THREE.Color('#7d8894');
+		const band = new THREE.Color('#e9edf1');
+		const snow = new THREE.Color('#d7dde3');
+		for (let i = 0; i < pos.count; i++) {
+			const y = pos.getY(i) / 10;
+			const c = y >= 0 ? band.clone().lerp(zen, Math.pow(y, 0.45)) : band.clone().lerp(snow, Math.min(1, -y * 6));
+			col.push(c.r, c.g, c.b);
+		}
+		geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+		sky.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({vertexColors: true, side: THREE.BackSide})));
+		const pm = new THREE.PMREMGenerator(gl);
+		const tex = pm.fromScene(sky, 0.02).texture;
+		pm.dispose();
+		return tex;
+	}, [gl]);
+	scene.environment = env;
+	return null;
+};
+
 export const Caravan3D: React.FC<CaravanProps> = ({width, height, cam, prop = 0, tks = 0, ice = 0, snowFrame, xray = 0, load = 0}) => {
 	const snowTex = useSnowTexture();
 	return (
-		<ThreeCanvas width={width} height={height} gl={{antialias: true, preserveDrawingBuffer: true}} shadows>
+		<div style={{position: 'relative', width, height}}>
+		<ThreeCanvas width={width} height={height} gl={{antialias: true, preserveDrawingBuffer: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 0.88}} shadows="soft">
+			<OvercastEnv />
 			<CameraRig cam={cam} />
 			<color attach="background" args={['#3b4653']} />
 			<fog attach="fog" args={['#46525f', 30, 150]} />
 			<Sky />
-			<hemisphereLight args={['#c9d6e3', '#aab4be', 1.25]} />
-			<directionalLight position={[-12, 20, 9]} intensity={1.25} color="#e6edf5" castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-camera-left={-14} shadow-camera-right={14} shadow-camera-top={14} shadow-camera-bottom={-14} />
-			<directionalLight position={[14, 6, -10]} intensity={0.35} color="#9fb3c8" />
+			<hemisphereLight args={['#c9d6e3', '#8f99a3', 0.4]} />
+			<directionalLight position={[-6, 24, 5]} intensity={1.15} color="#eef2f6" castShadow shadow-bias={-0.0004} shadow-mapSize-width={4096} shadow-mapSize-height={4096} shadow-camera-left={-12} shadow-camera-right={12} shadow-camera-top={12} shadow-camera-bottom={-12} />
+			<directionalLight position={[14, 6, -10]} intensity={0.25} color="#9fb3c8" />
 			<mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
 				<planeGeometry args={[300, 300]} />
 				<meshStandardMaterial map={snowTex} roughness={0.95} />
@@ -590,5 +645,14 @@ export const Caravan3D: React.FC<CaravanProps> = ({width, height, cam, prop = 0,
 			<Airframe prop={prop} tks={tks} ice={ice} xray={xray} load={load} />
 			{snowFrame !== undefined ? <Snow frame={snowFrame} /> : null}
 		</ThreeCanvas>
+			{/* lens: a soft vignette and a fixed-pattern grain whose offset steps with the frame (no randomness) */}
+			<div style={{position: 'absolute', inset: 0, pointerEvents: 'none', background: 'radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 55%, rgba(6,9,13,0.38) 100%)'}} />
+			<svg width={width} height={height} style={{position: 'absolute', inset: 0, opacity: 0.07, mixBlendMode: 'overlay', pointerEvents: 'none'}}>
+				<filter id="cvgrain">
+					<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={((snowFrame ?? 0) % 8) + 1} />
+				</filter>
+				<rect width="100%" height="100%" filter="url(#cvgrain)" />
+			</svg>
+		</div>
 	);
 };
