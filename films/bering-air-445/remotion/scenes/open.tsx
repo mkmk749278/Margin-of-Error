@@ -234,16 +234,16 @@ const ShotPaper: React.FC = () => {
 const ShotCockpit: React.FC = () => {
 	const f = useCurrentFrame();
 	const cam = camOn(f, [
-		{frame: CUT.cockpit, cam: {pos: [7.4, 2.9, 4.6], look: [2.4, 2.25, 0], fov: 34}},
-		{frame: CUT.fuelField, cam: {pos: [4.9, 2.7, 2.5], look: [2.2, 2.3, 0.1], fov: 30}},
+		{frame: CUT.cockpit, cam: {pos: [5.2, 7.4, 9.2], look: [0.6, 2.6, 2.4], fov: 38}},
+		{frame: CUT.fuelField, cam: {pos: [3.9, 6.2, 7.2], look: [0.5, 2.7, 2.6], fov: 36}},
 	]);
 	const inO = interpolate(f, [CUT.cockpit, CUT.cockpit + 8], [0, 1], clamp);
 	const out = 1 - interpolate(f, [CUT.fuelField - 8, CUT.fuelField], [0, 1], clamp);
 	const fuel = f < F.fuelOne - 10 ? 0 : interpolate(f, [F.fuelOne - 10, F.sixtyFour + 4], [0, 1464], {...clamp, easing: ease.camera});
 	return (
 		<AbsoluteFill style={{background: colors.void, opacity: Math.min(inO, out)}}>
-			<Caravan3D width={W} height={H} cam={cam} snowFrame={f} />
-			<div style={{position: 'absolute', left: 1180, top: 300, width: 560, background: 'rgba(8,12,18,0.92)', border: `2px solid ${colors.cyan}`, padding: '22px 30px 18px', opacity: lead(f, F.avionics, 14)}}>
+			<Caravan3D width={W} height={H} cam={cam} snowFrame={f} xray={0.55} fuel={fuel / 1464} />
+			<div style={{position: 'absolute', left: 96, top: 120, width: 560, background: 'rgba(8,12,18,0.92)', border: `2px solid ${colors.cyan}`, padding: '22px 30px 18px', opacity: lead(f, F.avionics, 14)}}>
 				<div style={T(28, {color: colors.cyan, letterSpacing: 3})}>FUEL · AVIONICS RECORD</div>
 				<div style={{fontFamily: mono, fontWeight: 700, fontSize: 104, color: colors.ink, fontVariantNumeric: 'tabular-nums', textShadow: `0 0 ${(20 * flash(f, F.sixtyFour + 4, 0)).toFixed(1)}px ${colors.cyan}`}}>
 					{comma(fuel)} <span style={{fontSize: 52, color: colors.sub}}>LB</span>

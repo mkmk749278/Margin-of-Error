@@ -243,6 +243,8 @@ export type CaravanProps = {
 	xray?: number;
 	/** 0..1 the cabin load block (amber) inside the fuselage */
 	load?: number;
+	/** 0..1 how full the wing tanks are drawn (amber volumes inside the wings) */
+	fuel?: number;
 };
 
 const CameraRig: React.FC<{cam: Cam}> = ({cam}) => {
@@ -297,7 +299,7 @@ const useSnowTexture = (): THREE.DataTexture =>
 		return t;
 	}, []);
 
-const Wing: React.FC<{side: 1 | -1; tks: number; ice: number; mat: THREE.Material}> = ({side, tks, ice, mat}) => {
+const Wing: React.FC<{side: 1 | -1; tks: number; ice: number; fuel: number; mat: THREE.Material}> = ({side, tks, ice, fuel, mat}) => {
 	const g = useMemo(() => shade(surface(WING_ROOT, WING_TIP, WING_HALF, 0.135, 0.035)), []);
 	const strip = useMemo(() => leStrip(WING_ROOT, WING_TIP, WING_HALF, 0.06, 0.96, 0.135), []);
 	return (
@@ -316,6 +318,13 @@ const Wing: React.FC<{side: 1 | -1; tks: number; ice: number; mat: THREE.Materia
 			{ice > 0 ? (
 				<mesh geometry={strip} scale={[1, 1.06, 1]} position={[-0.32, 0, 0]}>
 					<meshStandardMaterial color="#eef6ff" transparent opacity={ice * 0.8} roughness={0.2} side={THREE.DoubleSide} />
+				</mesh>
+			) : null}
+			{/* the wing tank (illustrative extent): an amber volume whose depth the fuel beat drives */}
+			{fuel > 0 ? (
+				<mesh position={[0.3, -0.06 + 0.1 * fuel, 1.7]} renderOrder={10}>
+					<boxGeometry args={[1.05, Math.max(0.01, 0.2 * fuel), 2.9]} />
+					<meshStandardMaterial color="#f59e0b" emissive="#f59e0b" emissiveIntensity={0.9} transparent opacity={0.88} depthWrite={false} depthTest={false} />
 				</mesh>
 			) : null}
 		</group>
@@ -455,7 +464,7 @@ const Propeller: React.FC<{angle: number}> = ({angle}) => (
 	</group>
 );
 
-const Airframe: React.FC<{prop: number; tks: number; ice: number; xray: number; load: number}> = ({prop, tks, ice, xray, load}) => {
+const Airframe: React.FC<{prop: number; tks: number; ice: number; xray: number; load: number; fuel: number}> = ({prop, tks, ice, xray, load, fuel}) => {
 	const fus = useMemo(() => shade(loft(FUSELAGE)), []);
 	const pod = useMemo(() => shade(loft(POD)), []);
 	const ht = useMemo(() => shade(surface(HT_ROOT, HT_TIP, HT_HALF, 0.11, 0.0)), []);
@@ -498,8 +507,8 @@ const Airframe: React.FC<{prop: number; tks: number; ice: number; xray: number; 
 				<coneGeometry args={[0.17, 0.34, 24]} />
 				<meshStandardMaterial color="#e9ecef" metalness={0.3} roughness={0.35} />
 			</mesh>
-			<Wing side={1} tks={tks} ice={ice} mat={skin} />
-			<Wing side={-1} tks={tks} ice={ice} mat={skin} />
+			<Wing side={1} tks={tks} ice={ice} fuel={fuel} mat={skin} />
+			<Wing side={-1} tks={tks} ice={ice} fuel={fuel} mat={skin} />
 			<Strut side={1} mat={metal} />
 			<Strut side={-1} mat={metal} />
 			{[1, -1].map((side) => (
@@ -626,7 +635,7 @@ const OvercastEnv: React.FC = () => {
 	return null;
 };
 
-export const Caravan3D: React.FC<CaravanProps> = ({width, height, cam, prop = 0, tks = 0, ice = 0, snowFrame, xray = 0, load = 0}) => {
+export const Caravan3D: React.FC<CaravanProps> = ({width, height, cam, prop = 0, tks = 0, ice = 0, snowFrame, xray = 0, load = 0, fuel = 0}) => {
 	const snowTex = useSnowTexture();
 	return (
 		<div style={{position: 'relative', width, height}}>
@@ -643,7 +652,7 @@ export const Caravan3D: React.FC<CaravanProps> = ({width, height, cam, prop = 0,
 				<planeGeometry args={[300, 300]} />
 				<meshStandardMaterial map={snowTex} roughness={0.95} />
 			</mesh>
-			<Airframe prop={prop} tks={tks} ice={ice} xray={xray} load={load} />
+			<Airframe prop={prop} tks={tks} ice={ice} xray={xray} load={load} fuel={fuel} />
 			{snowFrame !== undefined ? <Snow frame={snowFrame} /> : null}
 		</ThreeCanvas>
 			{/* lens: a soft vignette and a fixed-pattern grain whose offset steps with the frame (no randomness) */}
