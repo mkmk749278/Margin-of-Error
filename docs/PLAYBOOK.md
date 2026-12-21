@@ -956,6 +956,11 @@ writes the measured start/end into `vo/timing.json` (`words_source` says so). Al
 *Why (2026-11-03):* the old word spreader was off by a median 65 ms and up to a second; word-level sync (§10.6) needs
 the syllable, not an estimate. `vo/word_align.md` lists low-score words: spoken numbers score low but sit between
 high-score neighbours, so their times hold; check one by ear only if a neighbour is low too.
+**A squeezed run is not a low score (Bering Air 445, 21 DEC 2026).** Look for low-score words whose neighbours are
+also low: there the aligner can push a spoken year into the pause after it ("twenty twenty-four" 1.4 s late) or crush
+spelled letters ("N - T - S - B" into 0.08 s). Measure the span (silencedetect, the loudness trace, Whisper word times
+on `film_vo.wav`) and write the fix in `vo/word_fix.json` with its measurement; `scripts/word_fix.py` applies it, and
+runs again after every `word_align.py`.
 - **Changing a spoken word after the takes are locked** (a promise that names a time, a corrected figure): regenerate
   that **one sentence** with the same voice and settings, sending the sentences either side as `previous_text` /
   `next_text`; generate 3–4 takes and keep the one closest in pitch, range and pace to the line it replaces (measured);

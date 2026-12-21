@@ -58,18 +58,20 @@ Read this first in a new session, then `CLAUDE.md`, `brief.md` and the playbook 
   letters and Bering Air's response are now settled by the fact-check).
 - Owner's Termux line sent: 8 YouTube videos + 4 Commons stills to Drive `bering-air-445/footage/`.
 
-## Next, in order (08:00 IST, 21 DEC 2026)
-- Done since 20:45: narration v5 recorded by the owner (2 blocks); vo_review passes both; Gemini audio audit r1
-  (flight numbers all read "four four five"; accent drift in the b01 tail) and r2 (b02 enhanced better, locked);
-  tail re-taken by the owner and spliced at b01 7:36.40 (`assets/.../bering-air-445_vo_b01_spliced.mp3`, 547.0 s,
-  99.1% words, voice matches b02). Checks in `review/gemini_audio-audit_check.md`, `vo/review/b01_spliced/`.
-1. **Re-take r2** (`vo/retake_b01_tail_r2.txt`, two takes, from the inspector paragraph): rhotic_check must pass, then Gemini r4, then Drive `vo/raw` (studio `upload_vo`; the phone worker must be running), then
-   modal-enhance (new takes only), then cut the enhanced b01 + enhanced re-take at the same point.
-2. Gemini r3 (21 DEC): the first re-take is still British, confirmed by rhotic_check. On r4 `APPROVED`: audio done.
-3. Timing chain on the enhanced takes: `assets/vo/takes/b01,b02`, `script/blocks_performance.md`, `script/holds.json`,
-   vo_timing.py, film_timing.py, word_align.py.
-4. In parallel: hero builds (Caravan in 3D, airspeed tape with the AOA trace, the Table 3 ledger from Att 16),
-   Gemini `thumbnail` round for A's printed field; fairness pass on the FAA party-submission line.
+## Next, in order (11:30 IST, 21 DEC 2026)
+- Done: **audio approved** (Claude's measurements + Gemini audio-audit r4 APPROVED). Block 1's tail re-taken twice (the
+  first re-take stayed British RP, caught by Gemini and confirmed by the new `scripts/rhotic_check.py`); take b with
+  American lead-in, enhanced, joined to b01_enh at 456.25 s / take b 50.71 s (`assets/bering-air-445/vo/enhanced/
+  bering-air-445_vo_b01_final_enh.wav`, 543.8 s). Timing chain run: `script/acts.txt`, `blocks_performance.md`,
+  `holds.json` (7 holds), vo_timing, film_timing, word_align, word_fix (14 words measured and fixed).
+  **Film 16:05.5**; acts at 0:00, 1:34, 3:32, 10:19, 12:43; open loop 249.5 s (window 90-330).
+1. Hero builds and exhibits to the locked timeline: the Caravan in 3D, the airspeed tape with the AOA trace, the
+   Table 3 ledger (Att 16), the four letters; docket PDFs in `assets/bering-air-445/records/`.
+2. Word-level choreography (`/choreograph`), act by act, from `vo/timing.json`.
+3. Gemini `thumbnail` round for A's printed field; fairness pass (fresh session) on the FAA party-submission line.
+4. **Open:** the final b01 and `film_vo.wav` exist only in this session (the session's Drive token is cut short).
+   The render runners pull the mix from Drive `<slug>/mix`: get the mix there before the first render (owner's
+   Termux `rclone` by folder id, or a Drive connector upload).
 5. Before release: court-record check of the suits' status.
 
 ## Watch

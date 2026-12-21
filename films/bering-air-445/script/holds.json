@@ -1,0 +1,20 @@
+{
+ "_doc": "Edit holds (PLAYBOOK §10.4): seconds of picture time after a sentence, matched by its opening words. Holds over 0.8 s only at act turns and signature beats. tail = the camera hold before black.",
+ "holds": [
+  {"after": "The pilot and nine passengers died.", "s": 1.2, "why": "signature: the toll; stillness before the stakes"},
+  {"after": "So where did the margin run out", "s": 2.0, "why": "act I to II turn: the open question"},
+  {"after": "A wing stalls at an angle, not at a speed.", "s": 0.6, "why": "signature 3, the six knots: let the principle land"},
+  {"after": "Now, the paper.", "s": 2.0, "why": "act II to III turn (mid-roll pause, treatment 4:50)"},
+  {"after": "The F - A - A considered its actions complete.", "s": 0.8, "why": "signature 2, the fourth letter: the FAA's own sentence, alone"},
+  {"after": "Ninety-four days later, flight four four five took off from Unalakleet.", "s": 2.0, "why": "act III to IV turn and signature 2's last line"},
+  {"after": "It found that his qualifications and his medical condition were not factors", "s": 2.0, "why": "act IV to V turn"}
+ ],
+ "tail": 3.5,
+ "open_loop": {
+  "promise": "It was one of seven overweight flights the N - T - S - B found",
+  "reveal": "So the N - T - S - B went back through the airplane's records:",
+  "min": 90,
+  "max": 330,
+  "_why": "opened at about 0:30 (seven flights, not in the thumbnail); paid in Act III when the 35-leg ledger is built"
+ }
+}

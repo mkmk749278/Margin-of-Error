@@ -1,0 +1,6 @@
+# Act starts for vo_timing.py: "Title | the first words of the act's first paragraph" (vo.txt keeps no headers).
+I · The Incident | Bering Air flight four four five took off
+II · The Mechanism | Start with the airplane as it was built.
+III · The Boardroom | The flight report for flight four four five
+IV · The Cascade | Flight four four five. The autopilot
+V · The Verdict | The N - T - S - B's probable cause, whole.
