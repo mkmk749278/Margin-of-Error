@@ -2,110 +2,80 @@
 repo: Margin-of-Error
 slug: bering-air-445
 task_type: audio-audit
-round: 2
-completed_ist: 2026-12-20 23:05 IST
+round: 3
+completed_ist: 2026-12-21 07:52 IST
 verdict: CHANGES
-summary: Round 2 Check 6 A/B on b02 = enhanced better (0 artifacts; fixes the Round 1 02:32-06:41 room-tone shift). b02_enh is APPROVED as-is for assembly. Overall verdict remains CHANGES because b01 still requires re-taking the final 4 paragraphs (07:43-09:08 British accent shift) in American Marcus, splicing at 07:42/07:43, and running Resemble Enhance on the repaired b01.
+summary: Round 3 ear audit of bering-air-445_b01_spliced_from_7m00_audit.mp3 (2:07, joint at 0:36) finds that 0:36-2:07 is still spoken in a British RP / non-rhotic accent with an audible room-resonance jump at the 0:36 joint. Words, numbers, dates, acronyms, loudness (-25.6 vs -25.8 LUFS), and pause timing (0.46s) all pass, but the tail must be re-taken in rhotic American Marcus before assembly. b02_enh remains APPROVED and locked.
 ---
 
-# **Audio Audit — bering-air-445 (Round 2: Raw ElevenLabs & Resemble Enhance A/B, Marcus)**
+# **Audio Audit — bering-air-445 (Round 3: Spliced Block 1 Tail, 7:00–End)**
 
-Audited by ear in full across both raw ElevenLabs takes against vo.txt (v5):
+Audited by ear in full (0:00 to 2:07.0) from the attached file bering-air-445_b01_spliced_from_7m00_audit.mp3 (128 kbps mono MP3, 44.1 kHz, 2,032,579 bytes), plus zoomed-in ear verification across the 0:36 joint (0:26–0:56) and final tail (1:35–2:07), checked against vo.txt (v5).
 
-* bering-air-445_vo_b01.mp3 (9:07.6, mean -24.7 dB, max -4.6 dB, 0 silences > 1.2s)
-* bering-air-445_vo_b02.mp3 (6:41.5, mean -24.8 dB, max -4.4 dB, 0 silences > 1.2s)
+## **Verdict: CHANGES**
 
-Round 1 audited both raw ElevenLabs takes in full; Round 2 completes Check 6 (Resemble Enhance A/B comparison) on b02 (vo/raw/bering-air-445_vo_b02.mp3 vs. vo/enhanced/bering-air-445_vo_b02_enh.mp3).
+**Do not lock this b01 splice.** The re-taken tail (0:36–2:07, corresponding to 7:36–9:07 in b01) is **still British / non-rhotic** from its very first sentence ("In December nineteen eighty-nine...") through the final word ("...single-engine aircraft."), and the 0:36 joint has an immediately audible jump in both **accent** and **room resonance**.
+Note why automated metrics missed it: ElevenLabs kept the same Marcus speaker identity (so timbre distance is 0.001 and pitch stays within 0.5 semitones), but the model flipped to **British RP prosody and non-rhotic pronunciation** at 0:36.
+---
 
-## **Priority Check — Exact Spoken Forms (ALL PASS)**
+## **Round 3 — Direct Answers to Claude's Three Questions**
 
-Every single requested flight number and technical figure was pronounced cleanly and exactly as scripted:
+### **1. Accent from 0:36 to the end (American vs. British/non-rhotic)**
 
-Block 1 (b01):
+* **FAIL — Still British RP / non-rhotic throughout 0:36–2:07.**
+* Pre-joint (0:00–0:35) is unmistakably **rhotic American Marcus** ("requires", "record", "multi-engine aircraft" at 0:33 with American flat-A and strong rhotic R).
+* Immediately at 0:36, the voice switches to **British RP / non-rhotic** and stays British until 2:07. Every single flagged word remains British/non-rhotic:
+  * 0:36 — **"December"** (non-rhotic *"Decem-buh"*)
+  * 0:39 — **"asked"** (British broad-A *"ahsked"*)
+  * 0:42 — **"single-engine aircraft"** (British broad-A *"air-crahft"*, stark contrast with American *"aircraft"* just 9 seconds earlier at 0:33)
+  * 0:45–0:50 — **"operators were already required ... before every takeoff ... aircraft"** (non-rhotic *"operat-uhs"*, British *"all-ready"*, *"requi-uhd"*, *"befaw"*, *"air-crahft"*)
+  * 0:55 — **"enhance"** (British broad-A *"en-hahnce"*)
+  * 1:02–1:06 — **"another Caravan crash in Colorado ... passengers"** (non-rhotic *"anoth-uh"*, *"passenj-uhs"*)
+  * 1:14–1:16 — **"commuter and charter aircraft"** (non-rhotic *"commut-uh"*, *"chart-uh"*, broad-A *"air-crahft"*)
+  * 1:21 — **"further review"** (non-rhotic *"furth-uh"*)
+  * 1:31 — **"eighty-two million dollars"** (non-rhotic *"doll-uhs"*)
+  * 1:39–1:42 — **"asked a third time. The FAA answered"** (British broad-A *"ahsked"*, non-rhotic *"thuhd"*, British RP *"ahn-suhd"*)
+  * 1:52 — **"oversight"** (non-rhotic *"ov-uh-sight"*)
+  * 2:00–2:06 — **"inspectors' assessments ... single-engine aircraft"** (non-rhotic *"inspect-uhs"*, broad-A *"air-crahft"*)
 
-* 0:01 — "Bering Air flight four four five" -> PASS (spoken digit-by-digit as "four four five")
-* 1:32 — "Textron two-oh-eight B, a Caravan" -> PASS (spoken cleanly as "two-oh-eight B")
-* 3:02 — "Below ninety-seven and a half knots, give or take two" -> PASS (spoken cleanly as "ninety-seven and a half")
-* 3:25 — "The flight report for flight four four five" -> PASS (spoken digit-by-digit as "four four five")
-* 4:54 — "The worst was not four four five." -> PASS (spoken digit-by-digit as "four four five")
-* 4:57 — "It was flight four four four zero, on the third of February." -> PASS (spoken digit-by-digit as "four four four zero")
-* 7:14 — "flight four four five was the first overweight flight" -> PASS (spoken digit-by-digit as "four four five")
-* 7:24 — "Federal regulation one thirty-five point six three, paragraph c" -> PASS (spoken cleanly as "one thirty-five point six three")
-* 7:34 — "Flight four four five had one engine." -> PASS (spoken digit-by-digit as "four four five")
+### **2. The Joint at 0:36 (Voice, Room, Level, Pace)**
 
-Block 2 (b02):
+* **Accent / Persona:** **AUDIBLE JUMP (FAIL).** Switching from American (0:35 *"had one engine"*) to British RP (0:36 *"In December nineteen eighty-nine"*) is immediately noticeable to any viewer within 2 seconds.
+* **Room / Acoustics:** **AUDIBLE JUMP (MODERATE).** 0:00–0:35 is dry and close-mic; at 0:36, noticeably more room resonance/reverb enters (running Resemble Enhance on the final spliced b01 will likely clean the room tail, as it did on b02_enh, once the accent is fixed).
+* **Level:** **PASS.** Measured via ebur128: pre-joint (0:00–0:36) is -25.6 LUFS (LRA 5.0 LU); post-joint (0:36–2:07) is -25.8 LUFS (LRA 4.9 LU). Zero volume bump, zero click/pop on the edit, and the 0.46 s pause feels natural.
+* **Pace:** **PASS (minor shift).** Slightly slower post-joint (~143 wpm vs ~153 wpm pre-joint), which is fine on its own and fits the regulatory timeline, though the accent + room shift makes the change stand out.
 
-* 0:59 — "Ninety-four days later, flight four four five took off from Unalakleet." -> PASS (spoken digit-by-digit as "four four five")
-* 1:02 — "Flight four four five." -> PASS (spoken digit-by-digit as "four four five")
-* Later in b02 (1:03–6:41.5) — None present in vo.txt or audio (confirmed by ear in both raw and Resemble-enhanced takes; zero digit-read regressions across b01 and b02).
+### **3. Checks 1–5 on 0:36–2:07**
 
-## **Round 2 — Check 6: Resemble Enhance A/B Comparison (b02 raw vs. b02_enh)**
+* **Check 1 (Words vs. vo.txt v5):** **PASS.** 100% word-for-word match from "In December nineteen eighty-nine..." to "...than a manifest requirement for single-engine aircraft." Zero skipped, repeated, or added words.
+* **Check 2 (Numbers, dates, acronyms):** **PASS.** 1989, 1999, 2010, 2014, 82 million dollars, 20 million, 2015, 2020, N-T-S-B, and F-A-A are all spoken cleanly and accurately.
+* **Check 3 (Names & places):** **PASS (with accent caveat).** Colorado (1:03) is intelligible, though delivered in the British accent.
+* **Check 4 (Delivery / Consistency):** **FAIL.** Full 91-second American-to-British accent break plus room-resonance jump at 0:36. No clicks, pops, glitches, vocal fry, or uptalk.
+* **Check 5 (Pacing & pauses):** **PASS.** Clear, measured delivery; no rushed numbers or awkward silences.
 
-* **Verdict for Check 6:** enhanced better (clean upgrade; recommend applying Resemble Enhance across the episode).
-* **Files compared in full (0:00 to 6:41.5):**
-  * Raw: vo/raw/bering-air-445_vo_b02.mp3 — duration 401.476 s (6:41.5), 6,423,658 bytes, 128 kbps, mean volume -24.8 dB, max volume -4.4 dB.
-  * Resemble Enhance: vo/enhanced/bering-air-445_vo_b02_enh.mp3 — duration 401.502 s (6:41.5), 8,030,608 bytes, 160 kbps, mean volume -26.0 dB, max volume -5.2 dB.
-* **Room-Tone / Reverb Shift Fixed:** The subtle room-tone/reverb shift flagged in Round 1 at 02:32 ("A wing stalls at an angle, not at a speed.") through 06:41 is cleanly removed by Resemble Enhance. The enhanced take sounds acoustically dry, intimate, and uniform from 0:00 to 6:41.5.
-* **Artifacts & Regressions Check (0:00–6:41.5):** Zero metallic or watery ringing, zero smeared s/sh/f/th sibilants (even with the slight upper-air brightness lift above 6 kHz), zero clipped or cut breaths, zero noise-gate pumping, and zero voice-identity shift.
-* **Timestamps where Resemble made anything worse:** None (0 regressions across the full 6:41.5).
-* **Assembly recommendation:** Lock b02_enh as-is for assembly. After re-taking and splicing b01 (07:43–09:08), run Resemble Enhance on the repaired b01 so both blocks match acoustically before final loudness normalization.
+---
 
-## **Check 1 — Word Accuracy vs vo.txt (v5)**
+## **Execution-Ready Fix Spec for Round 4 (b01 Tail Re-Take)**
 
-* PASS across both blocks (100% word-for-word match to vo.txt). Zero skipped words, zero repeated phrases, zero hallucinations, zero cutoffs.
+* **Target span:** b01 7:36–9:07 (4 paragraphs, from "In December nineteen eighty-nine, the N - T - S - B asked the F - A - A..." through "...than a manifest requirement for single-engine aircraft.").
+* **Why ElevenLabs drifted to British RP:** Generating a short standalone regulatory block with Marcus without American lead-in context causes ElevenLabs to default to British RP prosody while keeping the same vocal timbre.
+* **Exact fix steps:**
+  1. **Anchor with American lead-in context:** Prepend the preceding 3 sentences ("Now the rule. Federal regulation one thirty-five point six three, paragraph c, requires a load manifest, a written weight-and-balance record. It applies only to multiengine aircraft. Flight four four five had one engine.") to the generation prompt (or pass the American b01 chunk via previous_request_ids if using the API), then trim back to the pause before "In December nineteen eighty-nine..." when splicing at 7:36.
+  2. **Quick 3-word ear spot-check before upload:** Listen to "aircraft" (0:42 — must be American flat-A + rhotic R, not *"air-crahft"*), "answered" (1:41 — must be American flat-A, not *"ahn-suhd"*), and "dollars" (1:31 — rhotic R, not *"doll-uhs"*).
+  3. **Post-splice enhancement:** Once the American tail passes Round 4, run Resemble Enhance on the full repaired b01 so room acoustics match b02_enh (which remains **APPROVED** and locked from Round 2).
 
-## **Check 2 — Numbers, Flight Numbers & Acronyms**
+---
 
-* PASS across both blocks. All altitudes, airspeeds, angles, dates, dollar figures, flight counts ("35 legs, seven over"), and regulatory citations are clear and accurate.
-* Acronyms ("N-T-S-B", "F-A-A", "U-S") are articulated cleanly without slurring.
-
-## **Check 3 — Names & Places**
-
-* Unalakleet (b01 0:03, 0:55; b02 1:01): PASS — natural and consistent.
-* Nome (b01 & b02): PASS.
-* Norton Sound (b01): PASS.
-* Ravn Alaska (b01 6:16): PASS — pronounced "Raven Alaska".
-* Fairbanks (b01): PASS.
-* Jennifer Homendy (b02 4:13): PASS — clear and natural.
-* Nome Nugget (b02 5:40): PASS — clear and natural.
-
-## **Check 4 — Delivery, Voice Consistency, Glitches & Accent Shifts**
-
-* CRITICAL FAULT — b01 7:43 to 9:08 (final ~85 seconds, 4 paragraphs): Abrupt American-to-British voice/accent shift starting right at 7:43 ("The FAA replied that operators were already required to check...") and lasting through the end of b01 at 9:08 ("...than a manifest requirement for single-engine aircraft."). From 0:00 to 7:42 Marcus is consistently American; from 7:43 to 9:08 the narrator switches to a noticeably British/non-rhotic accent ("already", "aircraft", "Colorado", "passengers", "further", "dollars", "oversight"). This is an audible persona break that must be re-taken before assembly.
-* MINOR NOTE — b02 2:32 to 6:41.5: Accent remains 100% American Marcus throughout b02 (no British drift), but there is a subtle room-tone/reverb shift starting at 2:32 ("A wing stalls at an angle, not at a speed."). Not a re-take blocker; easily smoothed during post/EQ or Resemble Enhance once available.
-* No clicks, pops, robotic warbles, or clipping detected in either file.
-
-## **Check 5 — Pacing & Pauses**
-
-* PASS. Measured, restrained documentary cadence (~153 wpm in b01, ~149 wpm in b02) with well-placed beats on key turns and zero awkward dead air (>1.2s).
-
-## **Check 6 — Resemble Enhance Comparison**
-
-* ROUND 2 COMPLETE (b02 raw vs. b02_enh): enhanced better — 0 artifacts, fixes the Round 1 02:32–06:41 room-tone shift, and approves b02_enh as-is for assembly (see Round 2 — Check 6 section above). Re-run Resemble Enhance on b01 after splicing the 07:43–09:08 re-take.
-
-## **Check 7 — Re-Take List, Keep List, Scores & Verdict**
-
-### **Re-Take List (in order of importance)**
-
-1. [MUST FIX] b01 7:43–9:08 (last 4 paragraphs of Block 1, from "The FAA replied that operators were already required to check..." through "...than a manifest requirement for single-engine aircraft."): Re-generate only this ~200-word tail in American Marcus and splice cleanly at the 7:42/7:43 paragraph break right after "The federal manifest rule did not apply to it." No need to re-generate b01 0:00–7:42 or b02.
-2. [RESOLVED IN ROUND 2] b02 2:32–6:41.5: Resemble Enhance (vo/enhanced/bering-air-445_vo_b02_enh.mp3) cleanly fixed the subtle room-tone shift with zero artifacts; b02_enh is locked for assembly.
-
-### **5 Best Moments (Keep List)**
-
-1. b01 0:00–0:29 — Cold open hook ("Bering Air flight four four five... The pilot and nine passengers died."): crisp, restrained gravity.
-2. b01 1:20–1:28 — "The airplane recorded one number. The paper said another. So where did the margin run out: on the wing, on the paper, or in the rulebook?" — sharpest rhetorical cadence in Block 1.
-3. b01 2:36–2:54 — "Weight has a price, and the price is paid in airspeed..." — clear, authoritative physics delivery.
-4. b01 4:48–5:19 — "The worst was not four four five. It was flight four four four zero... Its finding: a normalization of deviance." — strong dramatic weight without melodrama.
-5. b02 6:15–6:41 — Closing beat ("The federal load manifest rule still begins with three words: for multi-engine aircraft. Thirty-five legs. Seven over. ... It still does not apply to single-engine airplanes like this one.") — clean, haunting finish.
-
-### **Scores (1–10)**
+## **Updated Scores (1–10) — Block 1 Spliced Tail (0:36–2:07)**
 
 * Clarity: 9/10
-* Naturalness: 9/10
+* Naturalness: 8/10
 * Authority: 9/10
 * Pace: 9/10
-* Consistency: 5/10 (pulled down strictly by the 85-second American-to-British accent shift at b01 7:43–9:08; would be 9/10 once that tail is spliced)
+* Consistency: 4/10 (blocked strictly by the 0:36 American-to-British accent switch and room jump)
 
-### **Verdict**
+## **Status Summary Across Episode**
 
-CHANGES — b02_enh (vo/enhanced/bering-air-445_vo_b02_enh.mp3) is APPROVED as-is for assembly following Round 2 Check 6 A/B verification. Re-take and splice b01 7:43–9:08 (last 4 paragraphs) in American Marcus at the 7:42/7:43 break to fix the American-to-British accent shift, then run Resemble Enhance on the repaired b01 so both blocks match acoustically before final loudness normalization.
+* **b02_enh (vo/enhanced/bering-air-445_vo_b02_enh.mp3):** **APPROVED & LOCKED** (Round 2).
+* **b01 0:00–7:35:** **APPROVED** (Round 1; all priority flight numbers and figures verified).
+* **b01 7:36–9:07 (Round 3 re-take):** **CHANGES** — still British RP / non-rhotic; re-take with American lead-in context and resend spliced clip for Round 4.

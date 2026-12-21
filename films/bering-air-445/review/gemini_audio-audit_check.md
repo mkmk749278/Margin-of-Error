@@ -25,3 +25,14 @@ Reply: `review/gemini_audio-audit.md` (round 2, 20 DEC 23:05 IST; round 1 kept a
 | b01 tail must be re-taken in American Marcus | DONE | Re-take (21 DEC) cut in at 7:36.40 on the pause after "Flight four four five had one engine." (Gemini's 7:43 lies inside our span). Spliced b01: 99.1% words, 153 wpm, timbre distance 0.001 vs b02, no stretch off the reference (the old take had a pitch step after 8:00). Joint pause 0.46 s (original 0.44 s), silence at -80 dB across the cut. The one word flag before the splice ("typically", 6:58) is a transcriber miss: the audio is identical to the original take, where it was heard |
 | Run Resemble on the repaired b01 | PENDING | The re-take must reach Drive `vo/raw` first (studio `upload_vo` queued 07:47 IST); we enhance the re-take alone and cut the enhanced pieces at the same point |
 | Accent of the re-take | PENDING | Gemini round 3: listen to the spliced b01 from 7:00 to the end |
+
+# Round 3 (the re-take's accent): check (21 DEC 2026)
+
+Reply: `review/gemini_audio-audit.md` (round 3, 07:52 IST; round 2 kept as `gemini_audio-audit_r2.md`). Verdict CHANGES.
+
+| Point | Verdict | Note |
+|---|---|---|
+| Re-take still British RP / non-rhotic from its first word | **CONFIRMED (measured)** | New `scripts/rhotic_check.py`: re-take median F3 low 2,150 Hz, 35% of post-vowel r words under 2,000 Hz; b01 before the joint 1,712 Hz / 88%; b02 1,758 Hz / 88%; the old tail 2,208 Hz / 22%. Our pitch and timbre checks cannot see this, which is why they passed it |
+| Room resonance jump at the joint | PARTLY | Not measured; the enhanced takes will be cut together, and Resemble removed b02's room shift |
+| Words, numbers, level, pause | CONFIRMED | Matches our review |
+| Fix: generate with American lead-in, trim back | ADOPTED | `vo/retake_b01_tail_r2.txt` starts two paragraphs earlier (the inspector paragraph and "Now the rule.", American in the first take); two takes asked; each must pass rhotic_check against b02 before it goes to Gemini round 4 |

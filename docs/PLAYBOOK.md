@@ -828,6 +828,15 @@ and top end (+2.5 dB above 6 kHz in the first run), not repair, and a step that 
   ("boomy", Gemini round 2). So the re-take block carries the sentence before and after, only the middle sentence is cut
   in, and it is gain-matched with no pitch processing. Measured: +0.5 to +1.3 st raw, inside the take's own range.
 
+
+**The accent can switch while the voice stays the same (Bering Air 445, 21 DEC 2026).** ElevenLabs read the last 90 s of
+a block, and then a standalone re-take of it, in British RP with the Marcus timbre unchanged: pitch within 0.5
+semitones, timbre distance 0.001, so `vo_review.py` passed it. Gemini's ear caught it twice. Since then every take
+runs `scripts/rhotic_check.py` (the third formant on each post-vowel "r": American 1,710-1,790 Hz with 74-88% of
+words under 2,000 Hz; the British takes 2,150-2,210 Hz with 22-35%). A re-take is generated with at least one
+paragraph of lead-in that was American in the first take, and cut back to the pause at the joint; a short standalone
+block of regulatory history drifted. Ask for two takes of a re-take and keep the one the check passes.
+*Why:* the first re-take cost an audit round and a second recording because only the ear could hear the accent.
 ### 7.8 Checks before the owner hears a narration
 1. Fact gate: every factual line maps to a confirmed or attributed `claims.csv` row.
 2. Fairness pass (§9.6).

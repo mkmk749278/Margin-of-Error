@@ -63,9 +63,9 @@ Read this first in a new session, then `CLAUDE.md`, `brief.md` and the playbook 
   (flight numbers all read "four four five"; accent drift in the b01 tail) and r2 (b02 enhanced better, locked);
   tail re-taken by the owner and spliced at b01 7:36.40 (`assets/.../bering-air-445_vo_b01_spliced.mp3`, 547.0 s,
   99.1% words, voice matches b02). Checks in `review/gemini_audio-audit_check.md`, `vo/review/b01_spliced/`.
-1. Re-take into Drive `vo/raw` (studio `upload_vo` queued 07:47 IST; needs the phone's worker running), then
+1. **Re-take r2** (`vo/retake_b01_tail_r2.txt`, two takes, from the inspector paragraph): rhotic_check must pass, then Gemini r4, then Drive `vo/raw` (studio `upload_vo`; the phone worker must be running), then
    modal-enhance (new takes only), then cut the enhanced b01 + enhanced re-take at the same point.
-2. Gemini audio audit r3 (accent of the re-take; clip attached to the email). On `APPROVED`: audio done.
+2. Gemini r3 (21 DEC): the first re-take is still British, confirmed by rhotic_check. On r4 `APPROVED`: audio done.
 3. Timing chain on the enhanced takes: `assets/vo/takes/b01,b02`, `script/blocks_performance.md`, `script/holds.json`,
    vo_timing.py, film_timing.py, word_align.py.
 4. In parallel: hero builds (Caravan in 3D, airspeed tape with the AOA trace, the Table 3 ledger from Att 16),
