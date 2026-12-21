@@ -41,8 +41,8 @@ Gate: `scripts/sync_audit.py`, Act II 23/23 sentences pass (no uncued stretch ov
 | 25 | `worse` | `F7617` (+1.43 s) | stamp on the ice shot | the ice |
 | 26 | `two` | `F7791` (+1.05 s) | 3D ramp: the weight gauge and both limit lines draw | the gauge |
 | 26 | `maximum` | `F7810` (+1.37 s) | both limit lines pulse | the gauge |
-| 27 | `approved` | `F7938` (+0.82 s) | MAXIMUM ... STC SA01213SE plate arrives | the red line |
-| 27 | `raised` | `F8027` (+2.30 s) | the red line starts rising from 8,807 | the red line |
+| 27 | `approved` | `F7938` (+0.82 s) | the red line pulses | the red line |
+| 27 | `raised` | `F8027` (+2.30 s) | the red line starts rising from 8,807; the MAXIMUM ... STC SA01213SE plate arrives, rolling | the red line |
 | 27 | `nine` | `F8066` (+2.95 s) | the plate's number rolls through 9,000 | the plate |
 | 27 | `sixty-two` | `F8119` (+3.83 s) | the red line and plate land on 9,062 | the plate |
 | 28 | `ice` | `F8251` (+0.63 s) | snow begins on the ramp | the airplane |

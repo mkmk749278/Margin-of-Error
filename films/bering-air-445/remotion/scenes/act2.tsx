@@ -308,7 +308,7 @@ const ShotIce: React.FC = () => {
 	return (
 		<AbsoluteFill style={{background: colors.void, opacity: o}}>
 			<Sequence from={CUT.ice - 2} layout="none">
-				<OffthreadVideo src={media('clips/faa_ice.mp4')} startFrom={174} muted style={{width: W, height: H}} />
+				<OffthreadVideo src={media('clips/faa_ice.mp4')} startFrom={190} muted style={{width: W, height: H}} />
 			</Sequence>
 			<Source text="FAA TRAINING FILM · ICE ON ANOTHER AIRPLANE" style={{top: 'auto', bottom: 52}} />
 		</AbsoluteFill>
@@ -331,11 +331,11 @@ const ShotRamp: React.FC = () => {
 	const {fps} = useVideoConfig();
 	const o = shotO(f, CUT.ramp, CUT.tape);
 	const lines = lead(f, F.two26 - 6, 12);
-	const maxPulse = pulses(f, [F.maximum26, F.higher, F.one29]);
+	const maxPulse = pulses(f, [F.maximum26, F.approved27, F.higher, F.one29]);
 	const icePulse = pulses(f, [F.maximum26, F.forecast28, F.airplanes28, F.original, F.lower]);
 	// the STC line rises from the basic limit to 9,062 on "raised", landing on "sixty-two"
 	const stcLb = interpolate(f, [F.raised27 - 4, F.nine27 + 6, F.sixtyTwo + 10], [LIMIT_ICE, 9000, LIMIT_MAX], clamp);
-	const stcO = lead(f, F.approved27 - 8, 10);
+	const stcO = lead(f, F.raised27 - 2, 10);
 	const iceLblO = lead(f, F.handbook28 - 8, 10);
 	// the fill: the company's icing flights at the higher limit ("flew"), then the paper's own figure ("paperwork's")
 	const fillLb = interpolate(f, [F.flew - 8, F.higher + 8, F.paperworks - 8, F.paperworks + 14], [G.lo, LIMIT_MAX, LIMIT_MAX, PAPER], {...clamp});
