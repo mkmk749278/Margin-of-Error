@@ -12,6 +12,9 @@ R=$REC/AIR-26-05.pdf
 img() { local p=$1 name=$2 t; t=$(mktemp -d); pdfimages -f "$p" -l "$p" -png "$R" "$t/i"; mv "$t/i-000.png" "$OUT/$name.png"; rm -rf "$t"; echo "$name"; }
 img 14 fig01_track
 img 36 fig09_fin_ice
+# Fig. 5, the accident airplane's autopilot mode controller (PDF p. 25 holds three images: Textron's Fig. 4, the
+# panel inset, then the NTSB's photograph of the controller, the third)
+t=$(mktemp -d); pdfimages -f 25 -l 25 -png "$R" "$t/i"; mv "$t/i-002.png" "$OUT/fig05_ap.png"; rm -rf "$t"; echo fig05_ap
 # pages as scans for the desk (white paper, 2000 px wide): the report cover; the flight report for flight 445
 page() { pdftoppm -f "$2" -l "$2" -r "$4" -png -singlefile "$1" "$OUT/$3"; echo "$3"; }
 page "$R" 1 air2605_cover 200

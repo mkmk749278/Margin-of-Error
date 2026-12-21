@@ -29,7 +29,7 @@ export const POINTS: SpeedPoint[] = [
 	{t: at(15, 18, 16), kts: 126, exact: true, note: 'POWER CUT AGAIN', ny: 370},
 	{t: at(15, 19, 24), kts: 118, exact: true, note: 'LEVEL 4,000 FT', ny: 310},
 	{t: at(15, 19, 35), kts: 99, exact: true, note: 'ALERT · AUTOPILOT OFF · 99 KTS', ny: 260},
-	{t: at(15, 19, 46), kts: 89, exact: true, note: 'NOSE UP 10–12° · CRITICAL ANGLE · 89 KTS', ny: 210},
+	{t: at(15, 19, 46), kts: 89, exact: true, note: 'NOSE UP 10–12° · 89 KTS', ny: 210},
 	{t: at(15, 19, 55), kts: 70, exact: true},
 ];
 export const LAST_DATA = at(15, 20, 3);
@@ -54,6 +54,9 @@ const fmtClock = (t: number): string => {
 const C = {x0: 190, x1: 1730, y0: 150, y1: 900, t0: at(15, 13, 50), t1: at(15, 20, 12), k0: 60, k1: 170};
 const X = (t: number): number => C.x0 + ((t - C.t0) / (C.t1 - C.t0)) * (C.x1 - C.x0);
 const Y = (k: number): number => C.y1 - ((k - C.k0) / (C.k1 - C.k0)) * (C.y1 - C.y0);
+/** Screen position of a record time and a speed at zoom 1 (for overlays drawn by the scene). */
+export const traceX = X;
+export const traceY = Y;
 
 export type SpeedTraceProps = {
 	/** record clock (seconds after 15:13:00) the trace has reached */
@@ -67,9 +70,15 @@ export type SpeedTraceProps = {
 	notes?: number[];
 	/** horizontal zoom: 1 the whole span, >1 pushes toward the end (the last 30 s) */
 	zoom?: number;
+	/** 0..1 the amber bracket on the six knots between the book's 78 and the NTSB's about 84 (signature 2) */
+	bracket?: number;
+	/** 0..1 word pulses: the readout's glow, the head ring, the stall line */
+	pulse?: number;
+	ring?: number;
+	stallPulse?: number;
 };
 
-export const SpeedTrace: React.FC<SpeedTraceProps> = ({clock, icing = 0, laa = 0, stall = 0, shift = 0, notes = [], zoom = 1}) => {
+export const SpeedTrace: React.FC<SpeedTraceProps> = ({clock, icing = 0, laa = 0, stall = 0, shift = 0, notes = [], zoom = 1, bracket = 0, pulse = 0, ring = 0, stallPulse = 0}) => {
 	const shown = POINTS.filter((p) => p.t <= clock);
 	const head = Math.min(clock, POINTS[POINTS.length - 1].t);
 	const headK = ktsAt(head);
@@ -107,7 +116,7 @@ export const SpeedTrace: React.FC<SpeedTraceProps> = ({clock, icing = 0, laa = 0
 				</g>
 				<g opacity={stall}>
 					<rect x={C.x0} width={C.x1 - C.x0} y={Y(stallK)} height={C.y1 - Y(stallK)} fill={colors.red} opacity={0.1} />
-					<line x1={C.x0} x2={C.x1} y1={Y(stallK)} y2={Y(stallK)} stroke={colors.red} strokeWidth={3} vectorEffect="non-scaling-stroke" />
+					<line x1={C.x0} x2={C.x1} y1={Y(stallK)} y2={Y(stallK)} stroke={colors.red} strokeWidth={3 + 4 * stallPulse} vectorEffect="non-scaling-stroke" />
 					<line x1={C.x0} x2={C.x1} y1={Y(78)} y2={Y(78)} stroke={colors.red} strokeWidth={2} strokeDasharray="6 8" opacity={shift} vectorEffect="non-scaling-stroke" />
 				</g>
 				{/* the trace, its record points, the head */}
@@ -115,7 +124,7 @@ export const SpeedTrace: React.FC<SpeedTraceProps> = ({clock, icing = 0, laa = 0
 				{shown.map((p, i) => (
 					<ellipse key={i} cx={X(p.t)} cy={Y(p.kts)} rx={9 / zoom} ry={9} fill={p.exact ? colors.cyan : colors.void} stroke={colors.cyan} strokeWidth={3} vectorEffect="non-scaling-stroke" />
 				))}
-				<ellipse cx={X(head)} cy={Y(headK)} rx={14 / zoom} ry={14} fill="none" stroke={below ? colors.red : colors.cyan} strokeWidth={3} vectorEffect="non-scaling-stroke" />
+				<ellipse cx={X(head)} cy={Y(headK)} rx={(14 + 12 * ring) / zoom} ry={14 + 12 * ring} fill="none" stroke={below ? colors.red : colors.cyan} strokeWidth={3} vectorEffect="non-scaling-stroke" />
 				{clock >= LAST_DATA - 1 ? <line x1={X(LAST_DATA)} x2={X(LAST_DATA)} y1={C.y0} y2={C.y1} stroke={colors.red} strokeWidth={3} vectorEffect="non-scaling-stroke" /> : null}
 			</g>
 			</g>
@@ -149,12 +158,20 @@ export const SpeedTrace: React.FC<SpeedTraceProps> = ({clock, icing = 0, laa = 0
 					</g>
 				);
 			})}
+			{bracket > 0 ? (
+				<g opacity={Math.min(1, bracket * 1.4)}>
+					{/* drawn from the 78 line up to the 84 line as `bracket` goes 0 → 1 */}
+					<path d={`M${C.x1 + 18},${Y(78)} h22 V${Y(78) + (Y(84) - Y(78)) * Math.min(1, bracket)} h-22`} fill="none" stroke={colors.amber} strokeWidth={5} />
+					<text x={C.x1 + 52} y={(Y(78) + Y(84)) / 2 + 12} fill={colors.amber} fontFamily={mono} fontSize={36} fontWeight={700} opacity={Math.max(0, bracket * 2 - 1)}>6</text>
+					<text x={C.x0 + 16} y={C.y1 - 22} fill={colors.amber} fontFamily={mono} fontSize={30} fontWeight={700} opacity={Math.max(0, bracket * 2 - 1)}>ABOUT 6 KTS · STALL MARGIN TAKEN BY THE WEIGHT (NTSB)</text>
+				</g>
+			) : null}
 			{/* the readout: clock and airspeed, one driver with the trace */}
 			<g>
 				<text x={1040} y={58} fill={colors.sub} fontFamily={mono} fontSize={30} textAnchor="middle">{fmtClock(head)} AKST</text>
 			</g>
 			<foreignObject x={840} y={62} width={400} height={120}>
-				<div style={{textAlign: 'center', fontFamily: mono, fontWeight: 700, fontSize: 96, color: below ? colors.red : colors.ink, fontVariantNumeric: 'tabular-nums', ...T(96, {letterSpacing: 1})}}>
+				<div style={{textAlign: 'center', fontFamily: mono, fontWeight: 700, fontSize: 96, color: below ? colors.red : colors.ink, fontVariantNumeric: 'tabular-nums', ...T(96, {letterSpacing: 1}), textShadow: `0 0 ${(26 * pulse).toFixed(1)}px ${below ? colors.red : colors.cyan}`}}>
 					{Math.round(headK)}
 					<span style={{fontSize: 40, color: colors.sub}}> KTS</span>
 				</div>
