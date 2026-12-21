@@ -36,3 +36,16 @@ Reply: `review/gemini_audio-audit.md` (round 3, 07:52 IST; round 2 kept as `gemi
 | Room resonance jump at the joint | PARTLY | Not measured; the enhanced takes will be cut together, and Resemble removed b02's room shift |
 | Words, numbers, level, pause | CONFIRMED | Matches our review |
 | Fix: generate with American lead-in, trim back | ADOPTED | `vo/retake_b01_tail_r2.txt` starts two paragraphs earlier (the inspector paragraph and "Now the rule.", American in the first take); two takes asked; each must pass rhotic_check against b02 before it goes to Gemini round 4 |
+
+# Round 4 (the second re-take, take b): check (21 DEC 2026)
+
+Reply: `review/gemini_audio-audit.md` (round 4, 08:17 IST; round 3 kept as `gemini_audio-audit_r3.md`). Verdict **APPROVED**.
+
+| Point | Verdict | Note |
+|---|---|---|
+| Accent American from the joint to the end; "aircraft", "dollars", "answered" pass | CONFIRMED | rhotic_check on take b's tail: 1,728 Hz, 80% under 2,000 Hz, the same as b02 (1,758 Hz, 88%) |
+| Joint seamless in voice and pace | CONFIRMED | Pause 0.41 s (original 0.44 s); pitch +0.2 semitones, timbre 0.000 vs b02 |
+| Words, numbers, names, delivery | CONFIRMED | vo_review 99.4%, differences only digit spellings |
+| Room floor -85 vs -62 dB at the joint | CONFIRMED (expected) | Join the enhanced pieces: b01_enh 0 to 456.25 s, take b enhanced from 50.71 s |
+
+**Audio approved by Claude and Gemini (owner, 03 DEC 2026 rule).** The final b01 = b01_enh head + take b enhanced tail.
