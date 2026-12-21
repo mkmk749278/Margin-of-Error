@@ -307,7 +307,8 @@ const CUT = {
 
 const fadeIn = (f: number, a: number, n = 8): number => interpolate(f, [a, a + n], [0, 1], clamp);
 const fadeOut = (f: number, b: number, n = 8): number => 1 - interpolate(f, [b - n, b], [0, 1], clamp);
-const shotO = (f: number, from: number, to: number): number => Math.min(fadeIn(f, from, 8), to === CUT.end ? 1 : fadeOut(f, to + 8, 8));
+// the act's first shot cuts straight in from Act IV's last (a fade from the desk reads as a dark flash)
+const shotO = (f: number, from: number, to: number): number => Math.min(from === CUT.start ? 1 : fadeIn(f, from, 8), to === CUT.end ? 1 : fadeOut(f, to + 8, 8));
 /** A highlight drawn across one line as the voice reads it: starts on its first word, ends on its last. */
 const line = (x: number, y: number, w: number, a: number, b: number): {x: number; y: number; w: number; h: number; at: number; draw: number} => ({x, y: y + 4, w, h: 30, at: a + 14, draw: Math.max(10, b - a)});
 /** Pages laid one above the other on the desk (the camera travels between them). */
