@@ -22,3 +22,11 @@ page "$REC/Ops_Att14_pilot_flight_reports_06FEB.pdf" 3 pfr_445 230
 # the Coast Guard's photograph of the site, 07 FEB 2025
 P=$REC/USCG_wreck_photo.jpg; [[ -s $P ]] || P=assets/bering-air-445/footage/termux/footage/clip13.jpg
 cp "$P" "$OUT/uscg_wreck.jpg"; echo uscg_wreck
+# Act II footage (media_manifest.csv): FT holds Drive bering-air-445/footage and clips (the phone's fetches); spans as
+# logged: NASA Glenn's SLD animation 0:34.0+8.5 s and 0:58.5+5.6 s; the FAA training film's ice, clip 1435-1485 from 24 s
+FT=${FT:-assets/bering-air-445/footage/termux}; mkdir -p "$OUT/clips"
+cp "$FT/footage/clip09.jpg" "$OUT/n215ba.jpg"; echo n215ba
+enc() { ffmpeg -v error -y -ss "$2" -t "$3" -i "$1" -an -vf "scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:color=0x0a0d12,fps=30" -c:v libx264 -preset slow -crf 18 -maxrate 12M -bufsize 24M -pix_fmt yuv420p -movflags +faststart "$OUT/clips/$4.mp4"; echo "$4"; }
+enc "$FT/footage/yt_8ZcRFmlSoSY.mp4" 34 8.5 sld_small
+enc "$FT/footage/yt_8ZcRFmlSoSY.mp4" 58.5 5.6 sld_large
+enc "$FT/clips/faa_ice_stall_1435-1485.mp4" 24 8 faa_ice
