@@ -332,7 +332,9 @@ const ShotLedger: React.FC = () => {
 	const tableY = 150 - 56 * lift;
 	const tableS = 1;
 	return (
-		<AbsoluteFill style={{background: colors.void, opacity: Math.min(inO, out)}}>
+		<AbsoluteFill style={{background: colors.void, opacity: Math.min(inO, out), overflow: 'hidden'}}>
+			{/* the Coast Guard photo stays under the ledger, dimmed and drifting: a real thing in frame, never a bare card */}
+			<Img src={media('uscg_wreck.jpg')} style={{position: 'absolute', left: 0, top: -620 - 40 * prog(f, CUT.ledger, CUT.method), width: W, height: (W / PHOTO.w) * PHOTO.h, opacity: 0.2, filter: 'blur(6px) saturate(0.6)'}} />
 			<div style={{position: 'absolute', left: 260, top: tableY, width: 1400, transformOrigin: '50% 0', transform: `scale(${tableS})`, background: colors.card, border: `1px solid ${colors.border}`, padding: '26px 0 20px'}}>
 				<div style={{position: 'relative', height: 50}}>
 					{['DATE 2025', 'FLIGHT', 'FUEL · AVIONICS', 'FUEL · PAPER', 'LB OVER MAX'].map((h, i) => (
