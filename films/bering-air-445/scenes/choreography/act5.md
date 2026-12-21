@@ -8,91 +8,91 @@ Gate: `scripts/sync_audit.py`, sentences 136–170 all pass (35/35); the whole f
 
 | s | Spoken trigger | Frame (offset) | Drives on screen |
 | :--- | :--- | :--- | :--- |
-| 136 | `n` | `F44110` (+0.35 s) | ShotFindings: pulse on a line, chip or source tag |
-| 136 | `found` | `F44154` (+1.08 s) | ShotFindings: pulse on a line, chip or source tag |
-| 136 | `inputs` | `F44210` (+2.02 s) | ShotFindings: rostrum camera move on the page; sound: highlighter |
-| 136 | `accordance` | `F44274` (+3.08 s) | ShotFindings: ring flashes on the scan |
-| 136 | `f` | `F44329` (+4.00 s) | ShotFindings: state change |
-| 136 | `guidance` | `F44356` (+4.45 s) | ShotFindings: rostrum camera move on the page |
-| 137 | `monitor` | `F44448` (+0.67 s) | ShotFindings: rostrum camera move on the page; sound: highlighter |
-| 137 | `maintain` | `F44486` (+1.30 s) | ShotFindings: pulse on a line, chip or source tag |
-| 137 | `airspeed` | `F44549` (+2.35 s) | ShotFindings: pulse on a line, chip or source tag |
-| 137 | `likely` | `F44602` (+3.23 s) | ShotFindings: state change |
-| 137 | `increased` | `F44651` (+4.05 s) | ShotFindings: state change |
-| 137 | `workload` | `F44681` (+4.55 s) | ShotFindings: rostrum camera move on the page; ShotFindings: ring flashes on the scan |
-| 138 | `likely` | `F44749` (+0.25 s) | ShotFindings: state change |
-| 138 | `recognize` | `F44800` (+1.10 s) | ShotFindings: highlight draws on the line; ShotFindings: ring flashes on the scan; sound: highlighter |
-| 138 | `airspeed` | `F44862` (+2.13 s) | ShotFindings: state change |
-| 138 | `high` | `F44915` (+3.02 s) | ShotFindings: state change |
-| 138 | `attack` | `F44956` (+3.70 s) | ShotFindings: highlight draws on the line |
-| 138 | `time` | `F44996` (+4.37 s) | ShotFindings: state change |
-| 139 | `found` | `F45061` (+0.25 s) | ShotFindings: pulse on a line, chip or source tag |
-| 139 | `qualifications` | `F45098` (+0.87 s) | ShotFindings: rostrum camera move on the page |
-| 139 | `medical` | `F45179` (+2.22 s) | ShotFindings: state change |
+| 136 | `n` | `F44110` (+0.35 s) | ShotFindings: scene · pulse |
+| 136 | `found` | `F44154` (+1.08 s) | ShotFindings: scene · pulse |
+| 136 | `inputs` | `F44210` (+2.02 s) | ShotFindings: highlight draws on the line; sound: highlighter |
+| 136 | `accordance` | `F44274` (+3.08 s) | ShotFindings: highlight draws on the line |
+| 136 | `f` | `F44329` (+4.00 s) | ShotFindings: scene · pulse |
+| 136 | `guidance` | `F44356` (+4.45 s) | ShotFindings: highlight draws on the line |
+| 137 | `monitor` | `F44448` (+0.67 s) | ShotFindings: camera move (3D); ShotFindings: highlight draws on the line; sound: highlighter |
+| 137 | `maintain` | `F44486` (+1.30 s) | ShotFindings: scene · pulse |
+| 137 | `airspeed` | `F44549` (+2.35 s) | ShotFindings: scene · pulse |
+| 137 | `likely` | `F44602` (+3.23 s) | ShotFindings: scene · pulse |
+| 137 | `increased` | `F44651` (+4.05 s) | ShotFindings: scene · pulse |
+| 137 | `workload` | `F44681` (+4.55 s) | ShotFindings: highlight draws on the line |
+| 138 | `likely` | `F44749` (+0.25 s) | ShotFindings: highlight draws on the line; ShotFindings: ring flashes on the scan |
+| 138 | `recognize` | `F44800` (+1.10 s) | ShotFindings: camera move (3D); ShotFindings: scene · pulse; sound: highlighter |
+| 138 | `airspeed` | `F44862` (+2.13 s) | ShotFindings: scene · pulse |
+| 138 | `high` | `F44915` (+3.02 s) | ShotFindings: scene · pulse |
+| 138 | `attack` | `F44956` (+3.70 s) | ShotFindings: ring flashes on the scan |
+| 138 | `time` | `F44996` (+4.37 s) | ShotFindings: ring flashes on the scan |
+| 139 | `found` | `F45061` (+0.25 s) | ShotFindings: camera move (3D); ShotFindings: ring flashes on the scan; ShotFindings: scene · pulse |
+| 139 | `qualifications` | `F45098` (+0.87 s) | ShotFindings: ring flashes on the scan |
+| 139 | `medical` | `F45179` (+2.22 s) | ShotFindings: scene · pulse |
 | 139 | `factors` | `F45266` (+3.67 s) | ShotFindings: ring flashes on the scan; sound: relay_click |
-| 139 | `nor` | `F45323` (+4.62 s) | ShotFindings: pulse on a line, chip or source tag |
-| 139 | `mechanical` | `F45374` (+5.47 s) | ShotFindings: rostrum camera move on the page |
-| 139 | `condition` | `F45409` (+6.05 s) | ShotFindings: pulse on a line, chip or source tag |
-| 139 | `air` | `F45483` (+7.28 s) | ShotFindings: state change |
-| 139 | `control` | `F45517` (+7.85 s) | ShotFindings: rostrum camera move on the page |
-| 140 | `n` | `F45806` (+0.42 s) | ShotCause: pulse on a line, chip or source tag |
-| 140 | `probable` | `F45857` (+1.27 s) | ShotCause: rostrum camera move on the page; ShotCause: pulse on a line, chip or source tag |
-| 140 | `cause` | `F45888` (+1.78 s) | ShotCause: pulse on a line, chip or source tag |
-| 140 | `whole` | `F45948` (+2.78 s) | ShotCause: ring flashes on the scan |
-| 141 | `pilot's` | `F46003` (+0.27 s) | ShotCause: rostrum camera move on the page; sound: highlighter |
-| 141 | `inadequate` | `F46037` (+0.83 s) | ShotCause: pulse on a line, chip or source tag |
-| 141 | `management` | `F46101` (+1.90 s) | ShotCause: rostrum camera move on the page |
-| 141 | `workload` | `F46156` (+2.82 s) | ShotCause: state change |
-| 141 | `degraded` | `F46202` (+3.58 s) | ShotCause: rostrum camera move on the page |
-| 141 | `awareness` | `F46273` (+4.77 s) | ShotCause: pulse on a line, chip or source tag |
-| 141 | `improper` | `F46349` (+6.03 s) | ShotCause: rostrum camera move on the page |
-| 141 | `leading` | `F46417` (+7.17 s) | ShotCause: pulse on a line, chip or source tag |
-| 141 | `during` | `F46485` (+8.30 s) | ShotCause: state change |
-| 141 | `aerodynamic` | `F46517` (+8.83 s) | ShotCause: rostrum camera move on the page |
-| 141 | `stall` | `F46560` (+9.55 s) | ShotCause: pulse on a line, chip or source tag |
-| 141 | `increased` | `F46619` (+10.53 s) | ShotCause: pulse on a line, chip or source tag |
-| 141 | `angle` | `F46690` (+11.72 s) | ShotCause: rostrum camera move on the page |
-| 141 | `attack` | `F46712` (+12.08 s) | ShotCause: state change |
-| 142 | `also` | `F46768` (+0.17 s) | ShotCause: state change; sound: highlighter |
-| 142 | `causal` | `F46789` (+0.52 s) | ShotCause: state change |
-| 142 | `operation` | `F46840` (+1.37 s) | ShotCause: rostrum camera move on the page |
-| 142 | `above` | `F46920` (+2.70 s) | ShotCause: pulse on a line, chip or source tag |
-| 142 | `maximum` | `F46948` (+3.17 s) | ShotCause: rostrum camera move on the page |
-| 142 | `weight` | `F47002` (+4.07 s) | ShotCause: pulse on a line, chip or source tag |
-| 142 | `reduced` | `F47048` (+4.83 s) | ShotCause: rostrum camera move on the page |
-| 142 | `stall` | `F47118` (+6.00 s) | ShotCause: state change |
-| 142 | `margin` | `F47136` (+6.30 s) | ShotCause: state change |
-| 143 | `contributing` | `F47187` (+0.15 s) | ShotCause: rostrum camera move on the page; sound: highlighter |
-| 143 | `accident` | `F47241` (+1.05 s) | ShotCause: pulse on a line, chip or source tag |
-| 143 | `operator's` | `F47291` (+1.88 s) | ShotCause: pulse on a line, chip or source tag |
-| 143 | `inadequate` | `F47332` (+2.57 s) | ShotCause: pulse on a line, chip or source tag |
-| 143 | `safety` | `F47370` (+3.20 s) | ShotCause: rostrum camera move on the page |
-| 143 | `management` | `F47392` (+3.57 s) | ShotCause: state change |
-| 143 | `allowed` | `F47454` (+4.60 s) | ShotCause: rostrum camera move on the page |
-| 143 | `routine` | `F47485` (+5.12 s) | ShotCause: pulse on a line, chip or source tag |
-| 143 | `flights` | `F47556` (+6.30 s) | ShotCause: pulse on a line, chip or source tag |
-| 143 | `exceeded` | `F47589` (+6.85 s) | ShotCause: rostrum camera move on the page |
-| 143 | `limitations` | `F47640` (+7.70 s) | ShotCause: state change |
-| 143 | `and` | `F47706` (+8.80 s) | ShotCause: pulse on a line, chip or source tag |
-| 143 | `federal` | `F47731` (+9.22 s) | ShotCause: rostrum camera move on the page |
-| 143 | `administration's` | `F47790` (+10.20 s) | ShotCause: rostrum camera move on the page |
-| 143 | `inadequate` | `F47850` (+11.20 s) | ShotCause: pulse on a line, chip or source tag |
-| 143 | `oversight` | `F47887` (+11.82 s) | ShotCause: state change |
-| 143 | `operator` | `F47934` (+12.60 s) | ShotCause: rostrum camera move on the page |
-| 143 | `failed` | `F47998` (+13.67 s) | ShotCause: pulse on a line, chip or source tag |
-| 143 | `identify` | `F48029` (+14.18 s) | ShotCause: rostrum camera move on the page |
-| 143 | `address` | `F48076` (+14.97 s) | ShotCause: pulse on a line, chip or source tag |
-| 143 | `routine` | `F48118` (+15.67 s) | ShotCause: rostrum camera move on the page |
-| 143 | `overweight` | `F48196` (+16.97 s) | ShotCause: state change |
-| 143 | `flights` | `F48229` (+17.52 s) | ShotCause: state change |
-| 144 | `pilot's` | `F48295` (+0.25 s) | ShotCause: rostrum camera move on the page; ShotCause: pulse on a line, chip or source tag |
-| 144 | `handling` | `F48324` (+0.73 s) | ShotCause: ring flashes on the scan; ShotCause: pulse on a line, chip or source tag; sound: relay_click |
-| 144 | `first` | `F48379` (+1.65 s) | ShotCause: pulse on a line, chip or source tag |
-| 145 | `weight` | `F48443` (+0.28 s) | ShotCause: ring flashes on the scan; ShotCause: pulse; sound: relay_click |
-| 145 | `causal` | `F48511` (+1.42 s) | ShotCause: pulse |
-| 146 | `company` | `F48571` (+0.27 s) | ShotCause: ring flashes on the scan; ShotCause: pulse; sound: relay_click |
-| 146 | `f` | `F48629` (+1.23 s) | ShotCause: element fades in |
-| 146 | `contributing` | `F48681` (+2.10 s) | ShotCause: pulse |
+| 139 | `nor` | `F45323` (+4.62 s) | ShotFindings: scene · pulse |
+| 139 | `mechanical` | `F45374` (+5.47 s) | ShotFindings: scene · pulse |
+| 139 | `condition` | `F45409` (+6.05 s) | ShotFindings: scene · pulse |
+| 139 | `air` | `F45483` (+7.28 s) | ShotFindings: scene · pulse |
+| 139 | `control` | `F45517` (+7.85 s) | ShotFindings: scene · pulse |
+| 140 | `n` | `F45806` (+0.42 s) | ShotCauseAt: pulse on a line, chip or source tag |
+| 140 | `probable` | `F45857` (+1.27 s) | ShotCauseAt: rostrum camera move on the page; ShotCauseAt: pulse on a line, chip or source tag |
+| 140 | `cause` | `F45888` (+1.78 s) | ShotCauseAt: pulse on a line, chip or source tag |
+| 140 | `whole` | `F45948` (+2.78 s) | ShotCauseAt: ring flashes on the scan |
+| 141 | `pilot's` | `F46003` (+0.27 s) | ShotCauseAt: rostrum camera move on the page; sound: highlighter |
+| 141 | `inadequate` | `F46037` (+0.83 s) | ShotCauseAt: pulse on a line, chip or source tag |
+| 141 | `management` | `F46101` (+1.90 s) | ShotCauseAt: rostrum camera move on the page |
+| 141 | `workload` | `F46156` (+2.82 s) | ShotCauseAt: state change |
+| 141 | `degraded` | `F46202` (+3.58 s) | ShotCauseAt: rostrum camera move on the page |
+| 141 | `awareness` | `F46273` (+4.77 s) | ShotCauseAt: pulse on a line, chip or source tag |
+| 141 | `improper` | `F46349` (+6.03 s) | ShotCauseAt: rostrum camera move on the page |
+| 141 | `leading` | `F46417` (+7.17 s) | ShotCauseAt: pulse on a line, chip or source tag |
+| 141 | `during` | `F46485` (+8.30 s) | ShotCauseAt: state change |
+| 141 | `aerodynamic` | `F46517` (+8.83 s) | ShotCauseAt: rostrum camera move on the page |
+| 141 | `stall` | `F46560` (+9.55 s) | ShotCauseAt: pulse on a line, chip or source tag |
+| 141 | `increased` | `F46619` (+10.53 s) | ShotCauseAt: pulse on a line, chip or source tag |
+| 141 | `angle` | `F46690` (+11.72 s) | ShotCauseAt: rostrum camera move on the page |
+| 141 | `attack` | `F46712` (+12.08 s) | ShotCauseAt: state change |
+| 142 | `also` | `F46768` (+0.17 s) | ShotWeight: highlight draws on the line; sound: highlighter |
+| 142 | `causal` | `F46789` (+0.52 s) | ShotWeight: scene · pulse |
+| 142 | `operation` | `F46840` (+1.37 s) | ShotCauseAt: rostrum camera move on the page; ShotWeight: scene · pulse |
+| 142 | `above` | `F46920` (+2.70 s) | ShotCauseAt: pulse on a line, chip or source tag; ShotWeight: scene · pulse |
+| 142 | `maximum` | `F46948` (+3.17 s) | ShotCauseAt: rostrum camera move on the page; ShotWeight: element fades in; ShotWeight: highlight draws on the line |
+| 142 | `weight` | `F47002` (+4.07 s) | ShotCauseAt: pulse on a line, chip or source tag; ShotWeight: camera move (3D); ShotWeight: element fades in |
+| 142 | `reduced` | `F47048` (+4.83 s) | ShotCauseAt: rostrum camera move on the page; ShotWeight: scene · pulse |
+| 142 | `stall` | `F47118` (+6.00 s) | ShotWeight: scene · pulse |
+| 142 | `margin` | `F47136` (+6.30 s) | ShotWeight: highlight draws on the line |
+| 143 | `contributing` | `F47187` (+0.15 s) | ShotCauseAt: rostrum camera move on the page; ShotContrib: highlight draws on the line; sound: highlighter |
+| 143 | `accident` | `F47241` (+1.05 s) | ShotCauseAt: pulse on a line, chip or source tag; ShotContrib: Header · pulse |
+| 143 | `operator's` | `F47291` (+1.88 s) | ShotCauseAt: pulse on a line, chip or source tag; ShotContrib: Header · pulse |
+| 143 | `inadequate` | `F47332` (+2.57 s) | ShotCauseAt: pulse on a line, chip or source tag; ShotContrib: Header · pulse |
+| 143 | `safety` | `F47370` (+3.20 s) | ShotCauseAt: rostrum camera move on the page; ShotContrib: Header · pulse |
+| 143 | `management` | `F47392` (+3.57 s) | ShotContrib: highlight draws on the line |
+| 143 | `allowed` | `F47454` (+4.60 s) | ShotCauseAt: rostrum camera move on the page; ShotContrib: Header · pulse |
+| 143 | `routine` | `F47485` (+5.12 s) | ShotCauseAt: pulse on a line, chip or source tag; ShotContrib: Header · pulse |
+| 143 | `flights` | `F47556` (+6.30 s) | ShotCauseAt: pulse on a line, chip or source tag; ShotContrib: Header · pulse |
+| 143 | `exceeded` | `F47589` (+6.85 s) | ShotCauseAt: rostrum camera move on the page; ShotContrib: Header · pulse |
+| 143 | `limitations` | `F47640` (+7.70 s) | ShotContrib: highlight draws on the line |
+| 143 | `and` | `F47706` (+8.80 s) | ShotCauseAt: pulse on a line, chip or source tag; ShotContrib: Header · pulse |
+| 143 | `federal` | `F47731` (+9.22 s) | ShotCauseAt: rostrum camera move on the page; ShotContrib: highlight draws on the line; sound: highlighter |
+| 143 | `administration's` | `F47790` (+10.20 s) | ShotCauseAt: rostrum camera move on the page; ShotContrib: Header · pulse |
+| 143 | `inadequate` | `F47850` (+11.20 s) | ShotCauseAt: pulse on a line, chip or source tag; ShotContrib: Header · pulse |
+| 143 | `oversight` | `F47887` (+11.82 s) | ShotContrib: highlight draws on the line |
+| 143 | `operator` | `F47934` (+12.60 s) | ShotCauseAt: rostrum camera move on the page; ShotContrib: Header · pulse |
+| 143 | `failed` | `F47998` (+13.67 s) | ShotCauseAt: pulse on a line, chip or source tag; ShotContrib: Header · pulse |
+| 143 | `identify` | `F48029` (+14.18 s) | ShotCauseAt: rostrum camera move on the page; ShotContrib: Header · pulse |
+| 143 | `address` | `F48076` (+14.97 s) | ShotCauseAt: pulse on a line, chip or source tag; ShotContrib: Header · pulse |
+| 143 | `routine` | `F48118` (+15.67 s) | ShotCauseAt: rostrum camera move on the page; ShotContrib: Header · pulse |
+| 143 | `overweight` | `F48196` (+16.97 s) | ShotContrib: highlight draws on the line |
+| 143 | `flights` | `F48229` (+17.52 s) | ShotContrib: Header · pulse |
+| 144 | `pilot's` | `F48295` (+0.25 s) | ShotCauseAt: rostrum camera move on the page; ShotCauseAt: pulse on a line, chip or source tag |
+| 144 | `handling` | `F48324` (+0.73 s) | ShotCauseAt: ring flashes on the scan; ShotCauseAt: pulse on a line, chip or source tag; sound: relay_click |
+| 144 | `first` | `F48379` (+1.65 s) | ShotCauseAt: pulse on a line, chip or source tag |
+| 145 | `weight` | `F48443` (+0.28 s) | ShotCauseAt: ring flashes on the scan; ShotCauseAt: pulse; sound: relay_click |
+| 145 | `causal` | `F48511` (+1.42 s) | ShotCauseAt: pulse |
+| 146 | `company` | `F48571` (+0.27 s) | ShotCauseAt: ring flashes on the scan; ShotCauseAt: pulse; sound: relay_click |
+| 146 | `f` | `F48629` (+1.23 s) | ShotCauseAt: element fades in |
+| 146 | `contributing` | `F48681` (+2.10 s) | ShotCauseAt: pulse |
 | 147 | `n` | `F48765` (+0.38 s) | ShotChair: pulse on a line, chip or source tag |
 | 147 | `chair` | `F48813` (+1.18 s) | ShotChair: highlight draws on the line |
 | 147 | `jennifer` | `F48852` (+1.83 s) | ShotChair: rostrum camera move on the page; ShotChair: highlight draws on the line; sound: highlighter |
@@ -108,65 +108,66 @@ Gate: `scripts/sync_audit.py`, sentences 136–170 all pass (35/35); the whole f
 | 147 | `eroded` | `F49246` (+8.40 s) | ShotChair: pulse on a line, chip or source tag |
 | 147 | `critical` | `F49279` (+8.95 s) | ShotChair: card arrives |
 | 147 | `margins` | `F49333` (+9.85 s) | ShotChair: rostrum camera move on the page |
-| 148 | `since` | `F49392` (+0.20 s) | ShotSince: pulse on a line, chip or source tag |
-| 148 | `crash` | `F49415` (+0.58 s) | ShotSince: pulse on a line, chip or source tag |
-| 148 | `bering` | `F49457` (+1.28 s) | ShotSince: pulse on a line, chip or source tag |
-| 148 | `changed` | `F49509` (+2.15 s) | ShotSince: rostrum camera move on the page |
+| 148 | `since` | `F49392` (+0.20 s) | ShotSince: scene · pulse |
+| 148 | `crash` | `F49415` (+0.58 s) | ShotSince: scene · pulse |
+| 148 | `bering` | `F49457` (+1.28 s) | ShotSince: scene · pulse |
+| 148 | `changed` | `F49509` (+2.15 s) | ShotSince: ring flashes on the scan; sound: highlighter |
 | 148 | `released` | `F49583` (+3.38 s) | ShotSince: card arrives; ShotSince: label part arrives: GOM BULLETINS 90-10 AND -11  · 29 MAR 2025 |
 | 149 | `system` | `F49665` (+0.60 s) | ShotSince: label part arrives: GOM BULLETINS 90-10 AND -11  · 29 MAR 2025 |
-| 149 | `n` | `F49719` (+1.50 s) | ShotSince: pulse on a line, chip or source tag |
-| 149 | `reports` | `F49758` (+2.15 s) | ShotSince: pulse on a line, chip or source tag |
-| 149 | `removes` | `F49808` (+2.98 s) | ShotSince: rostrum camera move on the page; ShotSince: scene · hl; sound: highlighter |
+| 149 | `n` | `F49719` (+1.50 s) | ShotSince: scene · pulse |
+| 149 | `reports` | `F49758` (+2.15 s) | ShotSince: scene · pulse |
+| 149 | `removes` | `F49808` (+2.98 s) | ShotSince: camera move (3D); ShotSince: scene · pulse |
 | 149 | `release` | `F49887` (+4.30 s) | ShotSince: ring flashes on the scan |
-| 149 | `overweight` | `F49924` (+4.92 s) | ShotSince: pulse on a line, chip or source tag |
-| 149 | `manipulate` | `F50017` (+6.47 s) | ShotSince: rostrum camera move on the page; ShotSince: pulse on a line, chip or source tag |
-| 149 | `weights` | `F50072` (+7.38 s) | ShotSince: pulse on a line, chip or source tag |
-| 150 | `f` | `F50135` (+0.42 s) | ShotSince: rostrum camera move on the page |
-| 150 | `inspector` | `F50162` (+0.87 s) | ShotSince: card arrives; ShotSince: label part arrives: FAA POI  · AFTER THE ACCIDENT |
+| 149 | `overweight` | `F49924` (+4.92 s) | ShotSince: scene · pulse |
+| 149 | `flight` | `F49955` (+5.43 s) | ShotSince: scene · pulse |
+| 149 | `manipulate` | `F50017` (+6.47 s) | ShotSince: scene · pulse |
+| 149 | `weights` | `F50072` (+7.38 s) | ShotSince: scene · pulse |
+| 150 | `f` | `F50135` (+0.42 s) | ShotSince: ring flashes on the scan; sound: highlighter |
+| 150 | `inspector` | `F50162` (+0.87 s) | ShotSince: camera move (3D); ShotSince: card arrives; ShotSince: label part arrives: FAA POI  · AFTER THE ACCIDENT |
 | 150 | `conducts` | `F50220` (+1.83 s) | ShotSince: label part arrives: FAA POI  · AFTER THE ACCIDENT |
-| 150 | `in-depth` | `F50265` (+2.58 s) | ShotSince: rostrum camera move on the page; ShotSince: scene · hl; sound: highlighter |
-| 150 | `review` | `F50292` (+3.03 s) | ShotSince: rostrum camera move on the page |
+| 150 | `in-depth` | `F50265` (+2.58 s) | ShotSince: ring flashes on the scan |
+| 150 | `review` | `F50292` (+3.03 s) | ShotSince: scene · pulse |
 | 150 | `archived` | `F50361` (+4.18 s) | ShotSince: ring flashes on the scan |
-| 150 | `records` | `F50415` (+5.08 s) | ShotSince: scene · hl |
-| 151 | `april` | `F50484` (+0.35 s) | ShotParty: rostrum camera move on the page; ShotParty: highlight draws on the line |
-| 151 | `twenty` | `F50501` (+0.63 s) | ShotParty: card arrives; ShotParty: label part arrives: 14 APR 20 26  · ACCIDENT INVESTIGATION DIVISION |
-| 151 | `twenty-six` | `F50521` (+0.97 s) | ShotParty: label part arrives: 14 APR 20 26  · ACCIDENT INVESTIGATION DIVISION |
-| 151 | `f` | `F50594` (+2.18 s) | ShotParty: pulse on a line, chip or source tag |
-| 151 | `accident` | `F50630` (+2.78 s) | ShotParty: label part arrives: 14 APR 20 26  · ACCIDENT INVESTIGATION DIVISION |
-| 151 | `division` | `F50704` (+4.02 s) | ShotParty: rostrum camera move on the page; ShotParty: highlight draws on the line |
-| 151 | `submission` | `F50763` (+5.00 s) | ShotParty: rostrum camera move on the page; ShotParty: ring flashes on the scan |
-| 151 | `n` | `F50817` (+5.90 s) | ShotParty: pulse on a line, chip or source tag |
-| 151 | `party` | `F50886` (+7.05 s) | ShotParty: pulse on a line, chip or source tag |
-| 151 | `investigation` | `F50924` (+7.68 s) | ShotParty: rostrum camera move on the page |
-| 152 | `recommended` | `F51005` (+0.27 s) | ShotParty: highlight draws on the line; sound: highlighter |
+| 150 | `records` | `F50415` (+5.08 s) | ShotSince: scene · pulse |
+| 151 | `april` | `F50484` (+0.35 s) | ShotPartyCover: highlight draws on the line; sound: highlighter |
+| 151 | `twenty` | `F50501` (+0.63 s) | ShotPartyCover: card arrives; ShotPartyCover: label part arrives: 14 APR 20 26  · ACCIDENT INVESTIGATION DIVISION |
+| 151 | `twenty-six` | `F50521` (+0.97 s) | ShotPartyCover: highlight draws on the line; ShotPartyCover: label part arrives: 14 APR 20 26  · ACCIDENT INVESTIGATION DIVISION |
+| 151 | `f` | `F50594` (+2.18 s) | ShotPartyCover: scene · pulse |
+| 151 | `accident` | `F50630` (+2.78 s) | ShotPartyCover: scene · pulse; ShotPartyCover: label part arrives: 14 APR 20 26  · ACCIDENT INVESTIGATION DIVISION |
+| 151 | `division` | `F50704` (+4.02 s) | ShotPartyCover: highlight draws on the line; ShotPartyCover: ring flashes on the scan; sound: highlighter |
+| 151 | `submission` | `F50763` (+5.00 s) | ShotPartyCover: ring flashes on the scan |
+| 151 | `n` | `F50817` (+5.90 s) | ShotPartyCover: scene · pulse |
+| 151 | `party` | `F50886` (+7.05 s) | ShotPartyCover: scene · pulse |
+| 151 | `investigation` | `F50924` (+7.68 s) | ShotPartyCover: scene · pulse |
+| 152 | `recommended` | `F51005` (+0.27 s) | ShotParty: state change; sound: highlighter |
 | 152 | `extending` | `F51045` (+0.93 s) | ShotParty: card arrives |
 | 152 | `rule` | `F51125` (+2.27 s) | ShotParty: state change |
-| 152 | `single-engine` | `F51153` (+2.73 s) | ShotParty: highlight draws on the line |
+| 152 | `single-engine` | `F51153` (+2.73 s) | ShotParty: rostrum camera move on the page |
 | 153 | `wrote` | `F51287` (+0.67 s) | ShotParty: card arrives; ShotParty: label part arrives: A-89-135  · A-99-061  · A-15-029  · 1989 → |
-| 153 | `supported` | `F51319` (+1.20 s) | ShotParty: highlight draws on the line; ShotParty: label part arrives: A-89-135  · A-99-061  · A-15-029  · 1989 →; sound: highlighter |
+| 153 | `supported` | `F51319` (+1.20 s) | ShotParty: rostrum camera move on the page; ShotParty: label part arrives: A-89-135  · A-99-061  · A-15-029  · 1989 →; sound: highlighter |
 | 153 | `n` | `F51369` (+2.03 s) | ShotParty: pulse on a line, chip or source tag |
 | 153 | `earlier` | `F51420` (+2.88 s) | ShotParty: pulse on a line, chip or source tag |
 | 153 | `requests` | `F51443` (+3.27 s) | ShotParty: state change |
 | 153 | `origins` | `F51513` (+4.43 s) | ShotParty: state change |
 | 153 | `began` | `F51564` (+5.28 s) | ShotParty: label part arrives: A-89-135  · A-99-061  · A-15-029  · 1989 → |
-| 153 | `thirty-five` | `F51613` (+6.10 s) | ShotParty: highlight draws on the line; ShotParty: ring flashes on the scan; sound: stamp |
+| 153 | `thirty-five` | `F51613` (+6.10 s) | ShotParty: rostrum camera move on the page; ShotParty: ring flashes on the scan; sound: stamp |
 | 153 | `ago` | `F51673` (+7.10 s) | ShotParty: state change |
-| 154 | `july` | `F51724` (+0.28 s) | ShotLetter26: rostrum camera move on the page; ShotLetter26: highlight draws on the line |
-| 154 | `final` | `F51790` (+1.38 s) | ShotLetter26: pulse on a line, chip or source tag |
-| 154 | `report` | `F51813` (+1.77 s) | ShotLetter26: rostrum camera move on the page |
-| 154 | `n` | `F51883` (+2.93 s) | ShotLetter26: pulse on a line, chip or source tag |
-| 154 | `issued` | `F51936` (+3.82 s) | ShotLetter26: pulse on a line, chip or source tag |
-| 154 | `two` | `F51961` (+4.23 s) | ShotLetter26: rostrum camera move on the page; sound: highlighter |
-| 154 | `recommendations` | `F51996` (+4.82 s) | ShotLetter26: state change |
-| 154 | `f` | `F52073` (+6.10 s) | ShotLetter26: pulse on a line, chip or source tag |
-| 154 | `upset` | `F52141` (+7.23 s) | ShotLetter26: rostrum camera move on the page |
-| 154 | `recovery` | `F52163` (+7.60 s) | ShotLetter26: rostrum camera move on the page |
+| 154 | `july` | `F51724` (+0.28 s) | ShotLetter26: highlight draws on the line; sound: highlighter |
+| 154 | `final` | `F51790` (+1.38 s) | ShotLetter26: scene · pulse |
+| 154 | `report` | `F51813` (+1.77 s) | ShotLetter26: highlight draws on the line |
+| 154 | `n` | `F51883` (+2.93 s) | ShotLetter26: scene · pulse |
+| 154 | `issued` | `F51936` (+3.82 s) | ShotLetter26: scene · pulse |
+| 154 | `two` | `F51961` (+4.23 s) | ShotLetter26: camera move (3D); ShotLetter26: highlight draws on the line; ShotLetter26: ring flashes on the scan; sound: highlighter |
+| 154 | `recommendations` | `F51996` (+4.82 s) | ShotLetter26: scene · pulse |
+| 154 | `f` | `F52073` (+6.10 s) | ShotLetter26: scene · pulse |
+| 154 | `upset` | `F52141` (+7.23 s) | ShotLetter26: scene · pulse |
+| 154 | `recovery` | `F52163` (+7.60 s) | ShotLetter26: ring flashes on the scan |
 | 154 | `training` | `F52193` (+8.10 s) | ShotLetter26: ring flashes on the scan |
-| 154 | `oversight` | `F52248` (+9.02 s) | ShotLetter26: highlight draws on the line |
-| 154 | `fast-growing` | `F52290` (+9.72 s) | ShotLetter26: state change |
-| 155 | `reiterated` | `F52442` (+0.65 s) | ShotLetter26: highlight draws on the line; sound: highlighter |
-| 155 | `fourth` | `F52493` (+1.50 s) | ShotLetter26: highlight draws on the line; ShotLetter26: ring flashes on the scan |
-| 155 | `request` | `F52512` (+1.82 s) | ShotLetter26: pulse on a line, chip or source tag |
+| 154 | `oversight` | `F52248` (+9.02 s) | ShotLetter26: ring flashes on the scan; sound: highlighter |
+| 154 | `fast-growing` | `F52290` (+9.72 s) | ShotLetter26: ring flashes on the scan |
+| 155 | `reiterated` | `F52442` (+0.65 s) | ShotLetter26: camera move (3D); ShotLetter26: ring flashes on the scan; ShotLetter26: highlight draws on the line; sound: highlighter |
+| 155 | `fourth` | `F52493` (+1.50 s) | ShotLetter26: highlight draws on the line |
+| 155 | `request` | `F52512` (+1.82 s) | ShotLetter26: scene · pulse |
 | 155 | `passengers` | `F52583` (+3.00 s) | ShotEntitled: scene · hl |
 | 155 | `single-engine` | `F52637` (+3.90 s) | ShotEntitled: rostrum camera move on the page |
 | 155 | `commuter` | `F52679` (+4.60 s) | ShotEntitled: pulse on a line, chip or source tag |
