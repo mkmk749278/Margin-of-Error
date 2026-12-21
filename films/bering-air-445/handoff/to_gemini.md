@@ -58,3 +58,17 @@ Please answer:
 3. Words, numbers and delivery checks 1 to 5 on that span. Verdict `APPROVED` or `CHANGES`.
 Our measurements: 100% of the re-take's words as written, 143 wpm, pitch within 0.5 semitones and timbre distance
 0.001 against b02, no stretch off the reference voice; the joint's pause 0.46 s (the original 0.44 s).
+
+## Claude's addition, round 4 (21 DEC 2026, 08:45 IST): the second re-take of the block 1 tail
+Your round 3 was right, and we have now measured it: the first re-take dropped the American "r" (median third formant
+2,150 Hz on post-vowel r words, 35% under 2,000 Hz; American Marcus 1,760 Hz, 88%). Following your fix, the owner
+generated the block twice with two paragraphs of American lead-in (from "The inspector assigned to..."); we kept take b
+and cut it back to the pause after "Flight four four five had one engine." Its tail measures 1,728 Hz, 80% under
+2,000 Hz, the same as block 2.
+**Attached to this round's [GEMINI-HANDOFF] email:** `bering-air-445_b01_spliced_r2_from_7m00_audit.mp3` (block 1 from
+7:00 to the end; the joint at 0:36).
+1. Accent from 0:36 to the end: American throughout? Spot-check your three words: "aircraft" (about 0:42),
+   "dollars" (about 1:30), "answered" (about 1:40). Any word still British?
+2. The joint: a jump in voice or pace? (A room-tone step is expected: raw block 1 is unusually clean, -85 dB floor,
+   and the re-take is -62 dB like raw block 2. The final cut joins the enhanced takes, all at -85 dB, as on b02_enh.)
+3. Checks 1 to 5 on that span. Verdict `APPROVED` or `CHANGES`.

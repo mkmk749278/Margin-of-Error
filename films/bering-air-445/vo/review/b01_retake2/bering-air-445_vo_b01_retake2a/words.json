@@ -1,0 +1,1672 @@
+[
+{
+"w": "The",
+"start": 0.0,
+"end": 0.22
+},
+{
+"w": "inspector",
+"start": 0.22,
+"end": 0.66
+},
+{
+"w": "assigned",
+"start": 0.66,
+"end": 1.08
+},
+{
+"w": "to",
+"start": 1.08,
+"end": 1.3
+},
+{
+"w": "Bering",
+"start": 1.3,
+"end": 1.58
+},
+{
+"w": "Air's",
+"start": 1.58,
+"end": 1.9
+},
+{
+"w": "flight",
+"start": 1.9,
+"end": 2.1
+},
+{
+"w": "operations",
+"start": 2.1,
+"end": 2.82
+},
+{
+"w": "told",
+"start": 2.82,
+"end": 3.18
+},
+{
+"w": "investigators",
+"start": 3.18,
+"end": 3.88
+},
+{
+"w": "how",
+"start": 3.88,
+"end": 4.18
+},
+{
+"w": "he",
+"start": 4.18,
+"end": 4.34
+},
+{
+"w": "checked",
+"start": 4.34,
+"end": 4.64
+},
+{
+"w": "the",
+"start": 4.64,
+"end": 4.86
+},
+{
+"w": "paperwork.",
+"start": 4.86,
+"end": 5.3
+},
+{
+"w": "He",
+"start": 6.0,
+"end": 6.08
+},
+{
+"w": "reviewed",
+"start": 6.08,
+"end": 6.48
+},
+{
+"w": "archived",
+"start": 6.48,
+"end": 7.1
+},
+{
+"w": "flight",
+"start": 7.1,
+"end": 7.42
+},
+{
+"w": "reports,",
+"start": 7.42,
+"end": 7.94
+},
+{
+"w": "and",
+"start": 8.36,
+"end": 8.56
+},
+{
+"w": "if",
+"start": 8.56,
+"end": 8.74
+},
+{
+"w": "they",
+"start": 8.74,
+"end": 8.92
+},
+{
+"w": "passed",
+"start": 8.92,
+"end": 9.16
+},
+{
+"w": "the",
+"start": 9.16,
+"end": 9.38
+},
+{
+"w": "smell",
+"start": 9.38,
+"end": 9.58
+},
+{
+"w": "test,",
+"start": 9.58,
+"end": 9.96
+},
+{
+"w": "there",
+"start": 10.34,
+"end": 10.44
+},
+{
+"w": "was",
+"start": 10.44,
+"end": 10.6
+},
+{
+"w": "typically",
+"start": 10.6,
+"end": 10.96
+},
+{
+"w": "no",
+"start": 10.96,
+"end": 11.24
+},
+{
+"w": "reason",
+"start": 11.24,
+"end": 11.58
+},
+{
+"w": "to",
+"start": 11.58,
+"end": 11.84
+},
+{
+"w": "dig",
+"start": 11.84,
+"end": 11.98
+},
+{
+"w": "deeper.",
+"start": 11.98,
+"end": 12.4
+},
+{
+"w": "Weight",
+"start": 12.96,
+"end": 13.16
+},
+{
+"w": "and",
+"start": 13.16,
+"end": 13.44
+},
+{
+"w": "balance,",
+"start": 13.44,
+"end": 13.88
+},
+{
+"w": "he",
+"start": 14.06,
+"end": 14.18
+},
+{
+"w": "said,",
+"start": 14.18,
+"end": 14.48
+},
+{
+"w": "had",
+"start": 14.76,
+"end": 14.9
+},
+{
+"w": "not",
+"start": 14.9,
+"end": 15.1
+},
+{
+"w": "been",
+"start": 15.1,
+"end": 15.3
+},
+{
+"w": "a",
+"start": 15.3,
+"end": 15.48
+},
+{
+"w": "special",
+"start": 15.48,
+"end": 15.8
+},
+{
+"w": "emphasis",
+"start": 15.8,
+"end": 16.24
+},
+{
+"w": "item",
+"start": 16.24,
+"end": 16.62
+},
+{
+"w": "before",
+"start": 16.62,
+"end": 16.96
+},
+{
+"w": "the",
+"start": 16.96,
+"end": 17.18
+},
+{
+"w": "accident.",
+"start": 17.18,
+"end": 17.6
+},
+{
+"w": "He",
+"start": 18.16,
+"end": 18.28
+},
+{
+"w": "had",
+"start": 18.28,
+"end": 18.44
+},
+{
+"w": "observed",
+"start": 18.44,
+"end": 18.82
+},
+{
+"w": "no",
+"start": 18.82,
+"end": 19.14
+},
+{
+"w": "indications",
+"start": 19.14,
+"end": 19.76
+},
+{
+"w": "of",
+"start": 19.76,
+"end": 20.08
+},
+{
+"w": "overweight",
+"start": 20.08,
+"end": 20.48
+},
+{
+"w": "operations,",
+"start": 20.48,
+"end": 21.2
+},
+{
+"w": "especially",
+"start": 21.52,
+"end": 21.94
+},
+{
+"w": "chronic",
+"start": 21.94,
+"end": 22.44
+},
+{
+"w": "overweight",
+"start": 22.44,
+"end": 22.98
+},
+{
+"w": "operations.",
+"start": 22.98,
+"end": 23.66
+},
+{
+"w": "After",
+"start": 24.2,
+"end": 24.48
+},
+{
+"w": "the",
+"start": 24.48,
+"end": 24.72
+},
+{
+"w": "crash,",
+"start": 24.72,
+"end": 25.0
+},
+{
+"w": "he",
+"start": 25.26,
+"end": 25.38
+},
+{
+"w": "told",
+"start": 25.38,
+"end": 25.58
+},
+{
+"w": "them",
+"start": 25.58,
+"end": 25.74
+},
+{
+"w": "he",
+"start": 25.74,
+"end": 25.92
+},
+{
+"w": "did",
+"start": 25.92,
+"end": 26.12
+},
+{
+"w": "not",
+"start": 26.12,
+"end": 26.34
+},
+{
+"w": "believe",
+"start": 26.34,
+"end": 26.72
+},
+{
+"w": "Flight",
+"start": 26.72,
+"end": 27.1
+},
+{
+"w": "445",
+"start": 27.1,
+"end": 27.54
+},
+{
+"w": "was",
+"start": 27.54,
+"end": 28.14
+},
+{
+"w": "the",
+"start": 28.14,
+"end": 28.38
+},
+{
+"w": "first",
+"start": 28.38,
+"end": 28.68
+},
+{
+"w": "overweight",
+"start": 28.68,
+"end": 29.22
+},
+{
+"w": "flight",
+"start": 29.22,
+"end": 29.54
+},
+{
+"w": "on",
+"start": 29.54,
+"end": 29.7
+},
+{
+"w": "the",
+"start": 29.7,
+"end": 29.86
+},
+{
+"w": "certificate.",
+"start": 29.86,
+"end": 30.3
+},
+{
+"w": "He",
+"start": 30.9,
+"end": 30.98
+},
+{
+"w": "covered",
+"start": 30.98,
+"end": 31.28
+},
+{
+"w": "about",
+"start": 31.28,
+"end": 31.56
+},
+{
+"w": "six",
+"start": 31.56,
+"end": 31.9
+},
+{
+"w": "operators",
+"start": 31.9,
+"end": 32.5
+},
+{
+"w": "and",
+"start": 32.5,
+"end": 32.88
+},
+{
+"w": "called",
+"start": 32.88,
+"end": 33.14
+},
+{
+"w": "his",
+"start": 33.14,
+"end": 33.36
+},
+{
+"w": "workload",
+"start": 33.36,
+"end": 33.82
+},
+{
+"w": "manageable.",
+"start": 33.82,
+"end": 34.52
+},
+{
+"w": "Now",
+"start": 35.6,
+"end": 35.76
+},
+{
+"w": "the",
+"start": 35.76,
+"end": 36.02
+},
+{
+"w": "rule.",
+"start": 36.02,
+"end": 36.32
+},
+{
+"w": "Federal",
+"start": 36.96,
+"end": 37.2
+},
+{
+"w": "regulation",
+"start": 37.2,
+"end": 37.82
+},
+{
+"w": "135.63",
+"start": 37.82,
+"end": 39.72
+},
+{
+"w": "paragraph",
+"start": 39.72,
+"end": 40.34
+},
+{
+"w": "C",
+"start": 40.34,
+"end": 40.82
+},
+{
+"w": "requires",
+"start": 40.82,
+"end": 41.52
+},
+{
+"w": "a",
+"start": 41.52,
+"end": 41.88
+},
+{
+"w": "load",
+"start": 41.88,
+"end": 42.08
+},
+{
+"w": "manifest,",
+"start": 42.08,
+"end": 42.58
+},
+{
+"w": "a",
+"start": 43.1,
+"end": 43.26
+},
+{
+"w": "written",
+"start": 43.26,
+"end": 43.5
+},
+{
+"w": "weight",
+"start": 43.5,
+"end": 43.8
+},
+{
+"w": "and",
+"start": 43.8,
+"end": 44.04
+},
+{
+"w": "balance",
+"start": 44.04,
+"end": 44.38
+},
+{
+"w": "record.",
+"start": 44.38,
+"end": 44.78
+},
+{
+"w": "It",
+"start": 45.26,
+"end": 45.32
+},
+{
+"w": "applies",
+"start": 45.32,
+"end": 45.66
+},
+{
+"w": "only",
+"start": 45.66,
+"end": 46.12
+},
+{
+"w": "to",
+"start": 46.12,
+"end": 46.36
+},
+{
+"w": "multi",
+"start": 46.36,
+"end": 46.78
+},
+{
+"w": "-engine",
+"start": 46.78,
+"end": 47.02
+},
+{
+"w": "aircraft.",
+"start": 47.02,
+"end": 47.68
+},
+{
+"w": "Flight",
+"start": 48.28,
+"end": 48.44
+},
+{
+"w": "445",
+"start": 48.44,
+"end": 48.86
+},
+{
+"w": "had",
+"start": 48.86,
+"end": 49.56
+},
+{
+"w": "one",
+"start": 49.56,
+"end": 49.86
+},
+{
+"w": "engine.",
+"start": 49.86,
+"end": 50.2
+},
+{
+"w": "In",
+"start": 50.82,
+"end": 50.94
+},
+{
+"w": "December",
+"start": 50.94,
+"end": 51.32
+},
+{
+"w": "1989,",
+"start": 51.32,
+"end": 52.14
+},
+{
+"w": "the",
+"start": 52.62,
+"end": 52.68
+},
+{
+"w": "NTSB",
+"start": 52.68,
+"end": 53.9
+},
+{
+"w": "asked",
+"start": 53.9,
+"end": 54.32
+},
+{
+"w": "the",
+"start": 54.32,
+"end": 54.56
+},
+{
+"w": "FAA",
+"start": 54.56,
+"end": 55.0
+},
+{
+"w": "to",
+"start": 55.0,
+"end": 55.48
+},
+{
+"w": "extend",
+"start": 55.48,
+"end": 55.94
+},
+{
+"w": "that",
+"start": 55.94,
+"end": 56.22
+},
+{
+"w": "rule",
+"start": 56.22,
+"end": 56.44
+},
+{
+"w": "to",
+"start": 56.44,
+"end": 56.66
+},
+{
+"w": "single",
+"start": 56.66,
+"end": 57.04
+},
+{
+"w": "-engine",
+"start": 57.04,
+"end": 57.32
+},
+{
+"w": "aircraft.",
+"start": 57.32,
+"end": 57.86
+},
+{
+"w": "The",
+"start": 58.18,
+"end": 58.56
+},
+{
+"w": "FAA",
+"start": 58.56,
+"end": 59.0
+},
+{
+"w": "replied",
+"start": 59.0,
+"end": 59.56
+},
+{
+"w": "that",
+"start": 59.56,
+"end": 59.82
+},
+{
+"w": "operators",
+"start": 59.82,
+"end": 60.38
+},
+{
+"w": "were",
+"start": 60.38,
+"end": 60.64
+},
+{
+"w": "already",
+"start": 60.64,
+"end": 61.14
+},
+{
+"w": "required",
+"start": 61.14,
+"end": 61.6
+},
+{
+"w": "to",
+"start": 61.6,
+"end": 61.82
+},
+{
+"w": "check,",
+"start": 61.82,
+"end": 62.16
+},
+{
+"w": "before",
+"start": 62.36,
+"end": 62.62
+},
+{
+"w": "every",
+"start": 62.62,
+"end": 63.02
+},
+{
+"w": "takeoff,",
+"start": 63.02,
+"end": 63.44
+},
+{
+"w": "that",
+"start": 63.94,
+"end": 64.02
+},
+{
+"w": "an",
+"start": 64.02,
+"end": 64.18
+},
+{
+"w": "aircraft",
+"start": 64.18,
+"end": 64.58
+},
+{
+"w": "was",
+"start": 64.58,
+"end": 64.88
+},
+{
+"w": "within",
+"start": 64.88,
+"end": 65.18
+},
+{
+"w": "its",
+"start": 65.18,
+"end": 65.44
+},
+{
+"w": "maximum",
+"start": 65.44,
+"end": 65.86
+},
+{
+"w": "weight.",
+"start": 65.86,
+"end": 66.28
+},
+{
+"w": "A",
+"start": 66.78,
+"end": 66.9
+},
+{
+"w": "manifest,",
+"start": 66.9,
+"end": 67.38
+},
+{
+"w": "it",
+"start": 67.66,
+"end": 67.76
+},
+{
+"w": "said,",
+"start": 67.76,
+"end": 68.06
+},
+{
+"w": "would",
+"start": 68.44,
+"end": 68.54
+},
+{
+"w": "not",
+"start": 68.54,
+"end": 68.82
+},
+{
+"w": "enhance",
+"start": 68.82,
+"end": 69.26
+},
+{
+"w": "the",
+"start": 69.26,
+"end": 69.48
+},
+{
+"w": "effectiveness",
+"start": 69.48,
+"end": 70.0
+},
+{
+"w": "or",
+"start": 70.0,
+"end": 70.42
+},
+{
+"w": "the",
+"start": 70.42,
+"end": 70.6
+},
+{
+"w": "efficiency",
+"start": 70.6,
+"end": 71.16
+},
+{
+"w": "of",
+"start": 71.16,
+"end": 71.48
+},
+{
+"w": "weight",
+"start": 71.48,
+"end": 71.7
+},
+{
+"w": "and",
+"start": 71.7,
+"end": 71.92
+},
+{
+"w": "balance",
+"start": 71.92,
+"end": 72.24
+},
+{
+"w": "programs.",
+"start": 72.24,
+"end": 72.84
+},
+{
+"w": "In",
+"start": 73.54,
+"end": 73.66
+},
+{
+"w": "1999,",
+"start": 73.66,
+"end": 74.44
+},
+{
+"w": "after",
+"start": 74.9,
+"end": 75.18
+},
+{
+"w": "another",
+"start": 75.18,
+"end": 75.6
+},
+{
+"w": "caravan",
+"start": 75.6,
+"end": 76.02
+},
+{
+"w": "crash",
+"start": 76.02,
+"end": 76.5
+},
+{
+"w": "in",
+"start": 76.5,
+"end": 76.9
+},
+{
+"w": "Colorado",
+"start": 76.9,
+"end": 77.46
+},
+{
+"w": "killed",
+"start": 77.46,
+"end": 77.96
+},
+{
+"w": "the",
+"start": 77.96,
+"end": 78.2
+},
+{
+"w": "pilot",
+"start": 78.2,
+"end": 78.44
+},
+{
+"w": "and",
+"start": 78.44,
+"end": 78.72
+},
+{
+"w": "eight",
+"start": 78.72,
+"end": 78.98
+},
+{
+"w": "passengers,",
+"start": 78.98,
+"end": 79.62
+},
+{
+"w": "the",
+"start": 80.08,
+"end": 80.2
+},
+{
+"w": "NTSB",
+"start": 80.2,
+"end": 81.04
+},
+{
+"w": "asked",
+"start": 81.04,
+"end": 81.44
+},
+{
+"w": "again.",
+"start": 81.44,
+"end": 81.82
+},
+{
+"w": "This",
+"start": 82.32,
+"end": 82.54
+},
+{
+"w": "time,",
+"start": 82.54,
+"end": 82.86
+},
+{
+"w": "the",
+"start": 83.06,
+"end": 83.16
+},
+{
+"w": "FAA",
+"start": 83.16,
+"end": 83.6
+},
+{
+"w": "agreed",
+"start": 83.6,
+"end": 84.08
+},
+{
+"w": "with",
+"start": 84.08,
+"end": 84.34
+},
+{
+"w": "the",
+"start": 84.34,
+"end": 84.48
+},
+{
+"w": "intent.",
+"start": 84.48,
+"end": 84.84
+},
+{
+"w": "In",
+"start": 84.84,
+"end": 85.56
+},
+{
+"w": "2010,",
+"start": 85.56,
+"end": 86.12
+},
+{
+"w": "it",
+"start": 86.36,
+"end": 86.46
+},
+{
+"w": "proposed",
+"start": 86.46,
+"end": 86.88
+},
+{
+"w": "the",
+"start": 86.88,
+"end": 87.08
+},
+{
+"w": "rule",
+"start": 87.08,
+"end": 87.22
+},
+{
+"w": "for",
+"start": 87.22,
+"end": 87.44
+},
+{
+"w": "every",
+"start": 87.44,
+"end": 87.86
+},
+{
+"w": "commuter",
+"start": 87.86,
+"end": 88.28
+},
+{
+"w": "and",
+"start": 88.28,
+"end": 88.56
+},
+{
+"w": "charter",
+"start": 88.56,
+"end": 88.82
+},
+{
+"w": "aircraft.",
+"start": 88.82,
+"end": 89.3
+},
+{
+"w": "In",
+"start": 89.98,
+"end": 90.04
+},
+{
+"w": "2014,",
+"start": 90.04,
+"end": 90.74
+},
+{
+"w": "the",
+"start": 91.22,
+"end": 91.34
+},
+{
+"w": "final",
+"start": 91.34,
+"end": 91.66
+},
+{
+"w": "rule",
+"start": 91.66,
+"end": 91.94
+},
+{
+"w": "left",
+"start": 91.94,
+"end": 92.24
+},
+{
+"w": "it",
+"start": 92.24,
+"end": 92.38
+},
+{
+"w": "out,",
+"start": 92.38,
+"end": 92.7
+},
+{
+"w": "citing",
+"start": 92.94,
+"end": 93.24
+},
+{
+"w": "the",
+"start": 93.24,
+"end": 93.52
+},
+{
+"w": "FAA's",
+"start": 93.52,
+"end": 94.22
+},
+{
+"w": "further",
+"start": 94.22,
+"end": 94.46
+},
+{
+"w": "review",
+"start": 94.46,
+"end": 94.92
+},
+{
+"w": "and",
+"start": 94.92,
+"end": 95.18
+},
+{
+"w": "industry",
+"start": 95.18,
+"end": 95.66
+},
+{
+"w": "concerns",
+"start": 95.66,
+"end": 96.16
+},
+{
+"w": "about",
+"start": 96.16,
+"end": 96.42
+},
+{
+"w": "cost,",
+"start": 96.42,
+"end": 96.94
+},
+{
+"w": "justification",
+"start": 97.26,
+"end": 97.78
+},
+{
+"w": "and",
+"start": 97.78,
+"end": 98.4
+},
+{
+"w": "operational",
+"start": 98.4,
+"end": 99.0
+},
+{
+"w": "impact.",
+"start": 99.0,
+"end": 99.56
+},
+{
+"w": "The",
+"start": 100.08,
+"end": 100.18
+},
+{
+"w": "FAA's",
+"start": 100.18,
+"end": 100.88
+},
+{
+"w": "own",
+"start": 100.88,
+"end": 101.1
+},
+{
+"w": "estimate",
+"start": 101.1,
+"end": 101.52
+},
+{
+"w": "for",
+"start": 101.52,
+"end": 101.74
+},
+{
+"w": "the",
+"start": 101.74,
+"end": 101.9
+},
+{
+"w": "requirement",
+"start": 101.9,
+"end": 102.36
+},
+{
+"w": "had",
+"start": 102.36,
+"end": 102.64
+},
+{
+"w": "put",
+"start": 102.64,
+"end": 102.78
+},
+{
+"w": "its",
+"start": 102.78,
+"end": 103.0
+},
+{
+"w": "cost",
+"start": 103.0,
+"end": 103.32
+},
+{
+"w": "at",
+"start": 103.32,
+"end": 103.52
+},
+{
+"w": "$82 million",
+"start": 103.52,
+"end": 104.5
+},
+{
+"w": "in",
+"start": 104.5,
+"end": 105.12
+},
+{
+"w": "present",
+"start": 105.12,
+"end": 105.44
+},
+{
+"w": "value,",
+"start": 105.44,
+"end": 105.88
+},
+{
+"w": "against",
+"start": 105.88,
+"end": 106.42
+},
+{
+"w": "about",
+"start": 106.42,
+"end": 106.72
+},
+{
+"w": "$20 million",
+"start": 106.72,
+"end": 107.44
+},
+{
+"w": "in",
+"start": 107.44,
+"end": 107.7
+},
+{
+"w": "benefits.",
+"start": 107.7,
+"end": 108.12
+},
+{
+"w": "In",
+"start": 108.76,
+"end": 108.94
+},
+{
+"w": "2015,",
+"start": 108.94,
+"end": 109.6
+},
+{
+"w": "the",
+"start": 110.0,
+"end": 110.1
+},
+{
+"w": "NTSB",
+"start": 110.1,
+"end": 110.96
+},
+{
+"w": "asked",
+"start": 110.96,
+"end": 111.4
+},
+{
+"w": "a",
+"start": 111.4,
+"end": 111.58
+},
+{
+"w": "third",
+"start": 111.58,
+"end": 111.9
+},
+{
+"w": "time.",
+"start": 111.9,
+"end": 112.28
+},
+{
+"w": "The",
+"start": 112.6,
+"end": 112.92
+},
+{
+"w": "FAA",
+"start": 112.92,
+"end": 113.36
+},
+{
+"w": "answered",
+"start": 113.36,
+"end": 113.84
+},
+{
+"w": "that",
+"start": 113.84,
+"end": 114.12
+},
+{
+"w": "existing",
+"start": 114.12,
+"end": 114.58
+},
+{
+"w": "rules",
+"start": 114.58,
+"end": 114.92
+},
+{
+"w": "on",
+"start": 114.92,
+"end": 115.16
+},
+{
+"w": "training",
+"start": 115.16,
+"end": 115.54
+},
+{
+"w": "and",
+"start": 115.54,
+"end": 115.82
+},
+{
+"w": "testing",
+"start": 115.82,
+"end": 116.16
+},
+{
+"w": "crews",
+"start": 116.16,
+"end": 116.52
+},
+{
+"w": "in",
+"start": 116.52,
+"end": 116.74
+},
+{
+"w": "weight",
+"start": 116.74,
+"end": 116.92
+},
+{
+"w": "and",
+"start": 116.92,
+"end": 117.12
+},
+{
+"w": "balance",
+"start": 117.12,
+"end": 117.46
+},
+{
+"w": "were",
+"start": 117.46,
+"end": 117.7
+},
+{
+"w": "sufficient,",
+"start": 117.7,
+"end": 118.2
+},
+{
+"w": "and",
+"start": 118.56,
+"end": 118.8
+},
+{
+"w": "that,",
+"start": 118.8,
+"end": 119.04
+},
+{
+"w": "from",
+"start": 119.32,
+"end": 119.44
+},
+{
+"w": "past",
+"start": 119.44,
+"end": 119.78
+},
+{
+"w": "experience,",
+"start": 119.78,
+"end": 120.36
+},
+{
+"w": "it",
+"start": 120.66,
+"end": 120.86
+},
+{
+"w": "did",
+"start": 120.86,
+"end": 121.02
+},
+{
+"w": "not",
+"start": 121.02,
+"end": 121.22
+},
+{
+"w": "believe",
+"start": 121.22,
+"end": 121.52
+},
+{
+"w": "it",
+"start": 121.52,
+"end": 121.7
+},
+{
+"w": "would",
+"start": 121.7,
+"end": 121.84
+},
+{
+"w": "be",
+"start": 121.84,
+"end": 122.02
+},
+{
+"w": "successful",
+"start": 122.02,
+"end": 122.54
+},
+{
+"w": "in",
+"start": 122.54,
+"end": 122.84
+},
+{
+"w": "rulemaking.",
+"start": 122.84,
+"end": 123.3
+},
+{
+"w": "It",
+"start": 123.8,
+"end": 123.92
+},
+{
+"w": "would",
+"start": 123.92,
+"end": 124.08
+},
+{
+"w": "review",
+"start": 124.08,
+"end": 124.4
+},
+{
+"w": "its",
+"start": 124.4,
+"end": 124.6
+},
+{
+"w": "oversight",
+"start": 124.6,
+"end": 125.16
+},
+{
+"w": "instead.",
+"start": 125.16,
+"end": 125.66
+},
+{
+"w": "In",
+"start": 126.28,
+"end": 126.38
+},
+{
+"w": "2020,",
+"start": 126.38,
+"end": 126.92
+},
+{
+"w": "that",
+"start": 127.36,
+"end": 127.48
+},
+{
+"w": "review",
+"start": 127.48,
+"end": 127.8
+},
+{
+"w": "found",
+"start": 127.8,
+"end": 128.14
+},
+{
+"w": "no",
+"start": 128.14,
+"end": 128.44
+},
+{
+"w": "systemic",
+"start": 128.44,
+"end": 128.96
+},
+{
+"w": "issues,",
+"start": 128.96,
+"end": 129.5
+},
+{
+"w": "and",
+"start": 129.7,
+"end": 129.9
+},
+{
+"w": "the",
+"start": 129.9,
+"end": 130.02
+},
+{
+"w": "FAA",
+"start": 130.02,
+"end": 130.46
+},
+{
+"w": "said",
+"start": 130.46,
+"end": 130.82
+},
+{
+"w": "its",
+"start": 130.82,
+"end": 131.02
+},
+{
+"w": "inspectors'",
+"start": 131.02,
+"end": 131.5
+},
+{
+"w": "assessments",
+"start": 131.78,
+"end": 132.08
+},
+{
+"w": "had",
+"start": 132.08,
+"end": 132.34
+},
+{
+"w": "an",
+"start": 132.34,
+"end": 132.6
+},
+{
+"w": "equal,",
+"start": 132.6,
+"end": 132.92
+},
+{
+"w": "more",
+"start": 133.26,
+"end": 133.36
+},
+{
+"w": "immediate",
+"start": 133.36,
+"end": 133.9
+},
+{
+"w": "impact",
+"start": 133.9,
+"end": 134.3
+},
+{
+"w": "on",
+"start": 134.3,
+"end": 134.54
+},
+{
+"w": "safety",
+"start": 134.54,
+"end": 135.0
+},
+{
+"w": "than",
+"start": 135.0,
+"end": 135.48
+},
+{
+"w": "a",
+"start": 135.48,
+"end": 135.68
+},
+{
+"w": "manifest",
+"start": 135.68,
+"end": 136.02
+},
+{
+"w": "requirement",
+"start": 136.02,
+"end": 136.62
+},
+{
+"w": "for",
+"start": 136.62,
+"end": 136.92
+},
+{
+"w": "single",
+"start": 136.92,
+"end": 137.26
+},
+{
+"w": "-engine",
+"start": 137.26,
+"end": 137.58
+},
+{
+"w": "aircraft.",
+"start": 137.58,
+"end": 138.08
+}
+]
