@@ -12,7 +12,8 @@
 #
 # Arguments: <slug>, then URLs and/or --list <repo path>. List lines: "ID_NAME URL[@MM:SS-MM:SS]  # note"; blank and #
 # lines are skipped. URL@MM:SS-MM:SS downloads only that range. Videos: max 1080p MP4. Links ending in a file extension
-# (.jpg .png .tif .pdf .mp3 .wav .mp4 …) are fetched as files. Files already in the folder are skipped, so a re-run only
+# (.jpg .png .tif .pdf .mp3 .wav .mp4 …) are fetched as files. Bare URLs are named yt_<id>, dvids_<id> or url_<hash>,
+# so a file already in the folder is the same source and is skipped, so a re-run only
 # fetches what failed.
 # First run only: installs python, ffmpeg, nodejs, rclone and a pinned yt-dlp, then creates the rclone remote "moe"
 # (Google Drive): a browser opens, sign in with the account that owns the Margin-of-Error folder, tap Allow.
@@ -23,6 +24,16 @@ RAW=https://raw.githubusercontent.com/mkmk749278/Margin-of-Error/${MOE_BRANCH:-m
 OUT="$HOME/moe_fetch/$SLUG"
 mkdir -p "$OUT" && cd "$OUT" || exit 1
 
+# A bare URL is named after what it points to, never its position in the job: positional names (clip01, clip02…)
+# collided with files from earlier jobs and a whole job was skipped as "already here" (21 DEC 2026).
+name_for() {
+  local u="${1%@*}" id
+  if [[ "$u" =~ (youtube\.com/watch\?(.*&)?v=|youtu\.be/|youtube\.com/shorts/)([A-Za-z0-9_-]{11}) ]]; then id="yt_${BASH_REMATCH[3]}"
+  elif [[ "$u" =~ dvidshub\.net/(video|image)/([0-9]+) ]]; then id="dvids_${BASH_REMATCH[2]}"
+  else id="url_$(printf '%s' "$u" | md5sum | cut -c1-10)"; fi
+  [[ "$1" == *@*:*-* ]] && id="${id}_$(printf '%s' "${1##*@}" | tr -c 'A-Za-z0-9' '-')"
+  printf '%s' "$id"
+}
 entries=()
 while [[ $# -gt 0 ]]; do
   if [[ "$1" == --list ]]; then
@@ -33,7 +44,7 @@ while [[ $# -gt 0 ]]; do
     done < list.txt
     shift 2
   else
-    entries+=("$(printf 'clip%02d' $((${#entries[@]} + 1))) $1"); shift
+    entries+=("$(name_for "$1") $1"); shift
   fi
 done
 [[ ${#entries[@]} -ge 1 ]] || { echo "give at least one URL or --list" >&2; exit 2; }
