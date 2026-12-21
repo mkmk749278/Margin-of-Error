@@ -108,7 +108,7 @@ jobs:
               [[ $SLUG =~ ^[a-z0-9-]+$ && $TASK =~ ^[A-Za-z0-9._/-]+$ && $TASK != *..* ]] || { echo "::error::slug and a path in task needed"; exit 1; }
               bash scripts/gdrive_pull.sh "$SLUG/$TASK" "out/$TASK" ;;
             studio-job)
-              [[ $SLUG =~ ^[a-z0-9-]+$ && $TASK =~ ^(fetch_media|fetch_transcript|fetch_clip|ping)$ ]] || { echo "::error::slug and a studio action in task needed"; exit 1; }
+              [[ $SLUG =~ ^[a-z0-9-]+$ && $TASK =~ ^(fetch_media|fetch_transcript|fetch_clip|upload_vo|ping)$ ]] || { echo "::error::slug and a studio action in task needed"; exit 1; }
               read -r -a jargs <<< "$ATTACH"
               if [[ $TASK == ping ]]; then bash scripts/studio_job.sh ping; else bash scripts/studio_job.sh "$TASK" "$SLUG" "${jargs[@]}"; fi ;;
             studio-status)
