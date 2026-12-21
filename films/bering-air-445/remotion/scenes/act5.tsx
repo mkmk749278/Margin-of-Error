@@ -8,7 +8,7 @@ import {clamp, Honesty, media, mono, prog, sans, T} from '../kit';
 import {ef, hold, sf, wf} from '../timing';
 import {SceneDef} from './types';
 import {ACT4_TO} from './act4';
-import {B445, chipStyle, DocCam, masked, Ledger, LedgerStage, LETTER, NOSE, P1989, page, Parts, PFR, Pop, pulses, Stage} from './act3';
+import {B445, chipStyle, DocCam, HANGAR, Loupe, masked, Ledger, LedgerStage, LETTER, Mount, NOSE, P1989, page, Parts, PFR, Pop, pulses, Stage} from './act3';
 
 // ACT IV's last findings and ACT V, THE VERDICT: sentences 136–170 (treatment beats 12:45–16:00). Every page is the
 // record: the report's findings and probable cause (AIR-26-05 pp. 67–69), its account of the changes since the crash
@@ -132,6 +132,7 @@ const F = {
 	n149: wf(149, 'n'),
 	reports149: wf(149, 'reports'),
 	removes149: wf(149, 'removes'),
+	flight149: wf(149, 'flight'),
 	release149: wf(149, 'release'),
 	overweight149: wf(149, 'overweight'),
 	manipulate149: wf(149, 'manipulate'),
@@ -286,6 +287,9 @@ const END = ef(170);
 const CUT = {
 	start: ACT4_TO, // sf(136) - 10, the end of Act IV's built scenes
 	cause: sf(140) - 8,
+	weight: sf(142) - 8,
+	contrib: sf(143) - 8,
+	three: sf(144) - 8,
 	chair: sf(147) - 8,
 	since: sf(148) - 8,
 	party: sf(151) - 8,
@@ -311,77 +315,87 @@ const fadeOut = (f: number, b: number, n = 8): number => 1 - interpolate(f, [b -
 const shotO = (f: number, from: number, to: number): number => Math.min(from === CUT.start ? 1 : fadeIn(f, from, 8), to === CUT.end ? 1 : fadeOut(f, to + 8, 8));
 /** A highlight drawn across one line as the voice reads it: starts on its first word, ends on its last. */
 const line = (x: number, y: number, w: number, a: number, b: number): {x: number; y: number; w: number; h: number; at: number; draw: number} => ({x, y: y + 4, w, h: 30, at: a + 14, draw: Math.max(10, b - a)});
-/** Pages laid one above the other on the desk (the camera travels between them). */
-const stack = (srcs: string[], w: number, h: number, gap = 60): React.ReactNode => (
-	<div style={{position: 'relative', width: w, height: srcs.length * h + (srcs.length - 1) * gap, background: colors.void}}>
-		{srcs.map((s, i) => (
-			<Img key={s} src={media(s)} style={{position: 'absolute', left: 0, top: i * (h + gap), width: w, height: h, display: 'block', boxShadow: '0 20px 50px rgba(0,0,0,0.5)'}} />
-		))}
-	</div>
-);
-const P2 = 1650 + 60; // the second page's top in a two-page stack
 
-// ── V1 · 12:23 the findings: the pilot's inputs, the airspeed, the stall warning unrecognised; what was not a factor ─
-const ShotFindings: React.FC = () => {
+// ── Insets: the record as a mounted page and a loupe on the line the voice reads, beside the 3D airplane ─────────
+// (round 1's cut held report pages for 149 s in a row; slide_audit, PLAYBOOK §6.8). The loupe is the real scan.
+type Bx = {x: number; y: number; w: number; h: number};
+type LoupeSpec = {src: string; pg: {w: number; h: number}; region: Bx; at: number; out?: number; hlAt?: number; ringAt?: number; label: string; tone?: string; scale?: number};
+type MountSpec = {src: string; pg: {w: number; h: number}; at: number; out?: number};
+const LOUPE_X = 600;
+const LOUPE_Y = 600;
+const Header: React.FC<{f: number; from: number; label: string; source: string; pulse?: number[]}> = ({f, from, label, source, pulse = []}) => {
+	const sp = pulses(f, pulse);
+	return (
+		<div style={{position: 'absolute', left: 72, top: 64, opacity: fadeIn(f, from + 6, 14), fontFamily: mono, background: colors.card, border: `1px solid ${sp > 0.05 ? colors.amber : colors.border}`, padding: '10px 18px 8px', display: 'flex', gap: 18, alignItems: 'baseline', boxShadow: `0 0 ${(16 * sp).toFixed(1)}px ${colors.amber}`}}>
+			<span style={{fontSize: 26, fontWeight: 700, letterSpacing: 1.5, color: colors.amber}}>{label}</span>
+			<span style={{fontSize: 26, letterSpacing: 1, color: colors.ink}}>{source}</span>
+		</div>
+	);
+};
+const Loupes: React.FC<{f: number; loupes: LoupeSpec[]; x?: number; y?: number}> = ({f, loupes, x = LOUPE_X, y = LOUPE_Y}) => (
+	<>
+		{loupes.map((l, i) => (
+			<Loupe key={i} f={f} src={l.src} pg={l.pg} region={l.region} x={x} y={y} scale={l.scale ?? Math.min(1.45, (W - x - 96) / l.region.w)} at={l.at} out={l.out} hlAt={l.hlAt} ringAt={l.ringAt} label={l.label} tone={l.tone} />
+		))}
+	</>
+);
+const Inset: React.FC<{from: number; to: number; keys: {frame: number; cam: Cam}[]; air?: boolean; load?: number; xray?: number; mounts: MountSpec[]; loupes: LoupeSpec[]; label: string; source: string; pulse?: number[]; children?: React.ReactNode}> = ({from, to, keys, air = false, load = 0, xray = 0, mounts, loupes, label, source, pulse, children}) => {
 	const f = useCurrentFrame();
 	return (
-		<AbsoluteFill style={{opacity: shotO(f, CUT.start, CUT.cause)}}>
-			<DocCam
-				f={f}
-				page={{w: LETTER.w, h: 2 * 1650 + 60}}
-				content={stack(['docs/air_p80.png', 'docs/air_p81.png'], LETTER.w, 1650)}
-				from={CUT.start}
-				keys={[
-					{x: 120, y: 640, w: 1040, h: 300, at: CUT.start},
-					{x: 160, y: 700, w: 980, h: 180, at: F.inputs136},
-					{x: 160, y: 730, w: 980, h: 150, at: F.guidance136},
-					{x: 160, y: 1250, w: 980, h: 150, at: F.monitor137},
-					{x: 180, y: 1270, w: 900, h: 120, at: F.workload137},
-					{x: 140, y: P2 + 140, w: 1020, h: 150, at: F.recognize138},
-					{x: 160, y: P2 + 150, w: 980, h: 130, at: F.attack138},
-					{x: 160, y: 300, w: 980, h: 320, at: F.qualifications139},
-					{x: 200, y: 340, w: 900, h: 260, at: F.mechanical139},
-					{x: 120, y: 260, w: 1040, h: 400, at: F.control139 + 60},
-				]}
-				hl={[
-					line(230, 737, 863, F.inputs136, F.accordance136),
-					line(230, 767, 858, F.accordance136, F.f136),
-					line(230, 797, 489, F.f136, F.guidance136 + 20),
-					line(221, 1286, 816, F.monitor137, F.likely137),
-					line(221, 1317, 740, F.increased137, F.workload137 + 20),
-					line(183, P2 + 177, 899, F.likely138, F.airspeed138 + 20),
-					line(221, P2 + 207, 897, F.high138, F.time138 + 10),
-					line(296, 371, 223, F.qualifications139, F.qualifications139 + 30),
-					line(296, 428, 752, F.medical139, F.factors139),
-					line(296, 484, 389, F.mechanical139, F.mechanical139 + 30),
-					line(296, 541, 201, F.air139, F.control139 + 10),
-				]}
-				rings={[
-					{x: 222, y: 762, w: 870, h: 44, at: F.accordance136, tone: colors.amber},
-					{x: 214, y: 1312, w: 760, h: 44, at: F.workload137, tone: colors.amber},
-					{x: 176, y: P2 + 172, w: 912, h: 74, at: F.recognize138, tone: colors.red},
-					{x: 286, y: 366, w: 772, h: 216, at: F.factors139, tone: colors.cyan},
-				]}
-				label="FINDINGS 4, 9, 11 AND 1"
-				drift={0.04}
-				source="NTSB AIR-26-05 · PP. 67–68"
-				sourcePulse={[F.n136, F.found136, F.maintain137, F.airspeed137, F.found139, F.nor139, F.condition139]}
-			/>
+		<AbsoluteFill style={{background: colors.void, opacity: shotO(f, from, to)}}>
+			<Stage f={f} dim={0.6} air={air} snow={!air} keys={keys} load={load} xray={xray} />
+			{mounts.map((m, i) => (
+				<Mount key={i} f={f} src={m.src} pg={m.pg} x={96} y={170} w={420} at={m.at} out={m.out} />
+			))}
+			<Loupes f={f} loupes={loupes} />
+			<Header f={f} from={from} label={label} source={source} pulse={pulse} />
+			<Honesty text="RECONSTRUCTION" style={{right: 72, top: 64}} />
+			{children}
 		</AbsoluteFill>
 	);
 };
 
+// ── V1 · 12:23 the findings: the pilot's inputs, the airspeed, the stall warning unrecognised; what was not a factor ─
+const ShotFindings: React.FC = () => (
+	<Inset
+		from={CUT.start}
+		to={CUT.cause}
+		air
+		keys={[
+			{frame: CUT.start, cam: {pos: [-15, 3.4, 24], look: [-0.6, 2.4, 0], fov: 34}},
+			{frame: F.monitor137, cam: {pos: [-11, 2.6, 20], look: [-0.4, 2.4, 0], fov: 34}},
+			{frame: F.recognize138, cam: {pos: [-7, 2.2, 17], look: [-0.2, 2.4, 0], fov: 34}},
+			{frame: F.found139, cam: {pos: [-13, 5.4, 24], look: [-0.6, 2.4, 0], fov: 34}},
+			{frame: CUT.cause, cam: {pos: [-16, 6.4, 28], look: [-0.6, 2.4, 0], fov: 34}},
+		]}
+		mounts={[
+			{src: 'docs/air_p80.png', pg: LETTER, at: CUT.start + 6, out: F.likely138 - 16},
+			{src: 'docs/air_p81.png', pg: LETTER, at: F.likely138, out: F.found139 - 16},
+			{src: 'docs/air_p80.png', pg: LETTER, at: F.found139},
+		]}
+		loupes={[
+			{src: 'docs/air_p80.png', pg: LETTER, region: {x: 200, y: 725, w: 920, h: 110}, at: F.inputs136, out: F.monitor137 - 22, hlAt: F.accordance136, ringAt: F.guidance136, label: 'FINDING 4 · P. 67'},
+			{src: 'docs/air_p80.png', pg: LETTER, region: {x: 200, y: 1272, w: 880, h: 80}, at: F.monitor137, out: F.likely138 - 22, hlAt: F.workload137, ringAt: F.workload137, label: 'FINDING 9 · P. 67'},
+			{src: 'docs/air_p81.png', pg: LETTER, region: {x: 175, y: 178, w: 950, h: 96}, at: F.likely138 + 6, out: F.found139 - 22, hlAt: F.attack138, ringAt: F.time138, label: 'FINDING 11 · P. 68', tone: colors.red},
+			{src: 'docs/air_p80.png', pg: LETTER, region: {x: 280, y: 372, w: 800, h: 210}, scale: 1.0, at: F.qualifications139, ringAt: F.factors139, label: 'FINDING 1 · P. 67', tone: colors.cyan},
+		]}
+		label="FINDINGS 4, 9, 11 AND 1"
+		source="NTSB AIR-26-05 · PP. 67–68"
+		pulse={[F.n136, F.found136, F.f136, F.maintain137, F.airspeed137, F.likely137, F.increased137, F.recognize138, F.airspeed138, F.high138, F.found139, F.medical139, F.mechanical139, F.air139, F.control139, F.nor139, F.condition139]}
+	/>
+);
+
 // ── V2 · 12:43 the probable cause, whole (p. 69), read line by line; then its three parts ─────────────────────────
-const ShotCause: React.FC = () => {
+const ShotCauseAt: React.FC<{from: number; to: number}> = ({from, to}) => {
 	const f = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	return (
-		<AbsoluteFill style={{opacity: shotO(f, CUT.cause, CUT.chair)}}>
+		<AbsoluteFill style={{opacity: shotO(f, from, to)}}>
 			<DocCam
 				f={f}
 				page={LETTER}
 				content={page('docs/air_p82.png', LETTER.w, LETTER.h)}
-				from={CUT.cause}
+				from={from}
 				keys={[
 					{x: 100, y: 420, w: 1080, h: 480, at: CUT.cause},
 					{x: 120, y: 460, w: 1020, h: 180, at: F.probable140},
@@ -441,6 +455,59 @@ const ShotCause: React.FC = () => {
 	);
 };
 
+const ShotCause: React.FC = () => <ShotCauseAt from={CUT.cause} to={CUT.weight} />;
+const ShotCause3: React.FC = () => <ShotCauseAt from={CUT.three} to={CUT.chair} />;
+
+// ── V2a · the weight, also causal: the loaded airplane on the ramp, the line on p. 69 ───────────────────────────
+const ShotWeight: React.FC = () => {
+	const f = useCurrentFrame();
+	return (
+		<Inset
+			from={CUT.weight}
+			to={CUT.contrib}
+			keys={[
+				{frame: CUT.weight, cam: {pos: [11.6, 2.6, 10.8], look: [-0.8, 1.95, 0], fov: 36}},
+				{frame: F.weight142, cam: {pos: [9.6, 3.6, 9.6], look: [-0.6, 2.0, 0.4], fov: 35}},
+				{frame: CUT.contrib, cam: {pos: [8.8, 4.2, 9.2], look: [-0.5, 2.0, 0.6], fov: 35}},
+			]}
+			load={0.6 + 0.4 * lead(f, F.maximum142, 14)}
+			xray={0.2 + 0.4 * lead(f, F.weight142, 14)}
+			mounts={[{src: 'docs/air_p82.png', pg: LETTER, at: CUT.weight + 6}]}
+			loupes={[{src: 'docs/air_p82.png', pg: LETTER, region: {x: 130, y: 636, w: 1000, h: 96}, at: F.also142, hlAt: F.maximum142, ringAt: F.margin142, label: 'ALSO CAUSAL · P. 69'}]}
+			label="3.2 PROBABLE CAUSE"
+			source="NTSB AIR-26-05 · P. 69"
+			pulse={[F.causal142, F.operation142, F.above142, F.reduced142, F.stall142]}
+		/>
+	);
+};
+
+// ── V2b · contributing: the operator and the regulator (the Bering Air hangar, Nome; the lines on p. 69) ─────────
+const ShotContrib: React.FC = () => {
+	const f = useCurrentFrame();
+	const ps = W / HANGAR.crop; // the source is cropped at x 960 (a person at the right edge stays out of frame)
+	const k = 1 + 0.05 * prog(f, CUT.contrib, CUT.three);
+	return (
+		<AbsoluteFill style={{background: colors.void, opacity: shotO(f, CUT.contrib, CUT.three), overflow: 'hidden'}}>
+			<div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, overflow: 'hidden'}}>
+				<Img src={media('hangar_nome.jpg')} style={{position: 'absolute', left: 0, top: (H - HANGAR.h * ps) / 2, width: HANGAR.w * ps, height: HANGAR.h * ps, transformOrigin: '30% 50%', transform: `scale(${k.toFixed(4)})`, filter: 'brightness(0.7) saturate(0.9)'}} />
+			</div>
+			<AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(10,13,18,0.55) 0%, rgba(10,13,18,0) 22%, rgba(10,13,18,0) 45%, rgba(10,13,18,0.78) 100%)'}} />
+			<Loupes
+				f={f}
+				x={240}
+				y={560}
+				loupes={[
+					{src: 'docs/air_p82.png', pg: LETTER, region: {x: 130, y: 697, w: 1000, h: 96}, at: F.contributing143, out: F.federal143 - 22, hlAt: F.limitations143, ringAt: F.management143, label: 'CONTRIBUTING · THE OPERATOR · P. 69'},
+					{src: 'docs/air_p82.png', pg: LETTER, region: {x: 130, y: 758, w: 1000, h: 92}, at: F.federal143, hlAt: F.overweight143, ringAt: F.oversight143, label: 'CONTRIBUTING · THE FAA · P. 69'},
+				]}
+			/>
+			<Header f={f} from={CUT.contrib} label="3.2 PROBABLE CAUSE" source="NTSB AIR-26-05 · P. 69" pulse={[F.accident143, F.inadequate143, F.operators143, F.safety143, F.allowed143, F.routine143, F.flights143, F.exceeded143, F.and143, F.administrations143, F.operator143, F.failed143, F.identify143, F.address143, F.routine2143, F.inadequate2143, F.flights2143]} />
+			<div style={{position: 'absolute', right: 96, top: 64, ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.86)', border: `1px solid ${colors.border}`, padding: '8px 16px 6px'})}}>BERING AIR HANGAR · NOME · FILE PHOTO 30 OCT 2018</div>
+			<div style={{position: 'absolute', left: 72, bottom: 52, ...T(26, {color: colors.ink, textShadow: '0 1px 4px #0a0d12'})}}>PHOTO U.S. HOUSE OF REPRESENTATIVES · PUBLIC DOMAIN · VIA WIKIMEDIA COMMONS</div>
+		</AbsoluteFill>
+	);
+};
+
 // ── V3 · 13:04 the chair's words, from the NTSB's news release; her signature on the letter of the same day ──────
 const ShotChair: React.FC = () => {
 	const f = useCurrentFrame();
@@ -483,90 +550,96 @@ const ShotChair: React.FC = () => {
 	);
 };
 
-// ── V4 · 13:13 since the crash: the release system and the inspector's review (p. 36) ──────────────────────────
+// ── V4 · 13:13 since the crash: the release system and the inspector's review (p. 36), the airplane on the ramp ─
 const ShotSince: React.FC = () => {
 	const f = useCurrentFrame();
 	return (
-		<AbsoluteFill style={{opacity: shotO(f, CUT.since, CUT.party)}}>
-			<DocCam
-				f={f}
-				page={LETTER}
-				content={page('docs/air_p49.png', LETTER.w, LETTER.h)}
-				from={CUT.since}
-				keys={[
-					{x: 100, y: 120, w: 1080, h: 560, at: CUT.since},
-					{x: 120, y: 160, w: 1020, h: 300, at: F.changed148},
-					{x: 130, y: 190, w: 1000, h: 140, at: F.removes149},
-					{x: 130, y: 220, w: 1000, h: 110, at: F.manipulate149},
-					{x: 120, y: 330, w: 1020, h: 260, at: F.f150},
-					{x: 130, y: 410, w: 1000, h: 130, at: F.inDepth150},
-					{x: 150, y: 420, w: 940, h: 110, at: F.review150},
-				]}
-				hl={[line(146, 207, 966, F.removes149, wf(149, 'flight')), line(146, 444, 962, F.inDepth150, F.records150 + 10)]}
-				rings={[
-					{x: 512, y: 202, w: 250, h: 46, at: F.release149, tone: colors.cyan},
-										{x: 470, y: 440, w: 160, h: 46, at: F.archived150, tone: colors.cyan},
-				]}
-				label="SINCE THE CRASH"
-				source="NTSB AIR-26-05 · P. 36"
-				sourcePulse={[F.since148, F.crash148, F.bering148, F.n149, F.reports149, F.overweight149, F.manipulate149, F.weights149]}
-			>
-				<Pop f={f} at={F.released148} style={{right: 96, bottom: 110}}>
-					<Parts f={f} parts={[{text: 'GOM BULLETINS 90-10 AND -11', at: F.released148}, {text: ' · 29 MAR 2025', at: F.system149, tone: colors.amber}]} />
-				</Pop>
-				<Pop f={f} at={F.inspector150} style={{right: 96, bottom: 180}}>
-					<Parts f={f} parts={[{text: 'FAA POI', at: F.inspector150, tone: colors.cyan}, {text: ' · AFTER THE ACCIDENT', at: F.conducts150}]} />
-				</Pop>
-			</DocCam>
-		</AbsoluteFill>
+		<Inset
+			from={CUT.since}
+			to={CUT.party}
+			keys={[
+				{frame: CUT.since, cam: {pos: [8, 9.5, 13], look: [-0.5, 1.6, 0], fov: 38}},
+				{frame: F.removes149, cam: {pos: [9, 7.5, 12.5], look: [-0.5, 1.6, 0], fov: 37}},
+				{frame: F.inspector150, cam: {pos: [10.5, 6.0, 11.5], look: [-0.6, 1.7, 0], fov: 36}},
+				{frame: CUT.party, cam: {pos: [11.5, 5.0, 11], look: [-0.6, 1.8, 0], fov: 36}},
+			]}
+			load={0.6}
+			mounts={[{src: 'docs/air_p49.png', pg: LETTER, at: CUT.since + 6}]}
+			loupes={[
+				{src: 'docs/air_p49.png', pg: LETTER, region: {x: 130, y: 180, w: 1010, h: 96}, at: F.changed148, out: F.f150 - 22, ringAt: F.release149, label: 'SINCE THE CRASH · P. 36', tone: colors.cyan},
+				{src: 'docs/air_p49.png', pg: LETTER, region: {x: 130, y: 418, w: 1010, h: 95}, at: F.f150, hlAt: F.inDepth150, ringAt: F.archived150, label: 'THE FAA INSPECTOR · P. 36', tone: colors.cyan},
+			]}
+			label="SINCE THE CRASH"
+			source="NTSB AIR-26-05 · P. 36"
+			pulse={[F.since148, F.crash148, F.bering148, F.n149, F.reports149, F.overweight149, F.manipulate149, F.weights149, F.removes149, F.flight149, F.review150, F.records150]}
+		>
+			<Pop f={f} at={F.released148} style={{right: 96, bottom: 110}}>
+				<Parts f={f} parts={[{text: 'GOM BULLETINS 90-10 AND -11', at: F.released148}, {text: ' · 29 MAR 2025', at: F.system149, tone: colors.amber}]} />
+			</Pop>
+			<Pop f={f} at={F.inspector150} style={{right: 96, bottom: 180}}>
+				<Parts f={f} parts={[{text: 'FAA POI', at: F.inspector150, tone: colors.cyan}, {text: ' · AFTER THE ACCIDENT', at: F.conducts150}]} />
+			</Pop>
+		</Inset>
 	);
 };
 
-// ── V5 · 13:24 the FAA's own investigators: the party submission of 14 APR 2026 (docket) ─────────────────────────
+// ── V5 · 13:24 the FAA's own investigators: the party submission of 14 APR 2026 (docket); its cover beside the airplane
+const ShotPartyCover: React.FC = () => {
+	const f = useCurrentFrame();
+	return (
+		<Inset
+			from={CUT.party}
+			to={CUT.party5}
+			keys={[
+				{frame: CUT.party, cam: {pos: [-6, 11, 15], look: [0, 1.2, 0], fov: 40}},
+				{frame: CUT.party5, cam: {pos: [-3.5, 10, 15.5], look: [0, 1.3, 0], fov: 39}},
+			]}
+			mounts={[{src: 'docs/faa_sub_p1.png', pg: LETTER, at: CUT.party + 6}]}
+			loupes={[
+				{src: 'docs/faa_sub_p1.png', pg: LETTER, region: {x: 470, y: 1330, w: 360, h: 90}, at: F.april151, out: F.division151 - 22, hlAt: F.twentySix151, label: 'SUBMITTED · P. 1'},
+				{src: 'docs/faa_sub_p1.png', pg: LETTER, region: {x: 200, y: 608, w: 870, h: 116}, at: F.division151, ringAt: F.submission151, label: 'FAA PARTY SUBMISSION · AVP-110 · P. 1', tone: colors.cyan},
+			]}
+			label="FAA PARTY SUBMISSION · AVP-110"
+			source="NTSB DOCKET ANC25MA018 · 14 APR 2026"
+			pulse={[F.f151, F.n151, F.party151, F.investigation151, F.accident151]}
+		>
+			<Pop f={f} at={F.twenty151} style={{right: 96, bottom: 110}}>
+				<Parts f={f} parts={[{text: '14 APR 20', at: F.twenty151}, {text: '26', at: F.twentySix151, tone: colors.amber}, {text: ' · ACCIDENT INVESTIGATION DIVISION', at: F.accident151}]} />
+			</Pop>
+		</Inset>
+	);
+};
 const ShotParty: React.FC = () => {
 	const f = useCurrentFrame();
 	return (
-		<AbsoluteFill style={{opacity: shotO(f, CUT.party, CUT.letter)}}>
+		<AbsoluteFill style={{opacity: shotO(f, CUT.party5, CUT.letter)}}>
 			<DocCam
 				f={f}
-				page={{w: LETTER.w, h: P2 + 1650}}
-				content={stack(['docs/faa_sub_p1.png', 'docs/faa_sub_p5.png'], LETTER.w, 1650)}
-				from={CUT.party}
+				page={LETTER}
+				content={page('docs/faa_sub_p5.png', LETTER.w, LETTER.h)}
+				from={CUT.party5}
 				keys={[
-					{x: 140, y: 200, w: 1000, h: 1300, at: CUT.party},
-					{x: 300, y: 1280, w: 700, h: 200, at: F.april151},
-					{x: 300, y: 280, w: 880, h: 300, at: F.division151},
-					{x: 220, y: 520, w: 860, h: 260, at: F.submission151},
-					{x: 140, y: 200, w: 1000, h: 1300, at: F.investigation151},
-					{x: 150, y: P2 + 440, w: 980, h: 220, at: F.recommended152},
-					{x: 160, y: P2 + 480, w: 960, h: 140, at: F.single152},
-					{x: 140, y: P2 + 1080, w: 1000, h: 220, at: F.supported153},
-					{x: 520, y: P2 + 1140, w: 560, h: 120, at: F.thirtyFive153},
+					{x: 150, y: 440, w: 980, h: 220, at: CUT.party5},
+					{x: 160, y: 480, w: 960, h: 140, at: F.single152},
+					{x: 140, y: 1080, w: 1000, h: 220, at: F.supported153},
+					{x: 520, y: 1140, w: 560, h: 120, at: F.thirtyFive153},
 				]}
 				hl={[
-					{x: 537, y: 1365, w: 223, h: 40, at: F.april151, draw: 30},
-					{x: 452, y: 336, w: 576, h: 40, at: F.division151, draw: 24},
-					line(183, P2 + 508, 908, F.recommended152, F.rule152),
-					line(221, P2 + 541, 871, F.single152 - 6, F.single152 + 50),
-					line(146, P2 + 1141, 946, F.supported153, F.requests153),
-					line(146, P2 + 1174, 946, F.origins153, F.ago153 + 10),
+					line(183, 508, 908, F.recommended152, F.rule152),
+					line(221, 541, 871, F.single152 - 6, F.single152 + 50),
+					line(146, 1141, 946, F.supported153, F.requests153),
+					line(146, 1174, 946, F.origins153, F.ago153 + 10),
 				]}
-				rings={[
-					{x: 350, y: 590, w: 575, h: 90, at: F.submission151, tone: colors.cyan},
-					{x: 590, y: P2 + 1166, w: 240, h: 50, at: F.thirtyFive153, tone: colors.amber},
-				]}
+				rings={[{x: 590, y: 1166, w: 240, h: 50, at: F.thirtyFive153, tone: colors.amber}]}
 				label="FAA PARTY SUBMISSION · AVP-110"
 				drift={0.05}
-				source="NTSB DOCKET ANC25MA018 · 14 APR 2026"
-				sourcePulse={[F.f151, F.n151, F.party151, F.n153, F.earlier153]}
+				source="NTSB DOCKET ANC25MA018 · P. 5"
+				sourcePulse={[F.n153, F.earlier153]}
 			>
-				<Pop f={f} at={F.twenty151} style={{right: 96, bottom: 110}}>
-					<Parts f={f} parts={[{text: '14 APR 20', at: F.twenty151}, {text: '26', at: F.twentySix151, tone: colors.amber}, {text: ' · ACCIDENT INVESTIGATION DIVISION', at: F.accident151}]} />
-				</Pop>
-				<Pop f={f} at={F.extending152} style={{right: 96, bottom: 180}}>
+				<Pop f={f} at={F.extending152} style={{right: 96, bottom: 110}}>
 					<span style={chipStyle(colors.cyan, 28)}>14 CFR 135.63(c) · + SINGLE-ENGINE</span>
 				</Pop>
-				<Pop f={f} at={F.wrote153} style={{right: 96, bottom: 250}}>
+				<Pop f={f} at={F.wrote153} style={{right: 96, bottom: 180}}>
 					<Parts f={f} parts={[{text: 'A-89-135', at: F.wrote153}, {text: ' · A-99-061', at: F.supported153 + 10}, {text: ' · A-15-029', at: F.supported153 + 24}, {text: ' · 1989 →', at: F.began153, tone: colors.amber}]} />
 				</Pop>
 			</DocCam>
@@ -574,50 +647,32 @@ const ShotParty: React.FC = () => {
 	);
 };
 
-// ── V6 · 13:46 the letter of 30 JUL 2026: two new recommendations, the fourth request reiterated ─────────────────
-const ShotLetter26: React.FC = () => {
-	const f = useCurrentFrame();
-	return (
-		<AbsoluteFill style={{opacity: shotO(f, CUT.letter, CUT.entitled)}}>
-			<DocCam
-				f={f}
-				page={{w: LETTER.w, h: P2 + 1650}}
-				content={stack(['docs/rec_2026.png', 'docs/rec_2026_p2.png'], LETTER.w, 1650)}
-				from={CUT.letter}
-				keys={[
-					{x: 100, y: 200, w: 1080, h: 700, at: CUT.letter},
-					{x: 120, y: 280, w: 700, h: 220, at: F.july154},
-					{x: 100, y: 250, w: 1000, h: 400, at: F.report154},
-					{x: 200, y: 1280, w: 960, h: 220, at: F.two154},
-					{x: 220, y: 1300, w: 920, h: 180, at: F.upset154},
-					{x: 240, y: 1400, w: 860, h: 120, at: F.recovery154},
-					{x: 200, y: P2 + 220, w: 960, h: 140, at: F.oversight154},
-					{x: 200, y: P2 + 490, w: 960, h: 120, at: F.reiterated155},
-					{x: 200, y: P2 + 1040, w: 960, h: 160, at: F.fourth155},
-				]}
-				hl={[
-					{x: 146, y: 315, w: 159, h: 30, at: F.july154, draw: 16},
-					line(258, 1322, 695, F.two154, F.recommendations154),
-					line(258, 1443, 777, F.upset154, F.training154 + 20),
-					line(258, P2 + 252, 683, F.oversight154, F.fast154),
-					line(258, P2 + 282, 773, F.fast154, F.fast154 + 50),
-					line(221, P2 + 525, 865, F.reiterated155, F.fourth155),
-					line(258, P2 + 1075, 740, F.fourth155, F.fourth155 + 30),
-					line(258, P2 + 1105, 791, F.fourth155 + 20, F.fourth155 + 50),
-					line(258, P2 + 1135, 766, F.fourth155 + 40, F.fourth155 + 74),
-				]}
-				rings={[
-					{x: 760, y: 1436, w: 160, h: 44, at: F.training154, tone: colors.cyan},
-					{x: 250, y: P2 + 1066, w: 820, h: 106, at: F.fourth155, tone: colors.amber},
-				]}
-				label="NTSB LETTER TO THE FAA · A-26-64 AND -65"
-				drift={0.05}
-				source="30 JUL 2026 · NTSB.GOV"
-				sourcePulse={[F.final154, F.n154, F.issued154, F.f154, F.request155]}
-			/>
-		</AbsoluteFill>
-	);
-};
+// ── V6 · 13:46 the letter of 30 JUL 2026: two new recommendations, the fourth request reiterated (beside the airplane)
+const ShotLetter26: React.FC = () => (
+	<Inset
+		from={CUT.letter}
+		to={CUT.entitled}
+		keys={[
+			{frame: CUT.letter, cam: {pos: [12.5, 1.4, 9.8], look: [-0.4, 1.95, 0], fov: 36}},
+			{frame: F.two154, cam: {pos: [11.6, 1.6, 9.0], look: [-0.6, 1.95, 0], fov: 35}},
+			{frame: F.reiterated155, cam: {pos: [10.6, 1.8, 8.4], look: [-0.8, 1.95, 0], fov: 35}},
+			{frame: CUT.entitled, cam: {pos: [10.2, 1.9, 8.1], look: [-0.9, 1.95, 0], fov: 35}},
+		]}
+		mounts={[
+			{src: 'docs/rec_2026.png', pg: LETTER, at: CUT.letter + 6, out: F.oversight154 - 16},
+			{src: 'docs/rec_2026_p2.png', pg: LETTER, at: F.oversight154},
+		]}
+		loupes={[
+			{src: 'docs/rec_2026.png', pg: LETTER, region: {x: 130, y: 295, w: 320, h: 70}, at: F.july154, out: F.two154 - 22, hlAt: F.report154, label: '30 JUL 2026 · P. 1'},
+			{src: 'docs/rec_2026.png', pg: LETTER, region: {x: 240, y: 1300, w: 820, h: 180}, at: F.two154, out: F.oversight154 - 22, hlAt: F.training154, ringAt: F.recovery154, label: 'A-26-64 · P. 1', tone: colors.cyan},
+			{src: 'docs/rec_2026_p2.png', pg: LETTER, region: {x: 240, y: 250, w: 840, h: 98}, at: F.oversight154, out: F.reiterated155 - 22, hlAt: F.fast154, label: 'A-26-65 · P. 2', tone: colors.cyan},
+			{src: 'docs/rec_2026_p2.png', pg: LETTER, region: {x: 240, y: 1074, w: 840, h: 97}, at: F.reiterated155, hlAt: F.fourth155, ringAt: F.fourth155, label: 'A-24-18 · REITERATED · P. 2'},
+		]}
+		label="NTSB LETTER TO THE FAA · A-26-64 AND -65"
+		source="30 JUL 2026 · NTSB.GOV"
+		pulse={[F.final154, F.n154, F.issued154, F.f154, F.upset154, F.recommendations154, F.request155]}
+	/>
+);
 const ShotEntitled: React.FC = () => {
 	const f = useCurrentFrame();
 	return (
@@ -963,11 +1018,17 @@ export const act5: SceneDef[] = [
 		{frame: F.recognize138, sfx: 'highlighter', gainDb: -16},
 		{frame: F.factors139, sfx: 'relay_click', gainDb: -16},
 	]),
-	sc('a5-cause', CUT.cause, CUT.chair, ShotCause, [
+	sc('a5-cause', CUT.cause, CUT.weight, ShotCause, [
 		{frame: CUT.cause, sfx: 'paper_slide', gainDb: -14},
 		{frame: F.pilots141, sfx: 'highlighter', gainDb: -16},
-		{frame: F.also142, sfx: 'highlighter', gainDb: -14},
+	]),
+	sc('a5-weight', CUT.weight, CUT.contrib, ShotWeight, [{frame: F.also142, sfx: 'highlighter', gainDb: -14}]),
+	sc('a5-contrib', CUT.contrib, CUT.three, ShotContrib, [
 		{frame: F.contributing143, sfx: 'highlighter', gainDb: -14},
+		{frame: F.federal143, sfx: 'highlighter', gainDb: -16},
+	]),
+	sc('a5-cause3', CUT.three, CUT.chair, ShotCause3, [
+		{frame: CUT.three, sfx: 'paper_slide', gainDb: -16},
 		{frame: F.handling144, sfx: 'relay_click', gainDb: -14},
 		{frame: F.weight145, sfx: 'relay_click', gainDb: -14},
 		{frame: F.company146, sfx: 'relay_click', gainDb: -14},
@@ -978,18 +1039,25 @@ export const act5: SceneDef[] = [
 	]),
 	sc('a5-since', CUT.since, CUT.party, ShotSince, [
 		{frame: CUT.since, sfx: 'paper_slide', gainDb: -16},
-		{frame: F.removes149, sfx: 'highlighter', gainDb: -16},
-		{frame: F.inDepth150, sfx: 'highlighter', gainDb: -16},
+		{frame: F.changed148, sfx: 'highlighter', gainDb: -16},
+		{frame: F.f150, sfx: 'highlighter', gainDb: -16},
 	]),
-	sc('a5-party', CUT.party, CUT.letter, ShotParty, [
+	sc('a5-partycover', CUT.party, CUT.party5, ShotPartyCover, [
 		{frame: CUT.party, sfx: 'paper_slide', gainDb: -16},
+		{frame: F.april151, sfx: 'highlighter', gainDb: -16},
+		{frame: F.division151, sfx: 'highlighter', gainDb: -16},
+	]),
+	sc('a5-party', CUT.party5, CUT.letter, ShotParty, [
+		{frame: CUT.party5, sfx: 'paper_slide', gainDb: -16},
 		{frame: F.recommended152, sfx: 'highlighter', gainDb: -14},
 		{frame: F.supported153, sfx: 'highlighter', gainDb: -16},
 		{frame: F.thirtyFive153, sfx: 'stamp', gainDb: -14},
 	]),
 	sc('a5-letter', CUT.letter, CUT.entitled, ShotLetter26, [
 		{frame: CUT.letter, sfx: 'paper_slide', gainDb: -16},
+		{frame: F.july154, sfx: 'highlighter', gainDb: -18},
 		{frame: F.two154, sfx: 'highlighter', gainDb: -16},
+		{frame: F.oversight154, sfx: 'highlighter', gainDb: -16},
 		{frame: F.reiterated155, sfx: 'highlighter', gainDb: -16},
 	]),
 	sc('a5-entitled', CUT.entitled, CUT.carol, ShotEntitled, [{frame: F.entitled155, sfx: 'highlighter', gainDb: -14}]),
