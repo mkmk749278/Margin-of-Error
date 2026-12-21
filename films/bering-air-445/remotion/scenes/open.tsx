@@ -19,6 +19,7 @@ const H = 1080;
 
 // ── Cue frames (measured words, vo/timing.json) ─────────────────────────────────────────────────────────────────
 const F = {
+	four0: wf(0, 'four'),
 	tookOff: wf(0, 'took'),
 	unalakleet: wf(0, 'unalakleet'),
 	alaska: wf(0, 'alaska'),
@@ -30,6 +31,7 @@ const F = {
 	ntsb1: wf(1, 'n'),
 	estimate: wf(1, 'estimate'),
 	paperwork: wf(2, 'paperwork'),
+	nine2: wf(2, 'nine'),
 	fortyFour: wf(2, 'fortyfour'),
 	under: wf(2, 'under'),
 	limit: wf(2, 'limit'),
@@ -44,14 +46,21 @@ const F = {
 	thousandW: wf(4, 'thousand'),
 	seaIce: wf(5, 'sea'),
 	nome: wf(5, 'nome'),
+	pilot6: wf(6, 'pilot'),
+	nine6: wf(6, 'nine'),
 	died: wf(6, 'died'),
 	sevenFlights: wf(7, 'seven'),
 	overweight: wf(7, 'overweight'),
+	n7: wf(7, 'n'),
+	found7: wf(7, 'found'),
 	airplanes: wf(7, "airplane's"),
 	tenDays: wf(7, 'ten'),
 	rule: wf(8, 'rule'),
 	manifests: wf(8, 'manifests'),
+	record8: wf(8, 'record'),
+	one8: wf(8, 'one'),
 	audit: wf(8, 'audit'),
+	asked8: wf(8, 'asked'),
 	four: wf(8, 'four'),
 	nineteen: wf(8, 'nineteen'),
 	read: wf(9, 'read'),
@@ -112,6 +121,9 @@ const ShotTrack: React.FC = () => {
 				</div>
 			</AbsoluteFill>
 			<Source text="NTSB AIR-26-05 · FIG. 1 · GROUND TRACK" />
+			<div style={{position: 'absolute', right: 96, top: 64, opacity: lead(f, F.four0 - 4, 10), ...T(34, {color: colors.ink, fontWeight: 700, background: 'rgba(10,13,18,0.86)', border: `1px solid ${colors.cyan}`, padding: '8px 16px 6px'})}}>
+				FLIGHT 445 <span style={{color: colors.cyan, fontWeight: 400}}>· N321BA</span>
+			</div>
 			<div style={{position: 'absolute', left: 840, top: 330, opacity: tagO, ...T(30, {color: colors.ink, background: 'rgba(10,13,18,0.86)', border: `1px solid ${colors.red}`, padding: '8px 16px 6px'})}}>
 				<span style={{color: colors.red}}>LAST ADS-B</span> 15:20:09 AKST · 1,325 FT <span style={{color: colors.sub}}>(404 m)</span>
 			</div>
@@ -214,7 +226,7 @@ const ShotPaper: React.FC = () => {
 				start={CUT.paper}
 				push={{from: F.paperwork, to: F.fortyFour - 6, focus: {x: 1090, y: 300, w: 830, h: 260}}}
 				highlights={[
-					{...BOX.tow, start: F.fortyFour - 15, draw: 24},
+					{...BOX.tow, start: F.nine2 - 6, draw: F.fortyFour + 24 - F.nine2},
 					{...BOX.mgtow, start: F.limit - 15, draw: 22},
 				]}
 				label="PILOT FLIGHT REPORT · 445"
@@ -297,7 +309,12 @@ const ShotPhoto: React.FC = () => {
 		<AbsoluteFill style={{background: colors.void, opacity: Math.min(inO, out), overflow: 'hidden'}}>
 			<Img src={media('uscg_wreck.jpg')} style={{position: 'absolute', left: 0, top: 0, width: PHOTO.w, height: PHOTO.h, transformOrigin: '0 0', transform: `translate(${W / 2 - cx * k}px, ${H / 2 - cy * k}px) scale(${k})`}} />
 			<AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(10,13,18,0.55) 0%, rgba(10,13,18,0) 22%, rgba(10,13,18,0) 80%, rgba(10,13,18,0.5) 100%)'}} />
+			<AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 55%, rgba(10,13,18,0) 45%, rgba(10,13,18,0.6) 100%)', opacity: prog(f, F.died, F.died + 60)}} />
 			<Source text="U.S. COAST GUARD PHOTO · RELEASED 07 FEB 2025" />
+			<div style={{position: 'absolute', right: 96, bottom: 64, display: 'flex', gap: 14, ...T(30, {color: colors.ink, fontWeight: 700})}}>
+				<span style={{opacity: vis(f, F.pilot6 - 6, end + 60), background: 'rgba(10,13,18,0.8)', border: `1px solid ${colors.border}`, padding: '8px 16px 6px'}}>PILOT 1</span>
+				<span style={{opacity: vis(f, F.nine6 - 6, end + 60), background: 'rgba(10,13,18,0.8)', border: `1px solid ${colors.border}`, padding: '8px 16px 6px'}}>PASSENGERS 9</span>
+			</div>
 			<div style={{position: 'absolute', left: 72, bottom: 64, opacity: vis(f, F.nome - 10, end + 60), ...T(30, {color: colors.ink, background: 'rgba(10,13,18,0.8)', border: `1px solid ${colors.border}`, padding: '8px 16px 6px'})}}>
 				NORTON SOUND · ABOUT 32 MI EAST OF NOME
 			</div>
@@ -357,13 +374,16 @@ const ShotLedger: React.FC = () => {
 						</div>
 					);
 				})}
-				<div style={{padding: '14px 60px 0', opacity: lead(f, F.tenDays, 12), ...T(26, {color: colors.ink})}}>
-					7 OF 35 LEGS · 28 JAN – 06 FEB 2025 · <span style={{color: colors.sub}}>NTSB AIR-26-05, TABLE 3</span>
+				<div style={{padding: '14px 60px 0', ...T(26, {color: colors.ink})}}>
+					<span style={{opacity: lead(f, F.n7, 10), color: colors.amber, textShadow: `0 0 ${(12 * flash(f, F.found7, 0)).toFixed(1)}px ${colors.amber}`}}>NTSB AIR-26-05, TABLE 3</span>
+					<span style={{opacity: lead(f, F.tenDays, 12)}}> · 7 OF 35 LEGS · 28 JAN – 06 FEB 2025</span>
 				</div>
 			</div>
 			{/* the rule, and the four times it was asked for */}
 			<div style={{position: 'absolute', left: 260, top: 730, opacity: lead(f, F.rule, 12), ...T(34, {color: colors.amber, fontWeight: 700})}}>
-				14 CFR 135.63(c) <span style={{color: colors.ink, fontWeight: 400}}>· LOAD MANIFEST · MULTIENGINE AIRCRAFT ONLY</span>
+				<span style={{textShadow: `0 0 ${(14 * Math.max(flash(f, F.record8, 0), flash(f, F.asked8, 0))).toFixed(1)}px ${colors.amber}`}}>14 CFR 135.63(c)</span>
+				<span style={{color: colors.ink, fontWeight: 400, opacity: lead(f, F.manifests, 10)}}> · LOAD MANIFEST</span>
+				<span style={{color: colors.red, fontWeight: 400, opacity: lead(f, F.one8, 10), textShadow: `0 0 ${(12 * flash(f, F.audit, 0)).toFixed(1)}px ${colors.red}`}}> · MULTIENGINE AIRCRAFT ONLY</span>
 			</div>
 			<div style={{position: 'absolute', left: 260, top: 810, display: 'flex', gap: 22}}>
 				{RECS.map((r, i) => {

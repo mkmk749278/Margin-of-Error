@@ -564,7 +564,8 @@ export const DocCam: React.FC<{
 	note?: string;
 	sourcePulse?: number[];
 	children?: React.ReactNode;
-}> = ({f, page, content, from, keys, hl = [], rings = [], label, source, note, sourcePulse = [], children}) => {
+	drift?: number;
+}> = ({f, page, content, from, keys, hl = [], rings = [], label, source, note, sourcePulse = [], children, drift = 0.17}) => {
 	const {fps} = useVideoConfig();
 	const fit = (b: Box): number => Math.min((W * 0.86) / b.w, (H * 0.72) / b.h);
 	let s = fit(keys[0]);
@@ -578,7 +579,7 @@ export const DocCam: React.FC<{
 		cx += (k.x + k.w / 2 - cx) * t;
 		cy += (k.y + k.h / 2 - cy) * t;
 	}
-	cy += ((f - from) * 0.17) / s; // ~10 px a second down the paper
+	cy += ((f - from) * drift) / s; // ~10 px a second down the paper (long reads pass a smaller drift)
 	const arrive = settle(f, fps, from);
 	const tilt = 4 + (1 - arrive) * 12;
 	const sp = pulses(f, sourcePulse);
@@ -993,7 +994,7 @@ const BAR = {base: 500, top: 170, max: 2100, slot0: 330, slot: 205, w: 44};
 const barH = (lb: number): number => ((BAR.base - BAR.top) * lb) / BAR.max;
 
 /** The ledger, drawn on the film clock; `phase` frames switch on its states (never more than the record shows). */
-const Ledger: React.FC<{f: number; on: number; tiles: number; red: number; both: number; bars: number; paperBars: number; gaps: number; worst: number; grey28: number; firstSweep?: number; mark445?: number; dimAll?: number; legendAt?: number; legendCyan?: number; legendPaper?: number; legendCount?: number}> = ({f, on, tiles, red, both, bars, paperBars, gaps, worst, grey28, firstSweep, mark445, dimAll = 0, legendAt, legendCyan, legendPaper, legendCount}) => {
+export const Ledger: React.FC<{f: number; on: number; tiles: number; red: number; both: number; bars: number; paperBars: number; gaps: number; worst: number; grey28: number; firstSweep?: number; mark445?: number; dimAll?: number; legendAt?: number; legendCyan?: number; legendPaper?: number; legendCount?: number}> = ({f, on, tiles, red, both, bars, paperBars, gaps, worst, grey28, firstSweep, mark445, dimAll = 0, legendAt, legendCyan, legendPaper, legendCount}) => {
 	const reds = LEGS.map((l, i) => (l.red ? i : -1)).filter((i) => i >= 0);
 	const axisO = lead(f, on, 12);
 	return (
@@ -1069,7 +1070,7 @@ const Ledger: React.FC<{f: number; on: number; tiles: number; red: number; both:
 	);
 };
 
-const LedgerStage: React.FC<{f: number; from: number}> = ({f, from}) => (
+export const LedgerStage: React.FC<{f: number; from: number}> = ({f, from}) => (
 	<Stage
 		f={f}
 		dim={0.55}

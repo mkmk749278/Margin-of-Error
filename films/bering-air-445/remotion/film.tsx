@@ -8,9 +8,10 @@ import {act1} from './scenes/act1';
 import {act2} from './scenes/act2';
 import {act3} from './scenes/act3';
 import {act4} from './scenes/act4';
+import {act5} from './scenes/act5';
 import timing from '../vo/timing.json';
 
-const scenes = [...open, ...act1, ...act2, ...act3, ...act4].map((s, i) => ({...s, key: `${i}-${s.id}`}));
+const scenes = [...open, ...act1, ...act2, ...act3, ...act4, ...act5].map((s, i) => ({...s, key: `${i}-${s.id}`}));
 export const FILM_FRAMES: number = timing.durationInFrames;
 
 export const BeringFilm: React.FC = () => {

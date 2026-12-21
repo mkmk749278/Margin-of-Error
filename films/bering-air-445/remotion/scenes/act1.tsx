@@ -250,7 +250,7 @@ const ShotCover: React.FC = () => {
 				sourcePulse={[F.n14, F.accident14, F.investigator14, F.released14]}
 			>
 				<Pop f={f} at={F.released14} style={{right: 96, bottom: 110}}>
-					<Parts f={f} parts={[{text: 'RELEASED', at: F.released14}, {text: ' 03 JUL', at: F.july14, tone: colors.amber}, {text: ' 20', at: F.twenty14, tone: colors.amber}, {text: '26', at: F.twentySix14, tone: colors.amber}]} size={34} />
+					<Parts f={f} parts={[{text: 'RELEASED', at: F.released14}, {text: ' 30 JUL', at: F.july14, tone: colors.amber}, {text: ' 20', at: F.twenty14, tone: colors.amber}, {text: '26', at: F.twentySix14, tone: colors.amber}, {text: ' · DATED 03 JUL', at: F.twentySix14 + 24}]} size={34} />
 				</Pop>
 			</DocCam>
 		</AbsoluteFill>

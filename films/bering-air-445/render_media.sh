@@ -34,7 +34,7 @@ enc "$FT/clips/faa_ice_stall_1435-1485.mp4" 24 8 faa_ice
 # (Ops Att 15 p. 2) and the flight report for flight 830 (Ops Att 14 p. 2), and the four NTSB recommendation letters
 # (ntsb.gov, page 1); the operator's hangar at Nome (Commons, public domain) on a mount
 mkdir -p "$OUT/docs"
-for p in 11 40 42 48 50 51 53 65 68 69 70 73 74; do pdftoppm -r 150 -f $p -l $p -png -singlefile "$R" "$OUT/docs/air_p$p"; done; echo air_pages
+for p in 11 40 42 48 49 50 51 53 65 68 69 70 73 74 80 81 82; do pdftoppm -r 150 -f $p -l $p -png -singlefile "$R" "$OUT/docs/air_p$p"; done; echo air_pages
 pdftoppm -r 150 -f 2 -l 2 -png -singlefile "$REC/Ops_Att15_weight_balance.pdf" "$OUT/docs/att15_445"; echo att15_445
 pdftoppm -r 230 -f 2 -l 2 -png -singlefile "$REC/Ops_Att14_pilot_flight_reports_06FEB.pdf" "$OUT/docs/pfr_830"; echo pfr_830
 L=$REC/letters; mkdir -p "$L"
@@ -43,3 +43,6 @@ for x in A89_135:rec_1989 A99_59_63:rec_2000 A-15-029:rec_2015 A-24-017-019:rec_
   pdftoppm -r 150 -f 1 -l 1 -png -singlefile "$L/$u.pdf" "$OUT/docs/${x##*:}"; echo "${x##*:}"
 done
 cp "$FT/footage/clip10.jpg" "$OUT/hangar_nome.jpg"; echo hangar_nome
+# Act V: the 2026 letter's pages 2-3 (the reiteration, the chair's signature); the FAA party submission (docket)
+for p in 2 3; do pdftoppm -r 150 -f $p -l $p -png -singlefile "$L/A-26-064-065.pdf" "$OUT/docs/rec_2026_p$p"; echo rec_2026_p$p; done
+for p in 1 5; do pdftoppm -r 150 -f $p -l $p -png -singlefile "$REC/FAA_party_submission.pdf" "$OUT/docs/faa_sub_p$p"; echo faa_sub_p$p; done
