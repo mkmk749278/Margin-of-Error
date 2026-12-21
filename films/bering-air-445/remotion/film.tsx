@@ -4,12 +4,13 @@ import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {colors} from '../../../lib/remotion/brand';
 import {open} from './scenes/open';
+import {act1} from './scenes/act1';
 import {act2} from './scenes/act2';
 import {act3} from './scenes/act3';
 import {act4} from './scenes/act4';
 import timing from '../vo/timing.json';
 
-const scenes = [...open, ...act2, ...act3, ...act4].map((s, i) => ({...s, key: `${i}-${s.id}`}));
+const scenes = [...open, ...act1, ...act2, ...act3, ...act4].map((s, i) => ({...s, key: `${i}-${s.id}`}));
 export const FILM_FRAMES: number = timing.durationInFrames;
 
 export const BeringFilm: React.FC = () => {

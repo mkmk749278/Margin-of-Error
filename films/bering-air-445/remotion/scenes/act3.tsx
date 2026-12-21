@@ -432,6 +432,7 @@ const F = {
 	n101: wf(101, 'n'),
 	that102: wf(102, 'that', 1),
 	not102: wf(102, 'not'),
+	regulator75: wf(75, 'regulator?'),
 	weight45: wf(45, 'weight'),
 	nine45: wf(45, 'nine'),
 	day46: wf(46, 'day'),
@@ -510,11 +511,11 @@ const fadeIn = (f: number, a: number, n = 8): number => interpolate(f, [a, a + n
 const fadeOut = (f: number, b: number, n = 8): number => 1 - interpolate(f, [b - n, b], [0, 1], clamp);
 /** A shot's opacity: in over 8 frames at its cut, out over the 8 frames after the next cut (a short dissolve). */
 const shotO = (f: number, from: number, to: number): number => Math.min(fadeIn(f, from, 8), to === CUT.end ? 1 : fadeOut(f, to + 8, 8));
-const pulses = (f: number, frames: number[]): number => Math.max(0, ...frames.map((x) => flash(f, x, 0)));
-const chipStyle = (tone: string, size = 30): React.CSSProperties => ({display: 'inline-block', ...T(size, {color: tone}), border: `1px solid ${tone}`, background: 'rgba(10,13,18,0.88)', padding: '6px 14px 4px', whiteSpace: 'nowrap'});
+export const pulses = (f: number, frames: number[]): number => Math.max(0, ...frames.map((x) => flash(f, x, 0)));
+export const chipStyle = (tone: string, size = 30): React.CSSProperties => ({display: 'inline-block', ...T(size, {color: tone}), border: `1px solid ${tone}`, background: 'rgba(10,13,18,0.88)', padding: '6px 14px 4px', whiteSpace: 'nowrap'});
 
 /** A label built part by part, each part arriving on its own word (only arrived parts render). */
-const Parts: React.FC<{f: number; parts: {text: string; at: number; tone?: string}[]; size?: number; border?: string; o?: number}> = ({f, parts, size = 30, border = colors.border, o = 1}) => {
+export const Parts: React.FC<{f: number; parts: {text: string; at: number; tone?: string}[]; size?: number; border?: string; o?: number}> = ({f, parts, size = 30, border = colors.border, o = 1}) => {
 	const k0 = lead(f, parts[0].at, 9) * o;
 	if (k0 <= 0) return null;
 	return (
@@ -533,7 +534,7 @@ const Parts: React.FC<{f: number; parts: {text: string; at: number; tone?: strin
 };
 
 /** A chip that arrives on its word, bumps, and optionally leaves. */
-const Pop: React.FC<{f: number; at: number; until?: number; style: React.CSSProperties; children: React.ReactNode}> = ({f, at, until, style, children}) => {
+export const Pop: React.FC<{f: number; at: number; until?: number; style: React.CSSProperties; children: React.ReactNode}> = ({f, at, until, style, children}) => {
 	const {fps} = useVideoConfig();
 	const o = Math.min(lead(f, at, 9), until === undefined ? 1 : 1 - interpolate(f, [until, until + 10], [0, 1], clamp));
 	if (o <= 0) return null;
@@ -541,7 +542,7 @@ const Pop: React.FC<{f: number; at: number; until?: number; style: React.CSSProp
 };
 
 /** A source line, top left, as on every exhibit. */
-const Source: React.FC<{text: string; o?: number; pulse?: number; style?: React.CSSProperties}> = ({text, o = 1, pulse = 0, style}) => (
+export const Source: React.FC<{text: string; o?: number; pulse?: number; style?: React.CSSProperties}> = ({text, o = 1, pulse = 0, style}) => (
 	<div style={{position: 'absolute', left: 72, top: 64, opacity: o, ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.86)', border: `1px solid ${pulse > 0.05 ? colors.amber : colors.border}`, padding: '8px 16px 6px', boxShadow: `0 0 ${(16 * pulse).toFixed(1)}px ${colors.amber}`}), ...style}}>{text}</div>
 );
 
@@ -550,7 +551,7 @@ const Source: React.FC<{text: string; o?: number; pulse?: number; style?: React.
  * on its word; between moves it keeps creeping down the page (never a held frame). Yellow highlights draw across
  * lines; rings flash around a figure. Every page lies in the same desk pose (one tilt, one light, one shadow).
  */
-const DocCam: React.FC<{
+export const DocCam: React.FC<{
 	f: number;
 	page: {w: number; h: number};
 	content: React.ReactNode;
@@ -624,20 +625,20 @@ const DocCam: React.FC<{
 	);
 };
 
-const page = (src: string, w: number, h: number): React.ReactNode => <Img src={media(src)} style={{width: w, height: h, display: 'block'}} />;
-const LETTER = {w: 1275, h: 1650};
-const P1989 = {w: 1296, h: 1650};
-const PFR = {w: 1953, h: 2528};
+export const page = (src: string, w: number, h: number): React.ReactNode => <Img src={media(src)} style={{width: w, height: h, display: 'block'}} />;
+export const LETTER = {w: 1275, h: 1650};
+export const P1989 = {w: 1296, h: 1650};
+export const PFR = {w: 1953, h: 2528};
 
 /** The 3D airplane under a camera that moves on its words; dimmed when it is a backdrop. */
-const Stage: React.FC<{f: number; keys: {frame: number; cam: Cam}[]; dim?: number; xray?: number; load?: number; fuel?: number; air?: boolean; snow?: boolean; prop?: number; shift?: number}> = ({f, keys, dim = 1, xray = 0, load = 0, fuel = 0, air = false, snow = true, prop = 0, shift = 0}) => (
+export const Stage: React.FC<{f: number; keys: {frame: number; cam: Cam}[]; dim?: number; xray?: number; load?: number; fuel?: number; air?: boolean; snow?: boolean; prop?: number; shift?: number}> = ({f, keys, dim = 1, xray = 0, load = 0, fuel = 0, air = false, snow = true, prop = 0, shift = 0}) => (
 	<AbsoluteFill style={{filter: dim < 1 ? `brightness(${dim}) saturate(0.85)` : undefined, transform: shift ? `translateX(${shift}px)` : undefined}}>
 		<Caravan3D width={W} height={H} cam={camOn(f, keys)} xray={xray} load={load} fuel={fuel} snowFrame={snow && !air ? f : undefined} prop={prop} air={air ? {frame: f, pitch: 2, speed: 55} : undefined} />
 	</AbsoluteFill>
 );
 
 /** A page on a mount beside the airplane, with an optional loupe that magnifies one field of the real scan. */
-const Mount: React.FC<{f: number; src: string; pg: {w: number; h: number}; x: number; y: number; w: number; at: number; tilt?: number; out?: number}> = ({f, src, pg, x, y, w, at, tilt = 7, out}) => {
+export const Mount: React.FC<{f: number; src: string; pg: {w: number; h: number}; x: number; y: number; w: number; at: number; tilt?: number; out?: number}> = ({f, src, pg, x, y, w, at, tilt = 7, out}) => {
 	const k = Math.min(prog(f, at - 14, at + 6), out === undefined ? 1 : 1 - prog(f, out, out + 14));
 	if (k <= 0) return null;
 	const h = (pg.h / pg.w) * w;
@@ -647,7 +648,7 @@ const Mount: React.FC<{f: number; src: string; pg: {w: number; h: number}; x: nu
 		</div>
 	);
 };
-const Loupe: React.FC<{f: number; src: string; pg: {w: number; h: number}; region: Box; x: number; y: number; scale: number; at: number; label: string; hlAt?: number; ringAt?: number; tone?: string; out?: number}> = ({f, src, pg, region, x, y, scale, at, label, hlAt, ringAt, tone = colors.amber, out}) => {
+export const Loupe: React.FC<{f: number; src: string; pg: {w: number; h: number}; region: Box; x: number; y: number; scale: number; at: number; label: string; hlAt?: number; ringAt?: number; tone?: string; out?: number}> = ({f, src, pg, region, x, y, scale, at, label, hlAt, ringAt, tone = colors.amber, out}) => {
 	const {fps} = useVideoConfig();
 	const k = Math.min(lead(f, at, 10), out === undefined ? 1 : 1 - interpolate(f, [out, out + 10], [0, 1], clamp));
 	if (k <= 0) return null;
@@ -667,7 +668,7 @@ const Loupe: React.FC<{f: number; src: string; pg: {w: number; h: number}; regio
 };
 
 /** A readout box with a rolling figure (the evidence) and its source line. */
-const Readout: React.FC<{f: number; at: number; title: string; keys: {frame: number; value: number}[]; unit?: string; tone?: string; sub?: string; x: number; y: number; size?: number; out?: number}> = ({f, at, title, keys, unit = 'LB', tone = colors.cyan, sub, x, y, size = 92, out}) => {
+export const Readout: React.FC<{f: number; at: number; title: string; keys: {frame: number; value: number}[]; unit?: string; tone?: string; sub?: string; x: number; y: number; size?: number; out?: number}> = ({f, at, title, keys, unit = 'LB', tone = colors.cyan, sub, x, y, size = 92, out}) => {
 	const o = Math.min(lead(f, at, 12), out === undefined ? 1 : 1 - interpolate(f, [out, out + 10], [0, 1], clamp));
 	if (o <= 0) return null;
 	return (
@@ -725,12 +726,12 @@ const Gauge: React.FC<{f: number; value: number; x: number; top: number; bottom:
 };
 
 // Hero cameras on the ramp (world metres; the nose points +X, the right wing +Z)
-const RAMP_FRONT: Cam = {pos: [12.5, 1.4, 9.8], look: [-0.4, 1.95, 0], fov: 36};
-const RAMP_REAR: Cam = {pos: [-13, 2.4, 10.5], look: [0.4, 2.0, 0], fov: 36};
-const RAMP_HIGH: Cam = {pos: [8, 9.5, 13], look: [-0.5, 1.6, 0], fov: 38};
+export const RAMP_FRONT: Cam = {pos: [12.5, 1.4, 9.8], look: [-0.4, 1.95, 0], fov: 36};
+export const RAMP_REAR: Cam = {pos: [-13, 2.4, 10.5], look: [0.4, 2.0, 0], fov: 36};
+export const RAMP_HIGH: Cam = {pos: [8, 9.5, 13], look: [-0.5, 1.6, 0], fov: 38};
 
 // ── A · 3:31 the flight report for 445, line by line (Ops. Att. 14 p. 3) ────────────────────────────────────────
-const B445 = {
+export const B445 = {
 	header: {x: 250, y: 240, w: 940, h: 130},
 	block: {x: 1150, y: 250, w: 760, h: 320},
 	fuel: {x: 1205, y: 398, w: 130, h: 44},
@@ -1216,7 +1217,7 @@ const ShotNormal: React.FC = () => {
 };
 
 // ── J · 5:36 Bering Air's hangar at Nome (2018, public domain); the SMS rule ──────────────────────────────────
-const HANGAR = {w: 1024, h: 768, crop: 960}; // the source is cropped at x 960: a person at the right edge stays out of frame
+export const HANGAR = {w: 1024, h: 768, crop: 960}; // the source is cropped at x 960: a person at the right edge stays out of frame
 // 1024 px wide, so it goes on a mount (never blown up to the full frame), over a blurred copy of itself
 const ShotHangar: React.FC = () => {
 	const f = useCurrentFrame();
@@ -1404,6 +1405,7 @@ const ShotFaa: React.FC = () => {
 				dim={0.85}
 				keys={[
 					{frame: CUT.faa, cam: {pos: [-14, 4.0, 20], look: [-0.6, 2.3, 0], fov: 34}},
+					{frame: F.regulator75, cam: {pos: [-12.5, 3.7, 18], look: [-0.5, 2.3, 0], fov: 34}},
 					{frame: F.certificate76, cam: {pos: [-10, 3.2, 15], look: [-0.4, 2.3, 0], fov: 34}},
 					{frame: F.overseen76, cam: {pos: [-11, 3.8, 16.5], look: [-0.5, 2.3, 0], fov: 34}},
 					{frame: F.fairbanks76, cam: {pos: [-18, 6.5, 26], look: [-1.0, 2.0, 0], fov: 36}},
@@ -1713,7 +1715,7 @@ const ShotRule: React.FC = () => {
 };
 
 // ── Y · 7:42 flight 445 had one engine ──────────────────────────────────────────────────────────────────────────
-const NOSE: Vec3 = [4.6, 1.95, 0];
+export const NOSE: Vec3 = [4.6, 1.95, 0];
 const ShotEngine: React.FC = () => {
 	const f = useCurrentFrame();
 	const cam = camOn(f, [

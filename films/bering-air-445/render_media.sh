@@ -38,8 +38,8 @@ for p in 11 40 42 48 50 51 53 65 68 69 70 73 74; do pdftoppm -r 150 -f $p -l $p 
 pdftoppm -r 150 -f 2 -l 2 -png -singlefile "$REC/Ops_Att15_weight_balance.pdf" "$OUT/docs/att15_445"; echo att15_445
 pdftoppm -r 230 -f 2 -l 2 -png -singlefile "$REC/Ops_Att14_pilot_flight_reports_06FEB.pdf" "$OUT/docs/pfr_830"; echo pfr_830
 L=$REC/letters; mkdir -p "$L"
-for x in A89_135:rec_1989 A99_59_63:rec_2000 A-15-029:rec_2015 A-24-017-019:rec_2024; do
-  u=${x%%:*}; [[ -s $L/$u.pdf ]] || curl -fsSL -o "$L/$u.pdf" "https://www.ntsb.gov/safety/safety-recs/recletters/$u.pdf"
+for x in A89_135:rec_1989 A99_59_63:rec_2000 A-15-029:rec_2015 A-24-017-019:rec_2024 A-26-064-065:rec_2026; do
+  u=${x%%:*}; [[ -s $L/$u.pdf ]] || [[ ! -s $REC/$u.pdf ]] || cp "$REC/$u.pdf" "$L/$u.pdf"; [[ -s $L/$u.pdf ]] || curl -fsSL -o "$L/$u.pdf" "https://www.ntsb.gov/safety/safety-recs/recletters/$u.pdf"
   pdftoppm -r 150 -f 1 -l 1 -png -singlefile "$L/$u.pdf" "$OUT/docs/${x##*:}"; echo "${x##*:}"
 done
 cp "$FT/footage/clip10.jpg" "$OUT/hangar_nome.jpg"; echo hangar_nome
