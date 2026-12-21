@@ -42,3 +42,25 @@ The owner chose real footage over AI for every realistic shot. We need, most imp
    watermarked uploads.
 4. A table: beat, URL, licence, length, what it shows (as far as you saw), the credit line.
 Do not suggest AI-generated images or video for the film.
+
+## Part B (added 21 DEC 2026, 12:15 IST): the most realistic AI workflow, as a test for the owner
+Do Part A (real footage) first. Then this: the owner is weighing whether to disclose synthetic content on YouTube.
+If they do, the clips must be **far more realistic** than the first Flow test (yours rated 8.5–9; ours: the
+in-flight airplane had no struts, the ice grew as fluffy snow, the tail had boots and a low wing, the paper was
+gibberish). Nothing goes into the film unless the owner decides; this is a test.
+1. **Tell us the best realism workflow you can run today**, from your own tests: e.g. a photoreal still first
+   (Imagen / Nano Banana, iterate until the airplane is right), then Veo image-to-video or "frames to video"
+   (first and last frame) in Flow, then the 1080p upscale. Which models, which settings, prompt structure,
+   negative instructions, how to stop the shape drifting between frames.
+2. **Use the attached references for shape only** (from the [GEMINI-HANDOFF] email): two renders of our 3D
+   208B (`caravan_shape_ref_front34.jpg`, `caravan_shape_ref_side.jpg`) and the NTSB's Figure 2 of the TKS
+   surfaces (`ntsb_fig2_tks_surfaces.jpg`, public domain). The record facts every image must match (NTSB
+   AIR-26-05, 1.3.2): a **four-blade** McCauley propeller; an underbelly cargo pod; TKS porous panels on the wing,
+   strut and tail leading edges (dull grey metal, never black rubber boots); high strut-braced wing; fixed tricycle
+   gear. Plain white, **no livery, no name, no registration**.
+3. **Make the test:** shot 1 (ramp, the airplane parked, light snow, dusk) and shot 5 (in flight low over broken
+   sea ice) through your best workflow: still first, then 8 s of video. Two takes each. Export from Flow (no
+   sparkle watermark) and upload stills and clips to Drive `Margin-of-Error/bering-air-445/flow-test/`, named
+   `v2_ramp_still.png`, `v2_ramp_take1.mp4`, etc. If you cannot export, say so, and the owner downloads them.
+4. Same hard limits as before: no crash, wreckage, people's faces, rescue, documents or text in the picture.
+5. In from_gemini.md: the workflow, the prompts, the links, your honest realism rating, and the credits used.
