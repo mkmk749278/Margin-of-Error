@@ -14,6 +14,8 @@
 #   drive-copy      copies files inside Margin-of-Error/<slug>/ (attach = "from:to from:to", paths under the slug); never deletes
 #   ls              lists every file under Margin-of-Error/<slug>/ (recursive, names and sizes)
 #   studio-cancel   moves Studio-Queue/pending/<task> (a job file this session queued) to failed/
+#   render-media    builds films/<slug>/render_media.sh on the runner from Drive <slug>/records, footage and clips, then
+#                   copies public/films/<slug>/ to Drive <slug>/render-media (what remotion-render.yml pulls); never deletes
 #   studio-status   lists Studio-Queue pending/done/failed and pulls the logs whose name holds `slug` into the artifact
 # No secret value is printed. Inputs go through env, never into the shell text.
 name: drive-ops
@@ -23,7 +25,7 @@ on:
       op:
         description: radar-pull | radar-note | handoff-push | handoff-pull | handoff-status | pull
         type: choice
-        options: [radar-pull, radar-note, handoff-push, handoff-pull, handoff-status, pull, studio-job, studio-status, studio-cancel, ls, pull-folder, drive-copy]
+        options: [radar-pull, radar-note, handoff-push, handoff-pull, handoff-status, pull, studio-job, studio-status, studio-cancel, ls, pull-folder, drive-copy, render-media]
       slug:
         description: film slug (handoff ops)
         default: ""
@@ -50,7 +52,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 40
     env:
       GDRIVE_RCLONE_TOKEN: ${{ secrets.GDRIVE_RCLONE_TOKEN }}
       GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
@@ -125,6 +127,16 @@ jobs:
                 [[ $from =~ ^[A-Za-z0-9._/-]+$ && $to =~ ^[A-Za-z0-9._/-]+$ && $from != *..* && $to != *..* ]] || { echo "::error::bad pair $pair"; exit 1; }
                 GDRIVE_COPY=1 bash scripts/gdrive_move.sh "Margin-of-Error/$SLUG/$from" "Margin-of-Error/$SLUG/$to"
               done ;;
+            render-media)
+              [[ $SLUG =~ ^[a-z0-9-]+$ && -f films/$SLUG/render_media.sh ]] || { echo "::error::a slug with films/<slug>/render_media.sh needed"; exit 1; }
+              sudo apt-get install -y -qq poppler-utils ffmpeg > /dev/null
+              R=assets/$SLUG/records; T=assets/$SLUG/footage/termux
+              bash scripts/gdrive_pull.sh "$SLUG/records" "$R" > /dev/null
+              bash scripts/gdrive_pull.sh "$SLUG/footage" "$T/footage" > /dev/null
+              bash scripts/gdrive_pull.sh "$SLUG/clips" "$T/clips" > /dev/null
+              REC=$R FT=$T bash "films/$SLUG/render_media.sh"
+              du -sh "public/films/$SLUG"; ls -R "public/films/$SLUG" > out/render_media_files.txt
+              bash scripts/upload_gdrive.sh --sub "$SLUG/render-media" "public/films/$SLUG" ;;
             ls)
               [[ $SLUG =~ ^[a-z0-9-]+$ ]] || { echo "::error::slug needed"; exit 1; }
               GDRIVE_LS_RECURSIVE=1 GDRIVE_LS=1 bash scripts/gdrive_pull.sh "$SLUG" - ;;

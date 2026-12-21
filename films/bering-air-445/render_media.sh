@@ -30,3 +30,16 @@ enc() { ffmpeg -v error -y -ss "$2" -t "$3" -i "$1" -an -vf "scale=1920:1080:for
 enc "$FT/footage/yt_8ZcRFmlSoSY.mp4" 34 8.5 sld_small
 enc "$FT/footage/yt_8ZcRFmlSoSY.mp4" 58.5 5.6 sld_large
 enc "$FT/clips/faa_ice_stall_1435-1485.mp4" 24 8 faa_ice
+# Act III desk pages (media_manifest.csv): report pages at 150 dpi (PDF page numbers), the docket's W&B sheet for 445
+# (Ops Att 15 p. 2) and the flight report for flight 830 (Ops Att 14 p. 2), and the four NTSB recommendation letters
+# (ntsb.gov, page 1); the operator's hangar at Nome (Commons, public domain) on a mount
+mkdir -p "$OUT/docs"
+for p in 11 40 42 48 50 51 53 65 68 69 70 73 74; do pdftoppm -r 150 -f $p -l $p -png -singlefile "$R" "$OUT/docs/air_p$p"; done; echo air_pages
+pdftoppm -r 150 -f 2 -l 2 -png -singlefile "$REC/Ops_Att15_weight_balance.pdf" "$OUT/docs/att15_445"; echo att15_445
+pdftoppm -r 230 -f 2 -l 2 -png -singlefile "$REC/Ops_Att14_pilot_flight_reports_06FEB.pdf" "$OUT/docs/pfr_830"; echo pfr_830
+L=$REC/letters; mkdir -p "$L"
+for x in A89_135:rec_1989 A99_59_63:rec_2000 A-15-029:rec_2015 A-24-017-019:rec_2024; do
+  u=${x%%:*}; [[ -s $L/$u.pdf ]] || curl -fsSL -o "$L/$u.pdf" "https://www.ntsb.gov/safety/safety-recs/recletters/$u.pdf"
+  pdftoppm -r 150 -f 1 -l 1 -png -singlefile "$L/$u.pdf" "$OUT/docs/${x##*:}"; echo "${x##*:}"
+done
+cp "$FT/footage/clip10.jpg" "$OUT/hangar_nome.jpg"; echo hangar_nome
