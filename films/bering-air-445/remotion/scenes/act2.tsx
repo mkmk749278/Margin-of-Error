@@ -154,7 +154,7 @@ const CUT = {
 // ── Shared pieces ───────────────────────────────────────────────────────────────────────────────────────────────
 const fadeIn = (f: number, a: number, n = 8): number => interpolate(f, [a, a + n], [0, 1], clamp);
 const fadeOut = (f: number, b: number, n = 8): number => 1 - interpolate(f, [b - n, b], [0, 1], clamp);
-const shotO = (f: number, from: number, to: number): number => Math.min(fadeIn(f, from, 8), to === CUT.end ? 1 : fadeOut(f, to + 8, 8));
+const shotO = (f: number, from: number, to: number): number => Math.min(from === CUT.start ? 1 : fadeIn(f, from, 8), to === CUT.end ? 1 : fadeOut(f, to + 8, 8));
 const pulses = (f: number, frames: number[]): number => Math.max(0, ...frames.map((x) => flash(f, x, 0)));
 
 const Source: React.FC<{text: string; o?: number; style?: React.CSSProperties}> = ({text, o = 1, style}) => (

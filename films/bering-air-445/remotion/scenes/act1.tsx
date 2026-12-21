@@ -89,7 +89,7 @@ const CUT = {
 
 const fadeIn = (f: number, a: number, n = 8): number => interpolate(f, [a, a + n], [0, 1], clamp);
 const fadeOut = (f: number, b: number, n = 8): number => 1 - interpolate(f, [b - n, b], [0, 1], clamp);
-const shotO = (f: number, from: number, to: number): number => Math.min(fadeIn(f, from, 8), to === CUT.end ? 1 : fadeOut(f, to + 8, 8));
+const shotO = (f: number, from: number, to: number): number => Math.min(from === CUT.start ? 1 : fadeIn(f, from, 8), to === CUT.end ? 1 : fadeOut(f, to + 8, 8));
 
 // ── K1 · 0:52 the sixth of February: the flight, who was aboard, one engine ──────────────────────────────────────
 /** Seats of the 208B as flown (one pilot, nine passengers, AIR-26-05 1.1): a plan view, lit on their words. */

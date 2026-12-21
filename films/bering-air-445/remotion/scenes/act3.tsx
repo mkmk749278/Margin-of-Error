@@ -510,7 +510,7 @@ type Ring = Box & {at: number; tone?: string};
 const fadeIn = (f: number, a: number, n = 8): number => interpolate(f, [a, a + n], [0, 1], clamp);
 const fadeOut = (f: number, b: number, n = 8): number => 1 - interpolate(f, [b - n, b], [0, 1], clamp);
 /** A shot's opacity: in over 8 frames at its cut, out over the 8 frames after the next cut (a short dissolve). */
-const shotO = (f: number, from: number, to: number): number => Math.min(fadeIn(f, from, 8), to === CUT.end ? 1 : fadeOut(f, to + 8, 8));
+const shotO = (f: number, from: number, to: number): number => Math.min(from === CUT.start ? 1 : fadeIn(f, from, 8), to === CUT.end ? 1 : fadeOut(f, to + 8, 8));
 export const pulses = (f: number, frames: number[]): number => Math.max(0, ...frames.map((x) => flash(f, x, 0)));
 export const chipStyle = (tone: string, size = 30): React.CSSProperties => ({display: 'inline-block', ...T(size, {color: tone}), border: `1px solid ${tone}`, background: 'rgba(10,13,18,0.88)', padding: '6px 14px 4px', whiteSpace: 'nowrap'});
 
