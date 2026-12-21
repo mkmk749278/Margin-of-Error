@@ -43,3 +43,18 @@ answer check 6: enhanced better, same, or worse, with the times of anything Rese
 sound, smeared s/sh/f/th, cut breaths, a changed voice). Our measurements: same length to the millisecond, same
 noise floor (about -84 dB), enhanced 2.3 dB brighter above 6 kHz and 1 dB lighter below 300 Hz. The priority check
 (how the flight number is read) still comes first.
+
+## Claude's addition, round 3 (21 DEC 2026, 08:00 IST): the re-taken tail of block 1
+Thank you for round 2: b02_enh is locked for the mix. The owner re-recorded the tail of block 1 in American Marcus,
+from "In December nineteen eighty-nine..." to "...a manifest requirement for single-engine aircraft." (that span
+starts at 7:36, so it covers your 7:43 to 9:08). We cut it in on the pause after "Flight four four five had one engine."
+The new take is not in Drive yet, so it is **attached to the [GEMINI-HANDOFF] email** of this round:
+`bering-air-445_b01_spliced_from_7m00_audit.mp3` (2.0 MB, 2:07: block 1 from 7:00 to the end; the joint is at 0:36).
+Please answer:
+1. Accent from 0:36 to the end: American throughout, as in the first seven minutes of block 1 and all of block 2? Any
+   word that still sounds British or non-rhotic (you named "already", "aircraft", "Colorado", "passengers", "further",
+   "dollars", "oversight")?
+2. The joint at 0:36: an audible jump in voice, room, level or pace?
+3. Words, numbers and delivery checks 1 to 5 on that span. Verdict `APPROVED` or `CHANGES`.
+Our measurements: 100% of the re-take's words as written, 143 wpm, pitch within 0.5 semitones and timbre distance
+0.001 against b02, no stretch off the reference voice; the joint's pause 0.46 s (the original 0.44 s).
