@@ -16,6 +16,9 @@
 #   studio-cancel   moves Studio-Queue/pending/<task> (a job file this session queued) to failed/
 #   render-media    builds films/<slug>/render_media.sh on the runner from Drive <slug>/records, footage and clips, then
 #                   copies public/films/<slug>/ to Drive <slug>/render-media (what remotion-render.yml pulls); never deletes
+#   mix             rebuilds films/<slug>/assets/vo/film_vo.wav from Drive <slug>/vo/enhanced (films/<slug>/sound/vo_build.sh),
+#                   pulls the music and effects, runs scripts/mix_film.py and puts assets/mix/*.wav in Drive <slug>/mix;
+#                   the report comes back in the artifact. Never deletes.
 #   studio-status   lists Studio-Queue pending/done/failed and pulls the logs whose name holds `slug` into the artifact
 # No secret value is printed. Inputs go through env, never into the shell text.
 name: drive-ops
@@ -25,7 +28,7 @@ on:
       op:
         description: radar-pull | radar-note | handoff-push | handoff-pull | handoff-status | pull
         type: choice
-        options: [radar-pull, radar-note, handoff-push, handoff-pull, handoff-status, pull, studio-job, studio-status, studio-cancel, ls, pull-folder, drive-copy, render-media]
+        options: [radar-pull, radar-note, handoff-push, handoff-pull, handoff-status, pull, studio-job, studio-status, studio-cancel, ls, pull-folder, drive-copy, render-media, mix]
       slug:
         description: film slug (handoff ops)
         default: ""
@@ -137,6 +140,22 @@ jobs:
               REC=$R FT=$T bash "films/$SLUG/render_media.sh"
               du -sh "public/films/$SLUG"; ls -R "public/films/$SLUG" > out/render_media_files.txt
               bash scripts/upload_gdrive.sh --sub "$SLUG/render-media" "public/films/$SLUG" ;;
+            mix)
+              [[ $SLUG =~ ^[a-z0-9-]+$ && -f films/$SLUG/sound/mix.json && -f films/$SLUG/sound/vo_build.sh ]] || { echo "::error::a slug with sound/mix.json and sound/vo_build.sh needed"; exit 1; }
+              sudo apt-get update -qq > /dev/null && sudo apt-get install -y -qq ffmpeg > /dev/null
+              pip install -q numpy==2.5.3 scipy==1.18.1
+              F=films/$SLUG
+              bash scripts/gdrive_pull.sh "$SLUG/vo/enhanced" "assets/$SLUG/vo/enhanced" > /dev/null
+              cp "$F/vo/timing.json" out/timing.keep.json   # the measured, word-fixed timeline stays the one in git
+              bash "$F/sound/vo_build.sh" "assets/$SLUG/vo/enhanced" | tee out/vo_build.txt
+              cp out/timing.keep.json "$F/vo/timing.json"; rm out/timing.keep.json
+              ids=$(python3 -c "import json,sys; print(' '.join(sorted({m['file'].split('/')[-1][:-4] for m in json.load(open(sys.argv[1]))['music']})))" "$F/sound/mix.json")
+              bash scripts/music_pull.sh "$F/assets/music" $ids > /dev/null
+              bash scripts/gdrive_pull.sh "four-missing-bolts/assets/el" "$F/assets/el" > /dev/null
+              python3 scripts/sfx_synth.py "$F/assets/sfx" > /dev/null
+              python3 scripts/mix_film.py "$F" | tail -20
+              cp "$F/sound/mix_report.md" out/; md5sum "$F"/assets/mix/*.wav | tee out/mix_md5.txt
+              bash scripts/upload_gdrive.sh --sub "$SLUG/mix" "$F/assets/mix" ;;
             ls)
               [[ $SLUG =~ ^[a-z0-9-]+$ ]] || { echo "::error::slug needed"; exit 1; }
               GDRIVE_LS_RECURSIVE=1 GDRIVE_LS=1 bash scripts/gdrive_pull.sh "$SLUG" - ;;

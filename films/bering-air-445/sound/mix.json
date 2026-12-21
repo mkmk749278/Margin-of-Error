@@ -1,0 +1,109 @@
+{
+ "_doc": "Mix plan for scripts/mix_film.py (PLAYBOOK §12). Times in film seconds (vo/timing.json; film 965.55 s). Music: the channel's own library (Music-Library/forensic, PLAYBOOK §12.1), continuous from 0:01 to the end with overlapping 4 s crossfades: Act I fx08 (the clock: the weight against the limit), Act II fx02 (how the airplane and the rule were meant to work), Act III fx03 (the operator's paper) then fx07 (the letters and the regulator's file) then fx09 (signature 2, the FAA's own sentence and the act turn), Act IV fx04 (the stall), Act V fx05 to the last line, fx10 under the outro. No released recordings in this film (vo/timing.json clips is empty). Effects: the channel's bank (ElevenLabs effects from Drive four-missing-bolts/assets/el, the seeded synth bank from assets/sfx), reused; every cue comes from the picture (sound/cues.json, exported by sound/export_cues.ts).",
+ "target_lufs": -14.0,
+ "max_tp": -1.0,
+ "voice": {
+  "comp_threshold_db": -34,
+  "comp_ratio": 4,
+  "makeup_db": 4,
+  "peak_dbtp": -2.8,
+  "target_lufs": -14.3
+ },
+ "music_duck_db": 7,
+ "clip_duck_db": 14,
+ "room": {
+  "file": "assets/el/room_tone.mp3",
+  "rms_db": -31
+ },
+ "clips": [],
+ "music": [
+  {
+   "file": "assets/music/fx08_countdown.wav",
+   "start": 1.0,
+   "end": 98.1,
+   "rms_db": -25,
+   "fade_in": 3,
+   "fade_out": 4,
+   "why": "Act I, the incident: the airplane's weight against the paper's, the toll, the open loop"
+  },
+  {
+   "file": "assets/music/fx02_mechanism.wav",
+   "start": 94.1,
+   "end": 216.3,
+   "rms_db": -24,
+   "fade_in": 4,
+   "fade_out": 4,
+   "why": "Act II, the mechanism: the Caravan, the limits, the stall margin"
+  },
+  {
+   "file": "assets/music/fx03_boardroom.wav",
+   "start": 212.3,
+   "end": 386.0,
+   "rms_db": -24,
+   "fade_in": 4,
+   "fade_out": 4,
+   "why": "Act III, the operator: growth, the paper fuel, the ledger"
+  },
+  {
+   "file": "assets/music/fx07_evidence.wav",
+   "start": 382.0,
+   "end": 555.0,
+   "rms_db": -25,
+   "fade_in": 4,
+   "fade_out": 4,
+   "why": "Act III, the documents: the NPRM, the four letters, the regulator's replies"
+  },
+  {
+   "file": "assets/music/fx09_aftermath.wav",
+   "start": 551.0,
+   "end": 622.7,
+   "rms_db": -25,
+   "fade_in": 4,
+   "fade_out": 4,
+   "why": "Act III close: the fourth letter, the FAA's own sentence, the act turn",
+   "from": 10
+  },
+  {
+   "file": "assets/music/fx04_cascade.wav",
+   "start": 618.7,
+   "end": 767.0,
+   "rms_db": -25,
+   "fade_in": 3,
+   "fade_out": 4,
+   "why": "Act IV, the cascade: ice, airspeed, the stall"
+  },
+  {
+   "file": "assets/music/fx05_verdict.wav",
+   "start": 763.0,
+   "end": 935.5,
+   "rms_db": -25,
+   "fade_in": 4,
+   "fade_out": 4,
+   "why": "Act V, the verdict: findings, probable cause, the letters, the responses, the rule"
+  },
+  {
+   "file": "assets/music/fx10_signoff.wav",
+   "start": 931.5,
+   "end": 965.5,
+   "rms_db": -25,
+   "fade_in": 4,
+   "fade_out": 3,
+   "why": "the last lines and the outro"
+  }
+ ],
+ "silences": [],
+ "sfx_trim_db": 0,
+ "sfx_files": {
+  "paper_slide": "assets/el/paper_slide.mp3",
+  "stamp": "assets/el/stamp.mp3",
+  "highlighter": "assets/el/highlighter.mp3",
+  "relay_click": "assets/el/relay_click.mp3",
+  "metal_snap_sub": "assets/el/metal_crack.mp3",
+  "pressure_drop": "assets/el/decompression.mp3",
+  "quartz_tick": "assets/sfx/quartz_tick.wav",
+  "pen_scratch": "assets/sfx/pen_scratch.wav",
+  "whoosh": "assets/sfx/whoosh.wav",
+  "cockpit_chime": "assets/sfx/cockpit_chime.wav",
+  "transformer_hum": "assets/sfx/transformer_hum.wav"
+ }
+}

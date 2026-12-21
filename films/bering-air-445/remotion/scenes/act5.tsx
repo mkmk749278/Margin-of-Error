@@ -997,8 +997,18 @@ export const act5: SceneDef[] = [
 		{frame: F.reply156, sfx: 'relay_click', gainDb: -16},
 		{frame: F.three156, sfx: 'relay_click', gainDb: -16},
 	]),
-	sc('a5-statements', CUT.statements, CUT.suits, ShotStatements, [{frame: CUT.statements, sfx: 'paper_slide', gainDb: -18}]),
-	sc('a5-suits', CUT.suits, CUT.rule, ShotSuits, [{frame: F.allegations162, sfx: 'stamp', gainDb: -14}]),
+	sc('a5-statements', CUT.statements, CUT.suits, ShotStatements, [
+		{frame: CUT.statements, sfx: 'paper_slide', gainDb: -18},
+		{frame: F.declined157, sfx: 'relay_click', gainDb: -20},
+		{frame: F.week158, sfx: 'relay_click', gainDb: -20},
+		{frame: F.email159, sfx: 'relay_click', gainDb: -22},
+	]),
+	sc('a5-suits', CUT.suits, CUT.rule, ShotSuits, [
+		{frame: F.families160, sfx: 'paper_slide', gainDb: -18},
+		{frame: F.suits161, sfx: 'relay_click', gainDb: -20},
+		{frame: F.allegations162, sfx: 'stamp', gainDb: -14},
+		{frame: F.bering163, sfx: 'relay_click', gainDb: -20},
+	]),
 	sc('a5-rule', CUT.rule, CUT.legs, ShotRule, [
 		{frame: CUT.rule, sfx: 'paper_slide', gainDb: -16},
 		{frame: F.multiengine164 - 14, sfx: 'highlighter', gainDb: -12},
