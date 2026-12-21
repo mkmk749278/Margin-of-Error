@@ -1,0 +1,1205 @@
+1
+00:00:00,120 --> 00:00:06,712
+Bering Air flight 445 took off from
+Unalakleet, Alaska, about 736 pounds
+
+2
+00:00:06,752 --> 00:00:08,274
+over its maximum weight.
+
+3
+00:00:08,581 --> 00:00:11,282
+That is the NTSB's estimate.
+
+4
+00:00:11,434 --> 00:00:16,260
+The paperwork said 9,044 pounds,
+under the limit it listed.
+
+5
+00:00:16,500 --> 00:00:21,890
+The airplane's own avionics
+logged 1,464 pounds of fuel.
+
+6
+00:00:22,160 --> 00:00:24,308
+The flight report said 1,000.
+
+7
+00:00:24,579 --> 00:00:27,172
+It went down on the
+sea ice, short of Nome.
+
+8
+00:00:27,451 --> 00:00:29,959
+The pilot and nine passengers died.
+
+9
+00:00:31,406 --> 00:00:35,644
+It was one of seven overweight flights
+the NTSB found in that airplane's
+
+10
+00:00:35,684 --> 00:00:37,008
+last ten days.
+
+11
+00:00:37,236 --> 00:00:40,602
+And the rule that would have made
+its manifests a required record, one
+
+12
+00:00:40,642 --> 00:00:45,429
+inspectors could audit, had been
+asked for four times since 1989.
+
+13
+00:00:45,748 --> 00:00:48,980
+We read the final report
+and the FAA's replies.
+
+14
+00:00:49,287 --> 00:00:51,649
+Then we put the paper beside the airplane.
+
+15
+00:00:52,017 --> 00:00:54,655
+The sixth of February, 2025.
+
+16
+00:00:54,846 --> 00:00:59,290
+A scheduled commuter flight, Unalakleet
+to Nome, across Norton Sound:
+
+17
+00:00:59,590 --> 00:01:02,693
+one pilot, nine passengers, one engine.
+
+18
+00:01:03,081 --> 00:01:08,381
+By then, the NTSB found, Bering Air was
+the only passenger-carrying operator
+
+19
+00:01:08,421 --> 00:01:09,421
+in the region.
+
+20
+00:01:09,618 --> 00:01:16,291
+The NTSB, America's accident investigator,
+released its final report in July 2026.
+
+21
+00:01:16,617 --> 00:01:20,933
+Its findings reach the FAA,
+the US aviation regulator, too.
+
+22
+00:01:21,225 --> 00:01:23,261
+The airplane recorded one number.
+
+23
+00:01:23,438 --> 00:01:24,913
+The paper said another.
+
+24
+00:01:25,191 --> 00:01:26,977
+So where did the margin run out:
+
+25
+00:01:27,139 --> 00:01:30,290
+on the wing, on the
+paper, or in the rulebook?
+
+26
+00:01:34,159 --> 00:01:36,228
+Start with the airplane as it was built.
+
+27
+00:01:36,404 --> 00:01:42,036
+A Textron 208B, a Caravan: one
+engine, nine passenger seats.
+
+28
+00:01:42,332 --> 00:01:46,880
+Along the leading edges of its wings
+and tail run porous titanium panels.
+
+29
+00:01:47,128 --> 00:01:50,793
+A pump pushes fluid through
+them, to prevent and remove ice.
+
+30
+00:01:51,116 --> 00:01:55,373
+The NTSB found the system worked that
+day, and kept the protected surfaces
+
+31
+00:01:55,413 --> 00:01:57,119
+free of significant ice.
+
+32
+00:01:57,281 --> 00:02:00,624
+But it was not approved for
+supercooled large droplets:
+
+33
+00:02:00,824 --> 00:02:05,268
+freezing drizzle or freezing rain,
+beyond what icing certification covers.
+
+34
+00:02:05,540 --> 00:02:08,418
+The airplane met icing
+worse than forecast.
+
+35
+00:02:08,854 --> 00:02:11,311
+This airplane had two maximum weights.
+
+36
+00:02:11,523 --> 00:02:16,680
+A modification approved by the
+FAA raised it to 9,062 pounds.
+
+37
+00:02:16,884 --> 00:02:20,708
+But whenever ice was known or forecast,
+the airplane's handbook kept the
+
+38
+00:02:20,748 --> 00:02:24,452
+original limit: 8,807 pounds.
+
+39
+00:02:24,770 --> 00:02:29,360
+Company staff and the FAA's inspector
+told investigators that Bering Air flew
+
+40
+00:02:29,400 --> 00:02:31,203
+icing flights at the higher one.
+
+41
+00:02:31,464 --> 00:02:34,115
+That afternoon, icing was forecast.
+
+42
+00:02:34,404 --> 00:02:40,300
+Against that lower limit, even the
+paperwork's own figure was 237 pounds over.
+
+43
+00:02:40,732 --> 00:02:44,313
+Weight has a price, and the
+price is paid in airspeed.
+
+44
+00:02:44,353 --> 00:02:49,239
+The handbook puts this airplane's stall
+speed at 78 knots in level flight, at
+
+45
+00:02:49,279 --> 00:02:50,380
+maximum weight.
+
+46
+00:02:50,534 --> 00:02:55,207
+The NTSB's performance study found that,
+at almost a thousand pounds over the
+
+47
+00:02:55,247 --> 00:02:59,117
+icing limit, the extra weight
+raised it by about six knots.
+
+48
+00:02:59,437 --> 00:03:01,518
+So who watches the airspeed?
+
+49
+00:03:01,722 --> 00:03:06,442
+In icing, the certified stall warning
+is the low airspeed awareness system.
+
+50
+00:03:06,604 --> 00:03:12,355
+Below 97.5 knots, give or take two, it
+sounds an intermittent horn, flashes a
+
+51
+00:03:12,395 --> 00:03:15,280
+light on the panel, and
+disconnects the autopilot.
+
+52
+00:03:15,476 --> 00:03:17,653
+It warns at a fixed speed.
+
+53
+00:03:17,840 --> 00:03:20,599
+The stall speed it guards
+moves with the weight.
+
+54
+00:03:20,904 --> 00:03:24,931
+Six knots of margin, gone to weight,
+and a warning that hands the airplane
+
+55
+00:03:24,971 --> 00:03:27,054
+back to the pilot at 99.
+
+56
+00:03:27,407 --> 00:03:28,617
+Now, the paper.
+
+57
+00:03:32,326 --> 00:03:37,122
+The flight report for flight 445 was
+produced by the company's own software,
+
+58
+00:03:37,162 --> 00:03:38,947
+from figures the pilot entered.
+
+59
+00:03:39,209 --> 00:03:41,300
+Fuel: 1,000 pounds.
+
+60
+00:03:41,434 --> 00:03:44,984
+The avionics: 1,464.
+
+61
+00:03:45,227 --> 00:03:48,678
+Maximum takeoff weight: 9,062.
+
+62
+00:03:48,898 --> 00:03:53,142
+That was the higher limit, the one the
+company used on icing flights, on a day
+
+63
+00:03:53,182 --> 00:03:54,683
+with icing forecast.
+
+64
+00:03:54,868 --> 00:03:57,822
+Total: 9,044 pounds.
+
+65
+00:03:57,971 --> 00:04:02,522
+The NTSB's estimate: about 9,798.
+
+66
+00:04:02,766 --> 00:04:04,356
+It was not one flight.
+
+67
+00:04:04,495 --> 00:04:09,510
+On the airplane's first leg that day,
+out of Nome, the paper said 1,200
+
+68
+00:04:09,550 --> 00:04:10,550
+pounds of fuel.
+
+69
+00:04:10,670 --> 00:04:14,328
+The avionics recorded 1,842.
+
+70
+00:04:14,613 --> 00:04:19,061
+Every manifest the NTSB reviewed for
+this airplane used the same empty
+
+71
+00:04:19,101 --> 00:04:21,906
+weight, 5,500 pounds.
+
+72
+00:04:22,045 --> 00:04:26,911
+By the company's own formula, it
+should have been about 118 pounds more.
+
+73
+00:04:27,118 --> 00:04:31,928
+The NTSB built its estimate from
+the company's manifest, FAA data
+
+74
+00:04:31,968 --> 00:04:33,150
+and the avionics.
+
+75
+00:04:33,359 --> 00:04:36,751
+It names two gaps: fuel, and empty weight.
+
+76
+00:04:36,991 --> 00:04:40,135
+Its weight sheet, in the
+public docket, adds the rest:
+
+77
+00:04:40,255 --> 00:04:46,162
+a fly kit of about 80 pounds, and about 92
+pounds of de-icing fluid, both estimated.
+
+78
+00:04:46,391 --> 00:04:49,718
+So the NTSB went back through
+the airplane's records:
+
+79
+00:04:49,839 --> 00:04:52,424
+35 legs, over ten days.
+
+80
+00:04:52,713 --> 00:04:55,966
+Seven were flown overweight,
+over both limits.
+
+81
+00:04:56,143 --> 00:05:00,193
+On every one of the seven, the fuel on
+the paper was less than the fuel the
+
+82
+00:05:00,233 --> 00:05:01,576
+avionics recorded.
+
+83
+00:05:01,745 --> 00:05:04,127
+The worst was not 445.
+
+84
+00:05:04,167 --> 00:05:07,854
+It was flight 4440, on
+the third of February.
+
+85
+00:05:08,136 --> 00:05:13,431
+Its paper showed 739 pounds less
+fuel than the avionics recorded.
+
+86
+00:05:13,548 --> 00:05:17,798
+It flew 1,160 pounds
+over the higher limit.
+
+87
+00:05:17,957 --> 00:05:21,893
+For the other 28 legs, the
+report publishes no figures.
+
+88
+00:05:21,933 --> 00:05:26,739
+The NTSB's words: a pattern of
+Bering Air manifests having weights
+
+89
+00:05:26,779 --> 00:05:28,621
+underreported by pilots.
+
+90
+00:05:28,676 --> 00:05:31,296
+The report does not find
+that it was deliberate.
+
+91
+00:05:31,430 --> 00:05:34,604
+Its finding: a normalization of deviance.
+
+92
+00:05:34,723 --> 00:05:37,342
+Why didn't the company's
+own checks catch it?
+
+93
+00:05:37,526 --> 00:05:42,761
+Part 135, the US rules for commuter
+and charter flights, would require a
+
+94
+00:05:42,801 --> 00:05:45,949
+safety management system from May 2027.
+
+95
+00:05:46,109 --> 00:05:50,479
+Bering Air's director of safety described
+safety management at the company as
+
+96
+00:05:50,519 --> 00:05:52,443
+in its infantile stages.
+
+97
+00:05:52,565 --> 00:05:56,959
+The avionics data that held the recorded
+fuel existed because the company had
+
+98
+00:05:56,999 --> 00:05:58,583
+switched the recording on.
+
+99
+00:05:58,698 --> 00:06:02,877
+But its procedures and tools, the
+NTSB wrote, could not detect the
+
+100
+00:06:02,917 --> 00:06:03,981
+latent pattern.
+
+101
+00:06:04,104 --> 00:06:08,255
+A flight data monitoring program, a
+routine review of the airplane's recorded
+
+102
+00:06:08,295 --> 00:06:09,878
+data, would have shown it.
+
+103
+00:06:09,993 --> 00:06:11,606
+No rule required one.
+
+104
+00:06:11,785 --> 00:06:12,839
+And the regulator?
+
+105
+00:06:12,955 --> 00:06:17,604
+Bering Air's certificate was overseen
+by a team of three FAA inspectors in
+
+106
+00:06:17,644 --> 00:06:20,929
+Fairbanks, about 520 miles from Nome.
+
+107
+00:06:21,067 --> 00:06:25,931
+The airline had grown rapidly, the NTSB
+found, since its main competitor, Ravn
+
+108
+00:06:25,971 --> 00:06:32,435
+Alaska, went bankrupt in 2020: by the
+accident, 54 pilots and 30 airplanes.
+
+109
+00:06:32,581 --> 00:06:36,290
+Its president described the company
+as accepting an obligation to serve
+
+110
+00:06:36,330 --> 00:06:38,856
+communities that had
+lost their other carrier.
+
+111
+00:06:39,075 --> 00:06:43,822
+The FAA assessed Bering
+Air's risk from 2022 to 2025.
+
+112
+00:06:44,090 --> 00:06:47,147
+None of those assessments
+named the growth as a risk.
+
+113
+00:06:47,228 --> 00:06:49,819
+Every one said no action was required.
+
+114
+00:06:49,991 --> 00:06:54,449
+In the 24 months before the crash,
+the FAA took no enforcement action
+
+115
+00:06:54,489 --> 00:06:55,693
+against Bering Air.
+
+116
+00:06:55,954 --> 00:06:59,790
+The inspector assigned to Bering Air's
+flight operations told investigators
+
+117
+00:06:59,830 --> 00:07:01,416
+how he checked the paperwork.
+
+118
+00:07:01,490 --> 00:07:05,974
+He reviewed archived flight reports,
+and if they passed the smell test, there
+
+119
+00:07:06,014 --> 00:07:08,296
+was typically no reason to dig deeper.
+
+120
+00:07:08,510 --> 00:07:11,882
+Weight and balance, he said, had
+not been a special emphasis item
+
+121
+00:07:11,922 --> 00:07:13,246
+before the accident.
+
+122
+00:07:13,333 --> 00:07:17,597
+He had observed no indications of
+overweight operations, especially chronic
+
+123
+00:07:17,637 --> 00:07:19,038
+overweight operations.
+
+124
+00:07:19,190 --> 00:07:23,720
+After the crash, he told them he did
+not believe flight 445 was the first
+
+125
+00:07:23,760 --> 00:07:25,704
+overweight flight on the certificate.
+
+126
+00:07:25,767 --> 00:07:29,660
+He covered about six operators,
+and called his workload manageable.
+
+127
+00:07:29,890 --> 00:07:30,890
+Now the rule.
+
+128
+00:07:31,091 --> 00:07:37,637
+Federal regulation 135.63, paragraph
+c, requires a load manifest, a written
+
+129
+00:07:37,677 --> 00:07:39,078
+weight-and-balance record.
+
+130
+00:07:39,179 --> 00:07:41,868
+It applies only to multiengine aircraft.
+
+131
+00:07:41,988 --> 00:07:44,368
+Flight 445 had one engine.
+
+132
+00:07:44,523 --> 00:07:50,375
+In December 1989, the NTSB asked
+the FAA to extend that rule to
+
+133
+00:07:50,415 --> 00:07:51,918
+single-engine aircraft.
+
+134
+00:07:52,103 --> 00:07:56,630
+The FAA replied that operators were
+already required to check, before every
+
+135
+00:07:56,670 --> 00:07:59,975
+takeoff, that an aircraft was
+within its maximum weight.
+
+136
+00:08:00,146 --> 00:08:04,824
+A manifest, it said, would not enhance
+the effectiveness or the efficiency of
+
+137
+00:08:04,864 --> 00:08:06,469
+weight and balance programs.
+
+138
+00:08:06,764 --> 00:08:12,169
+In 1999, after another Caravan crash,
+in Colorado, killed the pilot and eight
+
+139
+00:08:12,209 --> 00:08:15,231
+passengers, the NTSB asked again.
+
+140
+00:08:15,567 --> 00:08:18,494
+This time the FAA agreed with the intent.
+
+141
+00:08:18,748 --> 00:08:23,156
+In 2010 it proposed the rule for
+every commuter and charter aircraft.
+
+142
+00:08:23,277 --> 00:08:28,504
+In 2014 the final rule left it out,
+citing the FAA's further review and
+
+143
+00:08:28,544 --> 00:08:33,109
+industry concerns about cost,
+justification and operational impact.
+
+144
+00:08:33,313 --> 00:08:38,476
+The FAA's own estimate for the requirement
+had put its cost at $82 million in
+
+145
+00:08:38,516 --> 00:08:41,758
+present value, against about
+$20 million in benefits.
+
+146
+00:08:42,204 --> 00:08:46,022
+In 2015 the NTSB asked a third time.
+
+147
+00:08:46,179 --> 00:08:50,407
+The FAA answered that existing rules
+on training and testing crews in weight
+
+148
+00:08:50,447 --> 00:08:54,615
+and balance were sufficient, and
+that, from past experience, it did not
+
+149
+00:08:54,655 --> 00:08:57,039
+believe it would be
+successful in rulemaking.
+
+150
+00:08:57,213 --> 00:08:59,428
+It would review its oversight instead.
+
+151
+00:08:59,728 --> 00:09:04,450
+In 2020, that review found no
+systemic issues, and the FAA said its
+
+152
+00:09:04,490 --> 00:09:09,033
+inspectors' assessments had an equal,
+more immediate impact on safety than a
+
+153
+00:09:09,073 --> 00:09:11,954
+manifest requirement for
+single-engine aircraft.
+
+154
+00:09:12,441 --> 00:09:17,048
+In July 2024, the NTSB
+asked a fourth time.
+
+155
+00:09:17,338 --> 00:09:22,500
+On the fourth of November, 2024,
+the FAA Administrator wrote back.
+
+156
+00:09:22,751 --> 00:09:27,477
+The 2010 effort, the letter said, had
+been driven by seven accidents and
+
+157
+00:09:27,517 --> 00:09:28,698
+eleven deaths.
+
+158
+00:09:28,950 --> 00:09:33,685
+The NTSB's latest analysis showed
+four accidents and one death, and
+
+159
+00:09:33,725 --> 00:09:35,028
+costs had risen.
+
+160
+00:09:35,272 --> 00:09:39,502
+It pointed instead to the agency's own
+guidance on weight and balance, from
+
+161
+00:09:39,542 --> 00:09:44,753
+2018 and 2019, and said it would continue
+routine surveillance of operators'
+
+162
+00:09:44,793 --> 00:09:46,496
+weight and balance programs.
+
+163
+00:09:46,721 --> 00:09:50,886
+It remains unlikely, the letter said,
+that the cost-benefit factors have
+
+164
+00:09:50,926 --> 00:09:54,470
+improved significantly enough
+to support a new rulemaking.
+
+165
+00:09:54,703 --> 00:09:57,553
+The FAA considered its actions complete.
+
+166
+00:09:58,593 --> 00:10:03,319
+Bering Air already kept manifests for
+its single-engine flights, voluntarily.
+
+167
+00:10:03,552 --> 00:10:08,624
+What the rule would add, the NTSB wrote,
+is a required standard for inspectors
+
+168
+00:10:08,664 --> 00:10:09,826
+to audit against.
+
+169
+00:10:10,412 --> 00:10:15,079
+94 days later, flight 445
+took off from Unalakleet.
+
+170
+00:10:18,828 --> 00:10:20,562
+Flight 445.
+
+171
+00:10:21,058 --> 00:10:25,067
+The autopilot was engaged shortly
+after takeoff, and the airplane climbed
+
+172
+00:10:25,107 --> 00:10:26,489
+to 8,000 feet.
+
+173
+00:10:26,705 --> 00:10:30,377
+Through the climb and cruise, its
+performance closely matched a model of a
+
+174
+00:10:30,417 --> 00:10:32,383
+clean wing, with no ice.
+
+175
+00:10:32,656 --> 00:10:36,644
+In the descent, the controller advised
+that both runways at Nome would close
+
+176
+00:10:36,684 --> 00:10:40,673
+for deicing, and that the arrival
+runway would reopen in about ten to
+
+177
+00:10:40,713 --> 00:10:41,855
+fifteen minutes.
+
+178
+00:10:42,056 --> 00:10:45,928
+The controller suggested the pilot could
+slow down a little bit, if he wanted,
+
+179
+00:10:45,968 --> 00:10:48,374
+to avoid arriving before it reopened.
+
+180
+00:10:48,591 --> 00:10:50,259
+The pilot reduced power.
+
+181
+00:10:50,558 --> 00:10:55,228
+Airspeed fell from about
+160 knots to about 114.
+
+182
+00:10:55,541 --> 00:11:00,650
+Then, descending through
+6,250 feet, something changed.
+
+183
+00:11:00,823 --> 00:11:05,313
+The angle of attack, the angle between
+the wing and the oncoming air, began to
+
+184
+00:11:05,353 --> 00:11:08,198
+run about half a degree
+above the clean model.
+
+185
+00:11:08,440 --> 00:11:12,250
+The NTSB said that small difference
+could be the result of ice on the
+
+186
+00:11:12,290 --> 00:11:14,355
+airplane's unprotected surfaces.
+
+187
+00:11:14,582 --> 00:11:19,607
+The pilot added power, and airspeed
+recovered to about 126 knots.
+
+188
+00:11:19,878 --> 00:11:24,347
+Then, on the way down to 4,000 feet,
+he reduced power a second time.
+
+189
+00:11:24,574 --> 00:11:29,377
+As the airplane leveled off, the NTSB
+found, he did not add power at the right
+
+190
+00:11:29,417 --> 00:11:33,780
+time, possibly because his attention
+was divided between the deicing system
+
+191
+00:11:33,820 --> 00:11:34,820
+and the approach.
+
+192
+00:11:35,030 --> 00:11:36,910
+The airspeed kept falling.
+
+193
+00:11:37,103 --> 00:11:41,367
+At 99 knots, the low airspeed
+warning activated, and the autopilot
+
+194
+00:11:41,407 --> 00:11:43,368
+disengaged, as designed.
+
+195
+00:11:43,570 --> 00:11:48,916
+At 89 knots, an elevator input raised
+the nose to about ten to twelve degrees.
+
+196
+00:11:49,111 --> 00:11:52,412
+A wing stalls at an angle, not at a speed.
+
+197
+00:11:53,428 --> 00:11:57,865
+Stall speed is only the speed at which
+level flight needs that angle, and
+
+198
+00:11:57,905 --> 00:11:59,129
+weight raises it.
+
+199
+00:11:59,362 --> 00:12:03,320
+The wing passed its critical angle
+of attack, and the stall began.
+
+200
+00:12:03,668 --> 00:12:08,567
+The airspeed then fell to about 70
+knots, in a descent of more than 5,000
+
+201
+00:12:08,607 --> 00:12:09,607
+feet a minute.
+
+202
+00:12:09,801 --> 00:12:14,606
+The weight, the NTSB found, had
+reduced the airplane's stall margin.
+
+203
+00:12:14,922 --> 00:12:20,062
+The NTSB found the pilot's inputs were
+not in accordance with FAA guidance.
+
+204
+00:12:20,232 --> 00:12:24,149
+He did not monitor and maintain
+adequate airspeed, likely because of
+
+205
+00:12:24,189 --> 00:12:25,433
+increased workload.
+
+206
+00:12:25,661 --> 00:12:29,229
+He likely did not recognize the
+low airspeed and the high angle of
+
+207
+00:12:29,269 --> 00:12:30,612
+attack in time.
+
+208
+00:12:30,880 --> 00:12:35,269
+It found that his qualifications and
+his medical condition were not factors,
+
+209
+00:12:35,390 --> 00:12:39,298
+nor the airplane's mechanical
+condition, nor air traffic control.
+
+210
+00:12:43,137 --> 00:12:46,334
+The NTSB's probable cause, whole.
+
+211
+00:12:46,569 --> 00:12:50,556
+The pilot's inadequate airspeed
+management due to workload and degraded
+
+212
+00:12:50,596 --> 00:12:55,245
+situation awareness, and his improper
+inputs leading up to and during the
+
+213
+00:12:55,285 --> 00:12:59,231
+aerodynamic stall, which increased
+the airplane's angle of attack.
+
+214
+00:12:59,475 --> 00:13:04,090
+Also causal was operation of the airplane
+above maximum gross weight, which
+
+215
+00:13:04,130 --> 00:13:06,236
+reduced the airplane's stall margin.
+
+216
+00:13:06,448 --> 00:13:10,674
+Contributing to the accident were the
+operator's inadequate safety management,
+
+217
+00:13:10,714 --> 00:13:13,958
+which allowed the routine operation
+of flights that exceeded weight
+
+218
+00:13:13,998 --> 00:13:18,685
+limitations, and the Federal Aviation
+Administration's inadequate oversight of
+
+219
+00:13:18,725 --> 00:13:23,231
+the operator, which failed to identify
+and address the routine operation of
+
+220
+00:13:23,271 --> 00:13:24,492
+overweight flights.
+
+221
+00:13:24,784 --> 00:13:26,951
+The pilot's handling first.
+
+222
+00:13:27,224 --> 00:13:29,141
+The weight, also causal.
+
+223
+00:13:29,380 --> 00:13:32,241
+The company and the FAA, contributing.
+
+224
+00:13:32,494 --> 00:13:37,323
+The NTSB's chair, Jennifer Homendy,
+said the crash was not the result of a
+
+225
+00:13:37,363 --> 00:13:41,791
+single failure, but a series of
+preventable breakdowns that eroded critical
+
+226
+00:13:41,831 --> 00:13:42,972
+safety margins.
+
+227
+00:13:43,200 --> 00:13:47,149
+Since the crash, Bering Air has
+changed how its flights are released.
+
+228
+00:13:47,334 --> 00:13:52,548
+Its new system, the NTSB reports, removes
+the ability to release an overweight
+
+229
+00:13:52,588 --> 00:13:55,134
+flight, or to manipulate load weights.
+
+230
+00:13:55,294 --> 00:13:59,834
+The FAA's inspector now conducts
+an in-depth review of all archived
+
+231
+00:13:59,874 --> 00:14:00,937
+pilot records.
+
+232
+00:14:01,217 --> 00:14:06,544
+In April 2026, the FAA's accident
+investigation division sent its submission
+
+233
+00:14:06,584 --> 00:14:09,747
+to the NTSB, as a party
+to the investigation.
+
+234
+00:14:09,971 --> 00:14:14,142
+It recommended extending the manifest
+rule to single-engine aircraft.
+
+235
+00:14:14,300 --> 00:14:19,088
+And it wrote that it supported the
+NTSB's earlier requests, the origins of
+
+236
+00:14:19,128 --> 00:14:21,631
+which began over 35 years ago.
+
+237
+00:14:21,948 --> 00:14:27,840
+In July, with its final report, the NTSB
+issued two new recommendations to the
+
+238
+00:14:27,880 --> 00:14:33,110
+FAA, on upset recovery training and on
+oversight of fast-growing operators.
+
+239
+00:14:33,539 --> 00:14:36,022
+It also reiterated the fourth request:
+
+240
+00:14:36,383 --> 00:14:40,727
+passengers on a single-engine commuter
+flight, it wrote, are entitled to the
+
+241
+00:14:40,767 --> 00:14:44,151
+same level of safety as those
+on multiengine aircraft.
+
+242
+00:14:44,735 --> 00:14:50,211
+As of mid-December 2026, no FAA
+reply on those three is listed in the
+
+243
+00:14:50,251 --> 00:14:51,735
+NTSB's records.
+
+244
+00:14:52,202 --> 00:14:56,139
+On the day the report was released,
+Bering Air declined to comment.
+
+245
+00:14:56,722 --> 00:15:01,010
+Less than a week later, its president
+told Nome's local newspaper, the Nome
+
+246
+00:15:01,050 --> 00:15:05,697
+Nugget, in an email, that safety has
+always been and will continue to be the
+
+247
+00:15:05,737 --> 00:15:07,500
+company's highest priority.
+
+248
+00:15:07,991 --> 00:15:11,880
+The company's hearts, the email
+said, remain with the families.
+
+249
+00:15:12,570 --> 00:15:16,509
+The families of several victims have
+sued Bering Air for wrongful death.
+
+250
+00:15:16,958 --> 00:15:21,110
+Their suits allege the company was
+negligent, and flew an overloaded airplane
+
+251
+00:15:21,150 --> 00:15:23,075
+into known icing conditions.
+
+252
+00:15:23,526 --> 00:15:27,936
+Those are allegations, in cases
+that were pending as of August 2026.
+
+253
+00:15:28,609 --> 00:15:32,480
+Bering Air has said it would be
+inappropriate to comment, out of respect for
+
+254
+00:15:32,520 --> 00:15:35,147
+the legal process and
+the families involved.
+
+255
+00:15:35,641 --> 00:15:39,690
+The federal load-manifest rule
+still begins with three words:
+
+256
+00:15:40,032 --> 00:15:42,056
+for multiengine aircraft.
+
+257
+00:15:42,781 --> 00:15:44,151
+35 legs.
+
+258
+00:15:44,559 --> 00:15:45,559
+Seven over.
+
+259
+00:15:46,302 --> 00:15:50,120
+A required manifest would not have
+changed what was written on these rows.
+
+260
+00:15:50,486 --> 00:15:54,222
+It would have given inspectors a
+required standard to audit them against.
+
+261
+00:15:54,661 --> 00:15:58,163
+The NTSB first asked for it in 1989.
+
+262
+00:15:58,585 --> 00:16:02,125
+It still does not apply to
+single-engine airplanes like this one.
