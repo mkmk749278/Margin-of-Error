@@ -58,17 +58,19 @@ Read this first in a new session, then `CLAUDE.md`, `brief.md` and the playbook 
   letters and Bering Air's response are now settled by the fact-check).
 - Owner's Termux line sent: 8 YouTube videos + 4 Commons stills to Drive `bering-air-445/footage/`.
 
-## Next, in order (20:45 IST, 20 DEC 2026)
-- Done since 18:45: Gemini narration review (v4); docket originals in by Cowork (7 PDFs, Drive `records/`,
-  local `assets/bering-air-445/records/`); narration v5 with the FAA party submission (AVP-110 supports the three
-  requests) and the weight sheet (fly kit 80 + TKS 92; the 754 lb gap closes exactly); C106-C107; USCG wreck photo
-  licence confirmed (public domain). About 2,390 words, about 16:45-17:15. Recording blocks in `vo/vo_blocks.md`.
-1. **Owner approves narration v5** (sent 20 DEC). Then the owner records the two blocks in ElevenLabs (Marcus) and
-   uploads them (studio `upload_vo`), or the session generates them if the API has credits.
-2. Audio checks: vo_review, Resemble Enhance A/B, Gemini `audio-audit`.
-3. In parallel: hero builds (Caravan in 3D, airspeed tape with the AOA trace, the Table 3 ledger from Att 16),
-   Gemini `thumbnail` round for A's printed field.
-4. Before release: court-record check of the suits' status.
+## Next, in order (08:00 IST, 21 DEC 2026)
+- Done since 20:45: narration v5 recorded by the owner (2 blocks); vo_review passes both; Gemini audio audit r1
+  (flight numbers all read "four four five"; accent drift in the b01 tail) and r2 (b02 enhanced better, locked);
+  tail re-taken by the owner and spliced at b01 7:36.40 (`assets/.../bering-air-445_vo_b01_spliced.mp3`, 547.0 s,
+  99.1% words, voice matches b02). Checks in `review/gemini_audio-audit_check.md`, `vo/review/b01_spliced/`.
+1. Re-take into Drive `vo/raw` (studio `upload_vo` queued 07:47 IST; needs the phone's worker running), then
+   modal-enhance (new takes only), then cut the enhanced b01 + enhanced re-take at the same point.
+2. Gemini audio audit r3 (accent of the re-take; clip attached to the email). On `APPROVED`: audio done.
+3. Timing chain on the enhanced takes: `assets/vo/takes/b01,b02`, `script/blocks_performance.md`, `script/holds.json`,
+   vo_timing.py, film_timing.py, word_align.py.
+4. In parallel: hero builds (Caravan in 3D, airspeed tape with the AOA trace, the Table 3 ledger from Att 16),
+   Gemini `thumbnail` round for A's printed field; fairness pass on the FAA party-submission line.
+5. Before release: court-record check of the suits' status.
 
 ## Watch
 - Potomac 48-hour read after PM1 (Tue 22 DEC afternoon IST): Browse impressions, CTR; 7-day read 27 DEC.
