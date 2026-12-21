@@ -218,7 +218,7 @@ const PFR_SOURCE = 'NTSB DOCKET ANC25MA018 · OPS. ATT. 14';
 
 const ShotPaper: React.FC = () => {
 	const f = useCurrentFrame();
-	const out = 1 - interpolate(f, [CUT.cockpit - 8, CUT.cockpit], [0, 1], clamp);
+	const out = f < CUT.cockpit ? 1 : 0; // a straight cut: a fade through the desk reads as a dark flash
 	return (
 		<AbsoluteFill style={{background: colors.void, opacity: out}}>
 			<Exhibit
@@ -249,7 +249,7 @@ const ShotCockpit: React.FC = () => {
 		{frame: CUT.cockpit, cam: {pos: [5.2, 7.4, 9.2], look: [0.6, 2.6, 2.4], fov: 38}},
 		{frame: CUT.fuelField, cam: {pos: [3.9, 6.2, 7.2], look: [0.5, 2.7, 2.6], fov: 36}},
 	]);
-	const inO = interpolate(f, [CUT.cockpit, CUT.cockpit + 8], [0, 1], clamp);
+	const inO = f >= CUT.cockpit ? 1 : 0;
 	const out = 1 - interpolate(f, [CUT.fuelField - 8, CUT.fuelField], [0, 1], clamp);
 	const fuel = f < F.fuelOne - 10 ? 0 : interpolate(f, [F.fuelOne - 10, F.sixtyFour + 4], [0, 1464], {...clamp, easing: ease.camera});
 	return (
@@ -271,7 +271,7 @@ const ShotCockpit: React.FC = () => {
 const ShotFuelField: React.FC = () => {
 	const f = useCurrentFrame();
 	const {fps} = useVideoConfig();
-	const out = 1 - interpolate(f, [CUT.photo - 8, CUT.photo], [0, 1], clamp);
+	const out = f < CUT.photo ? 1 : 0;
 	return (
 		<AbsoluteFill style={{background: colors.void, opacity: out}}>
 			<Exhibit
@@ -303,7 +303,7 @@ const ShotPhoto: React.FC = () => {
 	const k = (W / PHOTO.w) * (1.0 + 0.16 * u);
 	const cx = PHOTO.w * interpolate(u, [0, 1], [0.5, PHOTO.wreck[0]]);
 	const cy = PHOTO.h * interpolate(u, [0, 1], [0.5, PHOTO.wreck[1]]);
-	const inO = interpolate(f, [CUT.photo, CUT.photo + 6], [0, 1], clamp);
+	const inO = f >= CUT.photo ? 1 : 0;
 	const out = 1 - interpolate(f, [CUT.ledger - 10, CUT.ledger], [0, 1], clamp);
 	return (
 		<AbsoluteFill style={{background: colors.void, opacity: Math.min(inO, out), overflow: 'hidden'}}>
