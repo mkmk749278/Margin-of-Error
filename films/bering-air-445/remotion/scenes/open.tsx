@@ -348,12 +348,12 @@ const ShotLedger: React.FC = () => {
 					const mark = last ? lead(f, F.airplanes, 12) : 0;
 					const roll = (v: number): string => comma(interpolate(f, [at, at + 26], [0, v], {...clamp, easing: ease.camera}));
 					return (
-						<div key={i} style={{position: 'relative', height: 62, opacity: k, transform: `translateY(${(1 - k) * 12}px)`, background: last ? `rgba(239,68,68,${0.14 * mark})` : 'transparent', outline: last ? `2px solid rgba(239,68,68,${mark})` : 'none'}}>
+						<div key={i} style={{position: 'relative', height: 62, opacity: Math.max(k, 0.32 * inO), transform: `translateY(${(1 - k) * 6}px)`, background: last ? `rgba(239,68,68,${0.14 * mark})` : 'transparent', outline: last ? `2px solid rgba(239,68,68,${mark})` : 'none'}}>
 							<div style={{position: 'absolute', left: COLS[0] - 90, top: 12, ...T(34, {color: colors.ink})}}>{r.date}</div>
 							<div style={{position: 'absolute', left: COLS[1] - 90, top: 12, ...T(34, {color: last ? colors.red : colors.ink, fontWeight: 700})}}>{r.flt}</div>
-							<div style={{position: 'absolute', left: COLS[2] - 90, width: 260, top: 12, textAlign: 'right', ...T(34, {color: colors.cyan})}}>{roll(r.g1000)}</div>
-							<div style={{position: 'absolute', left: COLS[3] - 90, width: 260, top: 12, textAlign: 'right', ...T(34, {color: colors.ink})}}>{roll(r.paper)}</div>
-							<div style={{position: 'absolute', left: COLS[4] - 90, width: 260, top: 12, textAlign: 'right', ...T(34, {color: colors.red, fontWeight: 700})}}>{roll(r.over)}</div>
+							<div style={{position: 'absolute', left: COLS[2] - 90, width: 260, top: 12, textAlign: 'right', opacity: k, ...T(34, {color: colors.cyan})}}>{roll(r.g1000)}</div>
+							<div style={{position: 'absolute', left: COLS[3] - 90, width: 260, top: 12, textAlign: 'right', opacity: k, ...T(34, {color: colors.ink})}}>{roll(r.paper)}</div>
+							<div style={{position: 'absolute', left: COLS[4] - 90, width: 260, top: 12, textAlign: 'right', opacity: k, ...T(34, {color: colors.red, fontWeight: 700})}}>{roll(r.over)}</div>
 						</div>
 					);
 				})}
