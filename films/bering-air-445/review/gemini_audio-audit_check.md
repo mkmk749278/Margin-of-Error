@@ -13,3 +13,15 @@ Reply: `review/gemini_audio-audit.md`. Verdict CHANGES.
 
 **Action:** the owner re-records `vo/retake_b01_tail.txt` (three paragraphs, 1989 to 2015) as one take, same settings;
 we cut it in at 7:35.96 on the pause and run vo_review on the joint.
+
+# Round 2 (enhancement A/B on b02): check (21 DEC 2026)
+
+Reply: `review/gemini_audio-audit.md` (round 2, 20 DEC 23:05 IST; round 1 kept as `gemini_audio-audit_r1.md`). Verdict CHANGES.
+
+| Point | Verdict | Note |
+|---|---|---|
+| b02 enhanced better than raw, no artifacts | CONFIRMED | Our measurements agree: same length, same noise floor, 2.3 dB brighter above 6 kHz, nothing lost. b02_enh is the take for the mix |
+| Room-tone shift at b02 2:32 fixed by enhancement | PARTLY | We had not confirmed the shift; the enhanced take is uniform by our spectrum, so either way the mix uses b02_enh |
+| b01 tail must be re-taken in American Marcus | DONE | Re-take (21 DEC) cut in at 7:36.40 on the pause after "Flight four four five had one engine." (Gemini's 7:43 lies inside our span). Spliced b01: 99.1% words, 153 wpm, timbre distance 0.001 vs b02, no stretch off the reference (the old take had a pitch step after 8:00). Joint pause 0.46 s (original 0.44 s), silence at -80 dB across the cut. The one word flag before the splice ("typically", 6:58) is a transcriber miss: the audio is identical to the original take, where it was heard |
+| Run Resemble on the repaired b01 | PENDING | The re-take must reach Drive `vo/raw` first (studio `upload_vo` queued 07:47 IST); we enhance the re-take alone and cut the enhanced pieces at the same point |
+| Accent of the re-take | PENDING | Gemini round 3: listen to the spliced b01 from 7:00 to the end |
