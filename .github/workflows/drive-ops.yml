@@ -129,7 +129,7 @@ jobs:
               done ;;
             render-media)
               [[ $SLUG =~ ^[a-z0-9-]+$ && -f films/$SLUG/render_media.sh ]] || { echo "::error::a slug with films/<slug>/render_media.sh needed"; exit 1; }
-              sudo apt-get install -y -qq poppler-utils ffmpeg > /dev/null
+              sudo apt-get update -qq > /dev/null && sudo apt-get install -y -qq poppler-utils ffmpeg > /dev/null
               R=assets/$SLUG/records; T=assets/$SLUG/footage/termux
               bash scripts/gdrive_pull.sh "$SLUG/records" "$R" > /dev/null
               bash scripts/gdrive_pull.sh "$SLUG/footage" "$T/footage" > /dev/null
