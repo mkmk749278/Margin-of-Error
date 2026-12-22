@@ -55,7 +55,7 @@ Berkshire). "West Reading, Pennsylvania" is in description line 1 and the first 
 
 Thumbnails: Gemini `thumbnail` handoff (generic objects only: no real faces, logos, the Palmer building or a fake
 record), the mark removed, 1280×720, the 168 px test (§13.3). Variants: `youtube/title_variants.txt` (35, linted).
-Hold: 237°F (W05) is the saturation temperature at 9 psig, not yet the measured pipe temperature; not in the package
+237°F (W05): the steam at 9 psig, according to Palmer, not a measured ground temperature; kept out of the package
 until the docket confirms the steam pressure.
 
 ## Fairness flags (the fairness pass at max before the narration)

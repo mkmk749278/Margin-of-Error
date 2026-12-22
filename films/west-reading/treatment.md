@@ -45,7 +45,7 @@ was told (6:10)? Who pays (13:40)? Could it happen on my street (13:00)?
 ## The spine: one thermometer (the review's one change, adopted)
 A vertical scale enters at 2:20 with the amber 100°F line (W03) and stays the film's instrument. Each reading lands on
 it with its record id, °F and °C: modeled ground 40°F / 60°F (W21); an intact steam pipe adds 27–40°F, so the warm case
-already touches the line (W21); the steam itself, 237°F at 9 psig (W05, held until the docket confirms the pressure);
+already touches the line (W21); the steam itself: according to Palmer, 9 psig under Cherry Street, so 237°F (W05; the steam, not the ground);
 and the one reading that matters, the ground at the tee before the explosion: an empty red bracket, **NOT IN THE
 RECORD** (W22). Then three witnesses fill the bracket without a number: the banded crack, the decomposed insert, the
 collapsed ball.
@@ -97,9 +97,11 @@ staff at the meter: what they did, no judgement. The shutoff: after the explosio
 same beat. "Potential" on 86,891. No victims' names or faces.
 
 ## Open before the narration
-OSHA penalty (citation and settlement; DOL blocked here: Gemini fact-check or Cowork); 49 CFR 192.325 clearance;
-49 U.S.C. §1154(b); Palmer's statement; a second outlet for UGI's statement; the steam pressure for 237°F; the 73°F
-allegation's context; whether any record counts Aldyl A near heat sources.
+Closed 22 DEC: 49 CFR 192.325(c) (W28: no fixed distance for plastic mains; context only, no violation cited);
+49 U.S.C. §1154(b) (W29: civil damages suits only); OSHA proposed $44,483 (W30; settled amount not public in our
+sources); Palmer's response (W31); UGI's 2025 response (W32); the steam pressure (W05, attributed to Palmer).
+Still open: the 73°F allegation's context; whether any record counts Aldyl A near heat sources (needed for the
+sign-off's last sentence).
 
 ## What was cut
 The minute-by-minute evacuation as spine; saddle-fusion detail; DuPont history; apartment damage beyond one line;
