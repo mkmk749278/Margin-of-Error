@@ -120,7 +120,8 @@ jobs:
               if [[ $TASK == ping ]]; then bash scripts/studio_job.sh ping; else bash scripts/studio_job.sh "$TASK" "$SLUG" "${jargs[@]}"; fi ;;
             studio-status)
               [[ $SLUG =~ ^[a-z0-9-]+$ ]] || { echo "::error::slug needed"; exit 1; }
-              for d in pending done failed; do echo "== $d"; GDRIVE_FOLDER_ID= GDRIVE_PREFIX= GDRIVE_LS=1 bash scripts/gdrive_pull.sh "Studio-Queue/$d" - | grep -- "$SLUG" || true; done
+              # worker v3 (22 DEC 2026): a claimed job sits in running/; ping jobs carry no slug
+              for d in pending running done failed; do echo "== $d"; GDRIVE_FOLDER_ID= GDRIVE_PREFIX= GDRIVE_LS=1 bash scripts/gdrive_pull.sh "Studio-Queue/$d" - | grep -E -- "$SLUG|_ping\.json" || true; done
               GDRIVE_FOLDER_ID= GDRIVE_PREFIX= GDRIVE_INCLUDE="*$SLUG*" bash scripts/gdrive_pull.sh "Studio-Queue/logs" out/logs ;;
             pull-folder)
               [[ $TASK =~ ^[A-Za-z0-9_-]{10,}$ ]] || { echo "::error::a Drive folder id in task needed"; exit 1; }

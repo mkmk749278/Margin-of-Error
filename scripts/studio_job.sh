@@ -15,7 +15,7 @@
 # Use it whenever the cloud is blocked or rate-limited (YouTube 429/bot checks, the proxy refusing the Actions API):
 # the phone's network and its own gh login do the work. Never for anything outside this channel.
 # Uploads with scripts/upload_gdrive.sh (GDRIVE_RCLONE_TOKEN with access to Studio-Queue/); else --print and the
-# Google Drive connector. Status: Studio-Queue/done|failed/<job>.json and logs/<job>.log (the Drive connector reads them).
+# Google Drive connector. Status: Studio-Queue/running|done|failed/<job>.json (worker v3 claims a job into running/) and logs/<job>.log (the Drive connector reads them).
 set -euo pipefail
 REPO=Margin-of-Error
 PENDING_ID=15qwYCCI9-9CNI10wuUjstH13jgi_VvvA   # Studio-Queue/pending
@@ -77,7 +77,7 @@ if (( PRINT )); then
 fi
 tmp=$(mktemp -d); printf '%s\n' "$json" > "$tmp/$name"
 if GDRIVE_FOLDER_ID=$PENDING_ID "$ROOT/scripts/upload_gdrive.sh" "$tmp/$name" >/dev/null; then
-  echo "queued: Studio-Queue/pending/$name (the worker polls every 60 s; status in Studio-Queue/done|failed, logs/)"
+  echo "queued: Studio-Queue/pending/$name (worker v3: quick lane every 20 s, heavy lane one download at a time; status in Studio-Queue/running|done|failed, logs/)"
 else
   echo "upload failed: save this in Drive Studio-Queue/pending/ (folder id $PENDING_ID) as $name" >&2
   echo "$json"; rm -rf "$tmp"; exit 3
