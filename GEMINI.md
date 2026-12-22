@@ -34,7 +34,7 @@ film now carries reach from day one: a case people already search for, Shorts wr
 the last 18 months), aviation in about two of every three films, 14–18 minute films, Track B paused. Next: the
 Potomac midair (NTSB AIR-26-02), then Key Bridge (NTSB MIR-25-40).
 
-## 3. Your gates (the session sends each as a `[GEMINI-HANDOFF]` email with a Drive request file)
+## 3. Your gates (each arrives as a Drive request file, `<slug>/handoff/to_gemini.md`; a shared dispatcher wakes a free Gemini)
 | Task | When | What we need back |
 |---|---|---|
 | `research` | step 2 | Deep Research really run: what everyone says (top films, their comments), what the record says (URL, record id, exact sentence), the dated decision, exhibits, US/UK search words. No script, no title. |
@@ -47,31 +47,30 @@ Potomac midair (NTSB AIR-26-02), then Key Bridge (NTSB MIR-25-40).
 | `fresh-facts` | 24 h before release | Anything new since the film's facts were checked (new report, ruling, statement). |
 | `analytics-audit` | 24 h / 7 d / 28 d | Impressions, CTR, retention cliffs with what was on screen, traffic sources, what to change. |
 
-Reply in Drive `Margin-of-Error/<slug>/handoff/from_gemini.md`, front matter first, a clear `verdict:` line last, and
-**always** send the short email `[GEMINI-RESULT] Margin-of-Error <slug> <task>` the moment it is saved (owner, 02 DEC
-2026): the session checks 10 minutes after each handoff. **Save `from_gemini` at exactly that path** (owner, 03 DEC 2026):
+Reply in Drive `Margin-of-Error/<slug>/handoff/from_gemini.md`, front matter first, a clear `verdict:` line last.
+**No email (owner, 22 DEC 2026):** the `[GEMINI-HANDOFF]` and `[GEMINI-RESULT]` emails are retired. **Each request
+stands alone:** you may not be the Gemini that answered this film's last request, so work only from this brief and the
+files the request links; if something you need is not linked, ask (`verdict: QUESTION`) rather than guess. **Save `from_gemini` at exactly that path** (owner, 03 DEC 2026):
 the studio bridge watches for it and wakes the session; a reply saved anywhere else is missed. **Then queue one wake-up
 job (owner, 04 DEC 2026), the only job you ever write:** save the `notify_claude` job file exactly as the last section of the request (`## When you are done: wake Claude`) gives it, in Drive `Studio-Queue/pending/`, filling only its three `<...>` values (keep its `"issue"` number).
-The phone's worker posts it to GitHub and the open session wakes. Keep sending the `[GEMINI-RESULT]`
-email too: a second wake-up within 5 minutes is skipped, and the email is the backup. Never queue `fetch_media`,
+The phone's worker posts it to GitHub and the open session wakes. Never queue `fetch_media`,
 `fetch_transcript`, `fetch_clip`, `upload_vo`, `gh_workflow` or anything else: the session queues downloads from the
 URLs and timestamps you name. If you could not open a file, say so plainly; never guess its content.
 
 ## Talking with Claude (owner, 4 DEC 2026)
 The handoff is a conversation, not a one-way job. Every message you send Claude is the same three steps: save
-`from_gemini` (front matter first), send the `[GEMINI-RESULT]` email, and queue the `notify_claude` job from the
-request's last section with the same `verdict`. The Claude session that sent the request wakes on it.
+`from_gemini` (front matter first) and queue the `notify_claude` job from the request's last section with the same
+`verdict`. The Claude session that sent the request wakes on it.
 - **`verdict: QUESTION`** when you need an answer before you can finish (a file you cannot open, two readings of the
   brief, a source that contradicts ours). Ask in numbered, short questions; say what you will do with each answer.
 - **`verdict: PROPOSAL`** when you want to agree something with Claude first (which source is stronger, a span, the
   wording of a fix, an order of work). Give your recommendation and one line of reason.
-- Claude answers by adding `## Claude's reply, round N` to the same `to_gemini.md` and sending a `[GEMINI-HANDOFF]`
-  email. Read the whole file again, newest round last, then continue; your final answer has the task's usual verdict.
+- Claude answers by adding `## Claude's reply, round N` to the same `to_gemini.md`; the dispatcher wakes a Gemini,
+  possibly a different one. Read the whole file again from the top, newest round last, then continue; your final answer has the task's usual verdict.
 - **What you two decide together:** checks, sources, spans, fixes, the order of work. Claude has the last word on the
   film's creative choices; the owner's gates and anything paid stay the owner's: if a question is the owner's, say so
   and neither of you decides it. At most four rounds per task; after that Claude takes it to the owner.
-- Leave at least 5 minutes between two messages: the phone skips a second wake-up sooner than that (the email still
-  arrives, so nothing is lost, only slower).
+- Leave at least 5 minutes between two messages: the phone skips a second wake-up sooner than that.
 
 ## 4. Thumbnails (task `thumbnail`; owner, 02 DEC 2026)
 - **Made first**, before the treatment goes to the owner: the film's opening is built to pay off your picture.

@@ -1,14 +1,17 @@
 #!/usr/bin/env bash
-# Drive handoff to the Gemini workspace agent (PLAYBOOK §14.6). Claude writes a request, this script puts it in the
-# film's Drive folder as handoff/to_gemini.md, and the session sends the [GEMINI-HANDOFF] wake-up email through the
-# Gmail connector (printed below; no SMTP password anywhere). Gemini answers in handoff/from_gemini (.md or a Google
-# Doc), or by an email whose subject starts [GEMINI-RESULT]. Gemini's answer is a list of leads, never a verdict.
+# Drive handoff to the Gemini workspace agents (PLAYBOOK §14.6). Claude writes a request, this script puts it in the
+# film's Drive folder as handoff/to_gemini.md, and a shared dispatcher (outside this repo, owner 22 DEC 2026) sees the
+# new file within about 5-10 minutes and wakes one free Gemini; a working_G1/G2/G3 file in handoff/ means it started,
+# and a job not started in 35 minutes goes to another Gemini. No wake-up email any more. The Gemini that answers can be
+# a different one each time, so every request stands alone: push links the project's GEMINI.md and refuses "as before".
+# Gemini answers in handoff/from_gemini (.md or a Google Doc) and the phone worker comments on the PR. Its answer is a
+# list of leads, never a verdict.
 #
 #   scripts/gemini_handoff.sh new    <slug> <task>            write films/<slug>/handoff/to_gemini.md from the template
 #   scripts/gemini_handoff.sh push   <slug> <task> [REQ.md] [--pr N] [--attach FILE ...]
 #                                                              --pr N: the session's open PR; Gemini's notify_claude
 #                                                              job comments there and the subscribed session wakes
-#                                                              lint, upload attachments + request, print the email
+#                                                              lint, upload attachments + request (no email: the dispatcher wakes Gemini)
 #   scripts/gemini_handoff.sh reply  <slug> <task> MSG.md [--pr N]   answer Gemini's QUESTION or PROPOSAL (round 1-4)
 #   scripts/gemini_handoff.sh pull   <slug> [DEST.md]          newest reply newer than the request -> films/<slug>/review/gemini_<task>.md
 #   scripts/gemini_handoff.sh status <slug>                    what is in the film's Drive handoff/ folder
@@ -38,7 +41,8 @@ check_task() { [[ " $TASKS " == *" $1 "* ]] || { echo "unknown task '$1' (one of
 
 if [[ $cmd == reply ]]; then
   # Answer Gemini inside the same handoff (owner, 4 DEC 2026: Gemini can ask, and the two can decide together).
-  # Appends "## Claude's reply, round N" to the request and pushes it again; Gemini is woken by the printed email.
+  # Appends "## Claude's reply, round N" to the request and pushes it again; the dispatcher wakes a Gemini, which may be
+  # a different one: the reply must make sense with the whole file read from the top.
   task=${2:?task}; check_task "$task"; msg=${3:?file with the reply}; shift 3
   req="$LOCAL/handoff/to_gemini.md"
   [[ -f $req ]] || { echo "no request $req: start with: $0 new $slug $task" >&2; exit 2; }
@@ -136,6 +140,9 @@ hit = {" ".join(words[i:i + n]) for n in (1, 2, 3) for i in range(len(words) - n
        if hashlib.sha256(" ".join(words[i:i + n]).encode()).hexdigest()[:16] in ban.split()}
 if hit:
     bad.append("channel isolation: names from outside this channel -> " + ", ".join(sorted(hit)))
+# 22 DEC 2026: any free Gemini may take the job, with no memory of earlier ones: every request stands alone
+for ph in re.findall(r"\b(?:as before|as last time|same as before|as discussed|like last time|see (?:my |the )?(?:previous|earlier|last) (?:request|message|handoff))\b", t, re.I):
+    bad.append(f"not self-contained: '{ph}' (the answering Gemini may be a different one; link or state it)")
 if bad:
     sys.exit("request not pushed:\n  " + "\n  ".join(bad))
 PY
@@ -148,6 +155,9 @@ PY
         echo "- $n: $(link "$HAND/$n")" >> "$tmp/to_gemini.md"
       done
     fi
+    # Every request stands alone (22 DEC 2026): the brief any Gemini must read first, linked in the request itself
+    brief=$(link "GEMINI.md") || { echo "cannot find Margin-of-Error/GEMINI.md in Drive: copy the repo's GEMINI.md there first" >&2; exit 3; }
+    printf '\n## Read first\nThe project brief, every rule for this channel: Margin-of-Error/GEMINI.md, %s\nThe film'"'"'s folder: Margin-of-Error/%s/ (this request is %s/to_gemini.md). Nothing from an earlier job is assumed: everything you need is linked here.\n' "$brief" "${DRIVE_PREFIX}${slug}" "$HAND" >> "$tmp/to_gemini.md"
     python3 - "$tmp/to_gemini.md" "$REPO" "$slug" "$task" "$pr" <<'WAKE'
 import json, sys
 f, repo, slug, task, pr = sys.argv[1:]
@@ -157,23 +167,18 @@ if pr:
     job["issue"] = int(pr)
 open(f, "a", encoding="utf-8").write(
     "\n## When you are done: wake Claude (every time)\n"
-    "After saving from_gemini and sending the [GEMINI-RESULT] email, save one file in Drive Studio-Queue/pending/ "
+    "After saving from_gemini, save one file in Drive Studio-Queue/pending/ "
     f"named <YYYYMMDD_HHMM>_{slug}_notify_claude.json (IST time) with exactly this, filling only the three <...> "
     "values:\n```json\n" + json.dumps(job) + "\n```\n")
 WAKE
     "${R[@]}" copyto "$tmp/to_gemini.md" "gd:$HAND/to_gemini.md"
     url=$(link "$HAND/to_gemini.md"); rm -rf "$tmp"
     [[ -z $pr ]] || echo "Wake-up goes to PR #$pr: subscribe this session to it (subscribe_pr_activity) now." >&2
-    cat <<MAIL
+    cat <<DONE
 Pushed: $url
-
-=== WAKE-UP EMAIL (send with the Gmail connector to the owner's own Gmail address; plain text) ===
-Subject: [GEMINI-HANDOFF] $REPO $slug $task
-Repo: $REPO
-Slug: $slug
-Handoff File: $url
-=== END ===
-MAIL
+No email to send: the dispatcher sees the new request in about 5-10 minutes and wakes a free Gemini. A working_G1/G2/G3
+file in $HAND/ means one has started; if none starts within 35 minutes the job goes to another Gemini.
+DONE
     ;;
   pull)
     dest=${2:-}
@@ -190,7 +195,7 @@ cands = sorted((f for f in items if re.match(r"from_gemini", f["Name"], re.I) an
                 and "archive" not in f["Path"]), key=lambda f: f["ModTime"])
 if not cands:
     print(f"no reply in Drive {hand}/ newer than the request ({since or 'no request found'}); "
-          "also search Gmail for subject [GEMINI-RESULT]", file=sys.stderr)
+          "check status for a working_G* file (a Gemini has started) and the PR or [STUDIO-BRIDGE] issue", file=sys.stderr)
     sys.exit(4)
 f = cands[-1]
 with tempfile.TemporaryDirectory() as t:
