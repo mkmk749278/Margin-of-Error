@@ -18,6 +18,11 @@ film before: read the project brief (GEMINI.md, linked under "Read first") and t
   - Block 1: `west-reading_vo_b01.mp3` (raw, 9:35) and `west-reading_vo_b01_enh_128k.mp3` (enhanced with Resemble
     Enhance, same length).
   - Block 2: `west-reading_vo_b02.mp3` (raw, 4:56) and `west-reading_vo_b02_enh.mp3` (enhanced).
+- **Where the takes are in Drive** (open each one; all are in the film's folder `Margin-of-Error/west-reading/`):
+  - `vo/raw/west-reading_vo_b01.mp3`, `vo/raw/west-reading_vo_b02.mp3` (raw);
+  - `vo/enhanced/west-reading_vo_b01_enh_128k.mp3`: https://drive.google.com/file/d/19Nj-hxOmQUZOID_bNu_P2gLxokkX7VIV/view
+  - `vo/enhanced/west-reading_vo_b02_enh.mp3`: https://drive.google.com/file/d/1oiD_GpB7KsORMKLBBaXB1oWNqPENMXZH/view
+  Ignore the larger `_enh.wav` files and `west-reading_vo_b01_enh.mp3` (11.5 MB) in the same folder.
 - **Script:** `vo_blocks.md`, with the two blocks exactly as recorded. "N - T - S - B" and "U - G - I" are read letter by
   letter; "Osha" is read as a word ("OH-shuh").
 - **What we measured already (so you can spend your time on listening):** every word and number matches the script
