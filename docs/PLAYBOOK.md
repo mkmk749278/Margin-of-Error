@@ -921,6 +921,8 @@ The pass writes `review/fairness_vN.md` (line → risk → fix). Anything still 
 
 ## 10. Remotion engine
 
+- **A sum of two record numbers is our claim, not the record's (22 DEC 2026).** Before any "A plus B" line, find the sentence where the record itself draws that conclusion; if there is none, don't add them. *Why:* West Reading v1 added the NTSB's modelled 27–40°F rise to the 60°F baseline ("in the warmest case, the ground reached the line") when the report never pairs them and concludes the intact pipe had "limited capacity" to heat the ground; two reviews passed it, the fairness pass at max caught it.
+
 ### 10.1 Setup and pins
 One workspace for every film at the repo root. `remotion` and every `@remotion/*` at **4.0.534**; React **19.2.3**,
 three **0.178.0**, @react-three/fiber **9.2.0**, TypeScript **5.9.3**, fonts from fontsource 5.3.0. Exact versions.

@@ -17,9 +17,9 @@ AUG 2026; UGI's answer filed 22 MAY 2026, restricted on the docket). Claim ids a
 - **The decision layer (Act III; dated, documented, no motive invented):** the warnings (NTSB 1998 special report;
   RSPA/PHMSA bulletins 1999, 2002, 2007, W09); UGI's risk model scored early Aldyl A like any other polyethylene,
   "counter to PHMSA guidance" (W08); 2021: a Palmer employee told the UGI crew about the steam pipe, and UGI had no
-  procedure for reporting it (W11). The NTSB found UGI was *unaware* of the steam pipe (W10); the state's prosecutor
-  **alleges** UGI knew of the Palmer lines in 1968 and 1982 (W12) and designed for 73°F (W13); pending, UGI disputes.
-  The state regulator withheld its UGI inspection reports from the NTSB for 9 months until subpoenaed (W15).
+  procedure for reporting it (W11). The NTSB found UGI was *unaware* of the steam pipe (W10); the PUC's enforcement bureau (I&E)
+  **alleges** UGI knew of the Palmer lines in 1968 and 1982 (W12) and designed for 73°F (W13); pending; UGI has answered each allegation (ALJ order, 24 AUG 2026; W52), in mediation (docket C-2026-3061133).
+  The state regulator declined to give the NTSB its UGI inspection reports, citing state confidential-security law, and handed them over on 23 APR 2024 after a subpoena (W15, W39); the NTSB calls it otherwise responsive (W66).
 - **The cascade and the verdict:** PHMSA's 2026 answer is an advisory bulletin, which is not a rule (W17); UGI's own
   count: 86,891 active services of potential Aldyl A (W16); I&E seeks $2,576,627, the federal maximum for a related
   series of violations (W14); 27 civil suits pending in Philadelphia (news; to source).

@@ -112,3 +112,19 @@ the 73°F allegation unless its context adds something.
 1. **"This gas fitting was rated for 100°F."** The tee and the pipe above; ends on "so what heated it?"
 2. **"A crushed marker ball."** "Rarely, if ever" seen; what crushed it, withheld.
 3. **"Steam from new asphalt."** The driver's recollection; ends on what was under it.
+
+
+## Screen text after fairness v1 (22 DEC 2026; `review/fairness_v1_check.md`)
+- **The thermometer (T1, T2):** the NTSB's intact-pipe rise as a bracket "+27–40°F ABOVE GROUND · NTSB MODEL, INTACT PIPE",
+  no sum plotted, nothing touches the 100°F line until the crack; beside it the record's words "LIMITED CAPACITY" (p. 60).
+  The 237°F on its own inset, "STEAM INSIDE THE PIPE · PER PALMER · 9 PSIG", off the ground scale. The spine still pays:
+  the intact pipe could not reach the line, the cracked one did; how hot stays "NOT IN THE RECORD".
+- **The complaint (T3):** "ALLEGATIONS · PENDING · UGI HAS ANSWERED · IN MEDIATION AS OF DEC 2026", caption "PA PUC DOCKET C-2026-3061133".
+- **T4:** the 2021 crew photo (Palmer's, not public domain): faces cropped or blurred, licence cleared or not shown.
+- **T5:** no invented threat scores; the record's words, or ILLUSTRATIVE VALUES.
+- **T6:** the PUC bar June 2023 → 23 APR 2024 with the stated reason in the same frame.
+- **T7:** "WATER VALVE · GAS COVER · REASON UNDETERMINED"; "GAS VALVE · PAVED OVER · FOUND JUL 2024".
+- **T8:** every party's clause of the probable cause highlighted alike, soil movement included; no red on one party.
+- **T9:** Table 3's whole row label highlighted, "Potential" included. **T10:** filings cropped to caption and docket number.
+- **T11:** no "only person" claim; the driver unnamed, no face. **T12:** Short 3 says what broke the pipe was not determined; no dig-to-crack cut.
+- **T13:** no civil-suit count on screen without a row. **T14:** "adopted", never "unanimous", unless the board video shows it.
