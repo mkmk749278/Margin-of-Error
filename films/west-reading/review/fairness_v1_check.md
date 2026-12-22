@@ -45,7 +45,7 @@ mediation notice 1963717, complaint 1918492) and ADB-2026-01 (FR doc 2026-01321)
 | T1–T14 | CONFIRMED | written into `treatment.md` "Screen text after fairness v1"; built at choreography |
 
 ## Owner choices
-- **O1 right of reply:** the owner's call (outward-facing); asked with the narration.
+- **O1 right of reply:** owner chose YES (22 DEC 2026): notes drafted about 7 days before release, approved by the owner before sending.
 - **O2 A, O3 A, O4 A, O5 A:** taken (recommended; within the film's creative and fairness judgement).
 
 ## Lesson (to PLAYBOOK §9.6)

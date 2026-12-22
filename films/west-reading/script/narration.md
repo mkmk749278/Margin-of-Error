@@ -1,4 +1,4 @@
-# West Reading: narration v2 (22 DEC 2026)
+# West Reading: narration v2 (22 DEC 2026), APPROVED by the owner 22 DEC 2026
 
 **What this is:** the full narration as Marcus will read it. It follows treatment v2 (owner-approved 22 DEC 2026), the
 locked promise and the opening (`opening.md`, promise check re-run after the fairness fixes: PASS). Since v1 it has had
@@ -32,7 +32,7 @@ after steam from a corroded pipe 15 inches above it heated the ground. Where it 
 
 ## Still to run
 - Gemini `narration-review`: done, 6 fixes applied (`review/gemini_narration-review_check.md`).
-- The owner's approval, including O1, the right of reply.
+- Owner approval: given 22 DEC 2026. O1 right of reply: YES (owner, 22 DEC 2026): short factual notes to UGI, R.M. Palmer and the PA PUC about 7 days before release; drafts to the owner for approval before anything is sent; "we asked" in the description.
 - Before release: re-check the docket (mediation, next session February 2027).
 
 ## The narration
