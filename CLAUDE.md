@@ -137,10 +137,14 @@ earn the subscribers, case choice and packaging earn both. Current read: `docs/r
 - Since 2026-12-02 also `thumbnail` (the three thumbnails, at step 1) and `media-scout` (the day the treatment is
   approved: whole official recordings and one Termux line; we pick every span). Its brief is `GEMINI.md`, kept in
   step with this file and copied to Drive `Margin-of-Error/GEMINI.md`.
-- `scripts/gemini_handoff.sh new <slug> <task>` → fill → `push` → send the printed `[GEMINI-HANDOFF]` email with the
-  Gmail connector to the owner's own address (never written in this public repo) → carry on; one check-in 10 min later (`send_later`; owner, 02 DEC 2026), else the owner's "Gemini done" →
-  `pull <slug>` at the next step (exit 4: read the `[STUDIO-BRIDGE] <slug>` issue, where the bridge posts
-  `@claude [GEMINI-RESULT]` once Gemini saves `from_gemini`; then search Gmail `[GEMINI-RESULT]`) → `review/gemini_<task>_check.md`
+- `scripts/gemini_handoff.sh new <slug> <task>` → fill → `push … --pr <N>` (the request in Drive `<slug>/handoff/to_gemini.md`,
+  the `notify_claude` block at its end) → `subscribe_pr_activity` → carry on. **No email (owner, 22 DEC 2026):** a shared
+  dispatcher outside this repo sees the new `to_gemini.md`, usually within 5–10 minutes, and wakes one free Gemini; a
+  `working_G1`/`G2`/`G3` file in the handoff folder means it has started; a job not started in 35 minutes goes to another
+  Gemini. **Every request stands alone:** the Gemini that answers may be a different one each time, so link every file it
+  needs (`push` adds the project's `GEMINI.md`) and never write "as before". The answer comes back as `from_gemini` in the
+  same folder and an `@claude [GEMINI-RESULT]` comment on the PR (or the `[STUDIO-BRIDGE] <slug>` issue) from the phone
+  worker; one safety check-in about 45 min after the push (`send_later`) → `pull <slug>` → `review/gemini_<task>_check.md`
   (CONFIRMED / PARTLY / NOT CONFIRMED) → fix.
 - Gemini's answer is a list of leads; every fact still gets its record opened by us. No 4K before the cut audit is
   checked and the owner approves the cut. No raw Gemini API calls for audits. Requests stay inside this channel.

@@ -149,7 +149,8 @@ We remove the visible Gemini mark, check every word and number, and export 1280x
 
 ## How to answer (every task)
 Save the answer as `from_gemini.md` (a file or a Google Doc named from_gemini) at the `return_path` above. If you
-cannot write to Drive, email the whole answer instead, subject `[GEMINI-RESULT] <repo> <slug> <task_type>`.
+cannot write to Drive, say so in the `notify_claude` job's summary line (no email: it is retired, 22 DEC 2026). Work
+only from the project brief and the files linked in this request; ask if something you need is missing.
 Start with this front matter, then the sections:
 ```
 ---
