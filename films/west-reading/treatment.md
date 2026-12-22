@@ -32,7 +32,7 @@ the one thing that could take it away: a steam line fifteen inches above.
 ## Sign-offs (3; chosen: 1)
 1. "The fitting was rated for a hundred degrees. Nobody measured the ground around it. One utility counts more than
    eighty-six thousand services that may be the same plastic. None of the records we read counts how many lie near
-   something hot." (last sentence only once confirmed that no such count exists)
+   something hot." (last sentence confirmed: Table 3 counts by material only, W33)
 2. On the 68 district steam systems still running in US cities, and the bulletin that is not a rule.
 3. On the marker ball, placed in 2021 to help the next crew find the pipe.
 
@@ -100,8 +100,9 @@ same beat. "Potential" on 86,891. No victims' names or faces.
 Closed 22 DEC: 49 CFR 192.325(c) (W28: no fixed distance for plastic mains; context only, no violation cited);
 49 U.S.C. §1154(b) (W29: civil damages suits only); OSHA proposed $44,483 (W30; settled amount not public in our
 sources); Palmer's response (W31); UGI's 2025 response (W32); the steam pressure (W05, attributed to Palmer).
-Still open: the 73°F allegation's context; whether any record counts Aldyl A near heat sources (needed for the
-sign-off's last sentence).
+Also closed: the 73°F allegation means the design manual ignored outside heat sources (W13, ¶176, alleged); kept as
+one clause in the 6:40 beat. Table 3 counts by material only, and lists total retired services as "Unknown" (W33):
+the sign-off's last sentence stands, and "Unknown" joins the 13:00 beat.
 
 ## What was cut
 The minute-by-minute evacuation as spine; saddle-fusion detail; DuPont history; apartment damage beyond one line;
