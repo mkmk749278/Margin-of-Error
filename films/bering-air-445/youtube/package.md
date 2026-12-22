@@ -31,7 +31,7 @@ Bering Air flight 445, from the NTSB final report (AIR-26-05): the Textron 208B 
 
 The paperwork said 9,044 pounds; the US National Transportation Safety Board (NTSB) estimated about 9,798. The airplane's own avionics logged 1,464 pounds of fuel; the flight report said 1,000. This film reads the report and the public docket record by record: how the Caravan was certified for weight and ice, what the airplane's last 35 legs show, how the US regulator (the Federal Aviation Administration, FAA) oversaw the airline, and the federal load-manifest rule the NTSB first asked to extend to single-engine aircraft in December 1989, and has asked for four times.
 
-Findings are the NTSB's; our own reading is said as ours. The NTSB found the pilot's qualifications and medical condition were not factors. The lawsuits filed by victims' families are allegations, pending, and Bering Air's responses are given as published.
+Findings are the NTSB's; our own reading is said as ours. The NTSB found the pilot's qualifications and medical condition were not factors. The lawsuits filed by victims' families are allegations, in cases pending as last reported (August 2026), and Bering Air's responses are given as published.
 
 0:00 Bering Air 445: the paperwork and the avionics
 1:34 The Caravan: built for weight and for ice
