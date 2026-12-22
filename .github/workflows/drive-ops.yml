@@ -30,7 +30,7 @@ on:
       op:
         description: radar-pull | radar-note | handoff-push | handoff-pull | handoff-status | pull
         type: choice
-        options: [radar-pull, radar-note, handoff-push, handoff-pull, handoff-status, pull, studio-job, studio-status, studio-cancel, ls, pull-folder, drive-copy, render-media, mix, proxy-1080]
+        options: [radar-pull, radar-note, handoff-push, handoff-pull, handoff-status, pull, studio-job, studio-status, studio-cancel, ls, pull-folder, drive-copy, render-media, mix, proxy-1080, mp3-copy]
       slug:
         description: film slug (handoff ops)
         default: ""
@@ -169,6 +169,17 @@ jobs:
                 -pix_fmt yuv420p -c:a copy -movflags +faststart "$dst"
               ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height -of compact "$dst" | tee out/proxy.txt
               bash scripts/upload_gdrive.sh --sub "$SLUG/renders" "$dst" ;;
+            mp3-copy)
+              # 22 DEC 2026: Gemini's Drive reader stops at 10 MB; a 128 kbps mono copy of a take sits beside the original
+              [[ $SLUG =~ ^[a-z0-9-]+$ && $TASK =~ ^[A-Za-z0-9._/-]+\.(wav|mp3)$ && $TASK != *..* ]] || { echo "::error::slug and a Drive path to a .wav or .mp3 in task needed"; exit 1; }
+              sudo apt-get update -qq > /dev/null && sudo apt-get install -y -qq ffmpeg > /dev/null
+              dir=$(dirname "$TASK"); name=$(basename "$TASK")
+              GDRIVE_INCLUDE="$name" bash scripts/gdrive_pull.sh "$SLUG/$dir" in > /dev/null
+              src=$(find in -name "$name" | head -1); [[ -f $src ]] || { echo "::error::$TASK not found"; exit 1; }
+              mkdir -p mp3; dst="mp3/${name%.*}_128k.mp3"
+              ffmpeg -v error -i "$src" -ac 1 -b:a 128k "$dst"
+              ls -la "$dst" | tee out/mp3.txt
+              bash scripts/upload_gdrive.sh --sub "$SLUG/$dir" "$dst" ;;
             ls)
               [[ $SLUG =~ ^[a-z0-9-]+$ ]] || { echo "::error::slug needed"; exit 1; }
               GDRIVE_LS_RECURSIVE=1 GDRIVE_LS=1 bash scripts/gdrive_pull.sh "$SLUG" - ;;
