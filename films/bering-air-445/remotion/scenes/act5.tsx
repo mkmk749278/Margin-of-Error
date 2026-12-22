@@ -718,10 +718,11 @@ const ShotCarol: React.FC = () => {
 					</span>
 				</div>
 				{CAROL_ROWS.map((r, i) => (
-					<div key={r.id} style={{display: 'flex', alignItems: 'baseline', gap: 30, marginTop: 26, opacity: lead(f, rowAt[i] - 6, 8), fontFamily: mono}}>
+					<div key={r.id} style={{display: 'flex', alignItems: 'baseline', gap: 30, marginTop: 26, opacity: lead(f, F.december156 + 6 + 8 * i, 10), fontFamily: mono}}>
 						<span style={{fontSize: 40, fontWeight: 700, color: colors.ink, width: 220}}>{r.id}</span>
 						<span style={{fontSize: 28, color: colors.ink, flex: 1}}>{r.what}</span>
-						<span style={{fontSize: 32, fontWeight: 700, color: colors.amber, boxShadow: `0 0 ${(14 * pulses(f, [F.no156, F.listed156])).toFixed(1)}px ${colors.amber}`, border: `1px solid ${colors.amber}`, padding: '4px 12px 2px'}}>FAA REPLY: NONE LISTED</span>
+						{/* the rows are on the card from its entry (cut-audit r3: no empty card); each reply chip lands on its word */}
+						<span style={{opacity: lead(f, rowAt[i] - 6, 8), fontSize: 32, fontWeight: 700, color: colors.amber, boxShadow: `0 0 ${(14 * pulses(f, [F.no156, F.listed156])).toFixed(1)}px ${colors.amber}`, border: `1px solid ${colors.amber}`, padding: '4px 12px 2px'}}>FAA REPLY: NONE LISTED</span>
 					</div>
 				))}
 			</div>

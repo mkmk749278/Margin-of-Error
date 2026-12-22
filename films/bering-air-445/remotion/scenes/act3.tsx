@@ -643,7 +643,10 @@ export const masked = (src: string, w: number, h: number, keep: [number, number]
 		<div style={{position: 'relative', width: w, height: h}}>
 			<Img src={media(src)} style={{width: w, height: h, display: 'block'}} />
 			{gaps.map(([a, b]) => (
-				<div key={a} style={{position: 'absolute', left: 0, top: a, width: w, height: b - a, background: colors.void}} />
+				<div key={a} style={{position: 'absolute', left: 0, top: a, width: w, height: b - a, background: colors.void, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+					{/* an elision between two kept passages is marked as one, so it never reads as a glitch (r3 review) */}
+					{a > 0 && b < h && b - a >= 36 ? <span style={{fontFamily: mono, fontSize: 24, letterSpacing: 4, color: colors.ink, opacity: 0.85}}>[ … LINES OMITTED … ]</span> : null}
+				</div>
 			))}
 		</div>
 	);
