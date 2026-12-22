@@ -38,3 +38,19 @@ export const SpeedTraceCheck: React.FC = () => {
 		</AbsoluteFill>
 	);
 };
+
+// Flight-mode check: 0 chase from behind and above in cruise, 1 side view level, 2 side view nose up 11°.
+export const AirCheck: React.FC = () => {
+	const f = useCurrentFrame();
+	const shots: {cam: Cam; pitch: number}[] = [
+		{cam: {pos: [13, 5.5, 13], look: [0, 1.7, 0], fov: 36}, pitch: 2},
+		{cam: {pos: [0.4, 1.8, 21], look: [0.4, 1.7, 0], fov: 34}, pitch: 0},
+		{cam: {pos: [0.4, 1.8, 21], look: [0.4, 1.7, 0], fov: 34}, pitch: 11},
+	];
+	const s = shots[f % shots.length];
+	return (
+		<AbsoluteFill style={{background: colors.void}}>
+			<Caravan3D width={1920} height={1080} cam={s.cam} prop={0.4 + f} air={{frame: 600 + f * 40, pitch: s.pitch}} />
+		</AbsoluteFill>
+	);
+};

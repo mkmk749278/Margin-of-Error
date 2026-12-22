@@ -58,6 +58,15 @@ Read this first in a new session, then `CLAUDE.md`, `brief.md` and the playbook 
   letters and Bering Air's response are now settled by the fact-check).
 - Owner's Termux line sent: 8 YouTube videos + 4 Commons stills to Drive `bering-air-445/footage/`.
 
+## Progress (00:40 IST, 22 DEC 2026)
+- All five acts built on the film clock (`remotion/film.tsx`, composition BeringFilm): open, act1, act2, act3, act4,
+  act5. `sync_audit.py` passes 171/171 (open's sentences 0, 2, 6, 7, 8 fixed). Act V stills reviewed; choreography
+  tables in `scenes/choreography/`.
+- Sound: `sound/cues.json` (244 cues exported from the picture by `sound/export_cues.ts`), `sound/mix.json`
+  (library tracks act by act). The mix is built on a runner (drive-ops op `mix`: `sound/vo_build.sh` rebuilds
+  film_vo.wav from Drive's enhanced takes, bit-identical) and lands in Drive `<slug>/mix`.
+- Render media refreshed on Drive (Act V pages). Next: the full 720p cut on the runners, slide_audit, review.
+
 ## Next, in order (11:30 IST, 21 DEC 2026)
 - Done: **audio approved** (Claude's measurements + Gemini audio-audit r4 APPROVED). Block 1's tail re-taken twice (the
   first re-take stayed British RP, caught by Gemini and confirmed by the new `scripts/rhotic_check.py`); take b with

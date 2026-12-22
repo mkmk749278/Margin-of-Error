@@ -245,6 +245,9 @@ export type CaravanProps = {
 	load?: number;
 	/** 0..1 how full the wing tanks are drawn (amber volumes inside the wings) */
 	fuel?: number;
+	/** in flight (Act IV): no ramp, no chocks, gear kept (the 208B's gear is fixed); cloud wisps stream past at
+	 *  `speed` (m/s along -X); the airframe pitched and rolled about its centre of gravity, degrees */
+	air?: {frame: number; pitch?: number; roll?: number; speed?: number};
 };
 
 const CameraRig: React.FC<{cam: Cam}> = ({cam}) => {
@@ -445,7 +448,21 @@ const Windows: React.FC = () => {
 };
 
 // four blades: "a McCauley 4HFR34C778 ... four-blade, controllable pitch propeller" (NTSB AIR-26-05, 1.3.2)
-const Propeller: React.FC<{angle: number}> = ({angle}) => (
+/** A turning propeller as the eye (and a camera at 1/120 s) sees it: a faint disc, a darker hub ring, the tips' yellow ring. */
+const PropDisc: React.FC = () => (
+	<group position={[4.9, 1.62, 0]} rotation={[0, Math.PI / 2, 0]}>
+		<mesh>
+			<circleGeometry args={[1.32, 64]} />
+			<meshBasicMaterial color="#2a2f35" transparent opacity={0.16} depthWrite={false} side={THREE.DoubleSide} />
+		</mesh>
+		<mesh>
+			<ringGeometry args={[1.22, 1.32, 64]} />
+			<meshBasicMaterial color="#e8b923" transparent opacity={0.12} depthWrite={false} side={THREE.DoubleSide} />
+		</mesh>
+	</group>
+);
+
+const Propeller: React.FC<{angle: number; spinning?: boolean}> = ({angle, spinning}) => spinning ? <PropDisc /> : (
 	<group position={[4.9, 1.62, 0]} rotation={[angle, 0, 0]}>
 		{[0, 1, 2, 3].map((i) => (
 			<mesh key={i} rotation={[(i * Math.PI) / 2 + 0.4, 0, 0]} position={[0, 0, 0]}>
@@ -464,7 +481,7 @@ const Propeller: React.FC<{angle: number}> = ({angle}) => (
 	</group>
 );
 
-const Airframe: React.FC<{prop: number; tks: number; ice: number; xray: number; load: number; fuel: number}> = ({prop, tks, ice, xray, load, fuel}) => {
+const Airframe: React.FC<{prop: number; tks: number; ice: number; xray: number; load: number; fuel: number; chocks?: boolean}> = ({prop, tks, ice, xray, load, fuel, chocks = true}) => {
 	const fus = useMemo(() => shade(loft(FUSELAGE)), []);
 	const pod = useMemo(() => shade(loft(POD)), []);
 	const ht = useMemo(() => shade(surface(HT_ROOT, HT_TIP, HT_HALF, 0.11, 0.0)), []);
@@ -502,7 +519,7 @@ const Airframe: React.FC<{prop: number; tks: number; ice: number; xray: number; 
 				</mesh>
 			))}
 			<Windows />
-			<Propeller angle={prop} />
+			<Propeller angle={prop} spinning={!chocks} />
 			<mesh position={[4.93, 1.62, 0]} rotation={[0, 0, -Math.PI / 2]}>
 				<coneGeometry args={[0.17, 0.34, 24]} />
 				<meshStandardMaterial color="#e9ecef" metalness={0.3} roughness={0.35} />
@@ -540,7 +557,7 @@ const Airframe: React.FC<{prop: number; tks: number; ice: number; xray: number; 
 				</group>
 			))}
 			{/* wheel chocks on the mains, as on any parked airplane */}
-			{[1, -1].map((s) => [-0.88, -0.02].map((dx) => (
+			{chocks && [1, -1].map((s) => [-0.88, -0.02].map((dx) => (
 				<mesh key={`${s}${dx}`} position={[dx, 0.08, s * 1.86]} castShadow>
 					<boxGeometry args={[0.16, 0.12, 0.26]} />
 					<meshStandardMaterial color="#1c1e21" roughness={0.85} />
@@ -608,6 +625,67 @@ const Snow: React.FC<{frame: number}> = ({frame}) => {
 	);
 };
 
+/** Smooth value noise: the fixed hash on a lattice, bilinear with a smoothstep. */
+const vnoise = (x: number, y: number): number => {
+	const xi = Math.floor(x);
+	const yi = Math.floor(y);
+	const sx = (x - xi) * (x - xi) * (3 - 2 * (x - xi));
+	const sy = (y - yi) * (y - yi) * (3 - 2 * (y - yi));
+	const a = hash(xi, yi) + (hash(xi + 1, yi) - hash(xi, yi)) * sx;
+	const b = hash(xi, yi + 1) + (hash(xi + 1, yi + 1) - hash(xi, yi + 1)) * sx;
+	return a + (b - a) * sy;
+};
+
+/** A soft cloud puff: a feathered, lumpy alpha by a fixed hash (no randomness). */
+const usePuff = (): THREE.DataTexture =>
+	useMemo(() => {
+		const W = 128;
+		const d = new Uint8Array(W * W * 4);
+		for (let y = 0; y < W; y++) {
+			for (let x = 0; x < W; x++) {
+				const u = (x / W - 0.5) * 2;
+				const v = (y / W - 0.5) * 2;
+				const n = 0.6 * vnoise(x / 14, y / 14) + 0.3 * vnoise(x / 6 + 31, y / 6 + 17) + 0.1 * vnoise(x / 3 + 7, y / 3 + 3);
+				const r = Math.sqrt(u * u + v * v * 1.6) + (n - 0.5) * 0.35;
+				const a = Math.max(0, Math.min(1, (1 - r) * 1.6));
+				const i = (y * W + x) * 4;
+				d[i] = 226;
+				d[i + 1] = 231;
+				d[i + 2] = 236;
+				d[i + 3] = Math.round(255 * a * a);
+			}
+		}
+		const t = new THREE.DataTexture(d, W, W);
+		t.magFilter = THREE.LinearFilter;
+		t.minFilter = THREE.LinearFilter;
+		t.needsUpdate = true;
+		return t;
+	}, []);
+
+/** Cloud in flight: soft puffs streaming past along -X, positions a pure function of the frame. */
+const Cloud: React.FC<{frame: number; speed: number}> = ({frame, speed}) => {
+	const puff = usePuff();
+	const N = 140;
+	const L = 180;
+	return (
+		<group>
+			{Array.from({length: N}, (_, i) => {
+				const x = L / 2 - ((hash(i, 11) * L + (frame / 60) * speed) % L);
+				const y = (hash(i, 12) - 0.5) * 30 + 1.6;
+				const z = (hash(i, 13) - 0.5) * 90;
+				if (Math.abs(z) < 5 && Math.abs(y - 1.6) < 4) return null; // never through the airplane
+				const w = 8 + hash(i, 14) * 18;
+				return (
+					<mesh key={i} position={[x, y, z]} rotation={[0, (hash(i, 15) - 0.5) * 0.6, 0]}>
+						<planeGeometry args={[w * 1.8, w * 0.7]} />
+						<meshBasicMaterial map={puff} transparent opacity={0.22 + 0.3 * hash(i, 16)} depthWrite={false} side={THREE.DoubleSide} fog />
+					</mesh>
+				);
+			})}
+		</group>
+	);
+};
+
 /** Image-based light: an overcast sky with a bright low band, prefiltered once; paint and glass reflect it. */
 const OvercastEnv: React.FC = () => {
 	const {gl, scene} = useThree();
@@ -635,24 +713,32 @@ const OvercastEnv: React.FC = () => {
 	return null;
 };
 
-export const Caravan3D: React.FC<CaravanProps> = ({width, height, cam, prop = 0, tks = 0, ice = 0, snowFrame, xray = 0, load = 0, fuel = 0}) => {
+export const Caravan3D: React.FC<CaravanProps> = ({width, height, cam, prop = 0, tks = 0, ice = 0, snowFrame, xray = 0, load = 0, fuel = 0, air}) => {
 	const snowTex = useSnowTexture();
 	return (
 		<div style={{position: 'relative', width, height}}>
 		<ThreeCanvas width={width} height={height} gl={{antialias: true, preserveDrawingBuffer: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 0.88}} shadows="soft">
 			<OvercastEnv />
 			<CameraRig cam={cam} />
-			<color attach="background" args={['#3b4653']} />
-			<fog attach="fog" args={['#46525f', 30, 150]} />
+			<color attach="background" args={[air ? '#6b7682' : '#3b4653']} />
+			<fog attach="fog" args={air ? ['#76818c', 18, 120] : ['#46525f', 30, 150]} />
 			<Sky />
 			<hemisphereLight args={['#c9d6e3', '#8f99a3', 0.4]} />
 			<directionalLight position={[-6, 24, 5]} intensity={1.15} color="#eef2f6" castShadow shadow-bias={-0.0004} shadow-mapSize-width={4096} shadow-mapSize-height={4096} shadow-camera-left={-12} shadow-camera-right={12} shadow-camera-top={12} shadow-camera-bottom={-12} />
 			<directionalLight position={[14, 6, -10]} intensity={0.25} color="#9fb3c8" />
-			<mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-				<planeGeometry args={[300, 300]} />
-				<meshStandardMaterial map={snowTex} roughness={0.95} />
-			</mesh>
-			<Airframe prop={prop} tks={tks} ice={ice} xray={xray} load={load} fuel={fuel} />
+			{air ? null : (
+				<mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+					<planeGeometry args={[300, 300]} />
+					<meshStandardMaterial map={snowTex} roughness={0.95} />
+				</mesh>
+			)}
+			{air ? <Cloud frame={air.frame} speed={air.speed ?? 60} /> : null}
+			{/* attitude about the centre of gravity (x 0.4, y 1.6): pitch about Z (nose is +X), roll about X */}
+			<group position={[0.4, 1.6, 0]} rotation={[((air?.roll ?? 0) * Math.PI) / 180, 0, ((air?.pitch ?? 0) * Math.PI) / 180, 'XZY']}>
+				<group position={[-0.4, -1.6, 0]}>
+					<Airframe prop={prop} tks={tks} ice={ice} xray={xray} load={load} fuel={fuel} chocks={!air} />
+				</group>
+			</group>
 			{snowFrame !== undefined ? <Snow frame={snowFrame} /> : null}
 		</ThreeCanvas>
 			{/* lens: a soft vignette and a fixed-pattern grain whose offset steps with the frame (no randomness) */}
