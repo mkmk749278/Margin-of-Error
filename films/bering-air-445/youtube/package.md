@@ -1,7 +1,11 @@
 # Bering Air 445: YouTube package (PLAYBOOK §13.7)
 
-**Status: draft for the cut under review (r2, 720p).** Chapters are from `vo/timing.json`, the timing every cut is
-rendered on, so they hold for the 4K master; they are checked again against the uploaded file before release.
+**Status: final, for the 4K master (22 DEC 2026).** The owner approved the 720p cut r3b on 22 DEC 2026; the master
+(run 50997171250 over 50963524511) is 965.55 s, 3840×2160, 60 fps, −14.0 LUFS, LRA 2.3, true peak −1.3 dBFS, and
+matches r3b frame for frame at 12 spot times. Chapters are from `vo/timing.json`, the timing the master is rendered on.
+
+- 4K master (upload this): https://drive.google.com/file/d/1hQEEhahT4L3mWgyIpSRNxnYP6I-Vr8td/view
+- Approved cut r3b (720p): https://drive.google.com/file/d/1pkhNlcKlcb1Z3kp9Gmsv39ovW4ofu-p7/view
 Every fact below is a confirmed row of `claims.csv` (ids in brackets in the notes, never in the public text).
 
 ## Title (Test & Compare: the three pairs locked in `brief.md`)
@@ -23,6 +27,14 @@ Bering Air 445: The Manifest Rule the NTSB Has Asked For Since 1989
 ```
 Bering Air 445: The Fuel Gauge That Contradicted the Paperwork
 ```
+
+Search-safe fallback (company + flight + report; §13.2), for a 7-day read under 1,000 impressions, through Test & Compare:
+
+```
+Bering Air Flight 445: What the NTSB Final Report Found
+```
+
+`title_lint.py`: all four PASS (22 DEC 2026).
 
 ## Description
 
@@ -90,3 +102,23 @@ acronyms written plainly. Rebuild: `python3 films/bering-air-445/youtube/make_sr
 - [ ] Pinned comment above, posted from the channel.
 - [ ] Before release: the suits' status re-checked on Alaska CourtView (owner item S55); the CAROL status line
       ("as of mid-December 2026") re-read the day before release and the narration's date still true.
+
+## Release plan (§13.6)
+
+- **Upload Unlisted at least 3 hours before the slot** (4K at 60 fps processes slowly); schedule it public at the slot.
+- **Slot:** Thursday 14:00–16:00 US Eastern (19:00–21:00 UK) by default; the owner picks the day.
+- At the slot: the pinned comment within 60 s. No self-views for 48 hours; touch nothing for the first 2–4 hours.
+- **Shorts doors**, one a day from the day after, each with Related video set to the film (treatment, "Shorts"):
+  1. two maximum weights (9,062 lb; 8,807 lb when ice was forecast); 2. the rule asked for since 1989;
+  3. 1,464 lb of fuel recorded, 1,000 on the paper.
+- **Reads:** 24 h (impressions over 1,500 and click-through under 2.5%: the challenger, unless Test & Compare is running);
+  48 h reach read (under about 1,000 impressions: the fix order of §13.6); 7 d and 28 d with
+  `scripts/retention_read.py films/bering-air-445 --csv FILE`.
+- **The day before release:** CAROL re-read for any FAA reply to A-26-64/-65 and A-24-18 (the narration says "as of
+  mid-December twenty twenty-six"); a news search for the suits (S55 closed with the dated wording, `cowork_s55.md`).
+
+## Predicted outcome at 7 days (written 22 DEC 2026, before upload)
+
+Baseline from `channel_stats.py` (22 DEC 2026): 8 subscribers; long films 3–23 views each except Titan (2,143);
+Shorts 19–1,183 views. Prediction: impressions 400–1,500; click-through 3–5%; average view duration 4:00–5:30
+(25–35% of 16:05); views 20–80, most arriving from the Shorts doors; TV share under 15%. Judged at the 7-day read.

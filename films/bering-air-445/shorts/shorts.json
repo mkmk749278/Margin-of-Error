@@ -1,0 +1,36 @@
+{
+ "film": "bering-air-445",
+ "master": "assets/shorts_src/bering-air-445_master_4k.mp4",
+ "shorts": [
+  {
+   "id": "ba_s1_two_weights",
+   "from": 26,
+   "to": 31,
+   "chip": "BERING AIR 445 · NTSB AIR-26-05",
+   "hook": [["TWO MAXIMUM"], ["WEIGHTS"], ["9,062 LB", "amber"], ["8,807 IN ICING", "red"]],
+   "record": "C14, C77 (NTSB AIR-26-05); the staff and inspector statements attributed inside the clip",
+   "cover": 31.2,
+   "coverLine": ["PAPER: 237 LB OVER", "red"]
+  },
+  {
+   "id": "ba_s2_since_1989",
+   "from": 90,
+   "to": 95,
+   "chip": "14 CFR 135.63(c) · NTSB A-89-135",
+   "hook": [["THE MANIFEST RULE"], ["MULTIENGINE ONLY", "amber"], ["FLIGHT 445:"], ["ONE ENGINE", "red"]],
+   "record": "C05, C29, C57, C84 (NTSB A-89-135; FAA reply 1990; eCFR); the FAA's answer inside the clip",
+   "cover": 10.1,
+   "coverLine": ["ASKED FOR IN 1989", "red"]
+  },
+  {
+   "id": "ba_s3_fuel",
+   "from": 42,
+   "to": 48,
+   "chip": "PILOT FLIGHT REPORT · NTSB DOCKET",
+   "hook": [["FUEL ON PAPER"], ["1,000 LB", "amber"], ["THE AVIONICS"], ["1,464 LB", "red"]],
+   "record": "C03, C04 (NTSB AIR-26-05; docket ANC25MA018, Ops. Att. 14)",
+   "cover": 12.9,
+   "coverLine": ["THE NTSB: ~9,798 LB", "red"]
+  }
+ ]
+}

@@ -15,3 +15,12 @@ Found on the r3 contact sheet, fixed in r3b (block 52200 only):
 - Checked on the render at 14:37–14:46: the elision reads `[ … LINES OMITTED … ]`; the CAROL rows are on the card within 0.5 s of its entry; the FAA REPLY chips land on their words.
 - Drive: https://drive.google.com/file/d/1pkhNlcKlcb1Z3kp9Gmsv39ovW4ofu-p7/view
 - This is the cut sent to the owner for approval.
+
+## 4K master (runs 50963524511 + 50997171250, 22 DEC 2026)
+- Blocks 0 and 1800 first failed the flash detector on the bottom of the opening's deliberate fades through black
+  (frames 254 and 2944); the detector now skips a monotonic ramp (`scripts/render_shards.mjs`), and both blocks
+  re-rendered clean.
+- 965.55 s, 3840×2160, 60 fps, h264 + aac, 2.14 GB. I −14.0 LUFS, LRA 2.3, true peak −1.3 dBFS (r3b: −14.0).
+- 12 spot frames against r3b: mean luma difference 0.8–4.1 (compression only). First 61 s: no isolated dips; the two
+  3-frame blacks at 11.12 s and 21.82 s are in r3b at the same frames (the opening's cut-through-black beats).
+- Drive: https://drive.google.com/file/d/1hQEEhahT4L3mWgyIpSRNxnYP6I-Vr8td/view

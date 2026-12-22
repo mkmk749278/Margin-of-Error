@@ -71,9 +71,9 @@ Read this first in a new session, then `CLAUDE.md`, `brief.md` and the playbook 
 - Done: picture, sound mix, Gemini cut audits r1–r2 (each point checked, `review/gemini_cut-audit_r2_check.md`),
   picture gates r1–r3 (`review/picture_r3.md`). **The owner approved the 720p cut r3b on 22 DEC 2026**
   (Drive 1pkhNlcKlcb1Z3kp9Gmsv39ovW4ofu-p7). The cut is locked: no more edits.
-1. 4K master (scale 2) on GitHub's runners; check it (length, loudness, spot frames) against r3b.
-2. YouTube package (`youtube/package.md`, SRT, thumbnails) finalised against the 4K; owner item S55 (Alaska
-   CourtView check on the suits) before release.
+1. Done (22 DEC): 4K master checked against r3b (`review/picture_r3.md`), Drive 1hQEEhahT4L3mWgyIpSRNxnYP6I-Vr8td;
+   YouTube package final (`youtube/package.md`); S55 closed with the dated wording (`youtube/cowork_s55.md`).
+2. Build the three Shorts doors (`shorts-build.yml`, treatment "Shorts"); the owner picks the release day.
 3. Release, Shorts doors one a day, the 48-hour reach read.
 
 ## Earlier plan (11:30 IST, 21 DEC 2026)
