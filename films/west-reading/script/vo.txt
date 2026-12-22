@@ -1,14 +1,14 @@
-This crack let in the gas that killed seven people. The fitting was installed in nineteen eighty-two, and its specifications gave a maximum ground temperature of one hundred degrees Fahrenheit. Fifteen inches above it ran a steam pipe.
+This crack let out the gas that killed seven people. The fitting was installed in nineteen eighty-two, and its specifications gave a maximum ground temperature of one hundred degrees Fahrenheit. Fifteen inches above it ran a steam pipe.
 
 The R - M Palmer chocolate factory, West Reading, Pennsylvania. March twenty-fourth, twenty twenty-three.
 
 Two years earlier, a utility crew had retired this fitting: capped, and left on the main, still full of gas. That was standard practice. A crewmember recalled being told about the steam pipe. Whether the utility knew, two official records answer differently.
 
-We read the investigation by the N - T - S - B, America's federal accident investigators, the state's complaint, and the warnings that came before. They describe fifteen inches of soil, a crushed marker ball, and the heat that went into it.
+We read the investigation by the N - T - S - B, America's federal accident investigators, the state's complaint, and the warnings that came before. They describe fifteen inches of soil, a collapsed marker ball, and the heat that went into it.
 
 At four forty-two that afternoon, an employee who was off duty called the front desk to report a strong odor outside the buildings. At four forty-seven, two maintenance workers stood at the gas meter on Cherry Street. At four fifty-three, the plant manager joined them. At four fifty-four, they went into the basement of Building Two.
 
-Many people inside had smelled the gas for at least thirteen minutes. Nobody pulled the fire alarm. Management gave no order to leave, and the N - T - S - B would spend part of its report on why.
+Many people inside, the N - T - S - B found, had smelled the gas for at least thirteen minutes. No one pulled the fire alarm, and management gave no order to leave. The safety board would spend part of its report on why.
 
 At four fifty-five, Building Two exploded.
 
@@ -20,7 +20,7 @@ In February twenty twenty-one, a U - G - I survey found a gas leak in the baseme
 
 The tee is plastic: a material called Aldyl A, with an insert made of an engineering plastic called Delrin. Plastic under steady stress can grow cracks slowly, from the inside, and heat speeds that growth. That is why the specifications for this tee carried one number above the others: a maximum ground temperature of one hundred degrees Fahrenheit.
 
-Hold that line. Every reading in this investigation lands against it.
+Hold that line. Every clue in this investigation is measured against it.
 
 Three things drive slow crack growth, the investigators wrote: stress, temperature, and the material itself. A capped tee keeps the full pressure of the main inside its tower, every hour of every day. Operate the plastic outside its specified environment, and its defects grow faster.
 
@@ -34,25 +34,25 @@ The knowledge reached the street. It never reached the system.
 
 That is the safety board's account. There is a second record. In March twenty twenty-six, the enforcement bureau of Pennsylvania's utility regulator filed a complaint against U - G - I. It alleges the utility knew of the factory's lines in nineteen sixty-eight, and again when it installed the plastic main in nineteen eighty-two. It alleges U - G - I's design manual gave no consideration to plastic pipe exposed to outside heat. These are allegations. The case is in mediation. After the N - T - S - B report, U - G - I said it had fully cooperated, and that it works with customers who run steam lines so both systems can operate safely together.
 
-The regulator has a record of its own here. During the investigation, it declined to give the N - T - S - B its inspection reports on U - G - I, citing state laws on confidential security information. Under its reading, the safety board was a member of the public. The N - T - S - B revoked its place as a party to the investigation, issued a subpoena, and received the reports more than nine months after it first asked for them. It has since asked Pennsylvania to change those laws, so they no longer apply to the safety board's investigations.
+That bureau belongs to the same state regulator, and the regulator has a record of its own here. During the investigation, it declined to give the N - T - S - B its inspection reports on U - G - I, citing state laws on confidential security information. Under its reading, the safety board was a member of the public. The N - T - S - B revoked its place as a party to the investigation, issued a subpoena, and received the reports more than nine months after it first asked for them. It has since asked Pennsylvania to change those laws, so they no longer apply to the safety board's investigations.
 
-So how hot did the ground get? Start with the steam pipe intact. According to Palmer, steam ran under Cherry Street at nine pounds per square inch. At that pressure, steam is two hundred and thirty-seven degrees. The N - T - S - B modeled an intact pipe, buried in ground at forty and at sixty degrees. At the tee, the soil came out twenty-seven to forty degrees warmer. In the warmest case, the ground reached the line. The margin was thin from the start.
+So how hot did the ground get? Start with the steam pipe intact. According to Palmer, steam ran under Cherry Street at nine pounds per square inch of gauge pressure. At that pressure, steam is two hundred and thirty-seven degrees. The N - T - S - B modeled an intact pipe, buried in ground at forty and at sixty degrees. At the tee, the soil came out twenty-seven to forty degrees warmer. Sixty plus forty: in the warmest case, the ground reached the line. The margin was thin from the start.
 
-Then the pipe failed. A man who delivered chocolate to the factory every day remembered something after the twenty twenty-one job. When it was cold out, he would see steam rising from the patch of asphalt over the new tee. Only that patch. He did not remember it before.
+Then the pipe failed. A man who delivered chocolate to the factory every day remembered something after the twenty twenty-one job. When it was cold out, he would see steam rising from the patch of asphalt over the twenty twenty-one work. Only that patch. He did not remember it before.
 
 Below the street there, the steel steam pipe had corroded to less than a fifth of its wall. The soil around it had moved, and a crack four inches long was letting steam into the ground. What finally broke it, the N - T - S - B could not determine. The pipe was Palmer's. Its boiler was inspected every year by a contractor and checked every day by Palmer's mechanics. For the pipe under the street, Palmer had no maintenance records, and the corrosion, the safety board wrote, indicated it had not been maintained.
 
 The investigators tested the other explanations. The chocolate pipes carried heat tape, but they ran inside a larger conduit, and the N - T - S - B found the tape could not have warmed the ground enough. And Building One had its own service tee from nineteen eighty-two, made of the same plastics. It showed no cracking and no decomposition.
 
-Nobody measured the temperature of the ground at Building Two. The investigation could not determine it. But three things in the soil had recorded it.
+Nobody measured the temperature of the ground at Building Two. The investigation could not determine it. But three things in the soil carried evidence of it.
 
-The first was the gas main itself. Under the new tee, a crack under half an inch long showed start-stop bands: the plastic expanding and contracting as steam came and went. It was too small to have contributed to the leak, but it kept the rhythm of the heat.
+The first was the gas main itself. Under the new tee, the one fitted in twenty twenty-one, investigators found a crack under half an inch long. Its surfaces showed start-stop bands, which they tied to the plastic expanding and contracting as steam came and went. It was too small to have contributed to the leak.
 
-The second was the old tee. A crack nearly two inches long had opened down its tower. Its insert had decomposed and broken, and its cap was gone, leaving an open path for the gas.
+The second was the retired tee, the one capped in twenty twenty-one. A crack nearly two inches long had opened down its tower. Its insert had decomposed and broken, and its cap was gone, leaving an open path for the gas.
 
 The third was a plastic marker ball, buried in twenty twenty-one to help the next crew find the line. Its seam had ruptured from pressure inside, the kind heat builds, and the ball had collapsed. Collapsed marker balls, the N - T - S - B wrote, are rarely, if ever, encountered in routine utility work.
 
-On the line, the reading that matters stays empty. The safety board's words for it are significantly elevated.
+So there is no number for the heat at the retired tee. The safety board's words for it are significantly elevated.
 
 Gas left the cracked tower, moved through the soil, followed the chocolate-pipe conduits, and reached the basement of Building Two. What ignited it is unknown.
 
@@ -64,6 +64,6 @@ O - S - H - A, the federal workplace safety agency, proposed penalties of about 
 
 The N - T - S - B asked the federal pipeline regulator for one thing above all: tell operators to take a one-time inventory of every plastic asset in ground that runs hot. The answer came in January twenty twenty-six, an advisory bulletin. It encourages that inventory. Advisory bulletins are not rules, and they impose no new obligations.
 
-After the explosion, U - G - I estimated how much of this plastic remained in its own system. More than eighty-six thousand active service lines may be early Aldyl A. More than six thousand retired ones, too. The total number of retired lines of any material is listed in that table as unknown.
+After the explosion, U - G - I gave the safety board an estimate of how much of this plastic remained in its system. Of more than six hundred and seventeen thousand active service lines, more than eighty-six thousand may be early Aldyl A. So may more than six thousand retired ones. The total number of retired lines, of any material, is listed in that table as unknown. These are service lines, counted by material and date. The table does not say which lie near heat.
 
 The fitting was rated for a hundred degrees. Nobody measured the ground around it. One utility counts more than eighty-six thousand services that may be the same plastic. None of the records we read counts how many lie near something hot.
