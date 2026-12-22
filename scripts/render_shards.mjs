@@ -69,6 +69,11 @@ const flashes = (file) => {
 	const dark = (v, a, b) => a > 12 && b > 12 && v < 0.45 * a && v < 0.45 * b;
 	const bad = [];
 	for (let i = 1; i < y.length - 1; i++) {
+		// the bottom of a fade through black is not a flash: its neighbours are themselves on a ramp (Bering 4K master,
+		// frames 254 and 2944, each the bottom of a 16-frame dip, e.g. 43, 28, 13, 25, 38;
+		// flagged at 4K though the 720p passed; 22 DEC 2026)
+		const ramp = i >= 2 && i + 2 < y.length && y[i - 2] > y[i - 1] + 4 && y[i + 2] > y[i + 1] + 4;
+		if (ramp) continue;
 		if (dark(y[i], y[i - 1], y[i + 1])) bad.push(i); // one frame
 		else if (i < y.length - 2 && dark(Math.max(y[i], y[i + 1]), y[i - 1], y[i + 2])) bad.push(i); // two frames
 	}

@@ -19,6 +19,8 @@
 #   mix             rebuilds films/<slug>/assets/vo/film_vo.wav from Drive <slug>/vo/enhanced (films/<slug>/sound/vo_build.sh),
 #                   pulls the music and effects, runs scripts/mix_film.py and puts assets/mix/*.wav in Drive <slug>/mix;
 #                   the report comes back in the artifact. Never deletes.
+#   proxy-1080      makes a 1080p copy of Drive <slug>/renders/<task> (the 4K master) beside it, as <name>_1080p.mp4,
+#                   for the owner's phone (PLAYBOOK §1: the final as the 4K master plus a 1080p copy); never deletes
 #   studio-status   lists Studio-Queue pending/done/failed and pulls the logs whose name holds `slug` into the artifact
 # No secret value is printed. Inputs go through env, never into the shell text.
 name: drive-ops
@@ -28,7 +30,7 @@ on:
       op:
         description: radar-pull | radar-note | handoff-push | handoff-pull | handoff-status | pull
         type: choice
-        options: [radar-pull, radar-note, handoff-push, handoff-pull, handoff-status, pull, studio-job, studio-status, studio-cancel, ls, pull-folder, drive-copy, render-media, mix]
+        options: [radar-pull, radar-note, handoff-push, handoff-pull, handoff-status, pull, studio-job, studio-status, studio-cancel, ls, pull-folder, drive-copy, render-media, mix, proxy-1080]
       slug:
         description: film slug (handoff ops)
         default: ""
@@ -156,6 +158,16 @@ jobs:
               python3 scripts/mix_film.py "$F" | tail -20
               cp "$F/sound/mix_report.md" out/; md5sum "$F"/assets/mix/*.wav | tee out/mix_md5.txt
               bash scripts/upload_gdrive.sh --sub "$SLUG/mix" "$F/assets/mix" ;;
+            proxy-1080)
+              [[ $SLUG =~ ^[a-z0-9-]+$ && $TASK =~ ^[A-Za-z0-9._-]+\.mp4$ ]] || { echo "::error::slug and a render file name in task needed"; exit 1; }
+              sudo apt-get update -qq > /dev/null && sudo apt-get install -y -qq ffmpeg > /dev/null
+              GDRIVE_INCLUDE="$TASK" bash scripts/gdrive_pull.sh "$SLUG/renders" in > /dev/null
+              src=$(find in -name "$TASK" | head -1); [[ -f $src ]] || { echo "::error::$TASK not found in $SLUG/renders"; exit 1; }
+              mkdir -p proxy; dst="proxy/${TASK%.mp4}_1080p.mp4"; dst=${dst/_4k_1080p/_1080p}
+              ffmpeg -v error -i "$src" -vf scale=1920:1080:flags=lanczos -c:v libx264 -preset medium -crf 18 -maxrate 12M -bufsize 24M \
+                -pix_fmt yuv420p -c:a copy -movflags +faststart "$dst"
+              ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height -of compact "$dst" | tee out/proxy.txt
+              bash scripts/upload_gdrive.sh --sub "$SLUG/renders" "$dst" ;;
             ls)
               [[ $SLUG =~ ^[a-z0-9-]+$ ]] || { echo "::error::slug needed"; exit 1; }
               GDRIVE_LS_RECURSIVE=1 GDRIVE_LS=1 bash scripts/gdrive_pull.sh "$SLUG" - ;;

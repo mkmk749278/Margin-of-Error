@@ -67,7 +67,17 @@ Read this first in a new session, then `CLAUDE.md`, `brief.md` and the playbook 
   film_vo.wav from Drive's enhanced takes, bit-identical) and lands in Drive `<slug>/mix`.
 - Render media refreshed on Drive (Act V pages). Next: the full 720p cut on the runners, slide_audit, review.
 
-## Next, in order (11:30 IST, 21 DEC 2026)
+## Next, in order (09:50 AM IST, 22 DEC 2026)
+- Done: picture, sound mix, Gemini cut audits r1–r2 (each point checked, `review/gemini_cut-audit_r2_check.md`),
+  picture gates r1–r3 (`review/picture_r3.md`). **The owner approved the 720p cut r3b on 22 DEC 2026**
+  (Drive 1pkhNlcKlcb1Z3kp9Gmsv39ovW4ofu-p7). The cut is locked: no more edits.
+1. Done (22 DEC): 4K master checked against r3b (`review/picture_r3.md`), Drive 1hQEEhahT4L3mWgyIpSRNxnYP6I-Vr8td;
+   YouTube package final (`youtube/package.md`); S55 closed with the dated wording (`youtube/cowork_s55.md`).
+2. Done (22 DEC): film uploaded, public 22 DEC 14:30 UTC (8 PM IST): https://youtu.be/1v6zuznqtXg. Shorts doors scheduled
+   23/24/25 DEC 17:00 UTC (`films/shorts_upload.md`). Owner: Test & Compare, the pinned comment at 8 PM IST, Related video on each Short.
+3. Re-apply the location once public; the 24 h read, the 48-hour reach read, 7 d and 28 d. Was: Release, Shorts doors one a day, the 48-hour reach read.
+
+## Earlier plan (11:30 IST, 21 DEC 2026)
 - Done: **audio approved** (Claude's measurements + Gemini audio-audit r4 APPROVED). Block 1's tail re-taken twice (the
   first re-take stayed British RP, caught by Gemini and confirmed by the new `scripts/rhotic_check.py`); take b with
   American lead-in, enhanced, joined to b01_enh at 456.25 s / take b 50.71 s (`assets/bering-air-445/vo/enhanced/
