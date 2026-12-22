@@ -29,8 +29,8 @@ the one thing that could take it away: a steam line fifteen inches above.
 
 ## Sign-offs (3; chosen: 1)
 1. "The fitting was rated for a hundred degrees. The record still doesn't say who should have known what lay fifteen
-   inches above it. It says that, across Pennsylvania, one utility counts more than eighty-six thousand services that
-   may be the same plastic."
+   inches above it. It says that one utility, in its own system, counts more than eighty-six thousand services that may
+   be the same plastic."
 2. On the 68 district steam systems still running in US cities, and the bulletin that is not a rule.
 3. On the marker ball, placed in 2021 to help the next crew find the pipe.
 
