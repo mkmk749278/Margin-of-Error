@@ -3,7 +3,7 @@
 #   radar-pull      scripts/radar.sh pull; the three radar files are kept as the artifact "drive-ops"
 #   radar-note      pull, add `note` as a dated line at the end of this project's section of where_we_are.md, push
 #   handoff-push    scripts/gemini_handoff.sh push <slug> <task> --pr <pr> --attach <each path in attach>
-#                   (films/<slug>/handoff/to_gemini.md as committed on `ref`); the wake-up email is in the log
+#                   (films/<slug>/handoff/to_gemini.md as committed on `ref`); the dispatcher wakes Gemini (no email)
 #   handoff-pull    scripts/gemini_handoff.sh pull <slug>; the reply is in the artifact "drive-ops"
 #   handoff-status  scripts/gemini_handoff.sh status <slug>
 #   pull            scripts/gemini_handoff.sh pull is text only; this copies Drive Margin-of-Error/<slug>/<path> (files, e.g.
