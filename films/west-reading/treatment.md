@@ -1,9 +1,11 @@
-# West Reading: treatment v1 (draft, 22 DEC 2026)
+# West Reading: treatment v2 (22 DEC 2026; after treatment review v1, `review/treatment_review_v1_check.md`)
 
 ## The locked promise (to lock with the owner)
 In West Reading, the NTSB found a retired but still-connected 1982 gas fitting, rated for ground no hotter than 100°F,
 cracked after steam from a corroded pipe 15 inches above it heated the ground.
-Main pair: **West Reading Explosion: A 100°F Gas Fitting, 15 Inches Below a Steam Pipe** + thumbnail A (the cutaway).
+Main pair (owner to choose): **Chocolate Factory Explosion: A 100°F Gas Fitting Under a Steam Pipe** + thumbnail A
+(the cutaway; v2 requested). The review found "West Reading" alone reads as Berkshire to UK viewers and lacks the words
+the 1.0M audience types; "West Reading" stays in description line 1 and the first spoken minute.
 Challengers: *The Retired Gas Tee That Was Still Connected* + B; *The Marker Ball That Collapsed in the Heat* + C.
 Thumbnails: Gemini `thumbnail` handoff, sent 22 DEC (PR #211).
 
@@ -28,71 +30,82 @@ the one thing that could take it away: a steam line fifteen inches above.
 3. Cherry Street, 4:47 p.m.: the street plan with the Table 1 times ticking, two dots at the gas meter.
 
 ## Sign-offs (3; chosen: 1)
-1. "The fitting was rated for a hundred degrees. The record still doesn't say who should have known what lay fifteen
-   inches above it. It says that one utility, in its own system, counts more than eighty-six thousand services that may
-   be the same plastic."
+1. "The fitting was rated for a hundred degrees. Nobody measured the ground around it. One utility counts more than
+   eighty-six thousand services that may be the same plastic. None of the records we read counts how many lie near
+   something hot." (last sentence only once confirmed that no such count exists)
 2. On the 68 district steam systems still running in US cities, and the bulletin that is not a rule.
 3. On the marker ball, placed in 2021 to help the next crew find the pipe.
 
-## The viewers' real questions (from the big film's comments and the news)
-Why was gas leaking at all? Why did the smell not empty the building? Why did it take so long to shut the gas off
-(valves under asphalt, a water valve with a gas cover)? Who is paying (the $44K OSHA figure the comments quote vs the
-$2.58M state complaint)? Could it happen on my street?
+## The viewers' real questions, and where v2 answers them
+Why was gas there at all (the spine)? Why didn't the smell empty the building (planted 0:40, paid 12:15)? Why so long to
+shut off (11:45, one line: after the explosion)? How hot did the ground get (the thermometer, from 2:20; the honest
+answer: not in the record)? Why was a retired tee still connected (2:10: standard practice)? "Unaware", yet the crew
+was told (6:10)? Who pays (13:40)? Could it happen on my street (13:00)?
 
-## Beat sheet (target 16:00; each beat names its new fact, exhibit or turn)
+## The spine: one thermometer (the review's one change, adopted)
+A vertical scale enters at 2:20 with the amber 100°F line (W03) and stays the film's instrument. Each reading lands on
+it with its record id, °F and °C: modeled ground 40°F / 60°F (W21); an intact steam pipe adds 27–40°F, so the warm case
+already touches the line (W21); the steam itself, 237°F at 9 psig (W05, held until the docket confirms the pressure);
+and the one reading that matters, the ground at the tee before the explosion: an empty red bracket, **NOT IN THE
+RECORD** (W22). Then three witnesses fill the bracket without a number: the banded crack, the decomposed insert, the
+collapsed ball.
+
+## Beat sheet (target 15:00; each beat names its new fact, exhibit or turn)
 | Time | Act | Question | Turn | Exhibit + record | Sound / bed |
 |---|---|---|---|---|---|
-| 0:00 | I | What failed? | the tee, 100°F, 15 inches (**0:07 confirm**) | Fig. 13 + 3D tee + steam pipe (W03, W04) | low drone, a hiss |
-| 0:12 | I | What did it cost? | 24 MAR 2023, 4:55 p.m.; 7 killed, 10 injured (W01) | Fig. 1 aerial; USCG-style real footage of the site (to source) | hit, silence |
-| 0:25 | I | **open loop (~0:30)** | two official records disagree on whether the utility knew about the steam pipe | the two documents side by side, ALLEGATION label on the state's (W10, W12) | |
-| 0:38 | I | method | we read PIR-25-01, the state's complaint, the federal bulletins | three record ids | |
-| 0:45 | I | the 13 minutes | 4:42 the call; 4:47 the meter; 4:55 the explosion (Table 1 times only, no faces) | street plan, clock | ticking pulse |
-| 1:40 | I | **the question** | where did the margin run out? in fifteen inches of soil | 3D section | act turn |
-| 2:00 | II | how does a tee work? | saddle fusion, cutter, Delrin insert, cap (Fig. 7) | 3D tee exploded view | cyan bed |
-| 2:40 | II | why plastic, why 100°F? | Aldyl A; slow crack growth; the 100°F spec | spec line, a creep animation | |
-| **3:00** | II | **re-hook** | the tee had been "retired" in 2021, and was still full of gas at main pressure (W02) | 3D: the cap, pressure readout | |
-| 3:30 | II | what was the street? | the 1911 steel main; the 1982 plastic main inserted inside it; the steam and chocolate lines above (I&E ¶22–28) | 3D street section, layers by year | |
-| 4:15 | II | the warnings | NTSB 1998 brittle-like cracking; 2002 bulletin names pre-1973 Aldyl A; 2007 adds Delrin tees (W09) | the documents on the desk | |
-| 5:00 | III | what did UGI's risk model see? | early Aldyl A scored like any polyethylene, "counter to PHMSA guidance" (W08) | DIMP threat categories as a ledger | amber bed |
-| **6:00** | III | **re-hook** | 16 FEB 2021: a leak survey finds gas at Building 2's meter; the crew retires the tee and fits a new one a foot away | the 2021 work (Fig. 18 if licensable), I&E Exhibit 2 plan | |
-| 6:45 | III | the warning in the street | a Palmer employee told the crew about the steam pipe; no procedure to report it (W11) | quote card from the record, attributed | |
-| 7:30 | III | what did UGI know? | NTSB: unaware (W10). State's prosecutor alleges: aware in 1968 and 1982 (W12), designed for 73°F (W13). UGI's response (W18). Pending. | the two records side by side | |
-| 8:30 | III | the regulator and the NTSB | the PA PUC withheld its UGI inspection reports; party status revoked; subpoena; 9 months (W15); its stated reason, state confidentiality law | timeline bar | |
-| 9:30 | IV | how hot? | an intact steam pipe adds only 27–40°F (NTSB simulation) | heat-map on the 3D section | red bed enters |
-| 10:15 | IV | then what? | the pipe corroded to under 20% of its wall; soil load sheared it; a 4-inch crack (W06) | Fig. 17 | |
-| 10:50 | IV | **signature 2** | the ground's own thermometers: start-stop bands in a 0.39-inch crack in the main; the marker ball collapsed (W07) | Figs. 14–16, the ball | |
-| 11:40 | IV | the failure | 1.9-inch fracture in the tee tower; the Delrin insert decomposed; gas through the soil, the conduits, the basement | Figs. 13–16, 10–12 | |
-| 12:20 | IV | the valves | gas isolated about 6:15 p.m.; a valve under asphalt, a water valve with a gas cover (Table 2, Fig. 8) | Fig. 8 | |
-| 12:45 | V | the verdict | probable cause, three parties (NTSB) | the paragraph, highlighted | verdict bed |
-| 13:30 | V | the fix | PHMSA's 2026 bulletin; "not themselves rules" (W17) | Federal Register page | |
-| 14:10 | V | still in service | UGI's own estimate: 86,891 active services of potential Aldyl A (W16); 68 district heating systems nationwide | Table 3 | |
-| 14:50 | V | who pays | the state seeks $2,576,627, the federal maximum for a related series (W14), in mediation; OSHA and Palmer's settlement (W19); 27 suits pending (to source) | docket page | |
-| 15:40 | V | sign-off | | | outro, channel name |
+| 0:00 | I | What failed? | "This crack let in the gas that killed seven people." The tee, 100°F (38°C), 15 in (38 cm) on screen by 0:07 | Fig. 13 + 3D tee + steam pipe (W01, W03, W04) | low drone, a hiss |
+| 0:12 | I | Where, when | R.M. Palmer, West Reading, Pennsylvania, 24 MAR 2023, 4:55 p.m.; 10 injured; one memorial card, count and date | Fig. 1 aerial; site footage (provenance logged) | hit, silence |
+| 0:22 | I | **open loop** | the knowledge reached the street; did it reach the company? two records answer differently | the NTSB report and the state complaint, ALLEGATION label (W10, W12) | |
+| 0:32 | I | the afternoon, 35 s | 4:42 a call; 4:47 the meter; 4:55. Plant: "the NTSB also asked why the smell didn't empty the building" | street plan, Table 1 times; method as a lower third (PIR-25-01, PUC complaint, PHMSA) | ticking pulse |
+| 1:10 | I | **the question** | where did the margin run out? in fifteen inches of soil | 3D section | act turn |
+| 1:20 | II | the street | the 1911 steel main, the 1982 plastic main inside it, the two private lines above, built one layer at a time | 3D section by year (I&E Exh. 2–4) | cyan bed |
+| 1:55 | II | **re-hook** | 2021: the old tee "retired", capped, still at main pressure, a new tee a foot away (W02); "standard and common industry practice" (W20). Retired amber, new grey, always | 3D: the cap, pressure readout | |
+| 2:20 | II | why 100°F | the tee: Aldyl A shell, Delrin insert, cap; slow crack growth and heat; the spec line; **the thermometer enters** | 3D exploded tee, the scale (W03) | |
+| 3:05 | II | the warnings | NTSB 1998; 2002 bulletin names pre-1973 Aldyl A; 2007 adds Delrin tees (W09) | documents on the desk | |
+| 3:45 | III | what did the model see? | UGI scored early Aldyl A like any polyethylene, "counter to PHMSA guidance" (W08); it watched the caps, which leaked harmlessly | ledger of threat scores | amber bed |
+| 4:40 | III | the 2021 job | the leak survey (16 FEB 2021) finds gas inside the basement and just outside; the crew digs, replaces, soap-tests the capped tee: it was sound then (W25) | Palmer's photograph if licensable; I&E plan | |
+| 5:30 | III | **re-hook, the turn** | a crewmember recalled a Palmer employee telling them about the steam pipe (W11); UGI had no way for crews to report it, and the pipe was not in its records (W24). The knowledge reached the street, not the system | quote from the record, the records as a ledger with no line | |
+| 6:40 | III | the second record | the state's enforcement bureau alleges UGI knew in 1968 and 1982 (W12); UGI's response (W18); in mediation. Palmer's response or "we asked" | both documents, ALLEGATION label | |
+| 7:30 | III | the regulator, 30 s | the PUC withheld its UGI inspection reports from the NTSB under state confidentiality law; subpoena; nine months (W15) | timeline bar | |
+| 8:00 | IV | how hot? | the thermometer: ground 40/60°F, intact pipe +27–40°F, the line touched (W21) | heat field ILLUSTRATIVE, no numbers on it | red bed enters |
+| 8:40 | IV | **signature: the witness** | after the 2021 job, a delivery driver saw steam rising from the patched asphalt, never before (W23). The pipe had cracked: wall under 20%, a 4-inch crack, cause of the break undetermined (W06, W26) | Fig. 17; the street | |
+| 9:40 | IV | **signature: the thermometers** | "Nobody measured that ground. Three things did." The main's banded 0.39-in crack; the insert decomposed; the ball, collapsed, "rarely, if ever" seen (W07, W27); the bracket stays NOT IN THE RECORD (W22) | Figs. 14–16, the ball | |
+| 10:40 | IV | the failure | 1.9-in fracture in the tower; gas through soil, the chocolate-pipe conduits, the basement | Figs. 10–13 | |
+| 11:20 | IV | the valves, one line | gas isolated about 6:15 p.m., after the explosion; a buried valve, a water valve with a gas cover (Table 2, Fig. 8) | Fig. 8 | |
+| 11:45 | V | the verdict | probable cause, three parties, in one sentence each; Palmer's procedures pay off the 0:32 plant | the paragraph | verdict bed |
+| 12:30 | V | the fix | PHMSA's 2026 bulletin, "not themselves rules" (W17) | Federal Register page | |
+| 13:00 | V | still in service | UGI's own estimate, 86,891 active services of *potential* Aldyl A (W16); the record counts the plastic, not the heat | Table 3 | |
+| 13:40 | V | who pays | the state seeks $2,576,627 (W14), in mediation; OSHA and Palmer (W19, figure to settle); civil suits pending | docket page | |
+| 14:30 | V | sign-off | | | outro, channel name |
 
 ## Signature moments
-1. **The confirm (0:00–0:12):** the cracked tower; "rated for a hundred degrees"; the camera rises fifteen inches to
-   a pipe that carried steam.
-2. **The thermometers (10:50):** "Nobody measured the temperature of that ground. The NTSB found three things that
-   had." The main's banded crack, the tee's tower, the ball.
-3. **The two records (7:30):** one sentence each, the NTSB's finding and the state's allegation, then UGI's response,
-   and the line: "One of them will be tested in a hearing. The other already has its conclusions."
+1. **The confirm (0:00–0:12):** the crack, seven lives, a hundred degrees, fifteen inches.
+2. **The witness (8:40):** the only person who saw the heat was a delivery driver, watching steam rise from new asphalt.
+3. **The thermometers (9:40):** an empty bracket on our own scale, filled by three objects instead of a number.
+Replaced: "the other already has its conclusions" becomes "One is an allegation, now in mediation. The other is a
+safety investigation, which finds causes, not fault." (exact wording through the fairness pass)
 
-## Hero builds (3D from the record)
-The Cherry Street cross-section (Fig. 5, I&E Exhibits 2–4): the 1911 steel main as casing, the 1¼-inch Aldyl A main
-inside, the two tees a foot apart, the steam and chocolate lines crossing 15 inches above and 2 feet west; the tee
-exploded view (Fig. 7); a heat field from the simulation's range, labelled ILLUSTRATIVE where not from a figure.
-Real footage carries the story: the site (local news under licence, or the NTSB's own B-roll), the board meeting.
+## Hero builds
+The Cherry Street section (Fig. 5, I&E Exh. 2–4), built layer by layer; the exploded tee (Fig. 7); the thermometer
+(record numbers only); a heat field labelled ILLUSTRATIVE with no numbers. Real footage carries the story.
 
 ## Fairness flags
-Three parties carry the cause, by the NTSB. The state complaint is allegations, pending, with UGI's response, every
-time. Workers are never blamed: the finding is procedures and training. The PA PUC's withholding comes with its stated
-reason. No victims' names or faces.
+Three parties, one sentence each. The state complaint: ALLEGATION every time, UGI's response, in mediation. Palmer's
+public response (to find) or "we asked". The 2021 crew: the tip and the missing procedure in one sentence, always.
+Capping in place: standard practice, said. The 2021 digging: never implied as the cause of the crack (W26). The two
+staff at the meter: what they did, no judgement. The shutoff: after the explosion. The PUC: its legal reason in the
+same beat. "Potential" on 86,891. No victims' names or faces.
+
+## Open before the narration
+OSHA penalty (citation and settlement; DOL blocked here: Gemini fact-check or Cowork); 49 CFR 192.325 clearance;
+49 U.S.C. §1154(b); Palmer's statement; a second outlet for UGI's statement; the steam pressure for 237°F; the 73°F
+allegation's context; whether any record counts Aldyl A near heat sources.
 
 ## What was cut
-The minute-by-minute evacuation as the spine (the existing film); the DuPont history beyond the bulletins; the
-apartment-building damage beyond one line.
+The minute-by-minute evacuation as spine; saddle-fusion detail; DuPont history; apartment damage beyond one line;
+the 73°F allegation unless its context adds something.
 
 ## The Shorts plan (doors)
 1. **"This gas fitting was rated for 100°F."** The tee and the pipe above; ends on "so what heated it?"
-2. **"A crushed marker ball."** What collapsed it; the answer withheld.
-3. **"Retired in 2021. Still full of gas."** The capped tee at main pressure; ends on what happened two years later.
+2. **"A crushed marker ball."** "Rarely, if ever" seen; what crushed it, withheld.
+3. **"Steam from new asphalt."** The driver's recollection; ends on what was under it.
