@@ -640,7 +640,7 @@ const ShotParty: React.FC = () => {
 					<span style={chipStyle(colors.cyan, 28)}>14 CFR 135.63(c) · + SINGLE-ENGINE</span>
 				</Pop>
 				<Pop f={f} at={F.wrote153} style={{right: 96, bottom: 180}}>
-					<Parts f={f} parts={[{text: 'A-89-135', at: F.wrote153}, {text: ' · A-99-061', at: F.supported153 + 10}, {text: ' · A-15-029', at: F.supported153 + 24}, {text: ' · 1989 →', at: F.began153, tone: colors.amber}]} />
+					<Parts f={f} parts={[{text: 'A-89-135', at: F.wrote153}, {text: ' · A-99-61', at: F.supported153 + 10}, {text: ' · A-15-29', at: F.supported153 + 24}, {text: ' · 1989 →', at: F.began153, tone: colors.amber}]} />
 				</Pop>
 			</DocCam>
 		</AbsoluteFill>

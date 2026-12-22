@@ -616,6 +616,8 @@ export const DocCam: React.FC<{
 					</div>
 				</AbsoluteFill>
 			</AbsoluteFill>
+			{/* the paper passes under a dark band at the top, so a line scrolling up never collides with the label (cut-audit r2) */}
+			<AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(10,13,18,0.94) 0px, rgba(10,13,18,0.7) 120px, rgba(10,13,18,0) 200px)'}} />
 			<div style={{position: 'absolute', left: 72, top: 64, opacity: fadeIn(f, from + 6, 14), fontFamily: mono, background: colors.card, border: `1px solid ${sp > 0.05 ? colors.amber : colors.border}`, padding: '10px 18px 8px', display: 'flex', gap: 18, alignItems: 'baseline', boxShadow: `0 0 ${(16 * sp).toFixed(1)}px ${colors.amber}`}}>
 				<span style={{fontSize: 26, fontWeight: 700, letterSpacing: 1.5, color: colors.amber}}>{label}</span>
 				<span style={{fontSize: 26, letterSpacing: 1, color: colors.ink}}>{source}</span>
@@ -1646,6 +1648,7 @@ const ShotSmell: React.FC = () => {
 					{x: 140, y: 617, w: 196, h: 44, at: F.accident85, tone: colors.amber},
 				]}
 				label="FAA POI · INTERVIEW"
+				drift={0.06}
 				source="NTSB AIR-26-05 · P. 38"
 				sourcePulse={[F.reviewed84, F.reports84, F.passed84, F.said85, F.observed86, F.operations86, F.overweight86]}
 			/>
@@ -2090,7 +2093,7 @@ const ShotDesk24: React.FC = () => {
 			/>
 			<div style={{position: 'absolute', right: 96, top: 72, opacity: lead(f, F.twentyFour105, 10)}}>
 				<span style={{...chipStyle(colors.amber, 34), fontWeight: 700, transform: `scale(${bump(f, fps, F.fourth105 + 2, 0.06)})`, display: 'inline-block'}}>
-					REQUEST {Math.round(interpolate(f, [F.asked105, F.fourth105 + 4], [1, 4], clamp))} OF 4 · NTSB AIR-24-03
+					REQUEST 4 OF 4 · NTSB AIR-24-03
 				</span>
 			</div>
 			<div style={{position: 'absolute', right: 140, top: 420, width: 400, height: (LETTER.h / LETTER.w) * 400, overflow: 'hidden', opacity: rk, transform: `translateY(${((1 - rk) * 240).toFixed(1)}px) rotate(3deg)`, boxShadow: '0 30px 80px rgba(0,0,0,0.6)'}}>
@@ -2184,7 +2187,7 @@ const ShotFaaLetter: React.FC = () => {
 					{...trHl(5, '1 fatality', F.one108), tone: colors.cyan},
 				]}
 				label="FAA LETTER · 04 NOV 2024"
-				source="NTSB CAROL · A-24-018"
+				source="NTSB CAROL · A-24-18"
 				note="TRANSCRIPTION"
 				sourcePulse={[F.letter107, F.analysis108, F.risen108, F.deaths107]}
 			/>
@@ -2245,7 +2248,7 @@ const ShotUnlikely: React.FC = () => {
 					{...trHl(20, 'complete.', F.complete111), tone: colors.amber},
 				]}
 				label="FAA LETTER · 04 NOV 2024"
-				source="NTSB CAROL · A-24-018"
+				source="NTSB CAROL · A-24-18"
 				note="TRANSCRIPTION"
 				sourcePulse={[F.letter110, F.enough110]}
 			/>
