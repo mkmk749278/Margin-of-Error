@@ -202,11 +202,12 @@ Source: NTSB final report AIR-26-02. Accounts of the decision are from postaccid
 ---
 
 # Bering Air 445 Shorts (22 DEC 2026; doors to https://youtu.be/1v6zuznqtXg)
-Cut by `.github/workflows/shorts-build.yml` from the approved 4K master (spans in `films/bering-air-445/shorts/shorts.json`),
+Cut by `.github/workflows/shorts-build.yml` (run 51015075470) from the approved 4K master (spans in `films/bering-air-445/shorts/shorts.json`). Checked 22 DEC: covers, captions, end card, −14.0 to −14.4 LUFS, −1.3 to −1.6 dBFS;
 one a day at 17:00 UTC (10:30 PM IST, noon ET) from the day after the film (public 22 DEC 2026, 14:30 UTC).
 **Owner: set Related video → the film on each in Studio.**
 
 ## BA1 · `ba_s1_two_weights.mp4`
+**Scheduled by API 22 DEC 2026:** https://youtu.be/_c6_TK6xkyo, public 23 DEC 17:00 UTC (10:30 PM IST).
 ```
 Bering Air 445 Had Two Maximum Weights. Icing Was Forecast.
 ```
@@ -220,6 +221,7 @@ Source: NTSB final report AIR-26-05.
 ```
 
 ## BA2 · `ba_s2_since_1989.mp4`
+**Scheduled by API 22 DEC 2026:** https://youtu.be/9vx1B3uj7Ak, public 24 DEC 17:00 UTC (10:30 PM IST).
 ```
 Bering Air 445: The Manifest Rule Didn't Cover One-Engine Planes
 ```
@@ -233,6 +235,7 @@ Sources: NTSB final report AIR-26-05; NTSB recommendation A-89-135 and the FAA's
 ```
 
 ## BA3 · `ba_s3_fuel.mp4`
+**Scheduled by API 22 DEC 2026:** https://youtu.be/RNodZlx_tV0, public 25 DEC 17:00 UTC (10:30 PM IST).
 ```
 Bering Air 445: 1,000 lb of Fuel on Paper. 1,464 in the Avionics.
 ```

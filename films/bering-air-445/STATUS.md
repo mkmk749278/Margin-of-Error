@@ -73,8 +73,9 @@ Read this first in a new session, then `CLAUDE.md`, `brief.md` and the playbook 
   (Drive 1pkhNlcKlcb1Z3kp9Gmsv39ovW4ofu-p7). The cut is locked: no more edits.
 1. Done (22 DEC): 4K master checked against r3b (`review/picture_r3.md`), Drive 1hQEEhahT4L3mWgyIpSRNxnYP6I-Vr8td;
    YouTube package final (`youtube/package.md`); S55 closed with the dated wording (`youtube/cowork_s55.md`).
-2. Build the three Shorts doors (`shorts-build.yml`, treatment "Shorts"); the owner picks the release day.
-3. Release, Shorts doors one a day, the 48-hour reach read.
+2. Done (22 DEC): film uploaded, public 22 DEC 14:30 UTC (8 PM IST): https://youtu.be/1v6zuznqtXg. Shorts doors scheduled
+   23/24/25 DEC 17:00 UTC (`films/shorts_upload.md`). Owner: Test & Compare, the pinned comment at 8 PM IST, Related video on each Short.
+3. Re-apply the location once public; the 24 h read, the 48-hour reach read, 7 d and 28 d. Was: Release, Shorts doors one a day, the 48-hour reach read.
 
 ## Earlier plan (11:30 IST, 21 DEC 2026)
 - Done: **audio approved** (Claude's measurements + Gemini audio-audit r4 APPROVED). Block 1's tail re-taken twice (the
