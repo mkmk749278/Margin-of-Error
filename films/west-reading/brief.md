@@ -39,15 +39,19 @@ AUG 2026; UGI's answer filed 22 MAY 2026, restricted on the docket). Claim ids a
   the Suggested slot beside it is the open lane.
 - **News hook:** the PUC complaint (MAR 2026) in mediation (sessions OCT–DEC 2026); PHMSA's bulletin (JAN 2026).
 
-## The promise (to be locked with the treatment)
-**One sentence:** in West Reading, the NTSB found a retired but still-connected 1982 gas fitting, rated for ground no
-hotter than 100°F, cracked after steam from a corroded pipe 15 inches above it heated the ground.
+## The promise: LOCKED (owner approved the treatment, titles and thumbnails, 22 DEC 2026)
+**One sentence:** in West Reading, the NTSB found a retired but still-connected 1982 gas fitting, rated for a maximum
+ground temperature of 100°F, cracked after steam from a corroded pipe 15 inches above it heated the ground.
 
-| # | Title | Thumbnail concept | Record |
+| # | Title | Thumbnail (final, `youtube/thumbnails/`) | Record |
 |---|---|---|---|
-| 1 (main) | West Reading Explosion: A 100°F Gas Fitting, 15 Inches Below a Steam Pipe | **A:** a buried cross-section: the white gas tee on the main, a rusted steam pipe above venting a heat shimmer, an amber "100°F MAX" tag on the tee, a red "15 IN" bracket between them | W03, W04 |
-| 2 | West Reading Explosion: The Retired Gas Tee That Was Still Connected | **B:** the capped tee on the main, close, gas wisps at a crack in the tower; a red "RETIRED 2021" tag, an amber "STILL ON THE MAIN" line | W02 |
-| 3 | West Reading Explosion: The Marker Ball That Collapsed in the Heat | **C:** a crushed orange marker ball in dark soil beside a pipe, a thermal glow from above; red "COLLAPSED" | W07 |
+| 1 (main) | Chocolate Factory Explosion: A 100°F Gas Fitting Under a Steam Pipe | **A:** `thumb_a_15in_v2.jpg`, street cutaway, the steam pipe end-on above the tee, red "15 IN", amber "100°F MAX" | W03, W04 |
+| 2 | Chocolate Factory Explosion: The Retired Gas Tee Still Connected | **B:** `thumb_b_retired.jpg`, the capped tee, a crack down the tower, "RETIRED / STILL CONNECTED" | W02, W20 |
+| 3 | Chocolate Factory Explosion: A Marker Ball Crushed by Heat | **C:** `thumb_c_collapsed.jpg`, the crushed orange ball by the pipe, "COLLAPSED" | W07, W27 |
+
+Title choice (owner, 22 DEC): "Chocolate Factory" leads (the words searched; UK viewers read "West Reading" as
+Berkshire). "West Reading, Pennsylvania" is in description line 1 and the first spoken minute. Lint: 1 PASS 100,
+2 WARN 94 (64 ch), 3 PASS 100.
 
 Thumbnails: Gemini `thumbnail` handoff (generic objects only: no real faces, logos, the Palmer building or a fake
 record), the mark removed, 1280×720, the 168 px test (§13.3). Variants: `youtube/title_variants.txt` (35, linted).

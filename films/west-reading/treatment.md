@@ -1,12 +1,12 @@
 # West Reading: treatment v2 (22 DEC 2026; after treatment review v1, `review/treatment_review_v1_check.md`)
 
-## The locked promise (to lock with the owner)
+## The locked promise (owner approved treatment v2, titles and thumbnails, 22 DEC 2026)
 In West Reading, the NTSB found a retired but still-connected 1982 gas fitting, rated for ground no hotter than 100°F,
 cracked after steam from a corroded pipe 15 inches above it heated the ground.
-Main pair (owner to choose): **Chocolate Factory Explosion: A 100°F Gas Fitting Under a Steam Pipe** + thumbnail A
+Main pair (owner chose): **Chocolate Factory Explosion: A 100°F Gas Fitting Under a Steam Pipe** + thumbnail A
 (the cutaway; v2 requested). The review found "West Reading" alone reads as Berkshire to UK viewers and lacks the words
 the 1.0M audience types; "West Reading" stays in description line 1 and the first spoken minute.
-Challengers: *The Retired Gas Tee That Was Still Connected* + B; *The Marker Ball That Collapsed in the Heat* + C.
+Challengers: *Chocolate Factory Explosion: The Retired Gas Tee Still Connected* + B; *Chocolate Factory Explosion: A Marker Ball Crushed by Heat* + C.
 Thumbnails: Gemini `thumbnail` handoff, sent 22 DEC (PR #211).
 
 **Logline.** Seven people died in a candy factory because the ground under Cherry Street got hot, and the evidence of
