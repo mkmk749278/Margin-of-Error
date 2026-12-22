@@ -16,3 +16,12 @@ thumb_c_collapsed). Each point checked on the image; finished with `scripts/thum
 
 **Next:** round 2 for A only: labels about twice the size, the steam pipe crossing end-on above the tee.
 B and C are final.
+
+## Round 2 (A v2, 22 DEC 2026)
+| Point | Verdict | Notes |
+|---|---|---|
+| Steam pipe crosses the main, end-on, above the tee | CONFIRMED | a rusted pipe in section with a dark bore, steam from its side toward the tee (W04: crosses, 15 in above) |
+| Labels about twice the height | PARTLY | about 1.3x; "15 IN" and "100°F MAX" now read at 168 px (strip checked). Good enough; not worth another round |
+| Words exactly as given | CONFIRMED | "15 IN" red, "100°F MAX" amber, nothing else |
+| Mark | FIXED | removed at the 1920x1080 position, checked at 8x |
+A v2 replaces A. All three final: `youtube/thumbnails/thumb_a_15in_v2.jpg`, `thumb_b_retired.jpg`, `thumb_c_collapsed.jpg`.
