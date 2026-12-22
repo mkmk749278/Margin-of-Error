@@ -103,6 +103,13 @@ acronyms written plainly. Rebuild: `python3 films/bering-air-445/youtube/make_sr
 - [ ] Before release: the suits' status re-checked on Alaska CourtView (owner item S55); the CAROL status line
       ("as of mid-December 2026") re-read the day before release and the narration's date still true.
 
+## Released
+
+- **Uploaded 22 DEC 2026, 09:05 UTC, by the session (owner's slot: today 8 PM IST):** https://youtu.be/1v6zuznqtXg,
+  private, publishes 22 DEC 2026 14:30 UTC (8:00 PM IST, 9:30 AM ET). Title 1, thumbnail A, captions, tags, category 28,
+  not made for kids, altered or synthetic content No. Location to re-apply once public (the API drops it while private).
+- Owner in Studio: Test & Compare with pairs 2 and 3; the pinned comment within 60 s of 14:30 UTC.
+
 ## Release plan (§13.6)
 
 - **Upload Unlisted at least 3 hours before the slot** (4K at 60 fps processes slowly); schedule it public at the slot.

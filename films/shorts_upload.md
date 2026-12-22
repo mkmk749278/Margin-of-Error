@@ -198,3 +198,49 @@ Source: NTSB final report AIR-26-02. Accounts of the decision are from postaccid
 
 #PotomacMidair #DCA #FAA
 ```
+
+---
+
+# Bering Air 445 Shorts (22 DEC 2026; doors to https://youtu.be/1v6zuznqtXg)
+Cut by `.github/workflows/shorts-build.yml` from the approved 4K master (spans in `films/bering-air-445/shorts/shorts.json`),
+one a day at 17:00 UTC (10:30 PM IST, noon ET) from the day after the film (public 22 DEC 2026, 14:30 UTC).
+**Owner: set Related video → the film on each in Studio.**
+
+## BA1 · `ba_s1_two_weights.mp4`
+```
+Bering Air 445 Had Two Maximum Weights. Icing Was Forecast.
+```
+```
+Bering Air flight 445, 6 February 2025: an FAA-approved modification raised the Caravan's maximum takeoff weight to 9,062 lb, but whenever ice was known or forecast, the airplane's handbook kept the original 8,807 lb. Company staff and the FAA's inspector told NTSB investigators that Bering Air flew icing flights at the higher limit. That afternoon, icing was forecast; against the lower limit, the flight report's own 9,044 lb was 237 lb over.
+
+Full investigation: https://youtu.be/1v6zuznqtXg
+Source: NTSB final report AIR-26-05.
+
+#BeringAir #NTSB #Alaska
+```
+
+## BA2 · `ba_s2_since_1989.mp4`
+```
+Bering Air 445: The Manifest Rule Didn't Cover One-Engine Planes
+```
+```
+Bering Air flight 445: the federal rule 14 CFR 135.63(c) requires a load manifest, a written weight-and-balance record, for multiengine aircraft only, and the Caravan had one engine. In December 1989 the NTSB asked the FAA to extend the rule to single-engine aircraft (A-89-135); the FAA replied that a manifest would not enhance the effectiveness or efficiency of weight and balance programs. Bering Air kept manifests for its single-engine flights voluntarily, the NTSB found.
+
+Full investigation: https://youtu.be/1v6zuznqtXg
+Sources: NTSB final report AIR-26-05; NTSB recommendation A-89-135 and the FAA's 1990 reply.
+
+#BeringAir #NTSB #FAA
+```
+
+## BA3 · `ba_s3_fuel.mp4`
+```
+Bering Air 445: 1,000 lb of Fuel on Paper. 1,464 in the Avionics.
+```
+```
+Bering Air flight 445's pilot flight report, from the NTSB public docket: fuel 1,000 lb, takeoff weight 9,044 lb. The airplane's own avionics recorded 1,464 lb of fuel, and the NTSB estimated the takeoff weight at about 9,798 lb, 736 lb over the 9,062 lb maximum.
+
+Full investigation: https://youtu.be/1v6zuznqtXg
+Sources: NTSB final report AIR-26-05; NTSB docket ANC25MA018.
+
+#BeringAir #NTSB #Alaska
+```
