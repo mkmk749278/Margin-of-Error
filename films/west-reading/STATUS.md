@@ -33,5 +33,8 @@ second record."). Rebuild: `scripts/vo_timing.py` → `film_timing.py` → `word
   Check in the 720p cut: frame 11400 rendered blank in the still pass (neighbours fine).
 - `remotion/scenes/act2b.tsx`: **Act II part B, 4:00–5:00, built and checked** (Fig. 7; PIR p. 75 in two pushes with the
   1998/2002/2007 bar; p. 76 the risk-model line; p. 78 the caps and "not the only material failure risk").
-- Next: Act III from sentence 58 ("Now go back to the day the crew dug up Cherry Street"), then Acts IV–V per the treatment's beat
+- `remotion/scenes/act3.tsx`: **Act III, 5:00–7:20, built and checked** (the 2021 dig; p. 78 crewmember; the unseen pipe;
+  p. 17 PA One Call; p. 78 procedure finding; the street going dark; the complaint p. 1, ¶ 25, ¶ 29, ¶ 176 with the T3
+  label; the mediation order caption; p. 65 with the JUN 2023 → 23 APR 2024 bar and the stated reason (T6); p. 92).
+- Next: Act IV from sentence 79 ("So how hot did the ground get?"), then Act V per the treatment's beat
   sheet and its "Screen text after fairness v1" (T1–T14); SI beside every unit; then sound, the 720p cut, slide_audit.

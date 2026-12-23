@@ -5,9 +5,10 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 REC=${REC:-assets/west-reading/records}; OUT=public/films/west-reading; mkdir -p "$REC" "$OUT"
-R=$REC/PIR2501.pdf; C=$REC/1918492.pdf
+R=$REC/PIR2501.pdf; C=$REC/1918492.pdf; M=$REC/1946130.pdf
 [[ -s $R ]] || curl -fsSL -o "$R" https://www.ntsb.gov/investigations/AccidentReports/Reports/PIR2501.pdf
 [[ -s $C ]] || curl -fsSL -o "$C" https://www.puc.pa.gov/pcdocs/1918492.pdf
+[[ -s $M ]] || curl -fsSL -o "$M" https://www.puc.pa.gov/pcdocs/1946130.pdf
 # report figures as embedded (no re-render), by page and image index (pdfimages -p names: fig-PPP-NNN)
 t=$(mktemp -d); pdfimages -png -p "$R" "$t/fig"
 fig() { cp "$t/fig-$1.png" "$OUT/$2.png"; echo "$2"; }
@@ -35,3 +36,10 @@ page "$R" 23 pir_p23_alarm 200
 page "$R" 75 pir_p75 200
 page "$R" 76 pir_p76 200
 page "$R" 78 pir_p78 200
+page "$R" 17 pir_p17 200
+page "$R" 65 pir_p65 200
+page "$C" 8 complaint_p8 200
+page "$C" 9 complaint_p9 200
+page "$C" 30 complaint_p30 200
+page "$M" 1 mediation_p1 200
+page "$R" 92 pir_p92 200

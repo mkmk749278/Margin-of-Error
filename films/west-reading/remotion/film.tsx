@@ -7,9 +7,10 @@ import {open} from './scenes/open';
 import {act1} from './scenes/act1';
 import {act2a} from './scenes/act2a';
 import {act2b} from './scenes/act2b';
+import {act3} from './scenes/act3';
 import timing from '../vo/timing.json';
 
-export const scenes = [...open, ...act1, ...act2a, ...act2b].map((s, i) => ({...s, key: `${i}-${s.id}`}));
+export const scenes = [...open, ...act1, ...act2a, ...act2b, ...act3].map((s, i) => ({...s, key: `${i}-${s.id}`}));
 export const FILM_FRAMES: number = timing.durationInFrames;
 
 export const WestReadingFilm: React.FC = () => {
