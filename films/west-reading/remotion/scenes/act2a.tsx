@@ -289,7 +289,7 @@ const ShotMaterial: React.FC<{d14: [number, number]; d16: [number, number]; d15:
 	return (
 		<AbsoluteFill style={{opacity: k, background: colors.void}}>
 			{a ? (
-				<AbsoluteFill style={{opacity: vis(f, CUT.material, CUT.delrin + 10, 1, 10)}}>
+				<AbsoluteFill style={{opacity: vis(f, CUT.material - 30, CUT.delrin + 10, 1, 10)}}>
 					<Photo src={media('fig14_tower.png')} iw={d14[0]} ih={d14[1]} from={CUT.material} to={CUT.delrin + 10} focus={[0.5, 0.5]} z0={1.0} z1={1.14} credit="NTSB PIR-25-01 · FIG. 14 · INSIDE THE RETIRED TEE'S TOWER" />
 					<Pop f={f} at={F.aldyl} style={{left: 96, top: 120}}>
 						<Chip text="ALDYL A · DUPONT · 1982" tone={colors.amber} size={36} />

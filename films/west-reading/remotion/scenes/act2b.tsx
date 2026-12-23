@@ -128,7 +128,7 @@ const P75B = F.four50 - 16;
 const ShotP75: React.FC = () => {
 	const f = useCurrentFrame();
 	const k = vis(f, CUT.p75, CUT.p76 + 12, 12, 10);
-	const kA = vis(f, CUT.p75, P75B + 10, 1, 10);
+	const kA = vis(f, CUT.p75 - 30, P75B + 10, 1, 10);
 	const kB = vis(f, P75B, CUT.p76 + 12, 10, 1);
 	return (
 		<AbsoluteFill style={{opacity: k, background: colors.void}}>
