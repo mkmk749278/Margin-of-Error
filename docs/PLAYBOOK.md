@@ -723,6 +723,13 @@ rewrite.
   `vo_review.py` and the word timings in `review/gemini_audio_review_check.md` before any sentence is re-taken.
   *Why:* free-tier generation means re-takes cost the owner time; a listener's pass catches tone and pronunciation
   faults that speech-to-text cannot.
+- **Respell homograph place names in the recording blocks only (West Reading, 22 DEC 2026).** Before the blocks go to
+  the owner, list every name that is also an English word (Reading, Nice, Worcester-type names, "lead" the metal) and
+  respell it phonetically in `vo_blocks.md` ("Redding firefighters"); `vo.txt`, captions and screen keep the real
+  spelling, and `blocks_performance.md` keeps the script's word so the aligner still matches. *Why:* the voice said
+  "West Reading" right in block 1 and "Reading firefighters" as REED-ing in block 2; only Gemini's listening pass
+  caught it, and speech-to-text writes both the same. One sentence re-take, 3 takes, the closest first vowel to the
+  correct one measured (F1/F2), spliced at its pauses.
   *Measured on Titan (16 NOV 2026):* Gemini reported a 21:59 file as 26:59 and the script as 3,703 words (3,567), so
   its timestamps drifted past the end of the audio and it placed lines in the wrong block. Its findings were useful
   (the names too brisk, the join levels, "crewed" heard as "crude") but each one was confirmed by measurement before a
@@ -816,7 +823,8 @@ credit; needs the repo secrets `MODAL_TOKEN_ID` and `MODAL_TOKEN_SECRET`. Then t
 timed: `vo_review.py` on the enhanced take; integrated loudness and the 6 kHz+ band against the raw take; a 100 ms
 energy diff listing every window more than 8 dB off the median (the denoiser can dull soft fricatives: in its first
 run a 0.2 s "th/f" cluster lost 7 dB, inaudible by ear); the Gemini `audio-audit` hears both (send the MP3 copies:
-its Drive reader stops at 10 MB). **The enhanced take is used only when it is at least as good by ear;** otherwise the
+its Drive reader stops at 10 MB; a WAV-sourced enhanced MP3 can pass 10 MB, so `drive-ops` op `mp3-copy` writes a
+128 kbps mono `_128k.mp3` beside it in Drive). **The enhanced take is used only when it is at least as good by ear;** otherwise the
 raw take, said in `vo/review/`. The raw MP3 starts about 15 ms later than the WAV (encoder priming): time the words
 on the file the film uses. *Why:* the owner asked for it; ElevenLabs takes have no room noise, so the gain is clarity
 and top end (+2.5 dB above 6 kHz in the first run), not repair, and a step that can only help must still prove it.
