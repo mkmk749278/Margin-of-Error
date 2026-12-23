@@ -863,6 +863,12 @@ block of regulatory history drifted. Ask for two takes of a re-take and keep the
 - **The page number on the tag is the one printed on the page, never the PDF's** (24 DEC 2026). Before the first render, crop every
   page image's foot beside its label, and check each section number against the report's headings. *Why:* West Reading ran four
   rounds with 24 labels 11 pages off and seven wrong section numbers; a viewer who opened the report would not have found the line.
+- **Point at the right building before you name it** (24 DEC 2026). An aerial that names a building carries a bracket on it, checked against
+  the report's own map and photographs, neighbours included. *Why:* West Reading said "Building 2 exploded" over Building 1 for three
+  rounds, and the first correction offered took in the apartment building next door.
+- **A label that names a person never sits over footage of someone else**, and a dated plate never sits on a photograph from another day.
+  *Why:* "PALMER'S CEO" was over a table of NTSB staff, and the explosion's date was on a photograph taken a month later.
+- **A readout appears on its number; it doesn't count up from 0** when the values in between were never measured ("0 PSIG, per Palmer").
 - `Telemetry.tsx`: `Readout` (rows with `warn`/`fail` thresholds that turn amber and red, every row sourced or
   ILLUSTRATIVE), `Clock` (a running timestamp), `TimelineBar` (events lighting up as the head passes).
 - `motion.ts`: `tween`, `envelope`, `settle` (the channel spring), `microPush`, `shudder`. `sfx.ts`: cue names.

@@ -1,6 +1,6 @@
 # West Reading: YouTube package (PLAYBOOK §13.7)
 
-**Status: draft, checked against the 720p round 5 cut (24 DEC 2026). Not released.** The owner still approves: the cut, the 4K, the title, the
+**Status: draft, checked against the 720p round 6 cut (24 DEC 2026). Not released.** The owner still approves: the cut, the 4K, the title, the
 right-of-reply notes and the release date. Every fact below is a confirmed row of `claims.csv`.
 
 ## Title (approved with the treatment, 22 DEC 2026)
@@ -28,7 +28,7 @@ The chocolate factory explosion in West Reading, Pennsylvania, from the NTSB's f
 
 Its specifications gave a maximum ground temperature of 100°F. About 15 inches above it ran the factory's steam pipe. This film reads the report of the US National Transportation Safety Board (NTSB), the state's complaint and the federal warnings that came before: how heat speeds cracks in older plastic pipe, what the gas utility UGI's crew was told, what three objects in the soil showed, and what has changed since.
 
-Findings are the NTSB's; our own reading is said as ours. The NTSB finds causes, not fault. The complaint by the enforcement bureau of the Pennsylvania Public Utility Commission (PUC) is a set of allegations; UGI has filed an answer, and the case was in mediation as of December 2026.
+Findings are the NTSB's; our own reading is said as ours. The NTSB finds causes, not fault. The complaint by the enforcement bureau of the Pennsylvania Public Utility Commission (PUC) is a set of allegations; UGI has filed an answer, and the case was in mediation as of December 2026. It also alleges that a 2005 edition of UGI's manual covered older plastic pipe near buried steam lines, and that later editions removed that section.
 
 0:00 The crack, and the steam pipe above it
 1:00 Thirteen minutes: 4:42 to 4:55 p.m.

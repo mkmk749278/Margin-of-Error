@@ -274,7 +274,7 @@ const ShotSoap: React.FC = () => {
 				{ring > 0 ? <ellipse cx={rx} cy={ry} rx={150 * ring + 40} ry={(150 * ring + 40) * 0.5} fill="none" stroke={ok > 0.5 ? colors.cyan : colors.ink} strokeWidth={4} strokeDasharray="14 10" opacity={0.9} /> : null}
 			</svg>
 			<Pop f={f} at={F.passed} style={{left: rx + 190, top: ry - 30}}>
-				<Chip text="SOAP TEST · PASSED · 2021" tone={colors.cyan} size={36} />
+				<Chip text="CAPPED AND LEAK TESTED · 2021" tone={colors.cyan} size={36} />
 			</Pop>
 		</AbsoluteFill>
 	);

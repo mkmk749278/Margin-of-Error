@@ -232,6 +232,7 @@ const Pipe: React.FC<{at: Vec3; r: number; len: number; axis: 'x' | 'z' | 'y'; c
 const Tee: React.FC<{at: Vec3; shell: string; cap?: number; crack?: number; ghost?: number; outletLen?: number; hot?: number}> = ({at, shell, cap = 1, crack = 0, ghost = 0, outletLen = 3.2, hot = 0}) => {
 	const shellCol = new THREE.Color(shell).lerp(new THREE.Color('#f59e0b'), hot * 0.55);
 	const op = ghost > 0 ? 1 - ghost * 0.75 : 1;
+	const capO = op * Math.min(1, cap / 0.3); // off is gone: the cap was never found, so it doesn't hover
 	const tr = ghost > 0;
 	return (
 		<group position={at}>
@@ -251,15 +252,15 @@ const Tee: React.FC<{at: Vec3; shell: string; cap?: number; crack?: number; ghos
 				<meshStandardMaterial color={shellCol} roughness={0.72} transparent={tr} opacity={op} />
 			</mesh>
 			{/* the cap screws down onto the tower: cap 0 = off and above, 1 = seated */}
-			<group position={[0, 3.6 + 2.4 * (1 - cap), 0]} rotation={[0, (1 - cap) * Math.PI * 3, 0]}>
+			<group visible={capO > 0.01} position={[0, 3.6 + 2.4 * (1 - cap), 0]} rotation={[0, (1 - cap) * Math.PI * 3, 0]}>
 				<mesh castShadow>
 					<cylinderGeometry args={[0.95, 0.95, 0.7, 48]} />
-					<meshStandardMaterial color="#5c6672" metalness={0.15} roughness={0.55} transparent opacity={op} />
+					<meshStandardMaterial color="#5c6672" metalness={0.15} roughness={0.55} transparent opacity={capO} />
 				</mesh>
 				{Array.from({length: 24}, (_, i) => (
 					<mesh key={i} position={[Math.cos((i / 24) * Math.PI * 2) * 0.96, 0, Math.sin((i / 24) * Math.PI * 2) * 0.96]}>
 						<boxGeometry args={[0.07, 0.62, 0.07]} />
-						<meshStandardMaterial color="#48515c" transparent opacity={op} />
+						<meshStandardMaterial color="#48515c" transparent opacity={capO} />
 					</mesh>
 				))}
 			</group>
@@ -380,12 +381,22 @@ const Scene: React.FC<Omit<TeeProps, 'width' | 'height'>> = ({cam, cap = 1, crac
 				))}
 			</group>
 
-			{/* the plastic marker ball buried by the 2021 crew; collapsing flattens it */}
+			{/* the plastic marker ball buried by the 2021 crew; collapsing pushes its top half down inside the lower one (the NTSB's photograph) */}
 			{ball !== undefined ? (
-				<mesh position={[P.ball[0], P.ball[1] - (1 - ball) * 0.5, P.ball[2]]} scale={[1 + (1 - ball) * 0.25, 0.45 + 0.55 * ball, 1 + (1 - ball) * 0.25]} castShadow>
-					<sphereGeometry args={[1.6, 40, 24]} />
-					<meshStandardMaterial color="#e2c044" roughness={0.45} />
-				</mesh>
+				<group position={P.ball}>
+					<mesh castShadow>
+						<sphereGeometry args={[1.6, 48, 16, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2]} />
+						<meshStandardMaterial color="#e2c044" roughness={0.45} side={THREE.DoubleSide} />
+					</mesh>
+					<mesh scale={[0.985, -0.8 + 1.8 * ball, 0.985]} castShadow>
+						<sphereGeometry args={[1.6, 48, 16, 0, Math.PI * 2, 0, Math.PI / 2]} />
+						<meshStandardMaterial color="#e2c044" roughness={0.45} side={THREE.DoubleSide} />
+					</mesh>
+					<mesh rotation={[Math.PI / 2, 0, 0]}>
+						<torusGeometry args={[1.62, 0.07, 10, 60]} />
+						<meshStandardMaterial color="#c9a834" roughness={0.5} />
+					</mesh>
+				</group>
 			) : null}
 		</>
 	);

@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Img, useCurrentFrame, useVideoConfig} from 'remotion';
 import {colors} from '../../../../lib/remotion/brand';
 import {Exhibit} from '../../../../lib/remotion/Exhibit';
-import {BracketLock, DatePill, lead} from '../../../../lib/remotion/Kinetic';
+import {BracketLock, lead} from '../../../../lib/remotion/Kinetic';
 import {ease, tween} from '../../../../lib/remotion/motion';
 import {Cam, camOn, P, project, Tee3D, Vec3} from '../tee3d';
 import {Photo, photoPt, Pin, Recon} from '../shared';
@@ -177,7 +177,7 @@ const ShotRise: React.FC = () => {
 		{frame: CUT.rise, cam: CAM_RISE0},
 		{frame: F.steam2 + 10, cam: CAM_RISE1},
 	]);
-	const k = vis(f, CUT.rise, CUT.site, 12, 10);
+	const k = vis(f, CUT.rise, CUT.site + 14, 12, 4);
 	const grow = prog(f, F.fifteen2 - 6, F.above + 6);
 	const lit = prog(f, F.steam2 - 10, F.steam2 + 14);
 	// the dimension: from the tee's top up to the steam pipe's centre height, drawn beside the tee
@@ -203,19 +203,6 @@ const ShotRise: React.FC = () => {
 				<Chip text="15 IN (38 cm)" tone={colors.red} size={40} />
 			</div>
 			<Pin cam={cam} at={[P.steam[0], P.steam[1] + 2, -5]} text="STEAM PIPE · PALMER" o={lead(f, F.steam2, 12)} dx={-60} dy={-120} tone={colors.amber} size={30} />
-		</AbsoluteFill>
-	);
-};
-
-// The place: the NTSB's own excavation photograph at the site (Fig. 11), the date said and shown
-const F11 = {w: 1434, h: 737, focus: [0.5, 0.5] as [number, number]};
-const ShotSite: React.FC = () => {
-	const f = useCurrentFrame();
-	const {fps} = useVideoConfig();
-	return (
-		<AbsoluteFill>
-			<Photo src={media('fig11_dig.png')} iw={F11.w} ih={F11.h} from={CUT.site} to={CUT.retire} focus={F11.focus} z0={1.0} z1={1.06} credit="NTSB PIR-25-01 · FIG. 11 · EXCAVATION AT THE SITE" />
-			<DatePill f={f} fps={fps} day={24} month={3} year={2023} dayWord={F.twentyFourth} monthWord={F.march} yearWord={F.year} size={40} style={{position: 'absolute', right: 96, top: 80, background: 'rgba(10,13,18,0.9)', padding: '6px 14px'}} />
 		</AbsoluteFill>
 	);
 };
@@ -393,8 +380,7 @@ export const open: SceneDef[] = [
 	{id: 'open-crack', from: 0, to: CUT.tee + 14, C: ShotCrack, cues: [{frame: F.crack, sfx: 'metal_snap_sub', gainDb: -14}, {frame: F.seven, sfx: 'stamp', gainDb: -12}]},
 	{id: 'open-tee', from: CUT.tee, to: CUT.page + 10, C: ShotTee, cues: [{frame: CUT.tee, sfx: 'whoosh', gainDb: -20}, {frame: F.nineteen, sfx: 'relay_click', gainDb: -14}]},
 	{id: 'open-page', from: CUT.page, to: CUT.rise + 12, C: ShotPage, cues: [{frame: CUT.page, sfx: 'paper_slide', gainDb: -12}, {frame: F.maximum - 15, sfx: 'highlighter', gainDb: -14}, {frame: F.one, sfx: 'quartz_tick', gainDb: -12}]},
-	{id: 'open-rise', from: CUT.rise, to: CUT.site + 10, C: ShotRise, cues: [{frame: F.fifteen2 - 6, sfx: 'pen_scratch', gainDb: -14}, {frame: F.steam2, sfx: 'pressure_drop', gainDb: -18}]},
-	{id: 'open-site', from: CUT.site, to: CUT.retire + 12, C: ShotSite, cues: [{frame: F.twentyFourth, sfx: 'quartz_tick', gainDb: -14}]},
+	{id: 'open-rise', from: CUT.rise, to: CUT.site + 14, C: ShotRise, cues: [{frame: F.fifteen2 - 6, sfx: 'pen_scratch', gainDb: -14}, {frame: F.steam2, sfx: 'pressure_drop', gainDb: -18}]},
 	{id: 'open-retire', from: CUT.retire, to: CUT.fig5 + 10, C: ShotRetire, cues: [{frame: F.capped, sfx: 'relay_click', gainDb: -10}, {frame: F.gas5, sfx: 'quartz_tick', gainDb: -14}]},
 	{id: 'open-fig5', from: CUT.fig5, to: CUT.pipes + 10, C: ShotFig5, cues: [{frame: CUT.fig5, sfx: 'paper_slide', gainDb: -14}]},
 	{id: 'open-pipes', from: CUT.pipes, to: CUT.records + 12, C: ShotPipes, cues: [{frame: F.steam7, sfx: 'relay_click', gainDb: -14}, {frame: F.procedure, sfx: 'stamp', gainDb: -14}]},

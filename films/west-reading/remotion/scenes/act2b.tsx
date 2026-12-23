@@ -5,7 +5,7 @@ import {Exhibit} from '../../../../lib/remotion/Exhibit';
 import {lead} from '../../../../lib/remotion/Kinetic';
 import {ease, tween} from '../../../../lib/remotion/motion';
 import {Chip, media, Pop, T, vis} from '../kit';
-import {Photo} from '../shared';
+import {Photo, PopChip} from '../shared';
 import {sf, wf} from '../timing';
 import {SceneDef} from './types';
 
@@ -154,7 +154,7 @@ const ShotP75: React.FC = () => {
 			{f >= P75B ? (
 				<AbsoluteFill style={{opacity: kB}}>
 					<Exhibit
-						bezel={{top: 92, bottom: 165}}
+						bezel={{top: 152, bottom: 165}}
 						page={PAGE}
 						start={P75B}
 						push={{from: P75B + 2, to: F.two51, focus: {x: LFOUR.x - 30, y: LFOUR.y - 40, w: L2002.w + 60, h: L2007.y + L2007.h - LFOUR.y + 80}}}
@@ -169,6 +169,7 @@ const ShotP75: React.FC = () => {
 					>
 						<Img src={media('pir_p75.png')} style={{width: PAGE.w, height: PAGE.h}} />
 					</Exhibit>
+					<PopChip at={F.same51} text={'NTSB: "THE SAME MATERIAL AS THE RETIRED BUILDING 2 SERVICE TEE"'} top={92} />
 				</AbsoluteFill>
 			) : null}
 			<YearBar f={f} o={lead(f, F.nineteen48 - 8, 10)} />

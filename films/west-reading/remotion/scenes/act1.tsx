@@ -100,7 +100,7 @@ const Timeline: React.FC<{f: number; o: number; red?: number}> = ({f, o, red = 0
 				<div style={T(92, {fontWeight: 700, color: tone, letterSpacing: 2, fontVariantNumeric: 'tabular-nums', textShadow: `0 0 ${(24 * flash(f, F.t455, 0)).toFixed(1)}px ${colors.red}`})}>{`4:${String(mm).padStart(2, '0')}`}</div>
 			</div>
 			<svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
-				<rect x={x0 - 20} y={938} width={x1 - x0 + 40} height={92} fill="rgba(10,13,18,0.86)" />
+				<rect x={0} y={932} width={W} height={H - 932} fill="rgba(10,13,18,0.95)" />
 				<line x1={x0} y1={968} x2={x1} y2={968} stroke={colors.border} strokeWidth={4} />
 				<line x1={x0} y1={968} x2={xOf(m)} y2={968} stroke={tone} strokeWidth={4} />
 				{ticks.map((t) => {

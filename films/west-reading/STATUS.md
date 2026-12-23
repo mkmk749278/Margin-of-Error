@@ -1,10 +1,9 @@
 # West Reading: status and handoff (23 DEC 2026)
 
 ## RESUMED by the owner, 23 DEC 2026 (late evening IST): full production
-- **Round 5 (720p) is the current cut**, 24 DEC 2026, run 51454340598 (`review/picture_gate_r5.md`, all pass): Drive `west-reading/renders/west-reading_r5_720p.mp4`. Rounds 3
-  and 4 passed every measurement and the Gemini cut audit was checked (`review/gemini_cut-audit_check.md`); round 5 corrects the
-  page and section numbers on the NTSB pages and the last label faults (`review/picture_gate_r4.md`).
-- Next: the independent forensic review (running), its points checked; then the owner approves the cut; 4K.
+- **Round 6 (720p) is rendering**, 24 DEC 2026, the whole film, 14:51.4: Drive `west-reading/renders/west-reading_r6_720p.mp4`. It carries every
+  confirmed point of the independent forensic review (`review/forensic_review_r5_720p_check.md`); round 5 passed every measurement.
+- Next: measure and look at round 6; then the owner approves the cut; 4K.
 - `youtube/package.md` and the SRT are drafted, with the approved title as the main one.
 - Still the owner's to approve: the cut, sending the right-of-reply notes, the release, a plainer main title.
 - `public/films/west-reading/clips/` needs the board clips from Drive `west-reading/clips`.

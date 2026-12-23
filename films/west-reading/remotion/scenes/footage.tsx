@@ -1,7 +1,7 @@
 import React from 'react';
-import {AbsoluteFill, Img, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, useCurrentFrame, useVideoConfig} from 'remotion';
 import {colors} from '../../../../lib/remotion/brand';
-import {lead} from '../../../../lib/remotion/Kinetic';
+import {BracketLock, lead} from '../../../../lib/remotion/Kinetic';
 import {ease, tween} from '../../../../lib/remotion/motion';
 import {Cam, Tee3D} from '../tee3d';
 import {Chip, Pop, T, media, vis} from '../kit';
@@ -72,7 +72,7 @@ const FtPipe: React.FC = () => (
 const O104 = R(104, sf(106) - 12);
 const FtMain: React.FC = () => (
 	<Over {...O104}>
-		<Clip src="board_slides.mp4" from={O104.from} to={O104.to} at={3} crop={[40, 236, 470, 264]} z0={1.0} z1={1.1} credit={`${BOARD} · NTSB PHOTO, THE 2021 TEE`} />
+		<Clip src="board_slides.mp4" from={O104.from} to={O104.to} at={3} crop={[18, 212, 480, 270]} z0={1.0} z1={1.03} credit={`${BOARD} · NTSB PHOTO, THE 2021 TEE`} />
 		<PopAt at={wf(105, 'new')} text="THE 2021 TEE ON THE MAIN" />
 		<PopAt at={wf(105, 'half')} text="1 · CRACK IN THE MAIN · 0.39 IN (1 cm)" top={186} />
 	</Over>
@@ -138,8 +138,25 @@ const FtChair: React.FC = () => (
 const O130 = R(130, wf(131, 'some') - 12);
 const FtStaff: React.FC = () => (
 	<Over {...O130}>
-		<Clip src="board_room.mp4" from={O130.from} to={O130.to} at={31} crop={[0, 40, 1280, 720]} z0={1.02} z1={1.1} credit={`${BOARD} · NTSB STAFF`} />
-		<PopAt at={wf(130, 'chief')} text="PALMER'S CEO · TO NTSB INVESTIGATORS" tone={colors.ink} />
+		<Aerial from={O130.from} to={O130.to} z0={3.7} z1={4.5} sites={[{label: 'BUILDING 2', at: wf(130, 'employees'), box: B2BOX, tone: 'amber'}, {label: 'BUILDING 1', at: wf(130, 'employees'), box: B1BOX, tone: 'cyan'}]} />
+		<PopAt at={wf(130, 'chief')} text="PALMER'S CEO · TO THE NTSB" tone={colors.ink} />
+	</Over>
+);
+// the survivor was in the other building, the one that exploded (p. 62): the picture says which
+const O131 = {from: wf(131, 'survivor') - 24, to: sf(132) - 12};
+const FtSurvivor: React.FC = () => (
+	<Over {...O131}>
+		<Aerial from={O131.from} to={O131.to} z0={4.4} z1={5.4} aim1={BLDG2} sites={[{label: 'BUILDING 2', at: O131.from + 14, box: B2BOX, tone: 'amber'}]} />
+		<PopAt at={wf(131, 'survivor')} text="A BUILDING 2 SURVIVOR · TO THE NTSB" tone={colors.ink} />
+	</Over>
+);
+
+// ── 94–95: Palmer's pipe, on the NTSB's photograph of the excavation of 26 APR 2023 (Fig. 11, p. 27) ─────────────────────
+const O94 = R(94, wf(95, 'boiler') + 40);
+const FtPalmers: React.FC = () => (
+	<Over {...O94}>
+		<Photo src={media('fig11_dig.png')} iw={1434} ih={737} from={O94.from - 14} to={O94.to + 10} focus={[0.5, 0.5]} z0={0.915} z1={0.97} credit="NTSB PIR-25-01 · FIG. 11 · EXCAVATED 26 APR 2023" creditStyle={{right: undefined, left: 96}} />
+		<PopAt at={wf(94, "palmer's")} text="PALMER'S STEAM PIPE" top={60} />
 	</Over>
 );
 
@@ -169,6 +186,7 @@ const FtOsha: React.FC = () => {
 		<Over {...O135}>
 			<Street from={O135.from} to={O135.to} cam0={TOP_A} cam1={TOP_B} />
 			<div style={{position: 'absolute', inset: 0, background: 'rgba(10,13,18,0.55)'}} />
+			<Recon />
 			<PopAt at={wf(135, 'osha')} text="OSHA · THE US FEDERAL WORKPLACE SAFETY AGENCY" tone={colors.ink} />
 			<div style={{position: 'absolute', left: 96, top: 300, opacity: lead(f, wf(135, 'fortyfour') - 10, 10)}}>
 				<div style={T(30, {color: colors.ink})}>OSHA PROPOSED PENALTIES · OCT 2023</div>
@@ -290,7 +308,7 @@ const FtUgi: React.FC = () => (
 const O74 = R(74, sf(75) - 12);
 const FtWithheld: React.FC = () => (
 	<Over {...O74}>
-		<Clip src="board_room.mp4" from={O74.from} to={O74.to} at={30} crop={[0, 40, 1280, 720]} z0={1.0} z1={1.08} credit={`${BOARD} · NTSB STAFF`} />
+		<Clip src="board_room.mp4" from={O74.from} to={O74.to} at={31.2} crop={[0, 40, 1280, 720]} z0={1.0} z1={1.08} credit={`${BOARD} · NTSB STAFF`} />
 		<PopAt at={wf(74, 'declined')} text="PA PUC · INSPECTION REPORTS WITHHELD" tone={colors.amber} />
 	</Over>
 );
@@ -304,33 +322,63 @@ const FtResponsive: React.FC = () => (
 // ── 3 and 21: the place itself, from the air, ten months before (USGS / USDA NAIP, 17 MAY 2022, public domain) ───────────
 const AERIAL = 'AERIAL PHOTOGRAPH · 17 MAY 2022, BEFORE THE EXPLOSION · USGS / USDA NAIP';
 const RATIO = 1500 / 420; // the two exports share a centre: 1,500 and 420 map metres wide
-const Aerial: React.FC<{from: number; to: number; z0: number; z1: number; creditTop?: boolean}> = ({from, to, z0, z1, creditTop = false}) => {
+// Points in usgs_site.jpg (2560 x 1440). Building 2 is the southern roof on South 2nd Avenue, just north of Cherry Street; the
+// roofs north of it are the neighbouring apartment building (NTSB Figs. 1, 2 and 6, compared with this photograph)
+const PLANT: [number, number] = [1500, 470];
+const BLDG2: [number, number] = [1470, 300];
+type Site = {label: string; at: number; box: [number, number, number, number]; tone: 'amber' | 'cyan' | 'red'};
+const B2BOX: Site['box'] = [1376, 184, 1566, 410];
+const B1BOX: Site['box'] = [1276, 428, 1736, 856];
+const Aerial: React.FC<{from: number; to: number; z0: number; z1: number; creditTop?: boolean; aim0?: [number, number]; aim1?: [number, number]; sites?: Site[]}> = ({from, to, z0, z1, creditTop = false, aim0 = PLANT, aim1 = PLANT, sites = []}) => {
 	const f = useCurrentFrame();
-	const z = z0 * (z1 / z0) ** tween(f, from, to, 0, 1, ease.camera);
-	const pic = (src: string, k: number, o: number): React.ReactNode => <Img src={media(src)} style={{position: 'absolute', left: 0, top: 0, width: W, height: H, transform: `scale(${(z * k).toFixed(5)})`, opacity: o}} />;
+	const {fps} = useVideoConfig();
+	const t = tween(f, from, to, 0, 1, ease.camera);
+	const z = z0 * (z1 / z0) ** t;
+	const px = (0.75 * z) / RATIO; // screen px per site-image px
+	const lim = (v: number, half: number): number => Math.max(-half * (z - 1), Math.min(half * (z - 1), v));
+	const ox = lim((aim0[0] + (aim1[0] - aim0[0]) * t - 1280) * px, W / 2);
+	const oy = lim((aim0[1] + (aim1[1] - aim0[1]) * t - 720) * px, H / 2);
+	const at = (x: number, y: number): [number, number] => [W / 2 + (x - 1280) * px - ox, H / 2 + (y - 720) * px - oy];
+	const pic = (src: string, k: number, o: number): React.ReactNode => <Img src={media(src)} style={{position: 'absolute', left: 0, top: 0, width: W, height: H, transform: `translate(${(-ox).toFixed(2)}px, ${(-oy).toFixed(2)}px) scale(${(z * k).toFixed(5)})`, opacity: o}} />;
 	return (
 		<AbsoluteFill style={{overflow: 'hidden'}}>
-			{z < 3.75 ? pic('usgs_town.jpg', 1, 1) : null}
+			{pic('usgs_town.jpg', 1, 1)}
 			{pic('usgs_site.jpg', 1 / RATIO, Math.min(1, Math.max(0, (z - 1.5) / 0.7)))}
 			<div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 45%, rgba(6,9,13,0.6) 100%)'}} />
+			<svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+				{sites.map((b) => {
+					const [x0, y0] = at(b.box[0], b.box[1]);
+					const [x1, y1] = at(b.box[2], b.box[3]);
+					return <BracketLock key={b.label} f={f} fps={fps} word={b.at} x={x0} y={y0} w={x1 - x0} h={y1 - y0} tone={b.tone} arm={44} />;
+				})}
+			</svg>
+			{sites.map((b) => {
+				const [x1, y0] = at(b.box[2], b.box[1]);
+				return (
+					<div key={b.label} style={{position: 'absolute', left: x1 + 26, top: y0 + 6, opacity: lead(f, b.at, 10)}}>
+						<Chip text={b.label} tone={colors[b.tone]} size={36} style={{background: 'rgba(10,13,18,0.92)'}} />
+					</div>
+				);
+			})}
 			<div style={{position: 'absolute', right: 96, ...(creditTop ? {top: 64} : {bottom: 64}), ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.82)', padding: '4px 12px'})}}>{AERIAL}</div>
 		</AbsoluteFill>
 	);
 };
-const O3 = R(3, sf(4) - 12);
+const O3 = {from: sf(3) - 26, to: sf(5) - 6}; // the place, then the date, on the place itself: the excavation photograph is from April
 const FtPlace: React.FC = () => (
 	<Over {...O3}>
-		<Aerial from={O3.from} to={O3.to} z0={1.05} z1={4.6} />
+		<Aerial from={O3.from} to={O3.to} z0={1.05} z1={4.4} />
 		<PopAt at={wf(3, 'chocolate')} text="R.M. PALMER CHOCOLATE FACTORY" tone={colors.ink} size={40} />
 		<PopAt at={wf(3, 'west')} text="WEST READING, PENNSYLVANIA" tone={colors.ink} top={204} size={36} />
+		<PopAt at={wf(4, 'march')} text="24 MAR 2023" top={284} size={64} />
 	</Over>
 );
 const O21 = R(21, wf(21, 'exploded') + 70);
 const FtBlast: React.FC = () => (
 	<Over {...O21}>
-		<Aerial from={O21.from} to={O21.to} z0={4.0} z1={5.4} />
+		<Aerial from={O21.from} to={O21.to} z0={3.6} z1={5.6} aim1={BLDG2} sites={[{label: 'BUILDING 2', at: wf(21, 'building'), box: B2BOX, tone: 'red'}]} />
 		<PopAt at={wf(21, 'four')} text="24 MAR 2023 · 4:55 P.M." tone={colors.red} size={48} />
-		<PopAt at={wf(21, 'exploded')} text="BUILDING 2 EXPLODED · SHOWN HERE BEFORE" tone={colors.ink} top={216} size={36} />
+		<PopAt at={wf(21, 'exploded')} text="SHOWN HERE TEN MONTHS BEFORE" tone={colors.ink} top={216} size={36} />
 	</Over>
 );
 
@@ -365,7 +413,7 @@ const FtUnaware: React.FC = () => (
 	<Over {...O128}>
 		<Street from={O128.from} to={O128.to} steam={0.7} cam0={S_A} cam1={LOW_B} />
 		<PopAt at={wf(128, 'leak')} text="CONTRIBUTING TO THE LEAK · NTSB" />
-		<PopAt at={wf(128, 'awareness')} text="UGI UNAWARE OF THE STEAM PIPE" tone={colors.ink} top={186} />
+		<PopAt at={wf(128, 'awareness')} text="UGI&apos;S &quot;LACK OF AWARENESS OF THE NEARBY STEAM PIPE&quot;" tone={colors.ink} top={186} />
 	</Over>
 );
 const O144 = R(144, sf(145) - 12);
@@ -400,7 +448,7 @@ const FtSteam: React.FC = () => {
 	const t = tween(f, O88.from, O88.to, 0, 1, ease.camera);
 	return (
 		<Over {...O88}>
-			<Aerial from={O88.from} to={O88.to} z0={3.2} z1={4.4} />
+			<Aerial from={O88.from} to={O88.to} z0={3.6} z1={4.6} sites={[{label: 'BUILDING 2', at: O88.from + 14, box: B2BOX, tone: 'amber'}, {label: 'BUILDING 1', at: O88.from + 14, box: B1BOX, tone: 'cyan'}]} />
 			<div style={{position: 'absolute', inset: 0, background: `rgba(6,9,13,${0.1 + 0.1 * t})`}} />
 			<PopAt at={O88.from} text="CHERRY STREET CROSSES BETWEEN THE FACTORY'S BUILDINGS" tone={colors.ink} />
 		</Over>
@@ -436,6 +484,8 @@ const FtValves: React.FC = () => {
 
 const s = (id: string, o: {from: number; to: number}, C: React.FC, cue: number, sfx: SfxName = 'paper_slide'): SceneDef => ({id, from: o.from, to: o.to + 10, C, cues: [{frame: cue, sfx, gainDb: -14}]});
 export const footage: SceneDef[] = [
+	s('ft-palmers', O94, FtPalmers, wf(94, "palmer's"), 'relay_click'),
+	s('ft-survivor', O131, FtSurvivor, wf(131, 'survivor'), 'relay_click'),
 	s('ft-delrin', O52, FtDelrin, wf(52, 'delrin'), 'relay_click'),
 	s('ft-knew', O68, FtKnew, wf(68, 'eightytwo'), 'stamp'),
 	s('ft-steam', O88, FtSteam, wf(88, 'patch'), 'whoosh'),

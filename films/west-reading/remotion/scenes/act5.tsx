@@ -149,7 +149,7 @@ const L73EMP = box(72, 656, 539, 717);
 const ShotEmp: React.FC = () => (
 	<Doc src="pir_p73.png" from={CUT.emp} to={CUT.since + 12} pushTo={F.chief130} focus={around(L73CEO, L73EMP)} hl={[{...L73CEO, start: F.chief130 - 20, draw: F.evacuate130 - F.chief130 + 20}, {...L73EMP, start: F.some131 - 10, draw: F.instructions - F.some131, steps: [wf(131, 'employees'), wf(131, 'attendance'), wf(131, 'survivor'), wf(131, "supervisor's")]}]} label="PIR-25-01 · P. 62" source="NTSB PIR-25-01, SECTION 2.2.2 · INTERVIEWS">
 		<PopChip at={F.chief130} text="PALMER'S CEO · TO THE NTSB" top={180} />
-		<PopChip at={F.some131} text="EMPLOYEES · TO THE NTSB" top={246} />
+		<PopChip at={F.some131} text="BUILDING 1 EMPLOYEES · TO THE NTSB" top={246} />
 	</Doc>
 );
 
@@ -258,12 +258,17 @@ const ShotT3: React.FC = () => {
 	return (
 		<Doc foot={290} src="pir_p58.png" from={CUT.t3} to={CUT.ugi + 12} pushTo={F.estimate146} focus={around(box(72, 338, 532, 560), box(72, 338, 532, 560))} hl={[{...T3TOT, start: F.six147 - 16, draw: 20}, {...T3POT, start: F.eightysix - 16, draw: 20}, {...T3RET, start: F.retired147 - 16, draw: 20}, {...T3UNK, start: F.unknown148 - 16, draw: 20}]} label="PIR-25-01 · P. 47 · TABLE 3" source="NTSB PIR-25-01 · UGI ESTIMATE AFTER THE ACCIDENT">
 			<PopChip at={F.estimate146} text="UGI'S OWN ESTIMATE" top={180} />
-			<Pop f={f} at={F.seven147} style={{right: 110, bottom: 210}}>
-				<Chip text="ABOUT 1 IN 7 ACTIVE SERVICES · POTENTIAL ALDYL A" tone={colors.amber} size={30} style={{background: 'rgba(10,13,18,0.92)'}} />
-			</Pop>
-			<Pop f={f} at={F.near150} style={{right: 110, bottom: 150}}>
-				<Chip text="NEAR HEAT · NOT IN THE TABLE" tone={colors.red} size={30} style={{background: 'rgba(10,13,18,0.92)'}} />
-			</Pop>
+			{([
+				[F.six147, '617,069', 'ACTIVE SERVICE LINES', colors.ink],
+				[F.eightysix, '86,891', 'MAY BE ALDYL A · 1 IN 7', colors.amber],
+				[F.retired147, '6,482', 'RETIRED · MAY BE ALDYL A', colors.amber],
+				[F.unknown148, 'UNKNOWN', 'ALL RETIRED LINES', colors.red],
+			] as [number, string, string, string][]).map(([at, v, l, tone], i) => (
+				<div key={v} style={{position: 'absolute', left: 96 + i * 436, top: 838, width: 420, opacity: lead(f, at - 8, 10)}}>
+					<div style={T(84, {fontWeight: 700, color: tone, fontVariantNumeric: 'tabular-nums'})}>{v}</div>
+					<div style={T(26, {color: colors.ink})}>{l}</div>
+				</div>
+			))}
 		</Doc>
 	);
 };
@@ -306,21 +311,23 @@ const ShotUgi: React.FC = () => {
 // ── 156–160: the fitting, the rating, no reading; one utility counted, the rest encouraged ──────────────────────
 const E_A: Cam = {pos: [-5, 7, -15], look: [0, 3, 0], fov: 32};
 const E_B: Cam = {pos: [-26, 40, -88], look: [-10, 6, 8], fov: 38};
+const E_C: Cam = {pos: [-34, 52, -112], look: [-10, 6, 8], fov: 38};
 const ShotEnd: React.FC = () => {
 	const f = useCurrentFrame();
 	const cam = camOn(f, [
 		{frame: CUT.end, cam: E_A},
 		{frame: F.one158 - 20, cam: E_A},
 		{frame: F.require160, cam: E_B},
+		{frame: FILM_FRAMES, cam: E_C},
 	]);
 	const k = vis(f, CUT.end, FILM_FRAMES, 12, 1);
 	const fade = prog(f, CUT.outro - 30, CUT.outro);
 	return (
 		<AbsoluteFill style={{opacity: k, background: colors.void}}>
-			<div style={{position: 'absolute', inset: 0, opacity: 1 - fade}}>
+			<div style={{position: 'absolute', inset: 0, opacity: 1 - 0.78 * fade}}>
 				<Tee3D width={W} height={H} cam={cam} cap={0} crack={1} newTee={1} ball={0} soil={1} asphalt={0} heat={0.25} exposure={1.5} />
-				<Recon />
 				<Thermo f={f} o={1 - prog(f, F.one158 - 30, F.one158)} noteAt={F.measurement157} />
+				<div style={{opacity: 1 - fade}}>
 				<Pop f={f} at={F.hundred156} style={{left: 96, top: 120}}>
 					<Chip text="RATED FOR 100°F (38°C)" tone={colors.amber} size={36} />
 				</Pop>
@@ -333,8 +340,10 @@ const ShotEnd: React.FC = () => {
 				<Pop f={f} at={F.require160} style={{left: 96, top: 294}}>
 					<Chip text="NOT REQUIRED" tone={colors.red} size={36} />
 				</Pop>
+				</div>
 			</div>
-			<div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: fade}}>
+			<Recon />
+			<div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'flex-start', justifyContent: 'center', paddingTop: 170, opacity: fade}}>
 				<div style={{fontFamily: 'Inter', fontWeight: 800, fontSize: 64, letterSpacing: '0.22em', color: colors.ink, transform: `scale(${1 + 0.05 * tween(f, CUT.outro - 30, FILM_FRAMES, 0, 1, (t) => t)})`}}>MARGIN OF ERROR</div>
 			</div>
 		</AbsoluteFill>

@@ -1,5 +1,5 @@
 {
- "_doc": "Mix plan for scripts/mix_film.py (PLAYBOOK \u00a712). Times in film seconds (vo/timing.json; film 885.42 s). Music: the channel's own library (Music-Library/forensic, PLAYBOOK \u00a712.1), continuous from 0:01 to the end with overlapping 4 s crossfades, one track per act duty: the open and Act I fx08 (the clock from 4:42 to 4:55), Act II fx02 (how the plastic, the tee and the street were meant to work) then fx07 (the old warnings on paper), Act III fx03 (the dig, the records, the regulator), Act IV fx04 (the heat, the tee, the main, the ball) then fx09 (the gas path, the fire, the valves), Act V fx05 (the probable cause, the responses, the bulletin, UGI's count), fx10 under the last lines and the outro. No dropouts (music dips under the voice only). Effects: the channel's bank (ElevenLabs effects from Drive four-missing-bolts/assets/el, the seeded synth bank from scripts/sfx_synth.py); every cue comes from the picture (sound/cues.json, exported by sound/export_cues.ts). Board-meeting footage plays muted.",
+ "_doc": "Mix plan for scripts/mix_film.py (PLAYBOOK \u00a712). Times in film seconds (vo/timing.json; film 891.42 s). Music: the channel's own library (Music-Library/forensic, PLAYBOOK \u00a712.1), continuous from 0:01 to the end with overlapping 4 s crossfades, one track per act duty: the open and Act I fx08 (the clock from 4:42 to 4:55), Act II fx02 (how the plastic, the tee and the street were meant to work) then fx07 (the old warnings on paper), Act III fx03 (the dig, the records, the regulator), Act IV fx04 (the heat, the tee, the main, the ball) then fx09 (the gas path, the fire, the valves), Act V fx05 (the probable cause, the responses, the bulletin, UGI's count), fx10 under the last lines and the outro. No dropouts (music dips under the voice only). Effects: the channel's bank (ElevenLabs effects from Drive four-missing-bolts/assets/el, the seeded synth bank from scripts/sfx_synth.py); every cue comes from the picture (sound/cues.json, exported by sound/export_cues.ts). Board-meeting footage plays muted.",
  "target_lufs": -14.0,
  "max_tp": -1.0,
  "voice": {
@@ -83,7 +83,7 @@
   {
    "file": "assets/music/fx10_signoff.wav",
    "start": 836.0,
-   "end": 885.4,
+   "end": 891.4,
    "rms_db": -25,
    "fade_in": 4,
    "fade_out": 3,
