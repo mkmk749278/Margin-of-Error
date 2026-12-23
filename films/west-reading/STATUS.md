@@ -3,12 +3,11 @@
 ## PAUSED by the owner, 23 DEC 2026: where it stopped
 - **Done:** picture complete (0:00–14:45), sync audit 0 of 161 failing, sound mixed (−14.0 LUFS, −1.4 dBTP; Drive
   `west-reading/mix/mix.wav`), media in Drive `west-reading/render-media/`.
-- **Rendering when paused:** 720p round 1, run 51279863107 (blocks 10800 and 14400 after the flash fix; the other blocks
-  come from run 51272690203). If its join succeeded, the cut is Drive `west-reading/renders/west-reading_r1_720p.mp4`.
-  Shards are kept 7 days: after 30 DEC 2026 a failed join means a new full render.
+- **720p round 1 is rendered** (run 51279863107, finished 23 DEC 2026 after the pause; joined without errors): Drive
+  `west-reading/renders/west-reading_r1_720p.mp4`.
 - **Not done:** nobody has reviewed the cut. The page share and minute 6 were never re-measured after the last
   three footage beats; 414 of the 884 word cues are generated camera accents (PLAYBOOK §16).
-- **Next action on resume:** check the join, then `/review-cut`; then fill `handoff/to_gemini.md` with the Drive link and
+- **Next action on resume:** `/review-cut` on that file; then fill `handoff/to_gemini.md` with the Drive link and
   push the cut audit; independent reviews; the owner's approval; 4K.
 - **Waiting for the owner:** the right-of-reply drafts (`youtube/right_of_reply.md`; nothing has been sent) and a release
   date. Re-check the PUC docket before release.
