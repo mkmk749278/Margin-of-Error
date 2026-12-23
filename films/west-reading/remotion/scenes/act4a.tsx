@@ -127,7 +127,8 @@ export const Thermo: React.FC<{f: number; o: number; ground?: {t: number; at: nu
 			{[40, 60, 80, 120].map((t) => (
 				<div key={t} style={{position: 'absolute', left: SX + 30, top: yOf(t) - 17, ...T(28, {color: colors.ink})}}>{`${t}°F`}</div>
 			))}
-			<div style={{position: 'absolute', left: SX + 30, top: yOf(100) - 62, ...T(32, {color: colors.amber, fontWeight: 700})}}>100°F (38°C) SPEC</div>
+			<div style={{position: 'absolute', left: SX + 30, top: yOf(100) - 62, ...T(36, {color: colors.amber, fontWeight: 700})}}>100°F SPEC</div>
+			<div style={{position: 'absolute', left: SX + 30, top: yOf(100) + 12, ...T(26, {color: colors.amber})}}>38°C · GROUND MAX</div>
 			{ground.map((g) => (
 				<div key={g.t} style={{position: 'absolute', left: SX + 110, top: yOf(g.t) - 17, opacity: lead(f, g.at, 12), ...T(26, {color: colors.cyan})}}>GROUND</div>
 			))}

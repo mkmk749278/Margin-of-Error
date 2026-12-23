@@ -172,7 +172,7 @@ const ShotLayers: React.FC = () => {
 				<Chip text="STEEL ABANDONED" tone={colors.ink} size={30} />
 			</Pop>
 			<Pin cam={cam} at={[0, P.teeTop, -0.8]} text="SERVICE TEE → BUILDING 2" o={lead(f, F.tee31, 12) * (1 - prog(f, F.private32 - 10, F.private32 + 10))} dx={70} dy={-120} tone={colors.cyan} size={30} />
-			<Pin cam={cam} at={[P.conduits[0][0], P.conduits[0][1] + 3, -6]} text="CHOCOLATE PIPE CONDUITS · PALMER" o={lead(f, F.chocolate, 12) * (1 - prog(f, F.crossed - 10, F.crossed + 10))} dx={-40} dy={-120} tone={colors.ink} size={30} />
+			<Pin cam={cam} at={[P.conduits[0][0], P.conduits[0][1] + 3, -6]} text="CHOCOLATE PIPE CONDUITS · PALMER" o={lead(f, F.chocolate, 12) * (1 - prog(f, F.crossed - 10, F.crossed + 10))} dx={-40} dy={200} tone={colors.ink} size={30} />
 			<Pin cam={cam} at={[P.steam[0], P.steam[1] + P.steamR, -6]} text="STEAM PIPE · PALMER" o={lead(f, F.steam32, 12) * (1 - prog(f, F.crossed + 10, F.crossed + 30))} dx={60} dy={-110} tone={colors.amber} size={30} />
 			<Dim a={[ax, ay]} b={[bx, by]} k={kx} label="23 IN (58 cm) WEST" tone={colors.amber} side="below" />
 			<Dim a={[cx, cy]} b={[dx, dy]} k={ky} label="15 IN (38 cm) ABOVE" tone={colors.red} />
@@ -341,8 +341,8 @@ const Scale: React.FC<{f: number; o: number; land: number; pulse?: number[]}> = 
 				<div key={t} style={{position: 'absolute', left: x + 32, top: yOf(t) - 17, ...T(28, {color: colors.ink})}}>{`${t}°F`}</div>
 			))}
 			<div style={{position: 'absolute', left: x + 32, top: yOf(100) - 74, opacity: lineK, ...T(36, {color: colors.amber, fontWeight: 700})}}>100°F (38°C)</div>
-			<div style={{position: 'absolute', left: x + 32, top: yOf(100) + 12, opacity: lineK, ...T(26, {color: colors.amber})}}>MAX GROUND TEMP · SPEC</div>
-			<div style={{position: 'absolute', left: x - 12, top: bot + 14, ...T(26, {color: colors.ink})}}>NTSB PIR-25-01 · 1.5.1</div>
+			<div style={{position: 'absolute', left: x + 32, top: yOf(100) + 12, opacity: lineK, ...T(26, {color: colors.amber})}}>GROUND MAX · SPEC</div>
+			<div style={{position: 'absolute', left: x - 12, top: bot + 14, ...T(26, {color: colors.ink})}}>PIR-25-01 · 1.5.1</div>
 		</div>
 	);
 };

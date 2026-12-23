@@ -12,12 +12,11 @@ for word (Part G). Read the parts that apply before starting work. **Skills in `
 `/deliver`); they point to the playbook and hold no rules of their own. Add new lessons to the playbook (with the reason),
 never to new doc files.
 
-## PAUSED by the owner (23 DEC 2026)
-**No production work here until the owner says to resume:** no renders, handoffs, notes to companies, uploads or
-releases. A session opened here reads `films/west-reading/STATUS.md` (top section: where it stopped, the next action) and
-asks the owner before continuing. Published films stay as they are.
+## RESUMED by the owner (23 DEC 2026, after a one-day pause)
+Full production is on again: West Reading first (`films/west-reading/STATUS.md`, top section). Notes to companies, releases
+and the 4K master still wait for the owner's word. **New Shorts are channel Shorts** (PLAYBOOK §13.5b), not cuts of one film.
 
-**When it resumes, packaging and picture go broader (owner, 23 DEC 2026; PLAYBOOK §16):** a stranger who is not an
+**Packaging and picture go broader (owner, 23 DEC 2026; PLAYBOOK §16):** a stranger who is not an
 engineer understands the title and thumbnail in two seconds (no agency acronyms, no part jargon; the case name stays);
 3D, footage and maps carry the story, and a document is a short proof on screen, never a run of pages; the film names the
 recorded disagreement (who warned, who decided) because that is what viewers discuss. Sourcing and fairness don't change.

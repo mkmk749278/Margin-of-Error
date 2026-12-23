@@ -1539,6 +1539,19 @@ isn't what the report says; here's the report; watch the film"), voiced with Mar
 `Reel`. The same file serves Instagram and Shorts (the end card says FULL INVESTIGATION ON YOUTUBE, which reads on
 both). First one: EP4, https://youtu.be/4igl4ERkZBk, public 12 NOV 2026.
 
+### 13.5b Channel Shorts: "It Was in the Report" (owner, 23 DEC 2026)
+**New Shorts sell the channel, not one film:** our work, our accuracy, the official record (NTSB, Coast Guard) named as the
+source. This replaces cuts from a film (§13.5). First batch: three (the vision Short, Boeing, Titan), then read the numbers.
+- *Why:* the first eight Shorts (3,654 views) brought 0 subscribers. Their picture filled a third of the frame under a fixed
+  headline, and most lost a third to half of their viewers by halfway. The one that held (40 of 41 s) told a plain human
+  story: the machine knew, the crew wasn't told.
+- **Form:** full-frame 9:16, 20-25 s, no intro. 0-2 s the real photo, page or recording; then one warning anyone
+  understands; then the exact line in the report, highlighted; the last 4 s say who we are and loop to the start.
+- **Prove accuracy, don't claim it:** the page is on screen. Never the NTSB's seal, never wording that suggests it works
+  with us. Boeing's factory photo (AIR-25-04 Fig. 18) stays a labelled RECONSTRUCTION: say "a photo", never "this photo".
+- **Read after 7 days:** share who stayed, average percentage viewed, subscribers gained. Scripts: `films/channel-shorts/`.
+- The two old-form Bering Air Shorts (`9vx1B3uj7Ak`, `RNodZlx_tV0`) are held private with no schedule.
+
 ### 13.5a Instagram reels (owner, 2026-11-12)
 A reel is **its own script**, not a cut of a Short: Instagram has no related-video link, so the reel's whole job is
 to make the viewer go and search for the film. **Set up the case, keep back the answer** (owner, 12 NOV: "make it
@@ -2049,6 +2062,11 @@ the legal risk.
   the count the narration names. (3) *A chart never opens empty:* each slot and its label arrive on their own words
   before the bar rises; no bar height before its number is said. (4) *Truncated quotes end with an ellipsis.*
   (5) *Attribution on screen too:* a claim the record disputes reads "SAID …" on screen, as it does in the narration.
+
+**23 DEC 2026, West Reading round 1 review**
+- *A procedural texture can say the wrong material.* The hero's soil had sine bands and a tile stretched sideways; every
+  gate passed and it read as wooden boards in a third of the film. **Rule:** show one still of each hero material with no
+  labels and ask what it is before any scene is built on it; textures tile at the same size on every face, no bands.
 
 **23 DEC 2026, West Reading build and the owner's pause**
 - *Broader packaging and picture when the channel resumes (owner).* Titles and thumbnails pass a two-second test with

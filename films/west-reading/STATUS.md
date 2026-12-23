@@ -1,6 +1,12 @@
 # West Reading: status and handoff (23 DEC 2026)
 
-## PAUSED by the owner, 23 DEC 2026: where it stopped
+## RESUMED by the owner, 23 DEC 2026 (late evening IST): full production
+- **Round 1 reviewed:** `review/picture_gate_r1.md`. Not ready for the owner. Items 1-4 fixed in code (the ground no longer
+  reads as wood), 5-10 open. **Next:** close them, render 720p round 2, then the Gemini cut audit and independent reviews.
+- Still the owner's to approve: the cut, sending the right-of-reply notes, the release, a plainer main title.
+- `public/films/west-reading/clips/` needs the board clips from Drive `west-reading/clips`.
+
+## The earlier pause, 23 DEC 2026: where it stopped
 - **Done:** picture complete (0:00–14:45), sync audit 0 of 161 failing, sound mixed (−14.0 LUFS, −1.4 dBTP; Drive
   `west-reading/mix/mix.wav`), media in Drive `west-reading/render-media/`.
 - **720p round 1 is rendered** (run 51279863107, finished 23 DEC 2026 after the pause; joined without errors): Drive

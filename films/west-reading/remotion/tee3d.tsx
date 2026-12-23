@@ -78,48 +78,101 @@ const CameraRig: React.FC<{cam: Cam}> = ({cam}) => {
 	return null;
 };
 
-/** Packed soil: layered fill with stones, by a fixed hash. */
-const vnoise = (x: number, y: number, s: number): number => {
-	const gx = x / s;
-	const gy = y / s;
-	const x0 = Math.floor(gx);
-	const y0 = Math.floor(gy);
-	const tx = gx - x0;
-	const ty = gy - y0;
+/** Lattice noise that wraps every `n` cells, so the texture tiles without a seam. */
+const tnoise = (x: number, y: number, n: number, seed: number): number => {
+	const x0 = Math.floor(x);
+	const y0 = Math.floor(y);
+	const tx = x - x0;
+	const ty = y - y0;
 	const sx = tx * tx * (3 - 2 * tx);
 	const sy = ty * ty * (3 - 2 * ty);
-	const a = hash(x0, y0) + (hash(x0 + 1, y0) - hash(x0, y0)) * sx;
-	const b = hash(x0, y0 + 1) + (hash(x0 + 1, y0 + 1) - hash(x0, y0 + 1)) * sx;
+	const h = (i: number, j: number): number => hash((((i % n) + n) % n) + seed * 131, (((j % n) + n) % n) + seed * 57);
+	const a = h(x0, y0) + (h(x0 + 1, y0) - h(x0, y0)) * sx;
+	const b = h(x0, y0 + 1) + (h(x0 + 1, y0 + 1) - h(x0, y0 + 1)) * sx;
 	return a + (b - a) * sy;
 };
-const useSoil = (): THREE.DataTexture =>
+/** Stones on a wrapped grid of `n` cells: 0 outside, a rounded height inside, and the stone's own tone. */
+const stones = (u: number, v: number, n: number, keep: number, seed: number): {h: number; tone: number} => {
+	const gx = Math.floor(u * n);
+	const gy = Math.floor(v * n);
+	let best = {h: 0, tone: 0};
+	for (let j = -1; j <= 1; j++) {
+		for (let i = -1; i <= 1; i++) {
+			const cx = gx + i;
+			const cy = gy + j;
+			const wx = ((cx % n) + n) % n;
+			const wy = ((cy % n) + n) % n;
+			if (hash(wx + seed * 17, wy + seed * 29) > keep) continue;
+			const px = cx + 0.25 + 0.5 * hash(wx + seed, wy + 7);
+			const py = cy + 0.25 + 0.5 * hash(wx + 11, wy + seed);
+			const r = 0.18 + 0.3 * hash(wx + 3, wy + seed * 5);
+			const an = 6.283 * hash(wx + 5, wy + seed * 3);
+			const dx = u * n - px;
+			const dy = v * n - py;
+			const ex = (dx * Math.cos(an) + dy * Math.sin(an)) / r;
+			const ey = (dy * Math.cos(an) - dx * Math.sin(an)) / (r * 0.68);
+			const q = 1 - (ex * ex + ey * ey);
+			if (q > 0 && Math.sqrt(q) > best.h) best = {h: Math.sqrt(q), tone: hash(wx + 23, wy + seed * 7)};
+		}
+	}
+	return best;
+};
+/**
+ * Excavated ground: clumped earth with stones in it (no bands: 2026-12-23, the banded, stretched version read as wood).
+ * One tile covers 22 x 22 in on every face, so nothing is stretched. Returns the colour and the bump height.
+ */
+const useSoil = (): {map: THREE.DataTexture; bump: THREE.DataTexture} =>
 	useMemo(() => {
-		const W = 512;
-		const H = 512;
-		const d = new Uint8Array(W * H * 4);
-		for (let y = 0; y < H; y++) {
-			for (let x = 0; x < W; x++) {
-				const n = 0.2 * hash(x, y) + 0.45 * vnoise(x, y, 6) + 0.35 * vnoise(x, y, 23);
-				const band = 0.08 * Math.sin(y * 0.09 + 3 * hash(Math.floor(x / 60), 1));
-				const stone = vnoise(x, y, 9) > 0.82 ? 0.16 : 0;
-				const k = 0.5 + 0.28 * n + band + stone;
-				const i = (y * W + x) * 4;
-				d[i] = Math.min(255, 150 * k);
-				d[i + 1] = Math.min(255, 108 * k);
-				d[i + 2] = Math.min(255, 70 * k);
+		const S = 1024;
+		const d = new Uint8Array(S * S * 4);
+		const e = new Uint8Array(S * S * 4);
+		for (let y = 0; y < S; y++) {
+			for (let x = 0; x < S; x++) {
+				const u = x / S;
+				const v = y / S;
+				const clump = tnoise(u * 7, v * 7, 7, 1);
+				const crumb = 0.5 * tnoise(u * 26, v * 26, 26, 2) + 0.3 * tnoise(u * 74, v * 74, 74, 3) + 0.2 * tnoise(u * 190, v * 190, 190, 4);
+				// broken, not rounded: the outline of every stone is pushed about by finer noise
+				const wu = u + 0.02 * (tnoise(u * 30, v * 30, 30, 6) - 0.5) + 0.007 * (tnoise(u * 90, v * 90, 90, 7) - 0.5);
+				const wv = v + 0.02 * (tnoise(u * 30, v * 30, 30, 8) - 0.5) + 0.007 * (tnoise(u * 90, v * 90, 90, 9) - 0.5);
+				const big = stones(wu, wv, 7, 0.14, 5);
+				const mid = stones(wu, wv, 19, 0.17, 9);
+				const small = stones(wu, wv, 52, 0.2, 13);
+				const st = big.h > 0 ? big : mid.h > 0 ? mid : small;
+				const i = (y * S + x) * 4;
+				const k = 0.5 + 0.55 * (clump - 0.4) + 0.95 * (crumb - 0.42);
+				let r = 150 * k;
+				let g = 112 * k;
+				let b = 78 * k;
+				let h = 0.16 + 0.34 * crumb + 0.12 * clump;
+				if (st.h > 0) {
+					const t = (0.42 + 0.3 * st.tone) * (0.5 + 0.5 * Math.min(1, 1.6 * st.h)) * (0.6 + 0.8 * crumb);
+					r = 158 * t;
+					g = 137 * t;
+					b = 112 * t;
+					h = 0.4 + 0.34 * Math.min(1, 1.6 * st.h) + 0.2 * crumb;
+				}
+				d[i] = Math.min(255, r);
+				d[i + 1] = Math.min(255, g);
+				d[i + 2] = Math.min(255, b);
 				d[i + 3] = 255;
+				e[i] = e[i + 1] = e[i + 2] = Math.min(255, 255 * h);
+				e[i + 3] = 255;
 			}
 		}
-		const t = new THREE.DataTexture(d, W, H);
-		t.wrapS = THREE.RepeatWrapping;
-		t.wrapT = THREE.RepeatWrapping;
-		t.repeat.set(3, 2);
-		t.magFilter = THREE.LinearFilter;
-		t.minFilter = THREE.LinearMipmapLinearFilter;
-		t.generateMipmaps = true;
-		t.anisotropy = 8;
-		t.needsUpdate = true;
-		return t;
+		const tex = (data: Uint8Array): THREE.DataTexture => {
+			const t = new THREE.DataTexture(data, S, S);
+			t.wrapS = THREE.RepeatWrapping;
+			t.wrapT = THREE.RepeatWrapping;
+			t.repeat.set(5, 2);
+			t.magFilter = THREE.LinearFilter;
+			t.minFilter = THREE.LinearMipmapLinearFilter;
+			t.generateMipmaps = true;
+			t.anisotropy = 8;
+			t.needsUpdate = true;
+			return t;
+		};
+		return {map: tex(d), bump: tex(e)};
 	}, []);
 
 /** A pipe along an axis: centre, radius, length. */
@@ -231,7 +284,7 @@ const Scene: React.FC<Omit<TeeProps, 'width' | 'height'>> = ({cam, cap = 1, crac
 	const pv = privates ?? context;
 	const stOp = st * (0.95 - 0.63 * Math.min(1, plastic * 1.4));
 	const slide = -120 * (1 - ease.camera(Math.min(1, Math.max(0, plastic))));
-	const soilTex = useSoil();
+	const ground = useSoil();
 	const steamCol = new THREE.Color('#8a949f').lerp(new THREE.Color('#b45309'), steamLit * 0.35);
 	return (
 		<>
@@ -248,11 +301,11 @@ const Scene: React.FC<Omit<TeeProps, 'width' | 'height'>> = ({cam, cap = 1, crac
 			<group visible={soil > 0.01}>
 				<mesh position={[-14, 10, 34]} receiveShadow>
 					<planeGeometry args={[110, 44]} />
-					<meshStandardMaterial map={soilTex} roughness={1} transparent opacity={soil} side={THREE.DoubleSide} />
+					<meshStandardMaterial map={ground.map} bumpMap={ground.bump} bumpScale={3.2} roughness={1} transparent opacity={soil} side={THREE.DoubleSide} />
 				</mesh>
 				<mesh position={[-14, -8, 14]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
 					<planeGeometry args={[110, 44]} />
-					<meshStandardMaterial map={soilTex} roughness={1} transparent opacity={soil} />
+					<meshStandardMaterial map={ground.map} bumpMap={ground.bump} bumpScale={3.2} roughness={1} transparent opacity={soil} />
 				</mesh>
 				<mesh position={[-14, P.asphalt + 1.5, 14]} castShadow receiveShadow>
 					<boxGeometry args={[110, 3, 40]} />
