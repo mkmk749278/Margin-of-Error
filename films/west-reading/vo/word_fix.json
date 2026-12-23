@@ -1,0 +1,202 @@
+[
+ {
+  "sentence": 1,
+  "word": "one",
+  "start": 10.08,
+  "end": 10.206,
+  "why": "Whisper word time on film_vo.wav starts this run at 10.08 s (aligner 10.23); run moved, own length kept"
+ },
+ {
+  "sentence": 1,
+  "word": "hundred",
+  "start": 10.206,
+  "end": 10.5,
+  "why": "Whisper word time on film_vo.wav starts this run at 10.08 s (aligner 10.23); run moved, own length kept"
+ },
+ {
+  "sentence": 4,
+  "word": "twenty",
+  "start": 20.76,
+  "end": 21.059,
+  "why": "Whisper word time on film_vo.wav starts this run at 20.76 s (aligner 20.66); run moved, own length kept"
+ },
+ {
+  "sentence": 4,
+  "word": "twenty-three.",
+  "start": 21.059,
+  "end": 21.607,
+  "why": "Whisper word time on film_vo.wav starts this run at 20.76 s (aligner 20.66); run moved, own length kept"
+ },
+ {
+  "sentence": 35,
+  "word": "the",
+  "start": 169.928,
+  "end": 170.048,
+  "why": "Whisper word time on film_vo.wav starts this run at 169.93 s (aligner 169.95); spelled letters were squeezed, respread by letters"
+ },
+ {
+  "sentence": 41,
+  "word": "one",
+  "start": 210.72,
+  "end": 210.852,
+  "why": "Whisper word time on film_vo.wav starts this run at 210.72 s (aligner 210.86); run moved, own length kept",
+  "nth": 2
+ },
+ {
+  "sentence": 41,
+  "word": "hundred",
+  "start": 210.852,
+  "end": 211.161,
+  "why": "Whisper word time on film_vo.wav starts this run at 210.72 s (aligner 210.86); run moved, own length kept"
+ },
+ {
+  "sentence": 68,
+  "word": "in",
+  "start": 357.719,
+  "end": 357.831,
+  "why": "Whisper word time on film_vo.wav starts this run at 357.72 s (aligner 357.72); spelled letters were squeezed, respread by letters",
+  "nth": 2
+ },
+ {
+  "sentence": 68,
+  "word": "nineteen",
+  "start": 357.831,
+  "end": 358.277,
+  "why": "Whisper word time on film_vo.wav starts this run at 357.72 s (aligner 357.72); spelled letters were squeezed, respread by letters",
+  "nth": 2
+ },
+ {
+  "sentence": 68,
+  "word": "eighty-two.",
+  "start": 358.277,
+  "end": 358.78,
+  "why": "Whisper word time on film_vo.wav starts this run at 357.72 s (aligner 357.72); spelled letters were squeezed, respread by letters"
+ },
+ {
+  "sentence": 76,
+  "word": "a",
+  "start": 411.325,
+  "end": 411.425,
+  "why": "Whisper word time on film_vo.wav starts this run at 411.32 s (aligner 411.37); spelled letters were squeezed, respread by letters",
+  "nth": 2
+ },
+ {
+  "sentence": 82,
+  "word": "two",
+  "start": 446.22,
+  "end": 446.335,
+  "why": "Whisper word time on film_vo.wav starts this run at 446.22 s (aligner 446.28); spelled letters were squeezed, respread by letters"
+ },
+ {
+  "sentence": 82,
+  "word": "hundred",
+  "start": 446.335,
+  "end": 446.603,
+  "why": "Whisper word time on film_vo.wav starts this run at 446.22 s (aligner 446.28); spelled letters were squeezed, respread by letters"
+ },
+ {
+  "sentence": 82,
+  "word": "and",
+  "start": 446.603,
+  "end": 446.718,
+  "why": "Whisper word time on film_vo.wav starts this run at 446.22 s (aligner 446.28); spelled letters were squeezed, respread by letters"
+ },
+ {
+  "sentence": 82,
+  "word": "thirty-seven",
+  "start": 446.718,
+  "end": 447.14,
+  "why": "Whisper word time on film_vo.wav starts this run at 446.22 s (aligner 446.28); spelled letters were squeezed, respread by letters"
+ },
+ {
+  "sentence": 84,
+  "word": "forty",
+  "start": 458.78,
+  "end": 459.081,
+  "why": "Whisper word time on film_vo.wav starts this run at 458.78 s (aligner 458.93); run moved, own length kept"
+ },
+ {
+  "sentence": 84,
+  "word": "degrees",
+  "start": 459.081,
+  "end": 459.502,
+  "why": "Whisper word time on film_vo.wav starts this run at 458.78 s (aligner 458.93); run moved, own length kept"
+ },
+ {
+  "sentence": 101,
+  "word": "we",
+  "start": 540.923,
+  "end": 541.1,
+  "why": "Whisper word time on film_vo.wav starts this run at 540.92 s (aligner 540.98); spelled letters were squeezed, respread by letters"
+ },
+ {
+  "sentence": 135,
+  "word": "forty-four",
+  "start": 742.38,
+  "end": 742.995,
+  "why": "Whisper word time on film_vo.wav starts this run at 742.38 s (aligner 742.50); run moved, own length kept"
+ },
+ {
+  "sentence": 135,
+  "word": "thousand",
+  "start": 742.995,
+  "end": 743.542,
+  "why": "Whisper word time on film_vo.wav starts this run at 742.38 s (aligner 742.50); run moved, own length kept"
+ },
+ {
+  "sentence": 142,
+  "word": "a",
+  "start": 787.755,
+  "end": 787.96,
+  "why": "Whisper word time on film_vo.wav starts this run at 787.75 s (aligner 787.75); spelled letters were squeezed, respread by letters"
+ },
+ {
+  "sentence": 153,
+  "word": "thirty-four,",
+  "start": 851.443,
+  "end": 852.045,
+  "why": "Whisper word time on film_vo.wav starts this run at 851.44 s (aligner 851.58); run moved, own length kept"
+ },
+ {
+  "sentence": 34,
+  "word": "twenty",
+  "start": 162.18,
+  "end": 162.58,
+  "why": "Whisper word times on film_vo.wav: '2021,' 162.16-163.04, 'a' 163.60-163.74, 'UGI' 163.74-164.18 (the aligner stretched 'twenty' to 1.46 s and crushed U-G-I into 0.06 s)"
+ },
+ {
+  "sentence": 34,
+  "word": "twenty-one,",
+  "start": 162.58,
+  "end": 163.04,
+  "why": "Whisper word times on film_vo.wav: '2021,' 162.16-163.04, 'a' 163.60-163.74, 'UGI' 163.74-164.18 (the aligner stretched 'twenty' to 1.46 s and crushed U-G-I into 0.06 s)"
+ },
+ {
+  "sentence": 34,
+  "word": "a",
+  "start": 163.6,
+  "end": 163.74,
+  "why": "Whisper word times on film_vo.wav: '2021,' 162.16-163.04, 'a' 163.60-163.74, 'UGI' 163.74-164.18 (the aligner stretched 'twenty' to 1.46 s and crushed U-G-I into 0.06 s)"
+ },
+ {
+  "sentence": 34,
+  "word": "U",
+  "start": 163.74,
+  "end": 163.88,
+  "why": "Whisper word times on film_vo.wav: '2021,' 162.16-163.04, 'a' 163.60-163.74, 'UGI' 163.74-164.18 (the aligner stretched 'twenty' to 1.46 s and crushed U-G-I into 0.06 s)"
+ },
+ {
+  "sentence": 34,
+  "word": "G",
+  "start": 163.88,
+  "end": 164.02,
+  "why": "Whisper word times on film_vo.wav: '2021,' 162.16-163.04, 'a' 163.60-163.74, 'UGI' 163.74-164.18 (the aligner stretched 'twenty' to 1.46 s and crushed U-G-I into 0.06 s)"
+ },
+ {
+  "sentence": 34,
+  "word": "I",
+  "start": 164.02,
+  "end": 164.18,
+  "why": "Whisper word times on film_vo.wav: '2021,' 162.16-163.04, 'a' 163.60-163.74, 'UGI' 163.74-164.18 (the aligner stretched 'twenty' to 1.46 s and crushed U-G-I into 0.06 s)"
+ }
+]

@@ -88,6 +88,11 @@ def template_mark(img: Image.Image):
         # pale one, where --detect misses it). The 1376 position scaled up lands ~110 px too far left.
         s = 43 / 48
         cx, cy = w - 113.5, h - 113.5
+    elif (w, h) == (1920, 1080):
+        # 22 DEC 2026: Gemini's 1920x1080 images carry the 2560 mark scaled by 0.75 (about 32 px, ~85 px from both
+        # edges; measured by eye on three images). The 1376 position scaled up lands ~80 px too far left and up.
+        s = 43 / 48 * 0.75
+        cx, cy = w - 113.5 * 0.75, h - 113.5 * 0.75
     else:
         cx, cy = MARK_CENTRE[0] * s, MARK_CENTRE[1] * h / 768
     tpl = Image.open(TEMPLATE).convert("L")

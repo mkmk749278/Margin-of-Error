@@ -723,6 +723,13 @@ rewrite.
   `vo_review.py` and the word timings in `review/gemini_audio_review_check.md` before any sentence is re-taken.
   *Why:* free-tier generation means re-takes cost the owner time; a listener's pass catches tone and pronunciation
   faults that speech-to-text cannot.
+- **Respell homograph place names in the recording blocks only (West Reading, 22 DEC 2026).** Before the blocks go to
+  the owner, list every name that is also an English word (Reading, Nice, Worcester-type names, "lead" the metal) and
+  respell it phonetically in `vo_blocks.md` ("Redding firefighters"); `vo.txt`, captions and screen keep the real
+  spelling, and `blocks_performance.md` keeps the script's word so the aligner still matches. *Why:* the voice said
+  "West Reading" right in block 1 and "Reading firefighters" as REED-ing in block 2; only Gemini's listening pass
+  caught it, and speech-to-text writes both the same. One sentence re-take, 3 takes, the closest first vowel to the
+  correct one measured (F1/F2), spliced at its pauses.
   *Measured on Titan (16 NOV 2026):* Gemini reported a 21:59 file as 26:59 and the script as 3,703 words (3,567), so
   its timestamps drifted past the end of the audio and it placed lines in the wrong block. Its findings were useful
   (the names too brisk, the join levels, "crewed" heard as "crude") but each one was confirmed by measurement before a
@@ -816,7 +823,8 @@ credit; needs the repo secrets `MODAL_TOKEN_ID` and `MODAL_TOKEN_SECRET`. Then t
 timed: `vo_review.py` on the enhanced take; integrated loudness and the 6 kHz+ band against the raw take; a 100 ms
 energy diff listing every window more than 8 dB off the median (the denoiser can dull soft fricatives: in its first
 run a 0.2 s "th/f" cluster lost 7 dB, inaudible by ear); the Gemini `audio-audit` hears both (send the MP3 copies:
-its Drive reader stops at 10 MB). **The enhanced take is used only when it is at least as good by ear;** otherwise the
+its Drive reader stops at 10 MB; a WAV-sourced enhanced MP3 can pass 10 MB, so `drive-ops` op `mp3-copy` writes a
+128 kbps mono `_128k.mp3` beside it in Drive). **The enhanced take is used only when it is at least as good by ear;** otherwise the
 raw take, said in `vo/review/`. The raw MP3 starts about 15 ms later than the WAV (encoder priming): time the words
 on the file the film uses. *Why:* the owner asked for it; ElevenLabs takes have no room noise, so the gain is clarity
 and top end (+2.5 dB above 6 kHz in the first run), not repair, and a step that can only help must still prove it.
@@ -920,6 +928,8 @@ company or person:
 The pass writes `review/fairness_vN.md` (line → risk → fix). Anything still doubtful goes to the owner as a choice.
 
 ## 10. Remotion engine
+
+- **A sum of two record numbers is our claim, not the record's (22 DEC 2026).** Before any "A plus B" line, find the sentence where the record itself draws that conclusion; if there is none, don't add them. *Why:* West Reading v1 added the NTSB's modelled 27–40°F rise to the 60°F baseline ("in the warmest case, the ground reached the line") when the report never pairs them and concludes the intact pipe had "limited capacity" to heat the ground; two reviews passed it, the fairness pass at max caught it.
 
 ### 10.1 Setup and pins
 One workspace for every film at the repo root. `remotion` and every `@remotion/*` at **4.0.534**; React **19.2.3**,
@@ -2039,6 +2049,21 @@ the legal risk.
   the count the narration names. (3) *A chart never opens empty:* each slot and its label arrive on their own words
   before the bar rises; no bar height before its number is said. (4) *Truncated quotes end with an ellipsis.*
   (5) *Attribution on screen too:* a claim the record disputes reads "SAID …" on screen, as it does in the narration.
+
+**23 DEC 2026, West Reading build and the owner's pause**
+- *Broader packaging and picture when the channel resumes (owner).* Titles and thumbnails pass a two-second test with
+  someone who is not an engineer; documents are brief proof between moving pictures; the documented disagreement is told
+  clearly, with both sides. *Why:* narrow technical titles and long document runs reach only specialists. The audience
+  figures in the outside advice behind this had no sources and are not adopted as facts.
+- *Pages are the new dark cards.* The first full picture measured 60% pages with an 83 s run. Whole-sentence overlays of
+  real footage and lit 3D brought it to 46% and 21 s. **Rule:** plan the footage slots in the treatment, before the document
+  scenes are built.
+- *A one-frame black flash can be in the code.* At a cut, the new scene's outer layer was already opaque while its first
+  photo was still at zero opacity. The render's flash check caught it twice in the same place. **Rule:** the first picture
+  inside an opaque scene never fades in; a flash that repeats at the same frame is a bug, not a renderer fault.
+- *A sync audit of 0 failures is not proof of choreography.* On this film 414 of the 884 cues are small camera accents
+  generated to fill gaps. **Rule:** before the cut goes to the owner, read `scenes/choreography/` and replace accents with
+  a real picture change wherever a sentence has only accents.
 
 ## 17. Decisions and open questions
 

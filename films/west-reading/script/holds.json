@@ -1,0 +1,58 @@
+{
+ "_doc": "Edit holds (PLAYBOOK §10.4): seconds of picture time after a sentence, matched by its opening words. Holds over 0.8 s only at act turns and signature beats. tail = the camera hold before black.",
+ "holds": [
+  {
+   "after": "This crack let out the gas that killed seven people.",
+   "s": 0.6,
+   "why": "signature 1, the confirm: the crack and the toll land before the spec"
+  },
+  {
+   "after": "At four fifty-five, Building Two exploded.",
+   "s": 1.2,
+   "why": "the explosion: stillness before the toll"
+  },
+  {
+   "after": "Where, in fifteen inches of soil, did the margin of error run out?",
+   "s": 2.0,
+   "why": "act I to II turn: the open question"
+  },
+  {
+   "after": "Hold that line.",
+   "s": 0.8,
+   "why": "the thermometer's spec line locks"
+  },
+  {
+   "after": "Every clue in this investigation is measured against it.",
+   "s": 1.2,
+   "why": "act II to III turn"
+  },
+  {
+   "after": "It never reached the system.",
+   "s": 1.5,
+   "why": "signature 2, the turn"
+  },
+  {
+   "after": "Then the pipe failed.",
+   "s": 0.8,
+   "why": "signature 3: the record turns"
+  },
+  {
+   "after": "So there is no number for the heat at the retired tee.",
+   "s": 0.8,
+   "why": "signature 6, the empty reading"
+  },
+  {
+   "after": "The safety board's words for it are significantly elevated.",
+   "s": 1.2,
+   "why": "act IV: the quote lands before the failure"
+  }
+ ],
+ "tail": 3.5,
+ "open_loop": {
+  "promise": "Whether the utility knew, the federal investigators found one answer.",
+  "reveal": "There is a second record.",
+  "min": 90,
+  "max": 480,
+  "_why": "opened at about 0:30 (two records answer differently, not in the thumbnail); paid in Act III when the state complaint is read"
+ }
+}

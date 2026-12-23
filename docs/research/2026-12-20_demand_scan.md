@@ -49,3 +49,13 @@ clicks eager to watch". Measured with the channel's own token: Analytics (now re
 - **Potomac rescue:** cut its three Shorts doors and test a concrete exhibit title.
 - **To watch:** the FAA ground stop (a film when the root-cause record is public); UPS 2976 (May 2027); West Reading
   next after Bering Air (one big film, an open lane).
+
+## 4. Re-scan, 22 DEC 2026 (`scripts/demand_scan.py`), and the owner's pick
+| Case | Biggest long | Biggest under 18 months | Long films in the last 6 months |
+|---|---|---|---|
+| West Reading explosion | 1,009,644 | 1,009,644 (Dark Records, 17 min, 04 SEP 2026) | 9, 1.01M (the rest under 200 views each) |
+| Key Bridge (Dali) | 2,024,680 (2024 news) | 596,124 (109 min, 26 JUL 2026) | 2, 0.60M |
+| FAA ground stop | 7,492,696 (late-night comedy) | same | 17, 41.1M (partisan; no root-cause record) |
+
+**Owner, 22 DEC 2026: next film West Reading** (NTSB PIR-25-01). Key Bridge stays second; the ground stop waits for an
+official root-cause record.

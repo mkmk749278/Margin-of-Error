@@ -1,0 +1,103 @@
+# Word alignment: west-reading
+
+2442 words measured. Shift from the old estimates: median 75 ms, 90th percentile 237 ms, max 1096 ms.
+
+## Words to check by ear (score under 0.35)
+- 5.50s `nineteen` score 0.0: The fitting was installed in nineteen eighty-two, and its specifications gave a 
+- 5.99s `eighty-two,` score 0.0: The fitting was installed in nineteen eighty-two, and its specifications gave a 
+- 10.23s `one` score 0.039: The fitting was installed in nineteen eighty-two, and its specifications gave a 
+- 10.39s `hundred` score 0.073: The fitting was installed in nineteen eighty-two, and its specifications gave a 
+- 20.66s `twenty` score 0.247: March twenty-fourth, twenty twenty-three.
+- 20.98s `twenty-three.` score 0.256: March twenty-fourth, twenty twenty-three.
+- 58.87s `the` score 0.321: They describe fifteen inches of soil, a collapsed marker ball, and the heat that
+- 61.02s `four` score 0.181: At four forty-two that afternoon, an employee who was off duty called the front 
+- 61.32s `forty-two` score 0.009: At four forty-two that afternoon, an employee who was off duty called the front 
+- 68.91s `four` score 0.134: At four forty-seven, the lead mechanic and a line technician looked at the gas m
+- 69.15s `forty-seven,` score 0.014: At four forty-seven, the lead mechanic and a line technician looked at the gas m
+- 74.67s `four` score 0.263: At four fifty-three, the plant manager joined the mechanic there.
+- 74.93s `fifty-three,` score 0.008: At four fifty-three, the plant manager joined the mechanic there.
+- 78.86s `fifty-four,` score 0.313: At four fifty-four, the two of them went into the basement of Building Two.
+- 99.85s `why.` score 0.059: The safety board would spend part of its report on why.
+- 132.48s `nineteen` score 0.003: At the bottom lies a steel gas main laid in nineteen eleven.
+- 132.94s `eleven.` score 0.009: At the bottom lies a steel gas main laid in nineteen eleven.
+- 133.94s `nineteen` score 0.0: In nineteen eighty-two, the utility, U - G - I, slid a plastic main inside it an
+- 134.36s `eighty-two,` score 0.0: In nineteen eighty-two, the utility, U - G - I, slid a plastic main inside it an
+- 162.26s `twenty` score 0.001: In February twenty twenty-one, a U - G - I survey found a gas leak in the baseme
+- 163.72s `twenty-one,` score 0.004: In February twenty twenty-one, a U - G - I survey found a gas leak in the baseme
+- 164.12s `a` score 0.016: In February twenty twenty-one, a U - G - I survey found a gas leak in the baseme
+- 164.22s `U` score 0.0: In February twenty twenty-one, a U - G - I survey found a gas leak in the baseme
+- 164.24s `G` score 0.006: In February twenty twenty-one, a U - G - I survey found a gas leak in the baseme
+- 164.26s `I` score 0.0: In February twenty twenty-one, a U - G - I survey found a gas leak in the baseme
+- 169.95s `the` score 0.08: A crew moved the meter and replaced the service line, with a new tee about a foo
+- 210.86s `one` score 0.009: That is why the specifications for this tee carried one number above the others:
+- 211.02s `hundred` score 0.013: That is why the specifications for this tee carried one number above the others:
+- 242.63s `nineteen` score 0.0: In nineteen ninety-eight, the N - T - S - B looked at how America rated plastic 
+- 243.06s `ninety-eight,` score 0.0: In nineteen ninety-eight, the N - T - S - B looked at how America rated plastic 
+- 252.54s `nineteen` score 0.201: It concluded the method may have overstated the strength of much of the pipe mad
+- 253.06s `sixties` score 0.318: It concluded the method may have overstated the strength of much of the pipe mad
+- 254.18s `nineteen` score 0.044: It concluded the method may have overstated the strength of much of the pipe mad
+- 254.68s `eighties.` score 0.255: It concluded the method may have overstated the strength of much of the pipe mad
+- 258.91s `two` score 0.001: The one in two thousand two named early DuPont Aldyl A, the same material as the
+- 259.07s `thousand` score 0.003: The one in two thousand two named early DuPont Aldyl A, the same material as the
+- 259.53s `two` score 0.001: The one in two thousand two named early DuPont Aldyl A, the same material as the
+- 265.83s `two` score 0.003: An update in two thousand seven added tees with Delrin inserts.
+- 265.99s `thousand` score 0.02: An update in two thousand seven added tees with Delrin inserts.
+- 266.43s `seven` score 0.005: An update in two thousand seven added tees with Delrin inserts.
+- 283.78s `A` score 0.02: A U - G - I study had found one history with these tees: leaking caps, which had
+- 344.29s `twenty` score 0.0: In March twenty twenty-six, the enforcement bureau of Pennsylvania's utility reg
+- 344.62s `twenty-six,` score 0.0: In March twenty twenty-six, the enforcement bureau of Pennsylvania's utility reg
+- 354.06s `nineteen` score 0.0: In March twenty twenty-six, the enforcement bureau of Pennsylvania's utility reg
+- 354.60s `sixty-eight,` score 0.0: In March twenty twenty-six, the enforcement bureau of Pennsylvania's utility reg
+- 357.72s `in` score 0.001: In March twenty twenty-six, the enforcement bureau of Pennsylvania's utility reg
+- 357.78s `nineteen` score 0.25: In March twenty twenty-six, the enforcement bureau of Pennsylvania's utility reg
+- 358.40s `eighty-two.` score 0.0: In March twenty twenty-six, the enforcement bureau of Pennsylvania's utility reg
+- 377.13s `twenty` score 0.0: U - G - I filed an answer, admitting or denying each one, and both sides agreed 
+- 377.44s `twenty-six.` score 0.0: U - G - I filed an answer, admitting or denying each one, and both sides agreed 
+- 411.37s `a` score 0.137: The N - T - S - B revoked its place as a party to the investigation, issued a su
+- 427.23s `has` score 0.334: It has since asked Pennsylvania to change those laws, so they no longer apply to
+- 441.81s `nine` score 0.024: According to Palmer, steam ran under Cherry Street at nine pounds per square inc
+- 446.28s `two` score 0.0: At that pressure, steam is two hundred and thirty-seven degrees Fahrenheit.
+- 446.50s `hundred` score 0.001: At that pressure, steam is two hundred and thirty-seven degrees Fahrenheit.
+- 446.84s `and` score 0.049: At that pressure, steam is two hundred and thirty-seven degrees Fahrenheit.
+- 446.90s `thirty-seven` score 0.001: At that pressure, steam is two hundred and thirty-seven degrees Fahrenheit.
+- 452.82s `forty` score 0.074: The N - T - S - B modeled an intact pipe, buried in ground at forty and at sixty
+- 453.54s `sixty` score 0.115: The N - T - S - B modeled an intact pipe, buried in ground at forty and at sixty
+- 454.00s `degrees.` score 0.346: The N - T - S - B modeled an intact pipe, buried in ground at forty and at sixty
+- 457.94s `twenty-seven` score 0.002: Near the tee, the pipe raised the soil temperature by twenty-seven to forty degr
+- 458.93s `forty` score 0.003: Near the tee, the pipe raised the soil temperature by twenty-seven to forty degr
+- 459.25s `degrees` score 0.132: Near the tee, the pipe raised the soil temperature by twenty-seven to forty degr
+- 476.88s `twenty` score 0.348: A man who delivered chocolate to the factory every day remembered something afte
+- 477.20s `twenty-one` score 0.235: A man who delivered chocolate to the factory every day remembered something afte
+- 529.13s `B` score 0.02: The chocolate pipes carried heat tape, but they ran inside a larger conduit, and
+- 534.44s `nineteen` score 0.0: And Building One had its own service tee from nineteen eighty-two, made of the s
+- 534.86s `eighty-two,` score 0.0: And Building One had its own service tee from nineteen eighty-two, made of the s
+- 540.98s `we` score 0.16: No record we read holds a measurement of the ground at Building Two.
+- 554.18s `twenty` score 0.009: Under the new tee, the one fitted in twenty twenty-one, investigators found a cr
+- 554.48s `twenty-one,` score 0.008: Under the new tee, the one fitted in twenty twenty-one, investigators found a cr
+- 571.85s `twenty` score 0.007: The second was the retired tee, the one capped in twenty twenty-one.
+- 572.15s `twenty-one.` score 0.005: The second was the retired tee, the one capped in twenty twenty-one.
+- 586.51s `twenty` score 0.002: The third was a plastic marker ball, buried in twenty twenty-one to help the nex
+- 586.83s `twenty-one` score 0.006: The third was a plastic marker ball, buried in twenty twenty-one to help the nex
+- 639.42s `five` score 0.058: At about five o'clock, the fire department called U - G - I. A U - G - I mechani
+- 639.77s `nineteen,` score 0.009: At about five o'clock, the fire department called U - G - I. A U - G - I mechani
+- 642.35s `five` score 0.092: At about five o'clock, the fire department called U - G - I. A U - G - I mechani
+- 642.69s `thirty.` score 0.034: At about five o'clock, the fire department called U - G - I. A U - G - I mechani
+- 658.53s `fifteen,` score 0.171: The gas was not isolated until about six fifteen, an hour and twenty minutes aft
+- 742.50s `forty-four` score 0.017: Osha, the federal workplace safety agency, proposed penalties of about forty-fou
+- 743.23s `thousand` score 0.057: Osha, the federal workplace safety agency, proposed penalties of about forty-fou
+- 759.84s `two` score 0.001: The state's complaint seeks about two point six million dollars from U - G - I, 
+- 760.10s `point` score 0.0: The state's complaint seeks about two point six million dollars from U - G - I, 
+- 760.42s `six` score 0.0: The state's complaint seeks about two point six million dollars from U - G - I, 
+- 769.81s `twenty` score 0.001: One record is an allegation, in mediation as of December twenty twenty-six.
+- 770.17s `twenty-six.` score 0.001: One record is an allegation, in mediation as of December twenty twenty-six.
+- 787.75s `a` score 0.103: The N - T - S - B asked the federal pipeline regulator for an advisory bulletin,
+- 794.07s `twenty` score 0.0: The bulletin came in January twenty twenty-six, and the safety board accepted it
+- 794.39s `twenty-six,` score 0.0: The bulletin came in January twenty twenty-six, and the safety board accepted it
+- 816.36s `six` score 0.152: Of more than six hundred and seventeen thousand active service lines, about one 
+- 816.62s `hundred` score 0.037: Of more than six hundred and seventeen thousand active service lines, about one 
+- 821.39s `eighty-six` score 0.104: Of more than six hundred and seventeen thousand active service lines, about one 
+- 821.89s `thousand,` score 0.072: Of more than six hundred and seventeen thousand active service lines, about one 
+- 851.58s `thirty-four,` score 0.02: It contacted thirty-four, and found fourteen locations that needed a closer look
+- 859.57s `twenty` score 0.0: By the end of June twenty twenty-five, it reported, it had fixed four of those f
+- 859.89s `twenty-five,` score 0.0: By the end of June twenty twenty-five, it reported, it had fixed four of those f
+- 862.98s `five.` score 0.191: By the end of June twenty twenty-five, it reported, it had fixed four of those f
