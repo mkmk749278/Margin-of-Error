@@ -42,5 +42,11 @@ second record."). Rebuild: `scripts/vo_timing.py` → `film_timing.py` → `word
 - `remotion/scenes/act4b.tsx`: **Act IV part B, 9:10–11:14, built and checked** (p. 71 main crack and "rarely, if ever";
   the retired tee cracks and loses its cap on the hero; the marker ball collapses; no number, "significantly elevated";
   the gas path; p. 33 ignition undetermined; p. 24 fire; p. 25 valves with a 4:55→6:15 bar; finding 21).
-- Next: Act V from sentence 126 (probable cause), then music/SFX and the 720p render per the treatment's beat
+- `remotion/scenes/act5.tsx`: **Act V, 11:14–14:45, built and checked** (probable cause p. viii–ix, clauses alike; p. 62
+  CEO and employees; p. 63 Palmer's changes and P-25-18; p. 49 OSHA with the $44,483 counter and the settlement; PUC
+  complaint p. 35 as allegations, pending, in mediation; the back page's no-fault line and 49 U.S.C. 1154(b); the Federal
+  Register bulletin in three pushes; Table 3; UGI's steam search counters; the rated 100°F, no reading; the outro).
+  `remotion/film_frames.ts` holds FILM_FRAMES so scenes can import it without a cycle.
+- **Picture complete, 0:00–14:45.** Next: the board-meeting clips into sentence 7 when the phone job lands; then
+  music and SFX, choreography tables, sync_audit / slide_audit, and the 720p render on the runners per the treatment's beat
   sheet and its "Screen text after fairness v1" (T1–T14); SI beside every unit; then sound, the 720p cut, slide_audit.

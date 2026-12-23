@@ -50,3 +50,13 @@ page "$R" 24 pir_p24 200
 page "$R" 25 pir_p25 200
 page "$R" 33 pir_p33 200
 page "$R" 95 pir_p95 200
+page "$R" 9 pir_p9 200
+page "$R" 10 pir_p10 200
+page "$R" 73 pir_p73 200
+page "$R" 74 pir_p74 200
+page "$R" 60 pir_p60 200
+page "$R" 58 pir_p58 200
+page "$R" 110 pir_p110 200
+page "$C" 37 complaint_p37 200
+A=$REC/2026-01321.pdf; [[ -s $A ]] || curl -fsSL -o "$A" https://www.govinfo.gov/content/pkg/FR-2026-01-23/pdf/2026-01321.pdf
+page "$A" 1 fr_adb_p1 200

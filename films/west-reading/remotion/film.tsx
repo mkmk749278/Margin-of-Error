@@ -10,10 +10,11 @@ import {act2b} from './scenes/act2b';
 import {act3} from './scenes/act3';
 import {act4a} from './scenes/act4a';
 import {act4b} from './scenes/act4b';
-import timing from '../vo/timing.json';
+import {act5} from './scenes/act5';
+import {FILM_FRAMES} from './film_frames';
 
-export const scenes = [...open, ...act1, ...act2a, ...act2b, ...act3, ...act4a, ...act4b].map((s, i) => ({...s, key: `${i}-${s.id}`}));
-export const FILM_FRAMES: number = timing.durationInFrames;
+export const scenes = [...open, ...act1, ...act2a, ...act2b, ...act3, ...act4a, ...act4b, ...act5].map((s, i) => ({...s, key: `${i}-${s.id}`}));
+export {FILM_FRAMES};
 
 export const WestReadingFilm: React.FC = () => {
 	const f = useCurrentFrame();
