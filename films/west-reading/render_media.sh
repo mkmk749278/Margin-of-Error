@@ -31,3 +31,4 @@ page "$R" 1 pir_cover 170
 page "$R" 28 pir_p28_spec 200
 page "$C" 1 complaint_p1 170
 page "$R" 50 pir_p50_bulletin 200
+page "$R" 23 pir_p23_alarm 200

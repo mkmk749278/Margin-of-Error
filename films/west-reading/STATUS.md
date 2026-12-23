@@ -25,5 +25,7 @@ second record."). Rebuild: `scripts/vo_timing.py` → `film_timing.py` → `word
 - **Slot to fill:** sentence 7 ("A crewmember recalled...") shows Fig. 3 until the NTSB board-meeting spans arrive
   (`research/board_meeting_spans.md`; the phone's fetch_media job has been stuck in running/ since 22 DEC 18:21 IST,
   fetch_clip waits behind it; the owner chose not to stop it).
-- Next: Act I (sentences 13–27: the afternoon, the explosion, the question), then Acts II–V per the treatment's beat
+- `remotion/scenes/act1.tsx`: **Act I, 1:00–2:08, built and checked one frame a second** (Fig. 4 with the NTSB timeline
+  clock, Fig. 12, page 23's alarm line, the explosion as a red clock on the void (never pictured), Fig. 10, the 3D question).
+- Next: Acts II–V per the treatment's beat
   sheet and its "Screen text after fairness v1" (T1–T14); SI beside every unit; then sound, the 720p cut, slide_audit.

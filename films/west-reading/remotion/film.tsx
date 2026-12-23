@@ -4,9 +4,10 @@ import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {colors} from '../../../lib/remotion/brand';
 import {open} from './scenes/open';
+import {act1} from './scenes/act1';
 import timing from '../vo/timing.json';
 
-export const scenes = [...open].map((s, i) => ({...s, key: `${i}-${s.id}`}));
+export const scenes = [...open, ...act1].map((s, i) => ({...s, key: `${i}-${s.id}`}));
 export const FILM_FRAMES: number = timing.durationInFrames;
 
 export const WestReadingFilm: React.FC = () => {

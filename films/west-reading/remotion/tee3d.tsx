@@ -193,11 +193,13 @@ export type TeeProps = {
 	ball?: number;
 	/** the cut soil block, 0 hidden – 1 shown */
 	soil?: number;
+	/** the asphalt slab, 0 hidden – 1 shown (defaults to `soil`) */
+	asphalt?: number;
 	/** gas pressure in the main lit (cyan glow inside the tee) 0–1 */
 	gas?: number;
 };
 
-const Scene: React.FC<Omit<TeeProps, 'width' | 'height'>> = ({cam, cap = 1, crack = 0, heat = 0, steamLit = 0, context = 1, newTee = 1, ball, soil = 1, gas = 0}) => {
+const Scene: React.FC<Omit<TeeProps, 'width' | 'height'>> = ({cam, cap = 1, crack = 0, heat = 0, steamLit = 0, context = 1, newTee = 1, ball, soil = 1, gas = 0, asphalt}) => {
 	const soilTex = useSoil();
 	const steamCol = new THREE.Color('#8a949f').lerp(new THREE.Color('#b45309'), steamLit * 0.35);
 	return (
@@ -222,7 +224,7 @@ const Scene: React.FC<Omit<TeeProps, 'width' | 'height'>> = ({cam, cap = 1, crac
 				</mesh>
 				<mesh position={[-14, P.asphalt + 1.5, 14]} castShadow receiveShadow>
 					<boxGeometry args={[110, 3, 40]} />
-					<meshStandardMaterial color="#26282b" roughness={0.95} transparent opacity={soil} />
+					<meshStandardMaterial color="#26282b" roughness={0.95} transparent opacity={asphalt ?? soil} />
 				</mesh>
 			</group>
 
