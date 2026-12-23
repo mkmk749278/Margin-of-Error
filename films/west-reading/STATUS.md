@@ -39,5 +39,8 @@ second record."). Rebuild: `scripts/vo_timing.py` → `film_timing.py` → `word
 - `remotion/scenes/act4a.tsx`: **Act IV part A, 7:14–9:10, built and checked** (T1/T2 scale: +27–40°F bracket beside it,
   nothing plotted to 100°F; 237°F on its own inset per Palmer; p. 71 "limited capacity"; the flare; p. 72 driver; the patch
   reconstruction; Fig. 17 with "not determined"; p. 72 Palmer records; heat tape ruled out; Building 1 tee on Fig. 4).
-- Next: Act IV part B from sentence 104 (the three witnesses in the soil, the failure, the valves), then Act V per the treatment's beat
+- `remotion/scenes/act4b.tsx`: **Act IV part B, 9:10–11:14, built and checked** (p. 71 main crack and "rarely, if ever";
+  the retired tee cracks and loses its cap on the hero; the marker ball collapses; no number, "significantly elevated";
+  the gas path; p. 33 ignition undetermined; p. 24 fire; p. 25 valves with a 4:55→6:15 bar; finding 21).
+- Next: Act V from sentence 126 (probable cause), then music/SFX and the 720p render per the treatment's beat
   sheet and its "Screen text after fairness v1" (T1–T14); SI beside every unit; then sound, the 720p cut, slide_audit.

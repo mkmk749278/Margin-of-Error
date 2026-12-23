@@ -46,3 +46,7 @@ page "$R" 92 pir_p92 200
 page "$R" 70 pir_p70 200
 page "$R" 71 pir_p71 200
 page "$R" 72 pir_p72 200
+page "$R" 24 pir_p24 200
+page "$R" 25 pir_p25 200
+page "$R" 33 pir_p33 200
+page "$R" 95 pir_p95 200

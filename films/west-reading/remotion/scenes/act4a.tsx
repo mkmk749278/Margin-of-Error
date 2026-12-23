@@ -101,7 +101,7 @@ const SX = 1470;
 const STOP = 170;
 const SBOT = 860;
 const yOf = (t: number): number => SBOT - ((t - 30) / 90) * (SBOT - STOP);
-const Thermo: React.FC<{f: number; o: number; ground?: {t: number; at: number}[]; bracketAt?: number; noteAt?: number}> = ({f, o, ground = [], bracketAt, noteAt}) => {
+export const Thermo: React.FC<{f: number; o: number; ground?: {t: number; at: number}[]; bracketAt?: number; noteAt?: number}> = ({f, o, ground = [], bracketAt, noteAt}) => {
 	const bk = bracketAt !== undefined ? prog(f, bracketAt - 10, bracketAt + 24) : 0;
 	return (
 		<div style={{position: 'absolute', inset: 0, opacity: o}}>
