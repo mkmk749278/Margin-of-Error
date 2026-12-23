@@ -61,3 +61,14 @@ second record."). Rebuild: `scripts/vo_timing.py` → `film_timing.py` → `word
   points for small type): the highlight is cut into its printed lines, each landing on its word. Acts IV–V docs have
   steps; next: steps on Acts I–III docs, camera keys and pins on words in the 3D shots, numbers with no cue (27 rows),
   until no stretch over 1.5 s. Choreography tables in `scenes/choreography/` still to write.
+
+## Footage in (23 DEC, about 12:30 PM IST)
+- The phone delivered the five board-meeting spans (Drive `west-reading/clips`). Four are used (`render_media.sh` encodes them
+  into `clips/`; `media_manifest.csv` rows): the chair, the full dais, the staff table, and the staff slides' photographs (the
+  steam pipe close-up, the 2021 tee, the collapsed and exemplar balls). The text-only slide span is not used.
+- `remotion/scenes/footage.tsx`: 25 overlay beats on whole sentences (footage and lit 3D), drawn over the document scenes.
+  The 3D beats before the failure show the fitting intact. Slide audit r3: cards 3% (pass), longest card run 12 s (pass),
+  pages 46%, longest page run 21 s, minute 6 at 88%. Three more Act III beats (72, 74, 77) and a longer chair beat at 126–127
+  were added after r3: re-measure on the 720p cut.
+- **Before the runners render:** upload `public/films/west-reading/` (or run `render_media.sh` and upload) to Drive
+  `west-reading/render-media`; the workflow pulls it from there.

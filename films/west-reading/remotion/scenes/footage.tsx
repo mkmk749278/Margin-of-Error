@@ -118,7 +118,7 @@ const FtDais: React.FC = () => (
 );
 
 // ── 126: the chair; the probable cause names its parts ──────────────────────────────────────────────────────
-const O126 = R(126, wf(127, 'soil') - 12);
+const O126 = R(126, wf(127, 'movement') + 6);
 const FtChair: React.FC = () => (
 	<Over {...O126}>
 		<Clip src="board_chair.mp4" from={O126.from} to={O126.to} at={20} crop={[300, 40, 760, 428]} z0={1.0} z1={1.07} credit={`${BOARD} · THE CHAIR`} />
@@ -274,6 +274,28 @@ const FtPublic: React.FC = () => (
 	</Over>
 );
 
+// ── 72, 74, 77 (Act III): UGI's statement; the investigation; the regulator otherwise responsive ───────────────────
+const O72 = R(72, sf(73) - 12);
+const FtUgi: React.FC = () => (
+	<Over {...O72}>
+		<Street from={O72.from} to={O72.to} cam0={WIDE_B} cam1={WIDE_A} intact />
+		<PopAt at={wf(72, 'said')} text="UGI · STATEMENT AFTER THE NTSB REPORT" tone={colors.ink} />
+	</Over>
+);
+const O74 = R(74, sf(75) - 12);
+const FtWithheld: React.FC = () => (
+	<Over {...O74}>
+		<Clip src="board_room.mp4" from={O74.from} to={O74.to} at={30} crop={[0, 40, 1280, 720]} z0={1.0} z1={1.08} credit={`${BOARD} · NTSB STAFF`} />
+		<PopAt at={wf(74, 'declined')} text="PA PUC · INSPECTION REPORTS WITHHELD" tone={colors.amber} />
+	</Over>
+);
+const O77 = R(77, sf(78) - 12);
+const FtResponsive: React.FC = () => (
+	<Over {...O77}>
+		<Clip src="board_dais.mp4" from={O77.from} to={O77.to} at={66} crop={[200, 70, 900, 506]} z0={1.0} z1={1.06} credit={BOARD} />
+	</Over>
+);
+
 const s = (id: string, o: {from: number; to: number}, C: React.FC, cue: number, sfx: SfxName = 'paper_slide'): SceneDef => ({id, from: o.from, to: o.to + 10, C, cues: [{frame: cue, sfx, gainDb: -14}]});
 export const footage: SceneDef[] = [
 	s('ft-basement', O16, FtBasement, wf(16, 'basement'), 'relay_click'),
@@ -282,6 +304,9 @@ export const footage: SceneDef[] = [
 	s('ft-weigh', O56, FtWeigh, wf(57, 'caps'), 'whoosh'),
 	s('ft-private', O62, FtPrivate, wf(62, 'state'), 'relay_click'),
 	s('ft-public', O75, FtPublic, wf(75, 'public'), 'whoosh'),
+	s('ft-ugi', O72, FtUgi, wf(72, 'said'), 'relay_click'),
+	s('ft-withheld', O74, FtWithheld, wf(74, 'declined'), 'stamp'),
+	s('ft-responsive', O77, FtResponsive, wf(77, 'responsive'), 'whoosh'),
 	s('ft-pipe', O7, FtPipe, wf(7, 'steam'), 'relay_click'),
 	s('ft-main', O104, FtMain, wf(105, 'half'), 'stamp'),
 	s('ft-ball', O112, FtBall, wf(112, 'collapsed'), 'stamp'),
