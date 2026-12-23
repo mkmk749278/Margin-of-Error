@@ -2,6 +2,7 @@ import React, {useLayoutEffect, useMemo} from 'react';
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
+import {ease} from '../../../lib/remotion/motion';
 
 // HERO (treatment "Hero builds"; PLAYBOOK §6.8 rule 4): the ground under Cherry Street at the retired tee, our own
 // model built from the record's numbers, always on screen with the RECONSTRUCTION label.
@@ -197,9 +198,22 @@ export type TeeProps = {
 	asphalt?: number;
 	/** gas pressure in the main lit (cyan glow inside the tee) 0–1 */
 	gas?: number;
+	/** the layers, for the street built one at a time (each defaults to `context`, `plastic` and `tees` to 1):
+	 *  the 1911 steel main (solid alone, a ghost once the plastic is inside), the 1982 plastic main sliding in from
+	 *  the west, the retired tee, Palmer's pipes */
+	steel?: number;
+	/** tone-mapping exposure (default 1.15) */
+	exposure?: number;
+	plastic?: number;
+	tees?: number;
+	privates?: number;
 };
 
-const Scene: React.FC<Omit<TeeProps, 'width' | 'height'>> = ({cam, cap = 1, crack = 0, heat = 0, steamLit = 0, context = 1, newTee = 1, ball, soil = 1, gas = 0, asphalt}) => {
+const Scene: React.FC<Omit<TeeProps, 'width' | 'height'>> = ({cam, cap = 1, crack = 0, heat = 0, steamLit = 0, context = 1, newTee = 1, ball, soil = 1, gas = 0, asphalt, steel, plastic = 1, tees = 1, privates}) => {
+	const st = steel ?? context;
+	const pv = privates ?? context;
+	const stOp = st * (0.95 - 0.63 * Math.min(1, plastic * 1.4));
+	const slide = -120 * (1 - ease.camera(Math.min(1, Math.max(0, plastic))));
 	const soilTex = useSoil();
 	const steamCol = new THREE.Color('#8a949f').lerp(new THREE.Color('#b45309'), steamLit * 0.35);
 	return (
@@ -229,15 +243,23 @@ const Scene: React.FC<Omit<TeeProps, 'width' | 'height'>> = ({cam, cap = 1, crac
 			</group>
 
 			{/* the 1982 plastic main (W71) along X; the 1911 steel main it was slid into, cut back at the tees */}
-			<Pipe at={[-14, P.mainY, 0]} r={P.mainR} len={110} axis="x" color="#b9733f" rough={0.78} metal={0.02} emissive="#38bdf8" glow={gas * 0.08} />
-			<Pipe at={[-40, P.mainY, 0]} r={2.2} len={58} axis="x" color="#7a4a2c" metal={0.5} rough={0.85} opacity={0.32 * context} open />
-			<Pipe at={[33, P.mainY, 0]} r={2.2} len={14} axis="x" color="#7a4a2c" metal={0.5} rough={0.85} opacity={0.32 * context} open />
+			{plastic > 0.01 ? <Pipe at={[-14 + slide, P.mainY, 0]} r={P.mainR} len={110} axis="x" color="#b9733f" rough={0.78} metal={0.02} emissive="#38bdf8" glow={gas * 0.08} /> : null}
+			{st > 0.01 ? (
+				<>
+					<Pipe at={[plastic > 0.5 ? -40 : -14, P.mainY, 0]} r={2.2} len={plastic > 0.5 ? 58 : 110} axis="x" color="#7a4a2c" metal={0.5} rough={0.85} opacity={stOp} open />
+					{plastic > 0.5 ? <Pipe at={[33, P.mainY, 0]} r={2.2} len={14} axis="x" color="#7a4a2c" metal={0.5} rough={0.85} opacity={stOp} open /> : null}
+				</>
+			) : null}
 
-			<Tee at={P.tee} shell="#c9874f" cap={cap} crack={crack} hot={heat * 0.6} />
+			{tees > 0.01 ? (
+				<group position={[0, -6 * (1 - ease.camera(Math.min(1, tees))), 0]}>
+					<Tee at={P.tee} shell="#c9874f" cap={cap} crack={crack} hot={heat * 0.6} />
+				</group>
+			) : null}
 			{newTee > 0.01 ? <Tee at={P.newTee} shell="#8f969e" ghost={1 - newTee} outletLen={5} /> : null}
 
 			{/* gas held in the capped tower: a cyan core while the line is live */}
-			{gas > 0.01 ? (
+			{gas > 0.01 && tees > 0.99 ? (
 				<mesh position={[0, 2.1, 0]}>
 					<cylinderGeometry args={[0.42, 0.42, 2.6, 24]} />
 					<meshStandardMaterial color="#38bdf8" emissive="#38bdf8" emissiveIntensity={1.2 * gas} transparent opacity={0.55 * gas} toneMapped={false} />
@@ -245,14 +267,14 @@ const Scene: React.FC<Omit<TeeProps, 'width' | 'height'>> = ({cam, cap = 1, crac
 			) : null}
 
 			{/* Palmer's pipes crossing the street (along Z): the steam pipe (W74), the condensate pipe, two conduits */}
-			<Pipe at={P.steam} r={P.steamR} len={40} axis="z" color={`#${steamCol.getHexString()}`} metal={0.55} rough={0.5} emissive="#f59e0b" glow={steamLit * 0.18} />
+			{pv > 0.01 ? <Pipe at={P.steam} r={P.steamR} len={40 * Math.min(1, pv * 1.2)} axis="z" color={`#${steamCol.getHexString()}`} metal={0.55} rough={0.5} emissive="#f59e0b" glow={steamLit * 0.18} /> : null}
 			{heat > 0.01
 				? [0, 1, 2, 3, 4, 5].map((k) => <Pipe key={k} at={P.steam} r={P.steamR + 1.2 + k * (1.2 + 1.6 * heat)} len={39 - k * 0.3} axis="z" color="#f59e0b" opacity={(0.075 * heat * (6 - k)) / 6} emissive="#f59e0b" glow={0.5 * heat} />)
 				: null}
-			<group visible={context > 0.01}>
-				<Pipe at={P.cond} r={1.1} len={40} axis="z" color="#5b6470" metal={0.6} rough={0.5} opacity={context} />
+			<group visible={pv > 0.01}>
+				<Pipe at={P.cond} r={1.1} len={40} axis="z" color="#5b6470" metal={0.6} rough={0.5} opacity={pv} />
 				{P.conduits.map((c, i) => (
-					<Pipe key={i} at={c} r={3} len={40} axis="z" color="#6b5531" rough={0.8} opacity={context} />
+					<Pipe key={i} at={c} r={3} len={40} axis="z" color="#6b5531" rough={0.8} opacity={pv} />
 				))}
 			</group>
 
@@ -267,9 +289,9 @@ const Scene: React.FC<Omit<TeeProps, 'width' | 'height'>> = ({cam, cap = 1, crac
 	);
 };
 
-export const Tee3D: React.FC<TeeProps> = ({width, height, ...rest}) => (
+export const Tee3D: React.FC<TeeProps> = ({width, height, exposure = 1.15, ...rest}) => (
 	<div style={{position: 'relative', width, height}}>
-		<ThreeCanvas width={width} height={height} gl={{antialias: true, preserveDrawingBuffer: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.15}} shadows="soft">
+		<ThreeCanvas width={width} height={height} gl={{antialias: true, preserveDrawingBuffer: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: exposure}} shadows="soft">
 			<Scene {...rest} />
 		</ThreeCanvas>
 		<div style={{position: 'absolute', inset: 0, pointerEvents: 'none', background: 'radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 55%, rgba(6,9,13,0.45) 100%)'}} />

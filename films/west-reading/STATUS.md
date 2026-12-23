@@ -27,5 +27,9 @@ second record."). Rebuild: `scripts/vo_timing.py` → `film_timing.py` → `word
   fetch_clip waits behind it; the owner chose not to stop it).
 - `remotion/scenes/act1.tsx`: **Act I, 1:00–2:08, built and checked one frame a second** (Fig. 4 with the NTSB timeline
   clock, Fig. 12, page 23's alarm line, the explosion as a red clock on the void (never pictured), Fig. 10, the 3D question).
-- Next: Acts II–V per the treatment's beat
+- `remotion/scenes/act2a.tsx`: **Act II part A, 2:08–4:00, built and checked** (the street layer by layer on the hero:
+  1911 steel, 1982 plastic inside, the tee, Palmer's pipes, 23 in / 15 in; the 16 FEB 2021 survey on Fig. 4; the new tee,
+  the cap, 53 psig; Fig. 5; the soap test; Figs. 14, 16, 15; the 100°F scale with no level on it; the three drivers).
+  Check in the 720p cut: frame 11400 rendered blank in the still pass (neighbours fine).
+- Next: Act II part B (sentences 47–57: the warnings, the risk model), then Acts III–V per the treatment's beat
   sheet and its "Screen text after fairness v1" (T1–T14); SI beside every unit; then sound, the 720p cut, slide_audit.
