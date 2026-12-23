@@ -274,7 +274,7 @@ const Count: React.FC<{f: number; at: number; to: number; label: string; tone: s
 	const v = Math.round(tween(f, at - 8, at + 14, 0, to, ease.camera));
 	const o = lead(f, at - 8, 10);
 	return (
-		<div style={{position: 'absolute', left: x, top: 215, width: 360, textAlign: 'center', opacity: o}}>
+		<div style={{position: 'absolute', left: x, top: 215, width: 350, minHeight: 250, textAlign: 'center', opacity: o, background: 'rgba(10,13,18,0.82)', border: `1px solid ${colors.border}`, padding: '8px 6px 14px'}}>
 			<div style={T(150, {fontWeight: 700, color: tone, fontVariantNumeric: 'tabular-nums'})}>{v}</div>
 			<div style={T(30, {color: colors.ink})}>{label}</div>
 		</div>
@@ -286,19 +286,19 @@ const ShotUgi: React.FC = () => {
 	const fixed = prog(f, F.four155 - 8, F.four155 + 14);
 	return (
 		<AbsoluteFill style={{opacity: k}}>
-			<Tee3D width={W} height={H} cam={{pos: [-30, 30, -70], look: [-14, 6, 8], fov: 38}} cap={0} crack={1} newTee={1} ball={0} soil={1} asphalt={0} steamLit={lead(f, F.steam152, 14)} exposure={1.5} />
-			<div style={{position: 'absolute', inset: 0, background: 'rgba(10,13,18,0.38)'}} />
+			<Tee3D width={W} height={H} cam={{pos: [-30 + 16 * tween(f, CUT.ugi, CUT.end, 0, 1, ease.camera), 30 - 10 * tween(f, CUT.ugi, CUT.end, 0, 1, ease.camera), -70], look: [-14, 6, 8], fov: 38}} cap={0} crack={1} newTee={1} ball={0} soil={1} asphalt={0} steamLit={lead(f, F.steam152, 14)} exposure={2.4} />
+			<div style={{position: 'absolute', inset: 0, background: 'rgba(10,13,18,0.16)'}} />
 			<div style={{position: 'absolute', left: 96, top: 120, opacity: lead(f, F.recording, 10)}}>
 				<Chip text="UGI · SINCE THE EXPLOSION · RETIRED TEES NOW RECORDED AND FIXED WHEN UNCOVERED" tone={colors.cyan} size={30} />
 			</div>
 			<Count f={f} at={F.thirtyfour} to={34} label="CUSTOMERS CONTACTED" tone={colors.ink} x={100} />
 			<Count f={f} at={F.fourteen} to={14} label="LOCATIONS TO INVESTIGATE" tone={colors.amber} x={480} />
 			<Count f={f} at={F.five154} to={5} label="WITH OLDER PLASTIC" tone={colors.red} x={860} />
-			<div style={{position: 'absolute', left: 1230, top: 215, width: 480, textAlign: 'center', opacity: lead(f, F.four155 - 8, 10)}}>
-				<div style={T(150, {fontWeight: 700, color: colors.cyan, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap'})}>{`${Math.round(4 * fixed)} / 5`}</div>
+			<div style={{position: 'absolute', left: 1240, top: 215, width: 480, minHeight: 250, textAlign: 'center', background: 'rgba(10,13,18,0.82)', border: `1px solid ${colors.border}`, padding: '8px 6px 14px', opacity: lead(f, F.four155 - 8, 10)}}>
+				<div style={T(150, {fontWeight: 700, color: colors.cyan, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap'})}>{`${Math.round(4 * fixed)}/5`}</div>
 				<div style={T(30, {color: colors.ink})}>FIXED BY 30 JUN 2025</div>
 			</div>
-			<div style={{position: 'absolute', left: 96, bottom: 120, ...T(26, {color: colors.ink})}}>UGI RESPONSE TO NTSB RECOMMENDATION P-25-17 · AS REPORTED TO THE NTSB</div>
+			<div style={{position: 'absolute', left: 96, bottom: 120, background: 'rgba(10,13,18,0.82)', padding: '4px 12px', ...T(26, {color: colors.ink})}}>UGI RESPONSE TO NTSB RECOMMENDATION P-25-17 · AS REPORTED TO THE NTSB</div>
 		</AbsoluteFill>
 	);
 };
