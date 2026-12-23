@@ -50,3 +50,14 @@ second record."). Rebuild: `scripts/vo_timing.py` → `film_timing.py` → `word
 - **Picture complete, 0:00–14:45.** Next: the board-meeting clips into sentence 7 when the phone job lands; then
   music and SFX, choreography tables, sync_audit / slide_audit, and the 720p render on the runners per the treatment's beat
   sheet and its "Screen text after fairness v1" (T1–T14); SI beside every unit; then sound, the 720p cut, slide_audit.
+
+## Gates on the full picture (23 DEC, 10:45 AM IST)
+- **slide_audit (1 fps stills joined):** cards 29% (pass) but card runs 48 s at 1:53 and 36 s at 3:24, first minute 32%;
+  pages 60% (gate 45%), longest page run 83 s at 10:44–12:07, minutes 11–13 at 97–100%. Fix 1 done: the hero's soil cut is
+  now a lit clay texture with a key light (the 3D shots no longer read as dark cards; re-measure). Fix 2 waits on the
+  board-meeting clips (`20261223_0942_west-reading_fetch_clip.json`, worker stopped about 9:49 AM IST; owner asked to
+  restart): cut them into Act IV/V between the pages (126 probable cause, 140–145 recommendations) to break the runs.
+- **sync_audit:** r1 128/161 fail, r2 125/161 (466 cues). `Doc` highlights now take `steps: [wf(...)]` (and `pitch` in
+  points for small type): the highlight is cut into its printed lines, each landing on its word. Acts IV–V docs have
+  steps; next: steps on Acts I–III docs, camera keys and pins on words in the 3D shots, numbers with no cue (27 rows),
+  until no stretch over 1.5 s. Choreography tables in `scenes/choreography/` still to write.

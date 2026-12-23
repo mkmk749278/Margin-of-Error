@@ -67,13 +67,27 @@ export const box = (x0: number, y0: number, x1: number, y1: number): Box => ({x:
 export const around = (a: Box, b: Box): Box => ({x: Math.min(a.x, b.x) - 30, y: a.y - 40, w: Math.max(a.x + a.w, b.x + b.w) - Math.min(a.x, b.x) + 60, h: b.y + b.h - a.y + 80});
 
 /** One record page on the desk: a rostrum push to `focus`, the highlights drawn on their words. */
+// One printed line of the report pages at 200 dpi: 15.7 pt pitch.
+const LINE = 15.7 * K;
+const byLine = (h: Box & {start: number; draw: number; steps?: number[]; pitch?: number}): (Box & {start: number; draw: number})[] => {
+	if (!h.steps || h.steps.length === 0) return [h];
+	const n = Math.max(1, Math.round(h.h / (h.pitch ? h.pitch * K : LINE)));
+	const lh = h.h / n;
+	const st = h.steps;
+	return Array.from({length: n}, (_, j) => {
+		const a = st[Math.min(st.length - 1, Math.floor((j * st.length) / n))];
+		return {x: h.x, y: h.y + j * lh, w: h.w, h: lh, start: a - 14, draw: 22};
+	});
+};
+
 export const Doc: React.FC<{
 	src: string;
 	from: number;
 	to: number;
 	pushTo: number;
 	focus: Box;
-	hl: (Box & {start: number; draw: number})[];
+	/** a highlight; with `steps` (measured word frames) it is cut into its printed lines, each line landing on its word */
+	hl: (Box & {start: number; draw: number; steps?: number[]; pitch?: number})[];
 	label: string;
 	source: string;
 	note?: string;
@@ -85,7 +99,7 @@ export const Doc: React.FC<{
 	const k = vis(f, from, to, inF, 10);
 	return (
 		<AbsoluteFill style={{opacity: k, background: colors.void}}>
-			<Exhibit page={page} start={from} push={{from: from + 4, to: pushTo, focus}} highlights={hl} label={label} source={source} note={note} move="rostrum">
+			<Exhibit page={page} start={from} push={{from: from + 4, to: pushTo, focus}} highlights={hl.flatMap(byLine)} label={label} source={source} note={note} move="rostrum">
 				<Img src={media(src)} style={{width: page.w, height: page.h}} />
 			</Exhibit>
 			{children}

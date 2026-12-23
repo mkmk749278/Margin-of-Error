@@ -129,12 +129,12 @@ const ShotPC: React.FC = () => {
 	return (
 		<AbsoluteFill>
 			{f < CUT.p10 + 10 ? (
-				<Doc src="pir_p9.png" from={CUT.pc} to={CUT.p10 + 10} pushTo={F.degraded} focus={around(PC1, PC3)} hl={[{...PC1, start: F.degraded - 30, draw: 40}, {...PC2, start: F.steam126 - 20, draw: 50}, {...PC3, start: F.crack127 - 20, draw: 30}]} label="PIR-25-01 · P. VIII" source="NTSB PIR-25-01 · PROBABLE CAUSE">
+				<Doc src="pir_p9.png" from={CUT.pc} to={CUT.p10 + 10} pushTo={F.degraded} focus={around(PC1, PC3)} hl={[{...PC1, start: F.degraded - 30, draw: 40, steps: [wf(126, 'probable'), wf(126, 'names'), wf(126, 'degraded'), wf(126, 'tee')]}, {...PC2, start: F.steam126 - 20, draw: 50, steps: [wf(126, 'steam'), wf(126, 'escaping'), wf(126, 'unmarked')]}, {...PC3, start: F.crack127 - 20, draw: 30, steps: [wf(127, 'soil')]}]} label="PIR-25-01 · P. VIII" source="NTSB PIR-25-01 · PROBABLE CAUSE">
 					<PopChip at={F.degraded - 30} text="NTSB PROBABLE CAUSE" top={180} />
 				</Doc>
 			) : null}
 			{f >= CUT.p10 ? (
-				<Doc src="pir_p10.png" from={CUT.p10} to={CUT.emp + 12} pushTo={F.ugis128} focus={around(PCa, PCc)} hl={[{...PCa, start: CUT.p10 + 4, draw: 30}, {...PCb, start: F.ugis128 - 20, draw: 50}, {...PCc, start: F.palmers129 - 20, draw: 60}]} label="PIR-25-01 · P. IX" source="NTSB PIR-25-01 · PROBABLE CAUSE" inF={10}>
+				<Doc src="pir_p10.png" from={CUT.p10} to={CUT.emp + 12} pushTo={F.ugis128} focus={around(PCa, PCc)} hl={[{...PCa, start: CUT.p10 + 4, draw: 30}, {...PCb, start: F.ugis128 - 20, draw: 50, steps: [wf(128, 'awareness'), wf(128, 'integrity')]}, {...PCc, start: F.palmers129 - 20, draw: 60, steps: [wf(129, 'insufficient'), wf(129, 'training'), wf(129, 'understand'), wf(129, 'leave')]}]} label="PIR-25-01 · P. IX" source="NTSB PIR-25-01 · PROBABLE CAUSE" inF={10}>
 					<PopChip at={F.ugis128} text="CONTRIBUTING · THE LEAK" top={180} />
 					<PopChip at={F.severity} text="CONTRIBUTING · THE SEVERITY" top={246} />
 				</Doc>
@@ -147,7 +147,7 @@ const ShotPC: React.FC = () => {
 const L73CEO = box(72, 640, 534, 654);
 const L73EMP = box(72, 656, 539, 717);
 const ShotEmp: React.FC = () => (
-	<Doc src="pir_p73.png" from={CUT.emp} to={CUT.since + 12} pushTo={F.chief130} focus={around(L73CEO, L73EMP)} hl={[{...L73CEO, start: F.chief130 - 20, draw: F.evacuate130 - F.chief130 + 20}, {...L73EMP, start: F.some131 - 10, draw: F.instructions - F.some131}]} label="PIR-25-01 · P. 62" source="NTSB PIR-25-01, SECTION 2.2.2 · INTERVIEWS">
+	<Doc src="pir_p73.png" from={CUT.emp} to={CUT.since + 12} pushTo={F.chief130} focus={around(L73CEO, L73EMP)} hl={[{...L73CEO, start: F.chief130 - 20, draw: F.evacuate130 - F.chief130 + 20}, {...L73EMP, start: F.some131 - 10, draw: F.instructions - F.some131, steps: [wf(131, 'employees'), wf(131, 'attendance'), wf(131, 'survivor'), wf(131, "supervisor's")]}]} label="PIR-25-01 · P. 62" source="NTSB PIR-25-01, SECTION 2.2.2 · INTERVIEWS">
 		<PopChip at={F.chief130} text="PALMER'S CEO · TO THE NTSB" top={180} />
 		<PopChip at={F.some131} text="EMPLOYEES · TO THE NTSB" top={246} />
 	</Doc>
@@ -157,14 +157,14 @@ const ShotEmp: React.FC = () => (
 const L74SINCE = box(72, 441, 539, 518);
 const L74REC = box(72, 657, 539, 703);
 const ShotSince: React.FC = () => (
-	<Doc src="pir_p74.png" from={CUT.since} to={CUT.rec + 12} pushTo={F.alarms132} focus={around(L74SINCE, L74SINCE)} hl={[{...L74SINCE, start: F.alarms132 - 30, draw: F.spanish - F.alarms132 + 40}]} label="PIR-25-01 · P. 63" source="NTSB PIR-25-01, SECTION 2.2.2" inF={10}>
+	<Doc src="pir_p74.png" from={CUT.since} to={CUT.rec + 12} pushTo={F.alarms132} focus={around(L74SINCE, L74SINCE)} hl={[{...L74SINCE, start: F.alarms132 - 30, draw: F.spanish - F.alarms132 + 40, steps: [wf(132, 'alarms'), wf(132, 'buildings'), wf(132, 'replaced'), wf(132, 'heaters'), wf(132, 'spanish')]}]} label="PIR-25-01 · P. 63" source="NTSB PIR-25-01, SECTION 2.2.2" inF={10}>
 		<PopChip at={F.alarms132} text="PALMER · SINCE THE EXPLOSION" top={180} />
 	</Doc>
 );
 const ShotRec: React.FC = () => {
 	const f = useCurrentFrame();
 	return (
-		<Doc src="pir_p74.png" from={CUT.rec} to={CUT.osha + 12} pushTo={F.asked133} focus={around(L74REC, L74REC)} hl={[{...L74REC, start: F.asked133 - 20, draw: F.once133 - F.asked133 + 30}]} label="PIR-25-01 · P. 63" source="NTSB PIR-25-01 · RECOMMENDATION P-25-18" inF={10}>
+		<Doc src="pir_p74.png" from={CUT.rec} to={CUT.osha + 12} pushTo={F.asked133} focus={around(L74REC, L74REC)} hl={[{...L74REC, start: F.asked133 - 20, draw: F.once133 - F.asked133 + 30, steps: [wf(133, 'asked'), wf(133, 'everyone'), wf(133, 'once')]}]} label="PIR-25-01 · P. 63" source="NTSB PIR-25-01 · RECOMMENDATION P-25-18" inF={10}>
 			<PopChip at={F.asked133} text="NTSB RECOMMENDATION P-25-18 · TO PALMER" top={180} />
 			<Pop f={f} at={F.said134} style={{left: 96, bottom: 150}}>
 				<Chip text="R.M. PALMER · PUBLIC STATEMENT AFTER THE REPORT" tone={colors.ink} size={30} style={{background: 'rgba(10,13,18,0.92)'}} />
@@ -181,7 +181,7 @@ const ShotOsha: React.FC = () => {
 	const f = useCurrentFrame();
 	const pen = Math.round(tween(f, F.fortyfour - 10, F.dollars135 + 6, 0, 44483, ease.camera));
 	return (
-		<Doc src="pir_p60.png" from={CUT.osha} to={CUT.settle + 12} pushTo={F.osha} focus={around(L60OSHA, L60CONT)} hl={[{...L60OSHA, start: F.osha - 20, draw: 50}, {...L60CONT, start: F.contested - 20, draw: 30}]} label="PIR-25-01 · P. 49" source="NTSB PIR-25-01, SECTION 1.9.1">
+		<Doc src="pir_p60.png" from={CUT.osha} to={CUT.settle + 12} pushTo={F.osha} focus={around(L60OSHA, L60CONT)} hl={[{...L60OSHA, start: F.osha - 20, draw: 50, steps: [wf(135, 'osha'), wf(135, 'federal'), wf(135, 'penalties')]}, {...L60CONT, start: F.contested - 20, draw: 30}]} label="PIR-25-01 · P. 49" source="NTSB PIR-25-01, SECTION 1.9.1">
 			<PopChip at={F.osha} text="OSHA · THE US FEDERAL WORKPLACE SAFETY AGENCY" top={180} />
 			<div style={{position: 'absolute', right: 110, bottom: 150, opacity: lead(f, F.fortyfour - 10, 10), background: 'rgba(10,13,18,0.92)', border: `2px solid ${colors.amber}`, padding: '10px 20px 8px'}}>
 				<div style={T(26, {color: colors.ink})}>OSHA PROPOSED PENALTIES · OCT 2023</div>
@@ -192,7 +192,7 @@ const ShotOsha: React.FC = () => {
 	);
 };
 const ShotSettle: React.FC = () => (
-	<Doc src="pir_p60.png" from={CUT.settle} to={CUT.puc + 12} pushTo={F.settlement} focus={around(L60SET, L60SET)} hl={[{...L60SET, start: F.settlement - 20, draw: F.required137 - F.settlement + 40}]} label="PIR-25-01 · P. 49" source="NTSB PIR-25-01, SECTION 1.9.1 · FOOTNOTE 83" inF={10}>
+	<Doc src="pir_p60.png" from={CUT.settle} to={CUT.puc + 12} pushTo={F.settlement} focus={around(L60SET, L60SET)} hl={[{...L60SET, start: F.settlement - 20, draw: F.required137 - F.settlement + 40, steps: [wf(137, 'settlement'), wf(137, 'gasleak'), wf(137, 'training'), wf(137, 'required')]}]} label="PIR-25-01 · P. 49" source="NTSB PIR-25-01, SECTION 1.9.1 · FOOTNOTE 83" inF={10}>
 		<PopChip at={F.settlement} text="OSHA SETTLEMENT" top={180} />
 	</Doc>
 );
@@ -202,7 +202,7 @@ const L37PEN = box(72, 589, 536, 688);
 const ShotPuc: React.FC = () => {
 	const f = useCurrentFrame();
 	return (
-		<Doc src="complaint_p37.png" from={CUT.puc} to={CUT.law + 12} pushTo={F.two138} focus={around(L37PEN, L37PEN)} hl={[{...L37PEN, start: F.two138 - 30, draw: F.maximum138 - F.two138 + 40}]} label="PA PUC DOCKET C-2026-3061133 · P. 35" source="PA PUC BUREAU OF INVESTIGATION & ENFORCEMENT · FORMAL COMPLAINT">
+		<Doc src="complaint_p37.png" from={CUT.puc} to={CUT.law + 12} pushTo={F.two138} focus={around(L37PEN, L37PEN)} hl={[{...box(72, 589, 536, 605), start: wf(138, 'seeks') - 14, draw: 22}, {...box(72, 616, 536, 632), start: wf(138, 'two') - 14, draw: 22}, {...box(72, 644, 471, 660), start: wf(138, 'million') - 14, draw: 22}, {...box(72, 672, 527, 688), start: wf(138, 'maximum') - 14, draw: 22}]} label="PA PUC DOCKET C-2026-3061133 · P. 35" source="PA PUC BUREAU OF INVESTIGATION & ENFORCEMENT · FORMAL COMPLAINT">
 			<Honesty text="ALLEGATIONS · PENDING · UGI HAS ANSWERED" style={{left: 96, top: 120, fontSize: 32}} />
 			<Pop f={f} at={F.mediation139} style={{right: 110, top: 180}}>
 				<Chip text="IN MEDIATION · AS OF DEC 2026" tone={colors.amber} size={36} />
@@ -215,7 +215,7 @@ const ShotPuc: React.FC = () => {
 const L110F = box(108, 212, 535, 263);
 const L110L = box(72, 278, 532, 329);
 const ShotLaw: React.FC = () => (
-	<Doc src="pir_p110.png" from={CUT.law} to={CUT.adb + 12} pushTo={F.fault140} focus={around(L110F, L110L)} hl={[{...L110F, start: F.safety140 - 20, draw: F.fault140 - F.safety140 + 30}, {...L110L, start: F.law141 - 20, draw: F.damages141 - F.law141 + 30}]} label="PIR-25-01 · BACK PAGE" source="NTSB PIR-25-01 · 49 U.S.C. 1154(b)">
+	<Doc src="pir_p110.png" from={CUT.law} to={CUT.adb + 12} pushTo={F.fault140} focus={around(L110F, L110L)} hl={[{...L110F, start: F.safety140 - 20, draw: F.fault140 - F.safety140 + 30, steps: [wf(140, 'safety'), wf(140, 'investigation'), wf(140, 'causes'), wf(140, 'fault')]}, {...L110L, start: F.law141 - 20, draw: F.damages141 - F.law141 + 30, steps: [wf(141, 'law'), wf(141, 'report'), wf(141, 'evidence'), wf(141, 'damages')]}]} label="PIR-25-01 · BACK PAGE" source="NTSB PIR-25-01 · 49 U.S.C. 1154(b)">
 		<PopChip at={F.law141} text="49 U.S.C. 1154(b)" top={180} />
 	</Doc>
 );
@@ -229,7 +229,7 @@ const ShotAdb: React.FC = () => {
 	return (
 		<AbsoluteFill>
 			{f < CUT.adbB + 10 ? (
-				<Doc src="fr_adb_p1.png" from={CUT.adb} to={CUT.adbB + 10} pushTo={F.advisory142} focus={around(FRQ, FRQ)} hl={[{...FRQ, start: F.onetime - 30, draw: F.hot142 - F.onetime + 30}]} label="FEDERAL REGISTER · 23 JAN 2026 · P. 2995" source="PHMSA · ADVISORY BULLETIN ADB-2026-01">
+				<Doc src="fr_adb_p1.png" from={CUT.adb} to={CUT.adbB + 10} pushTo={F.advisory142} focus={around(FRQ, FRQ)} hl={[{...FRQ, start: F.onetime - 30, draw: F.hot142 - F.onetime + 30, pitch: 10, steps: [wf(142, 'onetime'), wf(142, 'inventory'), wf(142, 'plastic'), wf(142, 'hot')]}]} label="FEDERAL REGISTER · 23 JAN 2026 · P. 2995" source="PHMSA · ADVISORY BULLETIN ADB-2026-01">
 					<PopChip at={F.advisory142} text="PHMSA · THE US PIPELINE SAFETY REGULATOR" top={180} />
 					<Pop f={f} at={F.accepted143} style={{right: 110, bottom: 150}}>
 						<Chip text="NTSB · CLOSED, ACCEPTABLE ACTION · 22 APR 2026" tone={colors.cyan} size={30} style={{background: 'rgba(10,13,18,0.92)'}} />
@@ -237,10 +237,10 @@ const ShotAdb: React.FC = () => {
 				</Doc>
 			) : null}
 			{f >= CUT.adbB && f < CUT.adbC + 10 ? (
-				<Doc src="fr_adb_p1.png" from={CUT.adbB} to={CUT.adbC + 10} pushTo={F.reminds144} focus={around(FRR, FRR)} hl={[{...FRR, start: F.reminds144 - 20, draw: F.heat144 - F.reminds144 + 30}]} label="FEDERAL REGISTER · 23 JAN 2026 · P. 2995" source="PHMSA · ADVISORY BULLETIN ADB-2026-01" inF={10} />
+				<Doc src="fr_adb_p1.png" from={CUT.adbB} to={CUT.adbC + 10} pushTo={F.reminds144} focus={around(FRR, FRR)} hl={[{...FRR, start: F.reminds144 - 20, draw: F.heat144 - F.reminds144 + 30, pitch: 10, steps: [wf(144, 'reminds'), wf(144, 'operators'), wf(144, 'integrity'), wf(144, 'require'), wf(144, 'heat')]}]} label="FEDERAL REGISTER · 23 JAN 2026 · P. 2995" source="PHMSA · ADVISORY BULLETIN ADB-2026-01" inF={10} />
 			) : null}
 			{f >= CUT.adbC ? (
-				<Doc src="fr_adb_p1.png" from={CUT.adbC} to={CUT.t3 + 12} pushTo={F.not145} focus={around(FRN, FRN)} hl={[{...FRN, start: F.not145 - 30, draw: F.obligations145 - F.not145 + 40}]} label="FEDERAL REGISTER · 23 JAN 2026 · P. 2995" source="PHMSA · ADVISORY BULLETIN ADB-2026-01" inF={10}>
+				<Doc src="fr_adb_p1.png" from={CUT.adbC} to={CUT.t3 + 12} pushTo={F.not145} focus={around(FRN, FRN)} hl={[{...FRN, start: F.not145 - 30, draw: F.obligations145 - F.not145 + 40, pitch: 10, steps: [wf(145, 'advisory'), wf(145, 'bulletins'), wf(145, 'not'), wf(145, 'rules'), wf(145, 'impose'), wf(145, 'new'), wf(145, 'obligations')]}]} label="FEDERAL REGISTER · 23 JAN 2026 · P. 2995" source="PHMSA · ADVISORY BULLETIN ADB-2026-01" inF={10}>
 					<PopChip at={F.obligations145} text="NOT A RULE · NO NEW OBLIGATIONS" top={180} />
 				</Doc>
 			) : null}

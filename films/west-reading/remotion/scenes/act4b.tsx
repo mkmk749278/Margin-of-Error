@@ -101,7 +101,7 @@ const L71BANDS = box(72, 209, 528, 255);
 const ShotMain: React.FC = () => {
 	const f = useCurrentFrame();
 	return (
-		<Doc src="pir_p71.png" from={CUT.main} to={CUT.tee + 12} pushTo={F.crack105} focus={around(L71MAIN, L71BANDS)} hl={[{...L71MAIN, start: F.crack105 - 24, draw: F.half - F.crack105 + 50}, {...L71BANDS, start: F.startstop - 30, draw: F.went - F.startstop + 30}]} label="PIR-25-01 · P. 71" source="NTSB PIR-25-01, SECTION 2.4">
+		<Doc src="pir_p71.png" from={CUT.main} to={CUT.tee + 12} pushTo={F.crack105} focus={around(L71MAIN, L71BANDS)} hl={[{...L71MAIN, start: F.crack105 - 24, draw: F.half - F.crack105 + 50, steps: [wf(105, 'crack'), wf(105, 'half')]}, {...L71BANDS, start: F.startstop - 30, draw: F.went - F.startstop + 30, steps: [wf(106, 'startstop'), wf(106, 'expanding'), wf(106, 'steam')]}]} label="PIR-25-01 · P. 71" source="NTSB PIR-25-01, SECTION 2.4">
 			<Pop f={f} at={F.half} style={{right: 110, bottom: 210}}>
 				<Chip text="1 · THE MAIN · 0.39 IN (1 cm) CRACK" tone={colors.amber} size={36} />
 			</Pop>
@@ -174,7 +174,7 @@ const ShotBall: React.FC = () => {
 const L71BALL = box(72, 299, 540, 345);
 const L71RARE = box(72, 378, 531, 408);
 const ShotRare: React.FC = () => (
-	<Doc src="pir_p71.png" from={CUT.rare} to={CUT.num + 12} pushTo={F.rarely} focus={around(L71BALL, L71RARE)} hl={[{...L71RARE, start: F.collapsed113 - 20, draw: F.work113 - F.collapsed113 + 30}]} label="PIR-25-01 · P. 71" source="NTSB PIR-25-01, SECTION 2.4" />
+	<Doc src="pir_p71.png" from={CUT.rare} to={CUT.num + 12} pushTo={F.rarely} focus={around(L71BALL, L71RARE)} hl={[{...L71RARE, start: F.collapsed113 - 20, draw: F.work113 - F.collapsed113 + 30, steps: [wf(113, 'collapsed'), wf(113, 'encountered')]}]} label="PIR-25-01 · P. 71" source="NTSB PIR-25-01, SECTION 2.4" />
 );
 
 // ── 114–115: no number; "significantly elevated" ───────────────────────────────────────────────────────────────
@@ -193,7 +193,7 @@ const ShotNum: React.FC = () => {
 				</AbsoluteFill>
 			) : null}
 			{f >= split ? (
-				<Doc src="pir_p71.png" from={split} to={CUT.path + 12} pushTo={F.significantly} focus={around(L71CONC, L71CONC)} hl={[{...L71CONC, start: F.significantly - 30, draw: F.elevated - F.significantly + 40}]} label="PIR-25-01 · P. 71" source="NTSB PIR-25-01, SECTION 2.4 · CONCLUSION" inF={10}>
+				<Doc src="pir_p71.png" from={split} to={CUT.path + 12} pushTo={F.significantly} focus={around(L71CONC, L71CONC)} hl={[{...L71CONC, start: F.significantly - 30, draw: F.elevated - F.significantly + 40, steps: [wf(115, 'safety'), wf(115, 'words'), wf(115, 'significantly'), wf(115, 'elevated')]}]} label="PIR-25-01 · P. 71" source="NTSB PIR-25-01, SECTION 2.4 · CONCLUSION" inF={10}>
 					<PopChip at={F.significantly} text="SIGNIFICANTLY ELEVATED · NTSB" top={180} />
 				</Doc>
 			) : null}
@@ -256,7 +256,7 @@ const ShotPath: React.FC = () => {
 // ── 117: ignition unknown, p. 33 ─────────────────────────────────────────────────────────────────────────────
 const L33IGN = box(72, 320, 521, 366);
 const ShotIgn: React.FC = () => (
-	<Doc src="pir_p33.png" from={CUT.ign} to={CUT.fire + 12} pushTo={F.ignited} focus={around(L33IGN, L33IGN)} hl={[{...L33IGN, start: F.ignited - 20, draw: 40}]} label="PIR-25-01 · P. 33" source="NTSB PIR-25-01, SECTION 1.8">
+	<Doc src="pir_p33.png" from={CUT.ign} to={CUT.fire + 12} pushTo={F.ignited} focus={around(L33IGN, L33IGN)} hl={[{...L33IGN, start: F.ignited - 20, draw: 40, steps: [wf(117, 'what'), wf(117, 'ignited'), wf(117, 'unknown')]}]} label="PIR-25-01 · P. 33" source="NTSB PIR-25-01, SECTION 1.8">
 		<PopChip at={F.unknown} text="IGNITION SOURCE · NOT DETERMINED" top={180} />
 	</Doc>
 );
@@ -267,7 +267,7 @@ const L24DEP = box(72, 433, 534, 478);
 const ShotFire: React.FC = () => {
 	const f = useCurrentFrame();
 	return (
-		<Doc src="pir_p24.png" from={CUT.fire} to={CUT.valves + 12} pushTo={F.firefighters} focus={around(L24SELF, L24DEP)} hl={[{...L24SELF, start: F.firefighters - 20, draw: F.half118 - F.firefighters + 40}, {...L24DEP, start: F.deputy - 20, draw: F.forty119 - F.deputy + 40}]} label="PIR-25-01 · P. 24" source="NTSB PIR-25-01, SECTION 1.3.2">
+		<Doc src="pir_p24.png" from={CUT.fire} to={CUT.valves + 12} pushTo={F.firefighters} focus={around(L24SELF, L24DEP)} hl={[{...L24SELF, start: F.firefighters - 20, draw: F.half118 - F.firefighters + 40, steps: [wf(118, 'firefighters'), wf(118, 'heard')]}, {...L24DEP, start: F.deputy - 20, draw: F.forty119 - F.deputy + 40, steps: [wf(119, 'deputy'), wf(119, 'flames'), wf(119, 'forty')]}]} label="PIR-25-01 · P. 24" source="NTSB PIR-25-01, SECTION 1.3.2">
 			<Pop f={f} at={F.forty119} style={{right: 110, top: 180}}>
 				<Chip text="FLAMES > 40 FT (12 m)" tone={colors.red} size={36} />
 			</Pop>
@@ -341,10 +341,10 @@ const ShotValves: React.FC = () => {
 	return (
 		<AbsoluteFill>
 			{f < CUT.valvesB + 10 ? (
-				<Doc src="pir_p25.png" from={CUT.valves} to={CUT.valvesB + 10} pushTo={F.called120} focus={around(L25ARR, L25ARR)} hl={[{...L25ARR, start: F.nineteen120 - 40, draw: F.thirty120 - F.nineteen120 + 50}]} label="PIR-25-01 · P. 25" source="NTSB PIR-25-01, SECTION 1.3.3" />
+				<Doc src="pir_p25.png" from={CUT.valves} to={CUT.valvesB + 10} pushTo={F.called120} focus={around(L25ARR, L25ARR)} hl={[{...L25ARR, start: F.nineteen120 - 40, draw: F.thirty120 - F.nineteen120 + 50, steps: [wf(120, 'mechanic'), wf(120, 'arrived'), wf(120, 'nineteen'), wf(120, 'closed'), wf(120, 'first'), wf(120, 'valve'), wf(120, 'thirty')]}]} label="PIR-25-01 · P. 25" source="NTSB PIR-25-01, SECTION 1.3.3" />
 			) : null}
 			{f >= CUT.valvesB ? (
-				<Doc src="pir_p25.png" from={CUT.valvesB} to={CUT.finding + 12} pushTo={F.paved} focus={around(L25PAVED, L25WATER)} hl={[{...L25PAVED, start: F.paved - 20, draw: 34}, {...L25WATER, start: F.water - 20, draw: F.cover - F.water + 30}]} label="PIR-25-01 · P. 25" source="NTSB PIR-25-01, SECTION 1.3.3" inF={10}>
+				<Doc src="pir_p25.png" from={CUT.valvesB} to={CUT.finding + 12} pushTo={F.paved} focus={around(L25PAVED, L25WATER)} hl={[{...L25PAVED, start: F.paved - 20, draw: 34, steps: [wf(121, 'paved'), wf(121, 'investigation'), wf(121, 'knew')]}, {...L25WATER, start: F.water - 20, draw: F.cover - F.water + 30, steps: [wf(122, 'water'), wf(122, 'determine'), wf(122, 'cover')]}]} label="PIR-25-01 · P. 25" source="NTSB PIR-25-01, SECTION 1.3.3" inF={10}>
 					<PopChip at={F.paved} text="GAS VALVE · PAVED OVER" tone={colors.red} top={180} />
 					<PopChip at={F.water} text="WATER VALVE · GAS COVER · REASON UNDETERMINED" top={246} />
 				</Doc>
@@ -357,7 +357,7 @@ const ShotValves: React.FC = () => {
 // ── 124–125: finding 21, p. 95 ───────────────────────────────────────────────────────────────────────────────
 const L95F21 = box(90, 87, 538, 133);
 const ShotFinding: React.FC = () => (
-	<Doc src="pir_p95.png" from={CUT.finding} to={CUT.end + 12} pushTo={F.effectively} focus={around(L95F21, L95F21)} hl={[{...L95F21, start: F.effectively - 30, draw: F.delay125 - F.effectively + 30}]} label="PIR-25-01 · P. 95" source="NTSB PIR-25-01, FINDING 21">
+	<Doc src="pir_p95.png" from={CUT.finding} to={CUT.end + 12} pushTo={F.effectively} focus={around(L95F21, L95F21)} hl={[{...L95F21, start: F.effectively - 30, draw: F.delay125 - F.effectively + 30, steps: [wf(125, 'effectively'), wf(125, 'maintained'), wf(125, 'delay')]}]} label="PIR-25-01 · P. 95" source="NTSB PIR-25-01, FINDING 21">
 		<PopChip at={F.delay124} text="NTSB FINDING 21 · VALVES" top={180} />
 	</Doc>
 );
