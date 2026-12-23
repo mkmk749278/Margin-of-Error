@@ -60,3 +60,10 @@ page "$R" 110 pir_p110 200
 page "$C" 37 complaint_p37 200
 A=$REC/2026-01321.pdf; [[ -s $A ]] || curl -fsSL -o "$A" https://www.govinfo.gov/content/pkg/FR-2026-01-23/pdf/2026-01321.pdf
 page "$A" 1 fr_adb_p1 200
+# NTSB board meeting, 10 DEC 2024 (public domain; media_manifest.csv): the phone's fetch_clip spans in Drive west-reading/clips
+CL=${CL:-assets/west-reading/clips}; mkdir -p "$OUT/clips"
+clip() { ffmpeg -v error -y -i "$CL/$1" -an -vf "scale=1280:720,fps=30" -c:v libx264 -preset medium -crf 20 -maxrate 6M -bufsize 12M -pix_fmt yuv420p -movflags +faststart "$OUT/clips/$2.mp4"; echo "$2"; }
+clip ntsb_board_190-250.mp4 board_chair
+clip ntsb_board_1990-2105.mp4 board_slides
+clip ntsb_board_16140-16220.mp4 board_dais
+clip ntsb_board_13865-13925.mp4 board_room

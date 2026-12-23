@@ -280,7 +280,7 @@ const L25ARR = box(72, 332, 537, 453);
 const L25PAVED = box(72, 485, 531, 531);
 const L25WATER = box(72, 548, 530, 594);
 const mins = (h: number, m: number): number => h * 60 + m;
-const ValveBar: React.FC<{f: number; o: number}> = ({f, o}) => {
+export const ValveBar: React.FC<{f: number; o: number}> = ({f, o}) => {
 	const x0 = 260;
 	const x1 = 1660;
 	const a = mins(16, 55);

@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Img, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, OffthreadVideo, Sequence, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Exhibit} from '../../../lib/remotion/Exhibit';
 import {colors} from '../../../lib/remotion/brand';
 import {ease, tween} from '../../../lib/remotion/motion';
@@ -26,6 +26,30 @@ export const Photo: React.FC<{src: string; iw: number; ih: number; from: number;
 			<Img src={src} style={{position: 'absolute', width: iw * s, height: ih * s, left: (W - iw * s) / 2 + dx, top: (H - ih * s) / 2 + dy}} />
 			<div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 58%, rgba(6,9,13,0.5) 100%)'}} />
 			<div style={{position: 'absolute', right: 96, bottom: 64, ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.78)', padding: '4px 12px'}), ...creditStyle}}>{credit}</div>
+		</AbsoluteFill>
+	);
+};
+
+/** Real footage (1280×720 source): `at` seconds into the clip at `from`; `crop` (source px) fills the frame, pushing
+ * slowly (z0→z1); a credit line names the recording. */
+export const Clip: React.FC<{src: string; from: number; to: number; at: number; crop?: [number, number, number, number]; z0?: number; z1?: number; credit: string}> = ({src, from, to, at, crop = [0, 0, 1280, 720], z0 = 1.0, z1 = 1.06, credit}) => {
+	const f = useCurrentFrame();
+	const {fps} = useVideoConfig();
+	const k = vis(f, from, to, 10, 10);
+	const t = tween(f, from, to, 0, 1, ease.camera);
+	const [cx, cy, cw, ch] = crop;
+	const s = Math.max(W / cw, H / ch) * (z0 + (z1 - z0) * t);
+	const left = W / 2 - (cx + cw / 2) * s;
+	const top = H / 2 - (cy + ch / 2) * s;
+	return (
+		<AbsoluteFill style={{opacity: k, background: colors.void, overflow: 'hidden'}}>
+			<div style={{position: 'absolute', left, top, width: 1280 * s, height: 720 * s}}>
+				<Sequence from={from} layout="none">
+					<OffthreadVideo src={media(`clips/${src}`)} muted trimBefore={Math.round(at * fps)} style={{width: '100%', height: '100%'}} />
+				</Sequence>
+			</div>
+			<div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 60%, rgba(6,9,13,0.45) 100%)'}} />
+			<div style={{position: 'absolute', right: 96, bottom: 64, ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.78)', padding: '4px 12px'})}}>{credit}</div>
 		</AbsoluteFill>
 	);
 };

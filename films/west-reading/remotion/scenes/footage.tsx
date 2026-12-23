@@ -1,0 +1,236 @@
+import React from 'react';
+import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {colors} from '../../../../lib/remotion/brand';
+import {lead} from '../../../../lib/remotion/Kinetic';
+import {ease, tween} from '../../../../lib/remotion/motion';
+import {Cam, Tee3D} from '../tee3d';
+import {Chip, Pop, T, vis} from '../kit';
+import {Clip, Recon} from '../shared';
+import {sf, wf} from '../timing';
+import {SceneDef} from './types';
+import {SfxName} from '../../../../lib/remotion/sfx';
+import {ValveBar} from './act4b';
+
+// Real footage from the NTSB board meeting of 10 DEC 2024 (public domain; media_manifest.csv), and lit 3D beats, laid
+// over the document runs so no run of pages passes 20 s (slide_audit, PLAYBOOK §6.8). Each overlay covers whole
+// sentences; the board's footage is shown as the board at work, never as if anyone on it speaks our words. The staff
+// slides are shown only for their photographs (the steam pipe close-up; the 2021 tee; the collapsed and exemplar balls).
+
+const W = 1920;
+const H = 1080;
+const BOARD = 'NTSB BOARD MEETING · 10 DEC 2024';
+
+const Over: React.FC<{from: number; to: number; children: React.ReactNode}> = ({from, to, children}) => {
+	const f = useCurrentFrame();
+	return <AbsoluteFill style={{opacity: vis(f, from, to, 10, 10), background: colors.void}}>{children}</AbsoluteFill>;
+};
+
+const PopAt: React.FC<{at: number; text: string; tone?: string; top?: number; size?: number}> = ({at, text, tone = colors.amber, top = 120, size = 32}) => {
+	const f = useCurrentFrame();
+	return (
+		<Pop f={f} at={at} style={{left: 96, top}}>
+			<Chip text={text} tone={tone} size={size} style={{background: 'rgba(10,13,18,0.9)'}} />
+		</Pop>
+	);
+};
+
+// a lit 3D beat: the street cut seen wide, drifting
+const Street: React.FC<{from: number; to: number; steam?: number; cam0: Cam; cam1: Cam}> = ({from, to, steam = 0, cam0, cam1}) => {
+	const f = useCurrentFrame();
+	const t = tween(f, from, to, 0, 1, ease.camera);
+	const mix = (a: number[], b: number[]): [number, number, number] => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+	const cam: Cam = {pos: mix(cam0.pos, cam1.pos), look: mix(cam0.look, cam1.look), fov: cam0.fov};
+	return (
+		<>
+			<Tee3D width={W} height={H} cam={cam} cap={0} crack={1} newTee={1} ball={0} soil={1} asphalt={0} steamLit={steam} heat={0.2 + 0.5 * steam} exposure={1.4} />
+			<Recon />
+		</>
+	);
+};
+const WIDE_A: Cam = {pos: [-34, 26, -78], look: [-14, 6, 8], fov: 38};
+const WIDE_B: Cam = {pos: [-20, 22, -66], look: [-10, 6, 8], fov: 38};
+
+const R = (s: number, e: number): {from: number; to: number} => ({from: sf(s) - 12, to: e});
+
+// ── open, sentence 7: the steam pipe, the NTSB's own close-up ─────────────────────────────────────────────────────
+const O7 = R(7, sf(8) - 12);
+const FtPipe: React.FC = () => (
+	<Over {...O7}>
+		<Clip src="board_slides.mp4" from={O7.from} to={O7.to} at={52} crop={[150, 100, 980, 551]} z0={1.0} z1={1.08} credit={`${BOARD} · NTSB PHOTO, PALMER'S STEAM PIPE`} />
+		<PopAt at={wf(7, 'steam')} text="PALMER'S STEAM PIPE · AFTER THE EXPLOSION" />
+	</Over>
+);
+
+// ── 104–105: the 2021 tee and the crack in the main under it ────────────────────────────────────────────────────
+const O104 = R(104, sf(106) - 12);
+const FtMain: React.FC = () => (
+	<Over {...O104}>
+		<Clip src="board_slides.mp4" from={O104.from} to={O104.to} at={3} crop={[40, 236, 470, 264]} z0={1.0} z1={1.1} credit={`${BOARD} · NTSB PHOTO, THE 2021 TEE`} />
+		<PopAt at={wf(105, 'new')} text="THE 2021 TEE ON THE MAIN" />
+		<PopAt at={wf(105, 'half')} text="1 · CRACK IN THE MAIN · 0.39 IN (1 cm)" top={186} />
+	</Over>
+);
+
+// ── 112: the collapsed ball beside an exemplar ────────────────────────────────────────────────────────────────
+const O112 = R(112, sf(113) - 12);
+const FtBall: React.FC = () => (
+	<Over {...O112}>
+		<Clip src="board_slides.mp4" from={O112.from} to={O112.to} at={8} crop={[560, 180, 680, 383]} z0={1.0} z1={1.07} credit={`${BOARD} · NTSB PHOTO`} />
+		<PopAt at={wf(112, 'seam')} text="3 · THE MARKER BALL" />
+		<PopAt at={wf(112, 'collapsed')} text="COLLAPSED (LEFT) · EXEMPLAR (RIGHT)" top={186} />
+	</Over>
+);
+
+// ── 117–118: the gas path held; ignition not determined; the fire department hears it ─────────────────────────────
+const O117 = R(117, sf(119) - 12);
+const G_B: Cam = {pos: [-26, 18, -52], look: [-28, 9, 8], fov: 36};
+const G_C: Cam = {pos: [-30, 26, -70], look: [-26, 8, 8], fov: 38};
+const FtIgn: React.FC = () => (
+	<Over {...O117}>
+		<Street from={O117.from} to={O117.to} cam0={G_B} cam1={G_C} />
+		<PopAt at={wf(117, 'unknown')} text="IGNITION SOURCE · NOT DETERMINED · NTSB" tone={colors.ink} />
+		<PopAt at={wf(118, 'half')} text="READING FIRE DEPARTMENT · 1/2 MILE (0.8 km) AWAY" tone={colors.ink} top={186} size={28} />
+	</Over>
+);
+
+// ── 120 (to "closed") and 123: the valve clock on the dark, the street below ──────────────────────────────────
+const O120 = R(120, wf(120, 'closed') - 12);
+const O123 = R(123, sf(124) - 12);
+const Clock: React.FC<{from: number; to: number}> = ({from, to}) => {
+	const f = useCurrentFrame();
+	return (
+		<Over from={from} to={to}>
+			<Street from={from} to={to} cam0={WIDE_B} cam1={WIDE_A} />
+			<ValveBar f={f} o={1} />
+		</Over>
+	);
+};
+const FtClockA: React.FC = () => <Clock {...O120} />;
+const FtClockB: React.FC = () => <Clock {...O123} />;
+
+// ── 124–125a: the board ────────────────────────────────────────────────────────────────────────────────────
+const O124 = R(124, wf(125, 'effectively') - 30);
+const FtDais: React.FC = () => (
+	<Over {...O124}>
+		<Clip src="board_dais.mp4" from={O124.from} to={O124.to} at={10} crop={[80, 60, 1120, 630]} z0={1.0} z1={1.06} credit={BOARD} />
+		<PopAt at={wf(125, 'found')} text="NTSB FINDING 21" tone={colors.ink} />
+	</Over>
+);
+
+// ── 126: the chair; the probable cause names its parts ──────────────────────────────────────────────────────
+const O126 = R(126, sf(127) - 12);
+const FtChair: React.FC = () => (
+	<Over {...O126}>
+		<Clip src="board_chair.mp4" from={O126.from} to={O126.to} at={20} crop={[300, 40, 760, 428]} z0={1.0} z1={1.07} credit={`${BOARD} · THE CHAIR`} />
+		<PopAt at={wf(126, 'probable')} text="NTSB PROBABLE CAUSE · ADOPTED 10 DEC 2024" tone={colors.ink} />
+		<PopAt at={wf(126, 'degraded')} text="THE RETIRED 1982 TEE" top={186} />
+		<PopAt at={wf(126, 'steam')} text="PALMER'S STEAM PIPE" top={240} />
+	</Over>
+);
+
+// ── 130: investigators at the staff table ─────────────────────────────────────────────────────────────────────
+const O130 = R(130, wf(131, 'some') - 12);
+const FtStaff: React.FC = () => (
+	<Over {...O130}>
+		<Clip src="board_room.mp4" from={O130.from} to={O130.to} at={31} crop={[0, 40, 1280, 720]} z0={1.02} z1={1.1} credit={`${BOARD} · NTSB STAFF`} />
+		<PopAt at={wf(130, 'chief')} text="PALMER'S CEO · TO NTSB INVESTIGATORS" tone={colors.ink} />
+	</Over>
+);
+
+// ── 133: the board's recommendation to Palmer ───────────────────────────────────────────────────────────────
+const O133 = R(133, sf(134) - 12);
+const FtRec: React.FC = () => (
+	<Over {...O133}>
+		<Clip src="board_dais.mp4" from={O133.from} to={O133.to} at={40} crop={[200, 70, 900, 506]} z0={1.0} z1={1.06} credit={BOARD} />
+		<PopAt at={wf(133, 'asked')} text="NTSB RECOMMENDATION P-25-18 · TO PALMER" />
+	</Over>
+);
+
+// ── 134: Palmer's statement, over the street ───────────────────────────────────────────────────────────────
+const O134 = R(134, sf(135) - 12);
+const FtStatement: React.FC = () => (
+	<Over {...O134}>
+		<Street from={O134.from} to={O134.to} cam0={WIDE_A} cam1={WIDE_B} />
+		<PopAt at={wf(134, 'said')} text="R.M. PALMER · PUBLIC STATEMENT AFTER THE REPORT" tone={colors.ink} />
+	</Over>
+);
+
+// ── 135–136: OSHA's proposed penalties ──────────────────────────────────────────────────────────────────────
+const O135 = R(135, sf(137) - 12);
+const FtOsha: React.FC = () => {
+	const f = useCurrentFrame();
+	const pen = Math.round(tween(f, wf(135, 'fortyfour') - 10, wf(135, 'dollars') + 6, 0, 44483, ease.camera));
+	return (
+		<Over {...O135}>
+			<Street from={O135.from} to={O135.to} cam0={WIDE_B} cam1={WIDE_A} />
+			<div style={{position: 'absolute', inset: 0, background: 'rgba(10,13,18,0.55)'}} />
+			<PopAt at={wf(135, 'osha')} text="OSHA · THE US FEDERAL WORKPLACE SAFETY AGENCY" tone={colors.ink} />
+			<div style={{position: 'absolute', left: 96, top: 300, opacity: lead(f, wf(135, 'fortyfour') - 10, 10)}}>
+				<div style={T(30, {color: colors.ink})}>OSHA PROPOSED PENALTIES · OCT 2023</div>
+				<div style={T(150, {fontWeight: 700, color: colors.amber, fontVariantNumeric: 'tabular-nums'})}>{`$${pen.toLocaleString('en-US')}`}</div>
+				<div style={{marginTop: 12, opacity: lead(f, wf(136, 'contested'), 10)}}>
+					<Chip text="PALMER CONTESTED THE CITATIONS" tone={colors.amber} size={36} />
+				</div>
+			</div>
+		</Over>
+	);
+};
+
+// ── 140: the investigation side ─────────────────────────────────────────────────────────────────────────────
+const O140 = R(140, sf(141) - 12);
+const FtInvest: React.FC = () => (
+	<Over {...O140}>
+		<Clip src="board_room.mp4" from={O140.from} to={O140.to} at={40} crop={[0, 40, 1280, 720]} z0={1.08} z1={1.0} credit={`${BOARD} · NTSB STAFF`} />
+		<PopAt at={wf(140, 'causes')} text="CAUSES, NOT FAULT" tone={colors.ink} />
+	</Over>
+);
+
+// ── 143: the board accepts the bulletin ───────────────────────────────────────────────────────────────────────
+const O143 = R(143, sf(144) - 12);
+const FtAccept: React.FC = () => (
+	<Over {...O143}>
+		<Clip src="board_dais.mp4" from={O143.from} to={O143.to} at={60} crop={[0, 40, 1280, 720]} z0={1.0} z1={1.08} credit={BOARD} />
+		<PopAt at={wf(143, 'january')} text="PHMSA ADB-2026-01 · 23 JAN 2026" tone={colors.ink} />
+		<PopAt at={wf(143, 'accepted')} text="NTSB · CLOSED, ACCEPTABLE ACTION · 22 APR 2026" tone={colors.cyan} top={186} size={28} />
+	</Over>
+);
+
+// ── 146 and 149–150: the buried plastic, and heat ─────────────────────────────────────────────────────────────
+const O146 = R(146, sf(147) - 12);
+const FtEstimate: React.FC = () => (
+	<Over {...O146}>
+		<Street from={O146.from} to={O146.to} cam0={WIDE_A} cam1={WIDE_B} />
+		<PopAt at={wf(146, 'estimate')} text="UGI'S OWN ESTIMATE · NTSB TABLE 3" />
+	</Over>
+);
+const O149 = R(149, sf(151) - 12);
+const FtHeat: React.FC = () => {
+	const f = useCurrentFrame();
+	return (
+		<Over {...O149}>
+			<Street from={O149.from} to={O149.to} cam0={WIDE_B} cam1={WIDE_A} steam={lead(f, wf(150, 'heat'), 16)} />
+			<PopAt at={wf(149, 'counted')} text="COUNTED BY MATERIAL AND DATE" tone={colors.ink} />
+			<PopAt at={wf(150, 'near')} text="NEAR HEAT · NOT IN THE TABLE" tone={colors.red} top={186} />
+		</Over>
+	);
+};
+
+const s = (id: string, o: {from: number; to: number}, C: React.FC, cue: number, sfx: SfxName = 'paper_slide'): SceneDef => ({id, from: o.from, to: o.to + 10, C, cues: [{frame: cue, sfx, gainDb: -14}]});
+export const footage: SceneDef[] = [
+	s('ft-pipe', O7, FtPipe, wf(7, 'steam'), 'relay_click'),
+	s('ft-main', O104, FtMain, wf(105, 'half'), 'stamp'),
+	s('ft-ball', O112, FtBall, wf(112, 'collapsed'), 'stamp'),
+	s('ft-ign', O117, FtIgn, wf(117, 'unknown'), 'transformer_hum'),
+	s('ft-clock-a', O120, FtClockA, wf(120, 'nineteen'), 'quartz_tick'),
+	s('ft-clock-b', O123, FtClockB, wf(123, 'fifteen'), 'quartz_tick'),
+	s('ft-dais', O124, FtDais, wf(125, 'found'), 'whoosh'),
+	s('ft-chair', O126, FtChair, wf(126, 'probable'), 'whoosh'),
+	s('ft-staff', O130, FtStaff, wf(130, 'chief'), 'whoosh'),
+	s('ft-rec', O133, FtRec, wf(133, 'asked'), 'whoosh'),
+	s('ft-statement', O134, FtStatement, wf(134, 'said'), 'transformer_hum'),
+	s('ft-osha', O135, FtOsha, wf(135, 'dollars'), 'stamp'),
+	s('ft-invest', O140, FtInvest, wf(140, 'causes'), 'whoosh'),
+	s('ft-accept', O143, FtAccept, wf(143, 'accepted'), 'stamp'),
+	s('ft-estimate', O146, FtEstimate, wf(146, 'estimate'), 'relay_click'),
+	s('ft-heat', O149, FtHeat, wf(150, 'near'), 'stamp'),
+];
