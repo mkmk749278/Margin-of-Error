@@ -31,5 +31,7 @@ second record."). Rebuild: `scripts/vo_timing.py` → `film_timing.py` → `word
   1911 steel, 1982 plastic inside, the tee, Palmer's pipes, 23 in / 15 in; the 16 FEB 2021 survey on Fig. 4; the new tee,
   the cap, 53 psig; Fig. 5; the soap test; Figs. 14, 16, 15; the 100°F scale with no level on it; the three drivers).
   Check in the 720p cut: frame 11400 rendered blank in the still pass (neighbours fine).
-- Next: Act II part B (sentences 47–57: the warnings, the risk model), then Acts III–V per the treatment's beat
+- `remotion/scenes/act2b.tsx`: **Act II part B, 4:00–5:00, built and checked** (Fig. 7; PIR p. 75 in two pushes with the
+  1998/2002/2007 bar; p. 76 the risk-model line; p. 78 the caps and "not the only material failure risk").
+- Next: Act III from sentence 58 ("Now go back to the day the crew dug up Cherry Street"), then Acts IV–V per the treatment's beat
   sheet and its "Screen text after fairness v1" (T1–T14); SI beside every unit; then sound, the 720p cut, slide_audit.
