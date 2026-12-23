@@ -135,6 +135,7 @@ const ShotP75: React.FC = () => {
 			{f < P75B + 10 ? (
 				<AbsoluteFill style={{opacity: kA}}>
 					<Exhibit
+						bezel={{top: 92, bottom: 165}}
 						page={PAGE}
 						start={CUT.p75}
 						push={{from: CUT.p75 + 4, to: F.rated, focus: {x: L1998.x - 30, y: L1998.y - 40, w: L1998.w + 60, h: LOVER.y + LOVER.h - L1998.y + 80}}}
@@ -153,6 +154,7 @@ const ShotP75: React.FC = () => {
 			{f >= P75B ? (
 				<AbsoluteFill style={{opacity: kB}}>
 					<Exhibit
+						bezel={{top: 92, bottom: 165}}
 						page={PAGE}
 						start={P75B}
 						push={{from: P75B + 2, to: F.two51, focus: {x: LFOUR.x - 30, y: LFOUR.y - 40, w: L2002.w + 60, h: L2007.y + L2007.h - LFOUR.y + 80}}}
@@ -180,6 +182,7 @@ const ShotP76: React.FC = () => {
 	return (
 		<AbsoluteFill style={{opacity: k, background: colors.void}}>
 			<Exhibit
+				bezel={{top: 152, bottom: 0}}
 				page={PAGE}
 				start={CUT.p76}
 				push={{from: CUT.p76 + 4, to: F.risk54, focus: {x: LRANK.x - 30, y: LRANK.y - 40, w: LRANK.w + 60, h: LSAME.y + LSAME.h - LRANK.y + 80}}}
@@ -193,7 +196,7 @@ const ShotP76: React.FC = () => {
 			>
 				<Img src={media('pir_p76.png')} style={{width: PAGE.w, height: PAGE.h}} />
 			</Exhibit>
-			<Pop f={f} at={F.counter} style={{right: 110, top: 120}}>
+			<Pop f={f} at={F.counter} style={{right: 110, top: 88}}>
 				<Chip text="NTSB FINDING · RISK MODEL" tone={colors.amber} size={36} />
 			</Pop>
 		</AbsoluteFill>
@@ -206,6 +209,7 @@ const ShotP78: React.FC = () => {
 	return (
 		<AbsoluteFill style={{opacity: k, background: colors.void}}>
 			<Exhibit
+				bezel={{top: 152, bottom: 0}}
 				page={PAGE}
 				start={CUT.p78}
 				push={{from: CUT.p78 + 4, to: F.leaking, focus: {x: LCAPS.x - 30, y: LCAPS.y - 40, w: LCAPS.w + 60, h: LNOT.y + LNOT.h - LCAPS.y + 80}}}

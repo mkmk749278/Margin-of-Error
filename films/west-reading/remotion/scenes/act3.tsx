@@ -130,7 +130,7 @@ const ShotUnseen: React.FC = () => {
 		{frame: CUT.onecall + 10, cam: U_B},
 	]);
 	const k = vis(f, CUT.unseen, CUT.onecall + 12, 12, 10);
-	const ghost = 1 - 0.75 * prog(f, F.not60 - 6, F.see + 10);
+	const ghost = 1 - prog(f, F.not60 - 6, F.see + 10);
 	return (
 		<AbsoluteFill style={{opacity: k}}>
 			<Tee3D width={W} height={H} cam={cam} cap={1} newTee={1} privates={ghost} soil={1} asphalt={0} exposure={1.5} />
@@ -187,7 +187,7 @@ const DOCKET = 'PA PUC DOCKET C-2026-3061133';
 const ShotSecond: React.FC = () => {
 	const f = useCurrentFrame();
 	return (
-		<Doc src="complaint_p1.png" page={COMPLAINT} from={CUT.second} to={CUT.p8 + 12} pushTo={F.second67 + 40} focus={{x: 100, y: 80, w: 1245, h: 760}} hl={[]} label={DOCKET} source="PA PUC BUREAU OF INVESTIGATION AND ENFORCEMENT · COMPLAINT, 18 MAR 2026">
+		<Doc foot={215} src="complaint_p1.png" page={COMPLAINT} from={CUT.second} to={CUT.p8 + 12} pushTo={F.second67 + 40} focus={{x: 100, y: 80, w: 1245, h: 760}} hl={[]} label={DOCKET} source="PA PUC BUREAU OF INVESTIGATION AND ENFORCEMENT · COMPLAINT, 18 MAR 2026">
 			<Honesty text="ALLEGATIONS · PENDING" o={lead(f, F.second67, 12)} style={{left: 96, bottom: 140}} />
 		</Doc>
 	);
@@ -200,17 +200,17 @@ const Labels: React.FC<{big?: boolean}> = ({big}) => {
 	return <Honesty text={big ? LABEL : 'ALLEGATION · PENDING'} o={1} style={{left: 96, bottom: 140, fontSize: big ? 30 : 36, transform: `scale(${1 + 0.04 * Math.max(0, 1 - Math.abs(f - F.allegations70) / 20)})`, transformOrigin: 'left bottom'}} />;
 };
 const ShotP8: React.FC = () => (
-	<Doc src="complaint_p8.png" from={CUT.p8} to={CUT.p9 + 10} pushTo={F.complaint68} focus={around(L8_25, L8_25)} hl={[{...L8_25, start: F.knew - 20, draw: F.sixtyeight - F.knew + 30}]} label={DOCKET} source="COMPLAINT ¶ 25 · 18 MAR 2026">
+	<Doc foot={215} src="complaint_p8.png" from={CUT.p8} to={CUT.p9 + 10} pushTo={F.complaint68} focus={around(L8_25, L8_25)} hl={[{...L8_25, start: F.knew - 20, draw: F.sixtyeight - F.knew + 30}]} label={DOCKET} source="COMPLAINT ¶ 25 · 18 MAR 2026">
 		<Labels />
 	</Doc>
 );
 const ShotP9: React.FC = () => (
-	<Doc src="complaint_p9.png" from={CUT.p9} to={CUT.p30 + 12} pushTo={F.eightytwo68 - 10} focus={around(L9_29, box(108, 91, 537, 162))} hl={[{...L9_29, start: F.again68 - 6, draw: F.eightytwo68 - F.again68 + 24}]} label={DOCKET} source="COMPLAINT ¶ 29 · 18 MAR 2026" inF={10}>
+	<Doc foot={215} src="complaint_p9.png" from={CUT.p9} to={CUT.p30 + 12} pushTo={F.eightytwo68 - 10} focus={around(L9_29, box(108, 91, 537, 162))} hl={[{...L9_29, start: F.again68 - 6, draw: F.eightytwo68 - F.again68 + 24}]} label={DOCKET} source="COMPLAINT ¶ 29 · 18 MAR 2026" inF={10}>
 		<Labels />
 	</Doc>
 );
 const ShotP30: React.FC = () => (
-	<Doc src="complaint_p30.png" from={CUT.p30} to={CUT.med + 12} pushTo={F.manual69} focus={around(L30_176, L30_176)} hl={[{...L30_176, start: F.manual69 - 30, draw: F.heat69 - F.manual69 + 40}]} label={DOCKET} source="COMPLAINT ¶ 176 · 18 MAR 2026">
+	<Doc foot={215} src="complaint_p30.png" from={CUT.p30} to={CUT.med + 12} pushTo={F.manual69} focus={around(L30_176, L30_176)} hl={[{...L30_176, start: F.manual69 - 30, draw: F.heat69 - F.manual69 + 40}]} label={DOCKET} source="COMPLAINT ¶ 176 · 18 MAR 2026">
 		<Labels big />
 	</Doc>
 );
@@ -220,7 +220,7 @@ const MED_CAPTION = box(72, 140, 476, 349);
 const ShotMed: React.FC = () => {
 	const f = useCurrentFrame();
 	return (
-		<Doc src="mediation_p1.png" from={CUT.med} to={CUT.p65 + 12} pushTo={F.answer71} focus={MED_CAPTION} hl={[{...box(179, 319, 433, 349), start: F.mediation71 - 20, draw: 26}]} label={DOCKET} source="PA PUC · ORDER TRANSFERRING CASE TO MEDIATION UNIT">
+		<Doc foot={215} src="mediation_p1.png" from={CUT.med} to={CUT.p65 + 12} pushTo={F.answer71} focus={MED_CAPTION} hl={[{...box(179, 319, 433, 349), start: F.mediation71 - 20, draw: 26}]} label={DOCKET} source="PA PUC · ORDER TRANSFERRING CASE TO MEDIATION UNIT">
 			<Honesty text={LABEL} o={1} style={{left: 96, bottom: 140, fontSize: 30}} />
 			<Pop f={f} at={F.said72} style={{right: 110, top: 120}}>
 				<Chip text="UGI STATEMENT · AFTER THE NTSB REPORT" tone={colors.ink} size={30} />
@@ -275,6 +275,7 @@ const ShotP65: React.FC = () => {
 	const f = useCurrentFrame();
 	return (
 		<Doc
+			foot={250}
 			src="pir_p65.png"
 			from={CUT.p65}
 			to={CUT.p92 + 12}

@@ -70,13 +70,17 @@ export const Recon: React.FC = () => <Honesty text="RECONSTRUCTION" style={{left
 export const Pin: React.FC<{cam: Cam; at: Vec3; text: string; o: number; dx?: number; dy?: number; tone?: string; size?: number}> = ({cam, at, text, o, dx = 40, dy = -60, tone = colors.amber, size = 30}) => {
 	if (o <= 0) return null;
 	const [x, y] = project(cam, at);
+	// the chip stays inside the 90% safe area whatever the camera does
+	const cw = text.length * size * 0.63 + 34;
+	const want = dx >= 0 ? x + dx + 8 : x + dx - 8 - cw;
+	const cx = Math.max(96, Math.min(W - 96 - cw, want));
 	return (
 		<>
 			<svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: o}}>
 				<line x1={x} y1={y} x2={x + dx} y2={y + dy} stroke={tone} strokeWidth={2} />
 				<circle cx={x} cy={y} r={5} fill={tone} />
 			</svg>
-			<div style={{position: 'absolute', left: x + dx + (dx >= 0 ? 8 : -8), top: y + dy - size * 0.75, transform: dx >= 0 ? 'none' : 'translateX(-100%)', opacity: o}}>
+			<div style={{position: 'absolute', left: dx >= 0 ? cx : undefined, right: dx >= 0 ? undefined : W - cx - cw, top: y + dy - size * 0.75, opacity: o}}>
 				<Chip text={text} tone={tone} size={size} />
 			</div>
 		</>
@@ -118,15 +122,22 @@ export const Doc: React.FC<{
 	page?: {w: number; h: number};
 	children?: React.ReactNode;
 	inF?: number;
-}> = ({src, from, to, pushTo, focus, hl, label, source, note, page = PAGE, children, inF = 12}) => {
+	/** dark margin at the bottom for a timeline or a label (px at 1080) */
+	foot?: number;
+	/** at least this dark margin at the top, for labels that are not PopChips */
+	head?: number;
+}> = ({src, from, to, pushTo, focus, hl, label, source, note, page = PAGE, children, inF = 12, foot = 0, head = 92}) => {
 	const f = useCurrentFrame();
 	const k = vis(f, from, to, inF, 10);
+	// each label chip gets its own row in the dark margin above the page, never on the paper
+	let rows = 0;
+	const kids = React.Children.map(children, (c) => (React.isValidElement<{top?: number}>(c) && c.type === PopChip ? React.cloneElement(c, {top: 92 + 60 * rows++}) : c));
 	return (
 		<AbsoluteFill style={{opacity: k, background: colors.void}}>
-			<Exhibit page={page} start={from} push={{from: from + 4, to: pushTo, focus}} highlights={hl.flatMap(byLine)} label={label} source={source} note={note} move="rostrum">
+			<Exhibit bezel={{top: Math.max(head, 92 + 60 * rows), bottom: foot}} page={page} start={from} push={{from: from + 4, to: pushTo, focus}} highlights={hl.flatMap(byLine)} label={label} source={source} note={note} move="rostrum">
 				<Img src={media(src)} style={{width: page.w, height: page.h}} />
 			</Exhibit>
-			{children}
+			{kids}
 		</AbsoluteFill>
 	);
 };

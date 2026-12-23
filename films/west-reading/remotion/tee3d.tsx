@@ -91,17 +91,18 @@ const tnoise = (x: number, y: number, n: number, seed: number): number => {
 	const b = h(x0, y0 + 1) + (h(x0 + 1, y0 + 1) - h(x0, y0 + 1)) * sx;
 	return a + (b - a) * sy;
 };
-/** Stones on a wrapped grid of `n` cells: 0 outside, a rounded height inside, and the stone's own tone. */
+/** Stones on a grid of `n` cells per 22 in, wrapping only after 5 x 22 in: 0 outside, a rounded height inside, and a tone. */
 const stones = (u: number, v: number, n: number, keep: number, seed: number): {h: number; tone: number} => {
 	const gx = Math.floor(u * n);
 	const gy = Math.floor(v * n);
+	const per = n * 5;
 	let best = {h: 0, tone: 0};
 	for (let j = -1; j <= 1; j++) {
 		for (let i = -1; i <= 1; i++) {
 			const cx = gx + i;
 			const cy = gy + j;
-			const wx = ((cx % n) + n) % n;
-			const wy = ((cy % n) + n) % n;
+			const wx = ((cx % per) + per) % per;
+			const wy = ((cy % per) + per) % per;
 			if (hash(wx + seed * 17, wy + seed * 29) > keep) continue;
 			const px = cx + 0.25 + 0.5 * hash(wx + seed, wy + 7);
 			const py = cy + 0.25 + 0.5 * hash(wx + 11, wy + seed);
@@ -117,54 +118,83 @@ const stones = (u: number, v: number, n: number, keep: number, seed: number): {h
 	}
 	return best;
 };
+/** Wall geometry (inches): the back wall runs from WALL0 up WALLH; the road's gravel base and asphalt sit at its top. */
+const WALL0 = -12;
+const WALLH = 44;
+const GRAVEL = 21.5;
 /**
- * Excavated ground: clumped earth with stones in it (no bands: 2026-12-23, the banded, stretched version read as wood).
- * One tile covers 22 x 22 in on every face, so nothing is stretched. Returns the colour and the bump height.
+ * Excavated ground, unique over the whole 110 x 44 in face: nothing repeats, nothing is stretched (r3 tiled every 22 in and read as
+ * wallpaper; the first version's bands read as wood). The wall is cut through the road: asphalt, its gravel base, then earth
+ * that darkens with depth. An illustration of a street section, not a record of this one.
  */
-const useSoil = (): {map: THREE.DataTexture; bump: THREE.DataTexture} =>
+const useSoil = (road: boolean, W: number): {map: THREE.DataTexture; bump: THREE.DataTexture} =>
 	useMemo(() => {
-		const S = 1024;
-		const d = new Uint8Array(S * S * 4);
-		const e = new Uint8Array(S * S * 4);
-		for (let y = 0; y < S; y++) {
-			for (let x = 0; x < S; x++) {
-				const u = x / S;
-				const v = y / S;
-				const clump = tnoise(u * 7, v * 7, 7, 1);
-				const crumb = 0.5 * tnoise(u * 26, v * 26, 26, 2) + 0.3 * tnoise(u * 74, v * 74, 74, 3) + 0.2 * tnoise(u * 190, v * 190, 190, 4);
-				// broken, not rounded: the outline of every stone is pushed about by finer noise
-				const wu = u + 0.02 * (tnoise(u * 30, v * 30, 30, 6) - 0.5) + 0.007 * (tnoise(u * 90, v * 90, 90, 7) - 0.5);
-				const wv = v + 0.02 * (tnoise(u * 30, v * 30, 30, 8) - 0.5) + 0.007 * (tnoise(u * 90, v * 90, 90, 9) - 0.5);
-				const big = stones(wu, wv, 7, 0.14, 5);
-				const mid = stones(wu, wv, 19, 0.17, 9);
-				const small = stones(wu, wv, 52, 0.2, 13);
-				const st = big.h > 0 ? big : mid.h > 0 ? mid : small;
-				const i = (y * S + x) * 4;
-				const k = 0.5 + 0.55 * (clump - 0.4) + 0.95 * (crumb - 0.42);
-				let r = 150 * k;
-				let g = 112 * k;
-				let b = 78 * k;
-				let h = 0.16 + 0.34 * crumb + 0.12 * clump;
-				if (st.h > 0) {
-					const t = (0.42 + 0.3 * st.tone) * (0.5 + 0.5 * Math.min(1, 1.6 * st.h)) * (0.6 + 0.8 * crumb);
+		const H = Math.round(W * 0.4);
+		const d = new Uint8Array(W * H * 4);
+		const e = new Uint8Array(W * H * 4);
+		for (let y = 0; y < H; y++) {
+			const v = (y / H) * 2;
+			const up = WALL0 + (WALLH * y) / H;
+			for (let x = 0; x < W; x++) {
+				const u = (x / W) * 5 + (road ? 0 : 2.37);
+				const wide = tnoise(u * 1.3, v * 1.3, 97, 31);
+				const clump = tnoise(u * 6, v * 6, 97, 1);
+				const crumb = 0.5 * tnoise(u * 26, v * 26, 997, 2) + 0.3 * tnoise(u * 74, v * 74, 997, 3) + 0.2 * tnoise(u * 170, v * 170, 997, 4);
+				const edge = 1.7 * (tnoise(u * 2.2, 3, 97, 41) - 0.5) + 0.9 * (tnoise(u * 11, 5, 97, 42) - 0.5);
+				const inGravel = road && up > GRAVEL + edge;
+				const inRoad = road && up > P.asphalt - 0.6 + 0.35 * edge;
+				const wu = u + 0.02 * (tnoise(u * 30, v * 30, 997, 6) - 0.5) + 0.007 * (tnoise(u * 90, v * 90, 997, 7) - 0.5);
+				const wv = v + 0.02 * (tnoise(u * 30, v * 30, 997, 8) - 0.5) + 0.007 * (tnoise(u * 90, v * 90, 997, 9) - 0.5);
+				const i = (y * W + x) * 4;
+				let r: number;
+				let g: number;
+				let b: number;
+				let h: number;
+				if (inRoad) {
+					const s1 = stones(wu, wv, 44, 0.55, 17);
+					const k = 0.62 + 0.5 * crumb + (s1.h > 0 ? 0.3 * s1.tone : 0);
+					r = 58 * k;
+					g = 60 * k;
+					b = 64 * k;
+					h = 0.3 + 0.4 * crumb;
+				} else if (inGravel) {
+					const s1 = stones(wu, wv, 15, 0.95, 21);
+					const s2 = stones(wu + 0.41, wv + 0.17, 27, 0.9, 23);
+					const st = s1.h > 0.2 ? s1 : s2;
+					const t = st.h > 0 ? (0.55 + 0.45 * st.tone) * (0.45 + 0.55 * st.h) * (0.75 + 0.5 * crumb) : 0.24;
 					r = 158 * t;
-					g = 137 * t;
-					b = 112 * t;
-					h = 0.4 + 0.34 * Math.min(1, 1.6 * st.h) + 0.2 * crumb;
+					g = 152 * t;
+					b = 143 * t;
+					h = st.h > 0 ? 0.35 + 0.6 * st.h : 0.1;
+				} else {
+					const big = stones(wu, wv, 6, 0.1, 5);
+					const mid = stones(wu, wv, 17, 0.12, 9);
+					const small = stones(wu, wv, 48, 0.16, 13);
+					const st = big.h > 0 ? big : mid.h > 0 ? mid : small;
+					const deep = road ? 0.86 + 0.2 * Math.min(1, Math.max(0, (up - WALL0) / 30)) : 0.95;
+					const k = (0.52 + 0.4 * (clump - 0.45) + 0.42 * (wide - 0.5) + 0.75 * (crumb - 0.42)) * deep;
+					r = 150 * k;
+					g = (108 + 8 * wide) * k;
+					b = (72 + 12 * wide) * k;
+					h = 0.16 + 0.34 * crumb + 0.12 * clump;
+					if (st.h > 0) {
+						const t = (0.42 + 0.3 * st.tone) * (0.5 + 0.5 * Math.min(1, 1.6 * st.h)) * (0.6 + 0.8 * crumb);
+						r = 158 * t;
+						g = 137 * t;
+						b = 112 * t;
+						h = 0.4 + 0.34 * Math.min(1, 1.6 * st.h) + 0.2 * crumb;
+					}
 				}
-				d[i] = Math.min(255, r);
-				d[i + 1] = Math.min(255, g);
-				d[i + 2] = Math.min(255, b);
+				d[i] = Math.max(0, Math.min(255, r));
+				d[i + 1] = Math.max(0, Math.min(255, g));
+				d[i + 2] = Math.max(0, Math.min(255, b));
 				d[i + 3] = 255;
-				e[i] = e[i + 1] = e[i + 2] = Math.min(255, 255 * h);
+				e[i] = e[i + 1] = e[i + 2] = Math.max(0, Math.min(255, 255 * h));
 				e[i + 3] = 255;
 			}
 		}
 		const tex = (data: Uint8Array): THREE.DataTexture => {
-			const t = new THREE.DataTexture(data, S, S);
-			t.wrapS = THREE.RepeatWrapping;
-			t.wrapT = THREE.RepeatWrapping;
-			t.repeat.set(5, 2);
+			const t = new THREE.DataTexture(data, W, H);
 			t.magFilter = THREE.LinearFilter;
 			t.minFilter = THREE.LinearMipmapLinearFilter;
 			t.generateMipmaps = true;
@@ -173,7 +203,7 @@ const useSoil = (): {map: THREE.DataTexture; bump: THREE.DataTexture} =>
 			return t;
 		};
 		return {map: tex(d), bump: tex(e)};
-	}, []);
+	}, [road, W]);
 
 /** A pipe along an axis: centre, radius, length. */
 const Pipe: React.FC<{at: Vec3; r: number; len: number; axis: 'x' | 'z' | 'y'; color: string; metal?: number; rough?: number; opacity?: number; emissive?: string; glow?: number; open?: boolean}> = ({
@@ -284,7 +314,8 @@ const Scene: React.FC<Omit<TeeProps, 'width' | 'height'>> = ({cam, cap = 1, crac
 	const pv = privates ?? context;
 	const stOp = st * (0.95 - 0.63 * Math.min(1, plastic * 1.4));
 	const slide = -120 * (1 - ease.camera(Math.min(1, Math.max(0, plastic))));
-	const ground = useSoil();
+	const wall = useSoil(true, 2560);
+	const floor = useSoil(false, 1600);
 	const steamCol = new THREE.Color('#8a949f').lerp(new THREE.Color('#b45309'), steamLit * 0.35);
 	return (
 		<>
@@ -301,15 +332,15 @@ const Scene: React.FC<Omit<TeeProps, 'width' | 'height'>> = ({cam, cap = 1, crac
 			<group visible={soil > 0.01}>
 				<mesh position={[-14, 10, 34]} receiveShadow>
 					<planeGeometry args={[110, 44]} />
-					<meshStandardMaterial map={ground.map} bumpMap={ground.bump} bumpScale={3.2} roughness={1} transparent opacity={soil} side={THREE.DoubleSide} />
+					<meshStandardMaterial map={wall.map} bumpMap={wall.bump} bumpScale={3.2} roughness={1} transparent opacity={soil} side={THREE.DoubleSide} />
 				</mesh>
 				<mesh position={[-14, -8, 14]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
 					<planeGeometry args={[110, 44]} />
-					<meshStandardMaterial map={ground.map} bumpMap={ground.bump} bumpScale={3.2} roughness={1} transparent opacity={soil} />
+					<meshStandardMaterial map={floor.map} bumpMap={floor.bump} bumpScale={3.2} roughness={1} transparent opacity={soil} />
 				</mesh>
 				<mesh position={[-14, P.asphalt + 1.5, 14]} castShadow receiveShadow>
 					<boxGeometry args={[110, 3, 40]} />
-					<meshStandardMaterial color="#26282b" roughness={0.95} transparent opacity={asphalt ?? soil} />
+					<meshStandardMaterial color="#3a3d42" roughness={0.95} transparent opacity={asphalt ?? soil} />
 				</mesh>
 			</group>
 

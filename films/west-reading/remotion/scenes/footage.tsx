@@ -5,7 +5,7 @@ import {lead} from '../../../../lib/remotion/Kinetic';
 import {ease, tween} from '../../../../lib/remotion/motion';
 import {Cam, Tee3D} from '../tee3d';
 import {Chip, Pop, T, media, vis} from '../kit';
-import {Clip, Doc, Photo, Recon} from '../shared';
+import {Clip, Photo, Recon} from '../shared';
 import {sf, wf} from '../timing';
 import {SceneDef} from './types';
 import {SfxName} from '../../../../lib/remotion/sfx';
@@ -47,8 +47,6 @@ const Street: React.FC<{from: number; to: number; steam?: number; cam0: Cam; cam
 		</>
 	);
 };
-const WIDE_A: Cam = {pos: [-34, 26, -78], look: [-14, 6, 8], fov: 38};
-const WIDE_B: Cam = {pos: [-20, 22, -66], look: [-10, 6, 8], fov: 38};
 
 // one angle each, so the street never returns as the same shot (picture gate r1, item 10)
 const LOW_A: Cam = {pos: [-52, 7, -34], look: [-8, 6, 6], fov: 36};
@@ -91,14 +89,13 @@ const FtBall: React.FC = () => (
 );
 
 // ── 117–118: the gas path held; ignition not determined; the fire department hears it ─────────────────────────────
-const O117 = R(117, sf(119) - 12);
+const O117 = R(117, sf(118) - 12);
 const G_B: Cam = {pos: [-26, 18, -52], look: [-28, 9, 8], fov: 36};
 const G_C: Cam = {pos: [-30, 26, -70], look: [-26, 8, 8], fov: 38};
 const FtIgn: React.FC = () => (
 	<Over {...O117}>
 		<Street from={O117.from} to={O117.to} cam0={G_B} cam1={G_C} />
 		<PopAt at={wf(117, 'unknown')} text="IGNITION SOURCE · NOT DETERMINED · NTSB" tone={colors.ink} />
-		<PopAt at={wf(118, 'half')} text="READING FIRE DEPARTMENT · 1/2 MILE (0.8 km) AWAY" tone={colors.ink} top={186} size={28} />
 	</Over>
 );
 
@@ -109,7 +106,7 @@ const Clock: React.FC<{from: number; to: number}> = ({from, to}) => {
 	const f = useCurrentFrame();
 	return (
 		<Over from={from} to={to}>
-			<Street from={from} to={to} cam0={from === O120.from ? WIDE_B : EAST_B} cam1={from === O120.from ? WIDE_A : EAST_A} />
+			<Aerial creditTop from={from} to={to} z0={from === O120.from ? 2.2 : 4.6} z1={from === O120.from ? 3.4 : 3.5} />
 			<ValveBar f={f} o={1} />
 		</Over>
 	);
@@ -159,9 +156,8 @@ const FtRec: React.FC = () => (
 const O134 = R(134, sf(135) - 12);
 const FtStatement: React.FC = () => (
 	<Over {...O134}>
-		<Doc src="pir_cover.png" page={{w: 1445, h: 1870}} from={O134.from - 14} to={O134.to + 10} pushTo={wf(134, 'colleagues')} focus={{x: 100, y: 560, w: 1240, h: 520}} hl={[{x: 305, y: 798, w: 386, h: 42, start: wf(134, 'remember') - 10, draw: 40}]} label="PIR-25-01" source="NTSB PIPELINE INVESTIGATION REPORT PIR-25-01">
-			<PopAt at={wf(134, 'said')} text="R.M. PALMER · PUBLIC STATEMENT AFTER THE REPORT" tone={colors.ink} top={930} />
-		</Doc>
+		<Aerial from={O134.from} to={O134.to} z0={3.5} z1={3.05} />
+		<PopAt at={wf(134, 'said')} text="R.M. PALMER · PUBLIC STATEMENT AFTER THE REPORT" tone={colors.ink} size={36} />
 	</Over>
 );
 
@@ -169,7 +165,6 @@ const FtStatement: React.FC = () => (
 const O135 = R(135, sf(137) - 12);
 const FtOsha: React.FC = () => {
 	const f = useCurrentFrame();
-	const pen = Math.round(tween(f, wf(135, 'fortyfour') - 10, wf(135, 'dollars') + 6, 0, 44483, ease.camera));
 	return (
 		<Over {...O135}>
 			<Street from={O135.from} to={O135.to} cam0={TOP_A} cam1={TOP_B} />
@@ -177,7 +172,7 @@ const FtOsha: React.FC = () => {
 			<PopAt at={wf(135, 'osha')} text="OSHA · THE US FEDERAL WORKPLACE SAFETY AGENCY" tone={colors.ink} />
 			<div style={{position: 'absolute', left: 96, top: 300, opacity: lead(f, wf(135, 'fortyfour') - 10, 10)}}>
 				<div style={T(30, {color: colors.ink})}>OSHA PROPOSED PENALTIES · OCT 2023</div>
-				<div style={T(150, {fontWeight: 700, color: colors.amber, fontVariantNumeric: 'tabular-nums'})}>{`$${pen.toLocaleString('en-US')}`}</div>
+				<div style={T(150, {fontWeight: 700, color: colors.amber, fontVariantNumeric: 'tabular-nums'})}>$44,483</div>
 				<div style={{marginTop: 12, opacity: lead(f, wf(136, 'contested'), 10)}}>
 					<Chip text="PALMER CONTESTED THE CITATIONS" tone={colors.amber} size={36} />
 				</div>
@@ -302,14 +297,14 @@ const FtWithheld: React.FC = () => (
 const O77 = R(77, sf(78) - 12);
 const FtResponsive: React.FC = () => (
 	<Over {...O77}>
-		<Clip src="board_dais.mp4" from={O77.from} to={O77.to} at={66} crop={[200, 70, 900, 506]} z0={1.0} z1={1.06} credit={BOARD} />
+		<Clip src="board_dais.mp4" from={O77.from} to={O77.to} at={66} crop={[470, 90, 520, 292]} z0={1.0} z1={1.08} credit={BOARD} />
 	</Over>
 );
 
 // ── 3 and 21: the place itself, from the air, ten months before (USGS / USDA NAIP, 17 MAY 2022, public domain) ───────────
-const AERIAL = 'AERIAL PHOTOGRAPH · 17 MAY 2022 · USGS / USDA NAIP';
+const AERIAL = 'AERIAL PHOTOGRAPH · 17 MAY 2022, BEFORE THE EXPLOSION · USGS / USDA NAIP';
 const RATIO = 1500 / 420; // the two exports share a centre: 1,500 and 420 map metres wide
-const Aerial: React.FC<{from: number; to: number; z0: number; z1: number}> = ({from, to, z0, z1}) => {
+const Aerial: React.FC<{from: number; to: number; z0: number; z1: number; creditTop?: boolean}> = ({from, to, z0, z1, creditTop = false}) => {
 	const f = useCurrentFrame();
 	const z = z0 * (z1 / z0) ** tween(f, from, to, 0, 1, ease.camera);
 	const pic = (src: string, k: number, o: number): React.ReactNode => <Img src={media(src)} style={{position: 'absolute', left: 0, top: 0, width: W, height: H, transform: `scale(${(z * k).toFixed(5)})`, opacity: o}} />;
@@ -318,7 +313,7 @@ const Aerial: React.FC<{from: number; to: number; z0: number; z1: number}> = ({f
 			{z < 3.4 ? pic('usgs_town.jpg', 1, 1) : null}
 			{pic('usgs_site.jpg', 1 / RATIO, Math.min(1, Math.max(0, (z - 1.5) / 0.7)))}
 			<div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 45%, rgba(6,9,13,0.6) 100%)'}} />
-			<div style={{position: 'absolute', right: 96, bottom: 64, ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.82)', padding: '4px 12px'})}}>{AERIAL}</div>
+			<div style={{position: 'absolute', right: 96, ...(creditTop ? {top: 64} : {bottom: 64}), ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.82)', padding: '4px 12px'})}}>{AERIAL}</div>
 		</AbsoluteFill>
 	);
 };
@@ -382,8 +377,58 @@ const FtRules: React.FC = () => (
 	</Over>
 );
 
+// ── round 4 (Gemini cut audit): a real picture inside each long page run, and the response seen above ground ───────────────
+const O52 = R(52, sf(53) - 12);
+const FtDelrin: React.FC = () => (
+	<Over {...O52}>
+		<Photo src={media('fig16_delrin.png')} iw={1425} ih={1340} from={O52.from - 14} to={O52.to + 10} focus={[0.5, 0.45]} z0={1.0} z1={1.14} credit="NTSB PIR-25-01 · FIG. 16 · THE RETIRED TEE'S DELRIN INSERT" />
+		<PopAt at={wf(52, 'seven')} text="2007 · BULLETIN UPDATED" />
+		<PopAt at={wf(52, 'delrin')} text="TEES WITH DELRIN INSERTS" tone={colors.ink} top={186} />
+	</Over>
+);
+const O68 = {from: wf(68, 'and') - 14, to: sf(69) - 12};
+const FtKnew: React.FC = () => (
+	<Over {...O68}>
+		<Street from={O68.from} to={O68.to} intact cam0={EAST_A} cam1={EAST_B} />
+		<PopAt at={O68.from} text="ALLEGATION · PENDING" size={36} />
+		<PopAt at={wf(68, 'eightytwo')} text="COMPLAINT ¶ 29 · AWARE OF THE FACTORY'S LINES IN 1982" tone={colors.ink} top={200} />
+	</Over>
+);
+const O88 = {from: wf(88, 'rising') - 14, to: sf(89) - 8};
+const FtSteam: React.FC = () => {
+	const f = useCurrentFrame();
+	const t = tween(f, O88.from, O88.to, 0, 1, ease.camera);
+	return (
+		<Over {...O88}>
+			<Aerial from={O88.from} to={O88.to} z0={3.2} z1={4.4} />
+			<div style={{position: 'absolute', inset: 0, background: `rgba(6,9,13,${0.1 + 0.1 * t})`}} />
+			<PopAt at={O88.from} text="CHERRY STREET CROSSES BETWEEN THE FACTORY'S BUILDINGS" tone={colors.ink} />
+		</Over>
+	);
+};
+const O118 = R(118, sf(119) - 12);
+const FtBrigade: React.FC = () => (
+	<Over {...O118}>
+		<Aerial from={O118.from} to={O118.to} z0={4.2} z1={1.08} />
+		<PopAt at={wf(118, 'reading')} text="CITY OF READING FIRE DEPARTMENT" tone={colors.ink} size={36} />
+		<PopAt at={wf(118, 'half')} text="1/2 MILE (0.8 km) AWAY · HEARD THE BLAST" tone={colors.ink} top={200} />
+	</Over>
+);
+const O121 = R(121, sf(122) - 12);
+const FtValves: React.FC = () => (
+	<Over {...O121}>
+		<Photo src={media('fig06_valves.png')} iw={1428} ih={880} from={O121.from - 14} to={O121.to + 10} focus={[0.7, 0.42]} z0={1.0} z1={1.7} credit="NTSB PIR-25-01 · FIG. 6 · VALVES IN THE RESPONSE" />
+		<PopAt at={wf(121, 'paved')} text="GAS VALVE · PAVED OVER" tone={colors.red} />
+	</Over>
+);
+
 const s = (id: string, o: {from: number; to: number}, C: React.FC, cue: number, sfx: SfxName = 'paper_slide'): SceneDef => ({id, from: o.from, to: o.to + 10, C, cues: [{frame: cue, sfx, gainDb: -14}]});
 export const footage: SceneDef[] = [
+	s('ft-delrin', O52, FtDelrin, wf(52, 'delrin'), 'relay_click'),
+	s('ft-knew', O68, FtKnew, wf(68, 'eightytwo'), 'stamp'),
+	s('ft-steam', O88, FtSteam, wf(88, 'patch'), 'whoosh'),
+	s('ft-brigade', O118, FtBrigade, wf(118, 'half'), 'whoosh'),
+	s('ft-valves', O121, FtValves, wf(121, 'paved'), 'stamp'),
 	s('ft-place', O3, FtPlace, wf(3, 'west'), 'whoosh'),
 	s('ft-blast', O21, FtBlast, wf(21, 'four'), 'stamp'),
 	s('ft-strength', O49, FtStrength, wf(49, 'overstated'), 'stamp'),

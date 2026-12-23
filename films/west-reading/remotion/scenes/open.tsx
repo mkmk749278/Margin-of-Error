@@ -148,6 +148,7 @@ const ShotPage: React.FC = () => {
 	return (
 		<AbsoluteFill style={{opacity: k, background: colors.void}}>
 			<Exhibit
+				bezel={{top: 92, bottom: 0}}
 				page={PAGE28}
 				start={CUT.page}
 				push={{from: CUT.page + 4, to: F.ground, focus: {x: SPEC.x - 120, y: SPEC.y - 260, w: SPEC.w + 240, h: SPEC.h + 520}}}
@@ -213,11 +214,8 @@ const ShotSite: React.FC = () => {
 	const {fps} = useVideoConfig();
 	return (
 		<AbsoluteFill>
-			<Photo src={media('fig11_dig.png')} iw={F11.w} ih={F11.h} from={CUT.site} to={CUT.retire} focus={F11.focus} z0={1.02} z1={1.14} credit="NTSB PIR-25-01 · FIG. 11 · EXCAVATION AT THE SITE" />
-			<Pop f={f} at={F.west} style={{left: 96, bottom: 200}}>
-				<Chip text="WEST READING, PENNSYLVANIA" tone={colors.ink} size={36} />
-			</Pop>
-			<DatePill f={f} fps={fps} day={24} month={3} year={2023} dayWord={F.twentyFourth} monthWord={F.march} yearWord={F.year} size={40} style={{position: 'absolute', left: 96, bottom: 120}} />
+			<Photo src={media('fig11_dig.png')} iw={F11.w} ih={F11.h} from={CUT.site} to={CUT.retire} focus={F11.focus} z0={1.0} z1={1.06} credit="NTSB PIR-25-01 · FIG. 11 · EXCAVATION AT THE SITE" />
+			<DatePill f={f} fps={fps} day={24} month={3} year={2023} dayWord={F.twentyFourth} monthWord={F.march} yearWord={F.year} size={40} style={{position: 'absolute', left: 96, top: 80, background: 'rgba(10,13,18,0.9)', padding: '6px 14px'}} />
 		</AbsoluteFill>
 	);
 };
@@ -330,14 +328,14 @@ const ShotDesk: React.FC = () => {
 		<AbsoluteFill style={{opacity: k, background: colors.void}}>
 			{f < tC + 12 ? (
 				<AbsoluteFill style={{opacity: vis(f, CUT.desk, tC, 10, 10)}}>
-					<Exhibit page={COVER} start={CUT.desk} push={{from: CUT.desk + 6, to: F.n11, focus: {x: 120, y: 280, w: 1200, h: 520}}} label="PIR-25-01" source="NTSB PIPELINE INVESTIGATION REPORT PIR-25-01" move="rostrum">
+					<Exhibit bezel={{top: 92, bottom: 0}} page={COVER} start={CUT.desk} push={{from: CUT.desk + 6, to: F.n11, focus: {x: 120, y: 280, w: 1200, h: 520}}} label="PIR-25-01" source="NTSB PIPELINE INVESTIGATION REPORT PIR-25-01" move="rostrum">
 						<Img src={media('pir_cover.png')} style={{width: COVER.w, height: COVER.h}} />
 					</Exhibit>
 				</AbsoluteFill>
 			) : null}
 			{f >= tC && f < tW + 12 ? (
 				<AbsoluteFill style={{opacity: vis(f, tC, tW, 10, 10)}}>
-					<Exhibit page={COVER} start={tC} push={{from: tC + 4, to: F.complaint11 + 20, focus: {x: 100, y: 120, w: 1240, h: 640}}} label="C-2026-3061133" source="PA PUC BUREAU OF INVESTIGATION AND ENFORCEMENT" move="rostrum">
+					<Exhibit bezel={{top: 140, bottom: 0}} page={COVER} start={tC} push={{from: tC + 4, to: F.complaint11 + 20, focus: {x: 100, y: 120, w: 1240, h: 640}}} label="C-2026-3061133" source="PA PUC BUREAU OF INVESTIGATION AND ENFORCEMENT" move="rostrum">
 						<Img src={media('complaint_p1.png')} style={{width: COVER.w, height: COVER.h}} />
 					</Exhibit>
 					<Honesty text="ALLEGATION · NOT YET DECIDED" style={{right: 96, top: 64}} />
@@ -345,7 +343,7 @@ const ShotDesk: React.FC = () => {
 			) : null}
 			{f >= tW ? (
 				<AbsoluteFill style={{opacity: lead(f, tW + 10, 10)}}>
-					<Exhibit page={P50} start={tW} push={{from: tW + 4, to: F.warnings + 6, focus: {x: BULLETIN.x - 60, y: BULLETIN.y - 200, w: BULLETIN.w + 120, h: BULLETIN.h + 420}}} highlights={[{...BULLETIN, start: F.warnings - 15, draw: 40}]} label="PIR-25-01 · P. 50" source="NTSB PIR-25-01, SECTION 1.7.1" move="rostrum">
+					<Exhibit bezel={{top: 92, bottom: 0}} page={P50} start={tW} push={{from: tW + 4, to: F.warnings + 6, focus: {x: BULLETIN.x - 60, y: BULLETIN.y - 200, w: BULLETIN.w + 120, h: BULLETIN.h + 420}}} highlights={[{...BULLETIN, start: F.warnings - 15, draw: 40}]} label="PIR-25-01 · P. 50" source="NTSB PIR-25-01, SECTION 1.7.1" move="rostrum">
 						<Img src={media('pir_p50_bulletin.png')} style={{width: P50.w, height: P50.h}} />
 					</Exhibit>
 				</AbsoluteFill>

@@ -2063,6 +2063,14 @@ the legal risk.
   before the bar rises; no bar height before its number is said. (4) *Truncated quotes end with an ellipsis.*
   (5) *Attribution on screen too:* a claim the record disputes reads "SAID …" on screen, as it does in the narration.
 
+**24 DEC 2026, West Reading round 3 audit**
+- *Labels sat on the printed text of almost every page.* **Rule:** documents use `Exhibit`'s `bezel` (dark margins above and below the
+  paper); a chip, clock or timeline lives there, never on the paper. In a film's `Doc`, count the label rows and let the margin grow.
+- *A texture that tiles is seen as wallpaper.* **Rule:** the hero's largest surface gets one texture that never repeats, and one cue
+  that names the place without a label (here the road's asphalt and gravel cut through).
+- *Events above ground were told over the underground model.* **Rule:** the picture is where the sentence is. USGS / USDA aerials
+  (imagery.nationalmap.gov, public domain, dated tiles) show any US site before an accident.
+
 **23 DEC 2026, West Reading round 1 review**
 - *A procedural texture can say the wrong material.* The hero's soil had sine bands and a tile stretched sideways; every
   gate passed and it read as wooden boards in a third of the film. **Rule:** show one still of each hero material with no

@@ -309,7 +309,7 @@ const ShotFig17: React.FC<{iw: number; ih: number}> = ({iw, ih}) => {
 	const k = vis(f, CUT.fig17, CUT.p72 + 12, 12, 10);
 	return (
 		<AbsoluteFill style={{opacity: k}}>
-			<Photo src={media('fig17_steam.png')} iw={iw} ih={ih} from={CUT.fig17} to={CUT.p72 + 12} focus={[0.5, 0.5]} z0={1.0} z1={1.16} credit="NTSB PIR-25-01 · FIG. 17 · PALMER'S STEAM PIPE" />
+			<Photo src={media('fig17_steam.png')} iw={iw} ih={ih} from={CUT.fig17} to={CUT.p72 + 12} focus={[0.35, 0.5]} z0={1.0} z1={1.3} credit="NTSB PIR-25-01 · FIG. 17 · PALMER'S STEAM PIPE" />
 			<Pop f={f} at={F.fifth} style={{left: 96, top: 120}}>
 				<Chip text="WALL < 20% OF ORIGINAL · NTSB" tone={colors.red} size={36} />
 			</Pop>
@@ -346,7 +346,7 @@ const ShotTape: React.FC = () => {
 		<AbsoluteFill style={{opacity: k}}>
 			<Tee3D width={W} height={H} cam={cam} cap={1} newTee={1} soil={1} asphalt={0} exposure={1.5} />
 			<Recon />
-			<Pin cam={cam} at={[P.conduits[0][0], P.conduits[0][1] + 3, -6]} text="CHOCOLATE PIPES · HEAT TAPE · INSIDE A CONDUIT" o={lead(f, F.heat98, 10)} dx={60} dy={-140} tone={colors.ink} size={30} />
+			<Pin cam={cam} at={[P.conduits[0][0], P.conduits[0][1] + 3, -6]} text="CHOCOLATE PIPES · HEAT TAPE IN A CONDUIT" o={lead(f, F.heat98, 10)} dx={60} dy={-140} tone={colors.ink} size={30} />
 			<Pop f={f} at={F.enough} style={{left: 96, bottom: 150}}>
 				<Chip text="RULED OUT AS THE HEAT SOURCE · NTSB" tone={colors.cyan} size={36} />
 			</Pop>

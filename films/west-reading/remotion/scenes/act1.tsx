@@ -170,6 +170,7 @@ const ShotAlarm: React.FC = () => {
 	return (
 		<AbsoluteFill style={{opacity: k, background: colors.void}}>
 			<Exhibit
+				bezel={{top: 252, bottom: 215}}
 				page={P23}
 				start={CUT.alarm}
 				push={{from: CUT.alarm + 4, to: F.alarm, focus: {x: ALARM2.x - 40, y: ALARM1.y - 60, w: ALARM2.w + 80, h: 360}}}

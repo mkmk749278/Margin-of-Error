@@ -101,7 +101,7 @@ const L71BANDS = box(72, 209, 528, 255);
 const ShotMain: React.FC = () => {
 	const f = useCurrentFrame();
 	return (
-		<Doc src="pir_p71.png" from={CUT.main} to={CUT.tee + 12} pushTo={F.crack105} focus={around(L71MAIN, L71BANDS)} hl={[{...L71MAIN, start: F.crack105 - 24, draw: F.half - F.crack105 + 50, steps: [wf(105, 'crack'), wf(105, 'half')]}, {...L71BANDS, start: F.startstop - 30, draw: F.went - F.startstop + 30, steps: [wf(106, 'startstop'), wf(106, 'expanding'), wf(106, 'steam')]}]} label="PIR-25-01 · P. 71" source="NTSB PIR-25-01, SECTION 2.4">
+		<Doc foot={290} src="pir_p71.png" from={CUT.main} to={CUT.tee + 12} pushTo={F.crack105} focus={around(L71MAIN, L71BANDS)} hl={[{...L71MAIN, start: F.crack105 - 24, draw: F.half - F.crack105 + 50, steps: [wf(105, 'crack'), wf(105, 'half')]}, {...L71BANDS, start: F.startstop - 30, draw: F.went - F.startstop + 30, steps: [wf(106, 'startstop'), wf(106, 'expanding'), wf(106, 'steam')]}]} label="PIR-25-01 · P. 71" source="NTSB PIR-25-01, SECTION 2.4">
 			<Pop f={f} at={F.half} style={{right: 110, bottom: 210}}>
 				<Chip text="1 · THE MAIN · 0.39 IN (1 cm) CRACK" tone={colors.amber} size={36} />
 			</Pop>
@@ -341,10 +341,10 @@ const ShotValves: React.FC = () => {
 	return (
 		<AbsoluteFill>
 			{f < CUT.valvesB + 10 ? (
-				<Doc src="pir_p25.png" from={CUT.valves} to={CUT.valvesB + 10} pushTo={F.called120} focus={around(L25ARR, L25ARR)} hl={[{...L25ARR, start: F.nineteen120 - 40, draw: F.thirty120 - F.nineteen120 + 50, steps: [wf(120, 'mechanic'), wf(120, 'arrived'), wf(120, 'nineteen'), wf(120, 'closed'), wf(120, 'first'), wf(120, 'valve'), wf(120, 'thirty')]}]} label="PIR-25-01 · P. 25" source="NTSB PIR-25-01, SECTION 1.3.3" />
+				<Doc foot={205} src="pir_p25.png" from={CUT.valves} to={CUT.valvesB + 10} pushTo={F.called120} focus={around(L25ARR, L25ARR)} hl={[{...L25ARR, start: F.nineteen120 - 40, draw: F.thirty120 - F.nineteen120 + 50, steps: [wf(120, 'mechanic'), wf(120, 'arrived'), wf(120, 'nineteen'), wf(120, 'closed'), wf(120, 'first'), wf(120, 'valve'), wf(120, 'thirty')]}]} label="PIR-25-01 · P. 25" source="NTSB PIR-25-01, SECTION 1.3.3" />
 			) : null}
 			{f >= CUT.valvesB ? (
-				<Doc src="pir_p25.png" from={CUT.valvesB} to={CUT.finding + 12} pushTo={F.paved} focus={around(L25PAVED, L25WATER)} hl={[{...L25PAVED, start: F.paved - 20, draw: 34, steps: [wf(121, 'paved'), wf(121, 'investigation'), wf(121, 'knew')]}, {...L25WATER, start: F.water - 20, draw: F.cover - F.water + 30, steps: [wf(122, 'water'), wf(122, 'determine'), wf(122, 'cover')]}]} label="PIR-25-01 · P. 25" source="NTSB PIR-25-01, SECTION 1.3.3" inF={10}>
+				<Doc foot={205} src="pir_p25.png" from={CUT.valvesB} to={CUT.finding + 12} pushTo={F.paved} focus={around(L25PAVED, L25WATER)} hl={[{...L25PAVED, start: F.paved - 20, draw: 34, steps: [wf(121, 'paved'), wf(121, 'investigation'), wf(121, 'knew')]}, {...L25WATER, start: F.water - 20, draw: F.cover - F.water + 30, steps: [wf(122, 'water'), wf(122, 'determine'), wf(122, 'cover')]}]} label="PIR-25-01 · P. 25" source="NTSB PIR-25-01, SECTION 1.3.3" inF={10}>
 					<PopChip at={F.paved} text="GAS VALVE · PAVED OVER" tone={colors.red} top={180} />
 					<PopChip at={F.water} text="WATER VALVE · GAS COVER · REASON UNDETERMINED" top={246} />
 				</Doc>

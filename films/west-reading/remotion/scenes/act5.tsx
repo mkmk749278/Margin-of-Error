@@ -202,9 +202,9 @@ const L37PEN = box(72, 589, 536, 688);
 const ShotPuc: React.FC = () => {
 	const f = useCurrentFrame();
 	return (
-		<Doc src="complaint_p37.png" from={CUT.puc} to={CUT.law + 12} pushTo={F.two138} focus={around(L37PEN, L37PEN)} hl={[{...box(72, 589, 536, 605), start: wf(138, 'seeks') - 14, draw: 22}, {...box(72, 616, 536, 632), start: wf(138, 'two') - 14, draw: 22}, {...box(72, 644, 471, 660), start: wf(138, 'million') - 14, draw: 22}, {...box(72, 672, 527, 688), start: wf(138, 'maximum') - 14, draw: 22}]} label="PA PUC DOCKET C-2026-3061133 · P. 35" source="PA PUC BUREAU OF INVESTIGATION & ENFORCEMENT · FORMAL COMPLAINT">
-			<Honesty text="ALLEGATIONS · PENDING · UGI HAS ANSWERED" style={{left: 96, top: 120, fontSize: 32}} />
-			<Pop f={f} at={F.mediation139} style={{right: 110, top: 180}}>
+		<Doc head={156} src="complaint_p37.png" from={CUT.puc} to={CUT.law + 12} pushTo={F.two138} focus={around(L37PEN, L37PEN)} hl={[{...box(72, 589, 536, 605), start: wf(138, 'seeks') - 14, draw: 22}, {...box(72, 616, 536, 632), start: wf(138, 'two') - 14, draw: 22}, {...box(72, 644, 471, 660), start: wf(138, 'million') - 14, draw: 22}, {...box(72, 672, 527, 688), start: wf(138, 'maximum') - 14, draw: 22}]} label="PA PUC DOCKET C-2026-3061133 · P. 35" source="PA PUC BUREAU OF INVESTIGATION & ENFORCEMENT · FORMAL COMPLAINT">
+			<Honesty text="ALLEGATIONS · PENDING · UGI HAS ANSWERED" style={{left: 96, top: 92, fontSize: 32}} />
+			<Pop f={f} at={F.mediation139} style={{right: 110, top: 92}}>
 				<Chip text="IN MEDIATION · AS OF DEC 2026" tone={colors.amber} size={36} />
 			</Pop>
 		</Doc>
@@ -257,7 +257,7 @@ const T3UNK = box(473, 531, 518, 546);
 const ShotT3: React.FC = () => {
 	const f = useCurrentFrame();
 	return (
-		<Doc src="pir_p58.png" from={CUT.t3} to={CUT.ugi + 12} pushTo={F.estimate146} focus={around(T3, T3)} hl={[{...T3TOT, start: F.six147 - 16, draw: 20}, {...T3POT, start: F.eightysix - 16, draw: 20}, {...T3RET, start: F.retired147 - 16, draw: 20}, {...T3UNK, start: F.unknown148 - 16, draw: 20}]} label="PIR-25-01 · P. 47 · TABLE 3" source="NTSB PIR-25-01 · UGI ESTIMATE AFTER THE ACCIDENT">
+		<Doc foot={290} src="pir_p58.png" from={CUT.t3} to={CUT.ugi + 12} pushTo={F.estimate146} focus={around(T3, T3)} hl={[{...T3TOT, start: F.six147 - 16, draw: 20}, {...T3POT, start: F.eightysix - 16, draw: 20}, {...T3RET, start: F.retired147 - 16, draw: 20}, {...T3UNK, start: F.unknown148 - 16, draw: 20}]} label="PIR-25-01 · P. 47 · TABLE 3" source="NTSB PIR-25-01 · UGI ESTIMATE AFTER THE ACCIDENT">
 			<PopChip at={F.estimate146} text="UGI'S OWN ESTIMATE" top={180} />
 			<Pop f={f} at={F.seven147} style={{right: 110, bottom: 210}}>
 				<Chip text="ABOUT 1 IN 7 ACTIVE SERVICES · POTENTIAL ALDYL A" tone={colors.amber} size={30} style={{background: 'rgba(10,13,18,0.92)'}} />

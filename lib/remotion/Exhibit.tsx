@@ -34,11 +34,13 @@ type ExhibitProps = {
 	 * constant (owner 19 NOV 2026: documents read like a camera moving over paper, not a zoom).
 	 */
 	move?: 'zoom' | 'rostrum';
+	/** Dark margins (px at 1080) kept free of paper, so labels and timelines never sit on printed text (24 DEC 2026). */
+	bezel?: {top: number; bottom: number};
 };
 
 const SCREEN = {w: 1920, h: 1080};
 
-export const Exhibit: React.FC<ExhibitProps> = ({page, children, start, push, highlights = [], label, source, note, move = 'zoom'}) => {
+export const Exhibit: React.FC<ExhibitProps> = ({page, children, start, push, highlights = [], label, source, note, move = 'zoom', bezel}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	const arrive = settle(frame, fps, start);
@@ -46,7 +48,8 @@ export const Exhibit: React.FC<ExhibitProps> = ({page, children, start, push, hi
 	const s0 = Math.min((SCREEN.w * 0.62) / page.w, (SCREEN.h * 0.84) / page.h);
 	const c0 = {x: page.w / 2, y: page.h / 2};
 	const t = push ? tween(frame, push.from, push.to, 0, 1, ease.camera) : 0;
-	const s1 = push ? Math.min((SCREEN.w * 0.78) / push.focus.w, (SCREEN.h * 0.62) / push.focus.h) : s0;
+	const room = bezel ? Math.min(SCREEN.h * 0.62, (SCREEN.h - bezel.top - bezel.bottom) * 0.92) : SCREEN.h * 0.62;
+	const s1 = push ? Math.min((SCREEN.w * 0.78) / push.focus.w, room / push.focus.h) : s0;
 	const c1 = push ? {x: push.focus.x + push.focus.w / 2, y: push.focus.y + push.focus.h / 2} : c0;
 	let s = s0 * Math.pow(s1 / s0, t); // log zoom: constant perceived speed
 	let cx = c0.x + (c1.x - c0.x) * t;
@@ -72,8 +75,8 @@ export const Exhibit: React.FC<ExhibitProps> = ({page, children, start, push, hi
 	const yaw = -1.4 + (1 - t) * -0.8;
 	const slide = (1 - arrive) * 220;
 	const breathe = move === 'rostrum' ? 1 : tween(frame, start, start + 900, 1, 1.02); // never static
-	return (
-		<AbsoluteFill style={{perspective: camera.perspective, perspectiveOrigin: '50% 40%'}}>
+	const stage: React.CSSProperties = {perspective: camera.perspective, perspectiveOrigin: '50% 40%'};
+	const paper = (
 			<AbsoluteFill style={{transform: `translateY(${slide}px) rotateX(${tilt}deg) rotateZ(${yaw}deg) scale(${breathe})`, transformOrigin: '50% 55%', opacity: arrive}}>
 				<div
 					style={{
@@ -102,12 +105,22 @@ export const Exhibit: React.FC<ExhibitProps> = ({page, children, start, push, hi
 					})}
 				</div>
 			</AbsoluteFill>
-			<ExhibitTag label={label} source={source} note={note} start={start} />
+	);
+	return (
+		<AbsoluteFill>
+			{bezel ? (
+				<div style={{position: 'absolute', left: 0, right: 0, top: bezel.top, bottom: bezel.bottom, overflow: 'hidden'}}>
+					<div style={{position: 'absolute', left: 0, top: (bezel.top - bezel.bottom) / 2 - bezel.top, width: SCREEN.w, height: SCREEN.h, ...stage}}>{paper}</div>
+				</div>
+			) : (
+				<AbsoluteFill style={stage}>{paper}</AbsoluteFill>
+			)}
+			<ExhibitTag label={label} source={source} note={note} start={start} top={bezel ? 24 : 84} />
 		</AbsoluteFill>
 	);
 };
 
-const ExhibitTag: React.FC<{label: string; source: string; note?: string; start: number}> = ({label, source, note, start}) => {
+const ExhibitTag: React.FC<{label: string; source: string; note?: string; start: number; top: number}> = ({label, source, note, start, top}) => {
 	const frame = useCurrentFrame();
 	const o = envelope(frame, start + 10, Number.MAX_SAFE_INTEGER, 18, 1);
 	return (
@@ -115,7 +128,7 @@ const ExhibitTag: React.FC<{label: string; source: string; note?: string; start:
 			style={{
 				position: 'absolute',
 				left: 72,
-				top: 84,
+				top,
 				opacity: o,
 				fontFamily: fontStacks.mono,
 				background: colors.card,
