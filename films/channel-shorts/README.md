@@ -1,7 +1,18 @@
 # Channel Shorts: "It Was in the Report" (PLAYBOOK §13.5b)
 
-Status: scripts v1, waiting for the owner's approval. No voice made yet. After approval: VO text through `vo_lint.py`, the fairness
-pass, then audio. Each fact below has its row in that film's `claims.csv`.
+Status, 24 DEC 2026: the owner recorded the NTSB-first versions below (Marcus, three takes, every word as written). **CS2 Boeing is
+public:** https://youtu.be/-nmKPckJPks (23 DEC, 18:41 UTC). CS3 and CS1 are finished files, not uploaded: the owner asked for one public.
+Build: `scripts/channel_short_audio.py` (pauses tightened, bed, -14 LUFS), composition `Channel-<id>` (`remotion/`), media in `media_manifest.csv`.
+Next: Studio -> Related video (not in the API); read stayed-to-watch, average % viewed and subscribers after 7 days.
+
+The recorded texts (each fact's row is listed under the drafts that follow):
+1. *Channel:* The NTSB investigates America's major transport accidents (AIR-25-04, back page: "charged by Congress with investigating every civil
+   aviation accident in the United States and significant events in the other modes of transportation"). Its reports are public. In one ... Titan ...
+   In another ... In a third ... We read those reports, and show you the line. Margin of Error.
+2. *Boeing:* The NTSB found a photo in Boeing workers' text messages ... It's on page fifty-one of the report ...
+3. *Titan:* The NTSB found Titan's hull was likely damaged eleven months before it imploded ...
+
+# First drafts (superseded)
 
 ## CS1, the channel (about 26 s)
 > A loud bang. The Titan submersible's own sensors jump. Eleven months later, it implodes. A trackside detector read a wheel bearing running hot. The

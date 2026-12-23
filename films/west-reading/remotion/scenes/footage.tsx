@@ -1,11 +1,11 @@
 import React from 'react';
-import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, useCurrentFrame} from 'remotion';
 import {colors} from '../../../../lib/remotion/brand';
 import {lead} from '../../../../lib/remotion/Kinetic';
 import {ease, tween} from '../../../../lib/remotion/motion';
 import {Cam, Tee3D} from '../tee3d';
-import {Chip, Pop, T, vis} from '../kit';
-import {Clip, Recon} from '../shared';
+import {Chip, Pop, T, media, vis} from '../kit';
+import {Clip, Doc, Photo, Recon} from '../shared';
 import {sf, wf} from '../timing';
 import {SceneDef} from './types';
 import {SfxName} from '../../../../lib/remotion/sfx';
@@ -50,6 +50,15 @@ const Street: React.FC<{from: number; to: number; steam?: number; cam0: Cam; cam
 const WIDE_A: Cam = {pos: [-34, 26, -78], look: [-14, 6, 8], fov: 38};
 const WIDE_B: Cam = {pos: [-20, 22, -66], look: [-10, 6, 8], fov: 38};
 
+// one angle each, so the street never returns as the same shot (picture gate r1, item 10)
+const LOW_A: Cam = {pos: [-52, 7, -34], look: [-8, 6, 6], fov: 36};
+const LOW_B: Cam = {pos: [-42, 6, -28], look: [-6, 6, 6], fov: 36};
+const TOP_A: Cam = {pos: [-16, 58, -34], look: [-14, 2, 6], fov: 38};
+const TOP_B: Cam = {pos: [-12, 46, -30], look: [-12, 2, 6], fov: 38};
+const EAST_A: Cam = {pos: [30, 16, -48], look: [-8, 7, 6], fov: 36};
+const EAST_B: Cam = {pos: [20, 13, -40], look: [-8, 7, 6], fov: 36};
+const TEE_A: Cam = {pos: [-9, 9, -24], look: [0, 3, 0], fov: 34};
+const TEE_B: Cam = {pos: [-4, 6, -15], look: [0, 3, 0], fov: 34};
 const R = (s: number, e: number): {from: number; to: number} => ({from: sf(s) - 12, to: e});
 
 // ── open, sentence 7: the steam pipe, the NTSB's own close-up ─────────────────────────────────────────────────────
@@ -100,7 +109,7 @@ const Clock: React.FC<{from: number; to: number}> = ({from, to}) => {
 	const f = useCurrentFrame();
 	return (
 		<Over from={from} to={to}>
-			<Street from={from} to={to} cam0={WIDE_B} cam1={WIDE_A} />
+			<Street from={from} to={to} cam0={from === O120.from ? WIDE_B : EAST_B} cam1={from === O120.from ? WIDE_A : EAST_A} />
 			<ValveBar f={f} o={1} />
 		</Over>
 	);
@@ -150,8 +159,9 @@ const FtRec: React.FC = () => (
 const O134 = R(134, sf(135) - 12);
 const FtStatement: React.FC = () => (
 	<Over {...O134}>
-		<Street from={O134.from} to={O134.to} cam0={WIDE_A} cam1={WIDE_B} />
-		<PopAt at={wf(134, 'said')} text="R.M. PALMER · PUBLIC STATEMENT AFTER THE REPORT" tone={colors.ink} />
+		<Doc src="pir_cover.png" page={{w: 1445, h: 1870}} from={O134.from} to={O134.to + 10} pushTo={wf(134, 'colleagues')} focus={{x: 100, y: 560, w: 1240, h: 520}} hl={[{x: 305, y: 798, w: 386, h: 42, start: wf(134, 'remember') - 10, draw: 40}]} label="PIR-25-01" source="NTSB PIPELINE INVESTIGATION REPORT PIR-25-01">
+			<PopAt at={wf(134, 'said')} text="R.M. PALMER · PUBLIC STATEMENT AFTER THE REPORT" tone={colors.ink} top={930} />
+		</Doc>
 	</Over>
 );
 
@@ -162,7 +172,7 @@ const FtOsha: React.FC = () => {
 	const pen = Math.round(tween(f, wf(135, 'fortyfour') - 10, wf(135, 'dollars') + 6, 0, 44483, ease.camera));
 	return (
 		<Over {...O135}>
-			<Street from={O135.from} to={O135.to} cam0={WIDE_B} cam1={WIDE_A} />
+			<Street from={O135.from} to={O135.to} cam0={TOP_A} cam1={TOP_B} />
 			<div style={{position: 'absolute', inset: 0, background: 'rgba(10,13,18,0.55)'}} />
 			<PopAt at={wf(135, 'osha')} text="OSHA · THE US FEDERAL WORKPLACE SAFETY AGENCY" tone={colors.ink} />
 			<div style={{position: 'absolute', left: 96, top: 300, opacity: lead(f, wf(135, 'fortyfour') - 10, 10)}}>
@@ -199,7 +209,7 @@ const FtAccept: React.FC = () => (
 const O146 = R(146, sf(147) - 12);
 const FtEstimate: React.FC = () => (
 	<Over {...O146}>
-		<Street from={O146.from} to={O146.to} cam0={WIDE_A} cam1={WIDE_B} />
+		<Street from={O146.from} to={O146.to} cam0={TOP_B} cam1={TOP_A} />
 		<PopAt at={wf(146, 'estimate')} text="UGI'S OWN ESTIMATE · NTSB TABLE 3" />
 	</Over>
 );
@@ -208,7 +218,7 @@ const FtHeat: React.FC = () => {
 	const f = useCurrentFrame();
 	return (
 		<Over {...O149}>
-			<Street from={O149.from} to={O149.to} cam0={WIDE_B} cam1={WIDE_A} steam={lead(f, wf(150, 'heat'), 16)} />
+			<Street from={O149.from} to={O149.to} cam0={LOW_B} cam1={LOW_A} steam={lead(f, wf(150, 'heat'), 16)} />
 			<PopAt at={wf(149, 'counted')} text="COUNTED BY MATERIAL AND DATE" tone={colors.ink} />
 			<PopAt at={wf(150, 'near')} text="NEAR HEAT · NOT IN THE TABLE" tone={colors.red} top={186} />
 		</Over>
@@ -241,7 +251,7 @@ const FtBulletins: React.FC = () => (
 const O53 = R(53, sf(54) - 12);
 const FtRank: React.FC = () => (
 	<Over {...O53}>
-		<Street from={O53.from} to={O53.to} intact cam0={WIDE_A} cam1={WIDE_B} />
+		<Street from={O53.from} to={O53.to} intact cam0={LOW_A} cam1={LOW_B} />
 		<PopAt at={wf(53, 'threats')} text="EACH OPERATOR RANKS ITS OWN THREATS" tone={colors.ink} />
 	</Over>
 );
@@ -278,7 +288,7 @@ const FtPublic: React.FC = () => (
 const O72 = R(72, sf(73) - 12);
 const FtUgi: React.FC = () => (
 	<Over {...O72}>
-		<Street from={O72.from} to={O72.to} cam0={WIDE_B} cam1={WIDE_A} intact />
+		<Street from={O72.from} to={O72.to} cam0={EAST_A} cam1={EAST_B} intact />
 		<PopAt at={wf(72, 'said')} text="UGI · STATEMENT AFTER THE NTSB REPORT" tone={colors.ink} />
 	</Over>
 );
@@ -296,8 +306,91 @@ const FtResponsive: React.FC = () => (
 	</Over>
 );
 
+// ── 3 and 21: the place itself, from the air, ten months before (USGS / USDA NAIP, 17 MAY 2022, public domain) ───────────
+const AERIAL = 'AERIAL PHOTOGRAPH · 17 MAY 2022 · USGS / USDA NAIP';
+const RATIO = 1500 / 420; // the two exports share a centre: 1,500 and 420 map metres wide
+const Aerial: React.FC<{from: number; to: number; z0: number; z1: number}> = ({from, to, z0, z1}) => {
+	const f = useCurrentFrame();
+	const z = z0 * (z1 / z0) ** tween(f, from, to, 0, 1, ease.camera);
+	const pic = (src: string, k: number, o: number): React.ReactNode => <Img src={media(src)} style={{position: 'absolute', left: 0, top: 0, width: W, height: H, transform: `scale(${(z * k).toFixed(5)})`, opacity: o}} />;
+	return (
+		<AbsoluteFill style={{overflow: 'hidden'}}>
+			{z < 3.4 ? pic('usgs_town.jpg', 1, 1) : null}
+			{pic('usgs_site.jpg', 1 / RATIO, tween(f, from, from + 1, 0, 1) * Math.min(1, Math.max(0, (z - 1.5) / 0.7)))}
+			<div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 45%, rgba(6,9,13,0.6) 100%)'}} />
+			<div style={{position: 'absolute', right: 96, bottom: 64, ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.82)', padding: '4px 12px'})}}>{AERIAL}</div>
+		</AbsoluteFill>
+	);
+};
+const O3 = R(3, sf(4) - 12);
+const FtPlace: React.FC = () => (
+	<Over {...O3}>
+		<Aerial from={O3.from} to={O3.to} z0={1.05} z1={4.6} />
+		<PopAt at={wf(3, 'chocolate')} text="R.M. PALMER CHOCOLATE FACTORY" tone={colors.ink} size={40} />
+		<PopAt at={wf(3, 'west')} text="WEST READING, PENNSYLVANIA" tone={colors.ink} top={204} size={36} />
+	</Over>
+);
+const O21 = R(21, wf(21, 'exploded') + 70);
+const FtBlast: React.FC = () => (
+	<Over {...O21}>
+		<Aerial from={O21.from} to={O21.to} z0={4.0} z1={5.4} />
+		<PopAt at={wf(21, 'four')} text="24 MAR 2023 · 4:55 P.M." tone={colors.red} size={48} />
+		<PopAt at={wf(21, 'exploded')} text="BUILDING 2 EXPLODED · SHOWN HERE BEFORE" tone={colors.ink} top={216} size={36} />
+	</Over>
+);
+
+// ── 49, 55, 64, 128, 144: real pictures and the hero between the pages (picture gate r1, item 5) ─────────────────────
+const O49 = R(49, sf(50) - 12);
+const FtStrength: React.FC = () => (
+	<Over {...O49}>
+		<Photo src={media('fig14_tower.png')} iw={1950} ih={1301} from={O49.from} to={O49.to + 10} focus={[0.45, 0.5]} z0={1.0} z1={1.2} credit="NTSB PIR-25-01 · FIG. 14 · THE RETIRED TEE, 1982" />
+		<PopAt at={wf(49, 'overstated')} text="1998 · STRENGTH MAY HAVE BEEN OVERSTATED · NTSB" />
+		<PopAt at={wf(49, 'sixties')} text="MUCH OF THE PIPE, 1960s TO EARLY 1980s" tone={colors.ink} top={186} />
+	</Over>
+);
+const O55 = R(55, sf(56) - 12);
+const FtCaps: React.FC = () => (
+	<Over {...O55}>
+		<Street from={O55.from} to={O55.to} intact cam0={TEE_A} cam1={TEE_B} />
+		<PopAt at={wf(55, 'study')} text="UGI STUDY" tone={colors.ink} />
+		<PopAt at={wf(55, 'leaking')} text="LEAKING CAPS" top={186} />
+		<PopAt at={wf(55, 'serious')} text="HAD NOT CAUSED SERIOUS CONSEQUENCES" tone={colors.ink} top={252} />
+	</Over>
+);
+const O64 = R(64, sf(65) - 12);
+const FtThreat: React.FC = () => (
+	<Over {...O64}>
+		<Street from={O64.from} to={O64.to} intact steam={0.8} cam0={EAST_B} cam1={TEE_A} />
+		<PopAt at={wf(64, 'procedures')} text="WITH PROCEDURES IN PLACE" tone={colors.ink} />
+		<PopAt at={wf(64, 'identified')} text="THREAT COULD HAVE BEEN IDENTIFIED · NTSB" top={186} />
+	</Over>
+);
+const O128 = R(128, sf(129) - 12);
+const FtUnaware: React.FC = () => (
+	<Over {...O128}>
+		<Street from={O128.from} to={O128.to} steam={0.7} cam0={S_A} cam1={LOW_B} />
+		<PopAt at={wf(128, 'leak')} text="CONTRIBUTING TO THE LEAK · NTSB" />
+		<PopAt at={wf(128, 'awareness')} text="UGI UNAWARE OF THE STEAM PIPE" tone={colors.ink} top={186} />
+	</Over>
+);
+const O144 = R(144, sf(145) - 12);
+const FtRules: React.FC = () => (
+	<Over {...O144}>
+		<Street from={O144.from} to={O144.to} steam={0.9} cam0={TEE_B} cam1={LOW_B} />
+		<PopAt at={wf(144, 'integrity')} text="INTEGRITY RULES ALREADY APPLY" tone={colors.ink} />
+		<PopAt at={wf(144, 'heat')} text="THREATS LIKE HEAT" top={186} />
+	</Over>
+);
+
 const s = (id: string, o: {from: number; to: number}, C: React.FC, cue: number, sfx: SfxName = 'paper_slide'): SceneDef => ({id, from: o.from, to: o.to + 10, C, cues: [{frame: cue, sfx, gainDb: -14}]});
 export const footage: SceneDef[] = [
+	s('ft-place', O3, FtPlace, wf(3, 'west'), 'whoosh'),
+	s('ft-blast', O21, FtBlast, wf(21, 'four'), 'stamp'),
+	s('ft-strength', O49, FtStrength, wf(49, 'overstated'), 'stamp'),
+	s('ft-caps', O55, FtCaps, wf(55, 'leaking'), 'relay_click'),
+	s('ft-threat', O64, FtThreat, wf(64, 'identified'), 'relay_click'),
+	s('ft-unaware', O128, FtUnaware, wf(128, 'awareness'), 'relay_click'),
+	s('ft-rules', O144, FtRules, wf(144, 'heat'), 'relay_click'),
 	s('ft-basement', O16, FtBasement, wf(16, 'basement'), 'relay_click'),
 	s('ft-bulletins', O50, FtBulletins, wf(50, 'four'), 'stamp'),
 	s('ft-rank', O53, FtRank, wf(53, 'threats'), 'relay_click'),

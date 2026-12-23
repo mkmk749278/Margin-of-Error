@@ -369,6 +369,7 @@ const ShotSpec: React.FC = () => {
 
 // ── 44–46: stress, temperature, the material itself; the capped tower at main pressure every hour ─────────────────
 const D_A: Cam = {pos: [-16, 12, -40], look: [-10, 6, 4], fov: 38};
+const D_C: Cam = {pos: [-3, 6.5, -19], look: [-2.5, 3.4, 1], fov: 34};
 const D_B: Cam = {pos: [-8, 9, -30], look: [-6, 4, 2], fov: 36};
 const ShotDrivers: React.FC = () => {
 	const f = useCurrentFrame();
@@ -376,6 +377,8 @@ const ShotDrivers: React.FC = () => {
 		{frame: CUT.drivers, cam: D_A},
 		{frame: F.material44 + 20, cam: D_A},
 		{frame: F.tower45 + 10, cam: D_B},
+		{frame: F.hour - 6, cam: D_B},
+		{frame: F.outside46 + 10, cam: D_C},
 		{frame: CUT.end, cam: D_B},
 	]);
 	const k = vis(f, CUT.drivers, CUT.end + 10, 12, 10);

@@ -274,7 +274,7 @@ const Count: React.FC<{f: number; at: number; to: number; label: string; tone: s
 	const v = Math.round(tween(f, at - 8, at + 14, 0, to, ease.camera));
 	const o = lead(f, at - 8, 10);
 	return (
-		<div style={{position: 'absolute', left: x, top: 380, width: 360, textAlign: 'center', opacity: o}}>
+		<div style={{position: 'absolute', left: x, top: 215, width: 360, textAlign: 'center', opacity: o}}>
 			<div style={T(150, {fontWeight: 700, color: tone, fontVariantNumeric: 'tabular-nums'})}>{v}</div>
 			<div style={T(30, {color: colors.ink})}>{label}</div>
 		</div>
@@ -294,7 +294,7 @@ const ShotUgi: React.FC = () => {
 			<Count f={f} at={F.thirtyfour} to={34} label="CUSTOMERS CONTACTED" tone={colors.ink} x={100} />
 			<Count f={f} at={F.fourteen} to={14} label="LOCATIONS TO INVESTIGATE" tone={colors.amber} x={480} />
 			<Count f={f} at={F.five154} to={5} label="WITH OLDER PLASTIC" tone={colors.red} x={860} />
-			<div style={{position: 'absolute', left: 1230, top: 380, width: 480, textAlign: 'center', opacity: lead(f, F.four155 - 8, 10)}}>
+			<div style={{position: 'absolute', left: 1230, top: 215, width: 480, textAlign: 'center', opacity: lead(f, F.four155 - 8, 10)}}>
 				<div style={T(150, {fontWeight: 700, color: colors.cyan, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap'})}>{`${Math.round(4 * fixed)} / 5`}</div>
 				<div style={T(30, {color: colors.ink})}>FIXED BY 30 JUN 2025</div>
 			</div>
