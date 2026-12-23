@@ -159,7 +159,7 @@ const FtRec: React.FC = () => (
 const O134 = R(134, sf(135) - 12);
 const FtStatement: React.FC = () => (
 	<Over {...O134}>
-		<Doc src="pir_cover.png" page={{w: 1445, h: 1870}} from={O134.from} to={O134.to + 10} pushTo={wf(134, 'colleagues')} focus={{x: 100, y: 560, w: 1240, h: 520}} hl={[{x: 305, y: 798, w: 386, h: 42, start: wf(134, 'remember') - 10, draw: 40}]} label="PIR-25-01" source="NTSB PIPELINE INVESTIGATION REPORT PIR-25-01">
+		<Doc src="pir_cover.png" page={{w: 1445, h: 1870}} from={O134.from - 14} to={O134.to + 10} pushTo={wf(134, 'colleagues')} focus={{x: 100, y: 560, w: 1240, h: 520}} hl={[{x: 305, y: 798, w: 386, h: 42, start: wf(134, 'remember') - 10, draw: 40}]} label="PIR-25-01" source="NTSB PIPELINE INVESTIGATION REPORT PIR-25-01">
 			<PopAt at={wf(134, 'said')} text="R.M. PALMER · PUBLIC STATEMENT AFTER THE REPORT" tone={colors.ink} top={930} />
 		</Doc>
 	</Over>
@@ -316,7 +316,7 @@ const Aerial: React.FC<{from: number; to: number; z0: number; z1: number}> = ({f
 	return (
 		<AbsoluteFill style={{overflow: 'hidden'}}>
 			{z < 3.4 ? pic('usgs_town.jpg', 1, 1) : null}
-			{pic('usgs_site.jpg', 1 / RATIO, tween(f, from, from + 1, 0, 1) * Math.min(1, Math.max(0, (z - 1.5) / 0.7)))}
+			{pic('usgs_site.jpg', 1 / RATIO, Math.min(1, Math.max(0, (z - 1.5) / 0.7)))}
 			<div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 45%, rgba(6,9,13,0.6) 100%)'}} />
 			<div style={{position: 'absolute', right: 96, bottom: 64, ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.82)', padding: '4px 12px'})}}>{AERIAL}</div>
 		</AbsoluteFill>
@@ -343,7 +343,7 @@ const FtBlast: React.FC = () => (
 const O49 = R(49, sf(50) - 12);
 const FtStrength: React.FC = () => (
 	<Over {...O49}>
-		<Photo src={media('fig14_tower.png')} iw={1950} ih={1301} from={O49.from} to={O49.to + 10} focus={[0.45, 0.5]} z0={1.0} z1={1.2} credit="NTSB PIR-25-01 · FIG. 14 · THE RETIRED TEE, 1982" />
+		<Photo src={media('fig14_tower.png')} iw={1950} ih={1301} from={O49.from - 14} to={O49.to + 10} focus={[0.45, 0.5]} z0={1.0} z1={1.2} credit="NTSB PIR-25-01 · FIG. 14 · THE RETIRED TEE, 1982" />
 		<PopAt at={wf(49, 'overstated')} text="1998 · STRENGTH MAY HAVE BEEN OVERSTATED · NTSB" />
 		<PopAt at={wf(49, 'sixties')} text="MUCH OF THE PIPE, 1960s TO EARLY 1980s" tone={colors.ink} top={186} />
 	</Over>

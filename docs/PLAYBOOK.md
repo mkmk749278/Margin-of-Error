@@ -2077,7 +2077,8 @@ the legal risk.
   real footage and lit 3D brought it to 46% and 21 s. **Rule:** plan the footage slots in the treatment, before the document
   scenes are built.
 - *A one-frame black flash can be in the code.* At a cut, the new scene's outer layer was already opaque while its first
-  photo was still at zero opacity. The render's flash check caught it twice in the same place. **Rule:** the first picture
+  photo was still at zero opacity. The render's flash check caught it twice in the same place. (Again on 24 DEC: an overlay's aerial photo at
+  opacity 0 on its first frame, caught by `render_shards.mjs` at 6038.) **Rule:** the first picture
   inside an opaque scene never fades in; a flash that repeats at the same frame is a bug, not a renderer fault.
 - *A sync audit of 0 failures is not proof of choreography.* On this film 414 of the 884 cues are small camera accents
   generated to fill gaps. **Rule:** before the cut goes to the owner, read `scenes/choreography/` and replace accents with
