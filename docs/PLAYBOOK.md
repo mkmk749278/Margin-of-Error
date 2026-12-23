@@ -2050,6 +2050,21 @@ the legal risk.
   before the bar rises; no bar height before its number is said. (4) *Truncated quotes end with an ellipsis.*
   (5) *Attribution on screen too:* a claim the record disputes reads "SAID …" on screen, as it does in the narration.
 
+**23 DEC 2026, West Reading build and the owner's pause**
+- *Broader packaging and picture when the channel resumes (owner).* Titles and thumbnails pass a two-second test with
+  someone who is not an engineer; documents are brief proof between moving pictures; the documented disagreement is told
+  clearly, with both sides. *Why:* narrow technical titles and long document runs reach only specialists. The audience
+  figures in the outside advice behind this had no sources and are not adopted as facts.
+- *Pages are the new dark cards.* The first full picture measured 60% pages with an 83 s run. Whole-sentence overlays of
+  real footage and lit 3D brought it to 46% and 21 s. **Rule:** plan the footage slots in the treatment, before the document
+  scenes are built.
+- *A one-frame black flash can be in the code.* At a cut, the new scene's outer layer was already opaque while its first
+  photo was still at zero opacity. The render's flash check caught it twice in the same place. **Rule:** the first picture
+  inside an opaque scene never fades in; a flash that repeats at the same frame is a bug, not a renderer fault.
+- *A sync audit of 0 failures is not proof of choreography.* On this film 414 of the 884 cues are small camera accents
+  generated to fill gaps. **Rule:** before the cut goes to the owner, read `scenes/choreography/` and replace accents with
+  a real picture change wherever a sentence has only accents.
+
 ## 17. Decisions and open questions
 
 ### 17.1 Owner's decisions
