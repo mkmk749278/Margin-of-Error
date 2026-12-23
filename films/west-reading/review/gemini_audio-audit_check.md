@@ -16,3 +16,13 @@ Scores: clarity 9.5, naturalness 9.0, authority 9.5, pace 9.0, consistency 9.0.
 **Next:** the owner records the one sentence (`vo/retake_b02.md`). We enhance it on Modal, splice it at the pauses
 above, and re-run `vo_review`. Then the audio is approved (Claude and Gemini, owner 03 DEC 2026) and `word_align.py`
 starts the timing chain.
+
+## Splice check (23 DEC 2026, 07:07 IST): verdict APPROVED
+| # | Point | Verdict | Evidence |
+|---|---|---|---|
+| 1 | "Reading" now RED-ing, matching block 1 at 0:17 | CONFIRMED | Our F1/F2 measurement of r1 (404/1476 Hz) against block 1's "West Reading" (282–365/~1535 Hz) agrees. |
+| 2 | No level step, click or room change at either join | CONFIRMED | Our seam check: max sample step 0.0047 / 0.0022 at the joins, none audible; block 2 final −26.0 LUFS. |
+| 3 | Rest of block 2 unchanged and clean | CONFIRMED | Only the splice changed; vo_review on the takes passed. |
+
+**The audio is approved** (Claude and Gemini, owner 03 DEC 2026): masters `vo/final/west-reading_vo_b01_enh.wav` and
+`vo/final/west-reading_vo_b02_enh_final.wav`. The timing chain was run on them (`vo/timing.json`, 14:45.4).
