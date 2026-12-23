@@ -1,9 +1,10 @@
 import React from 'react';
 import {AbsoluteFill, Img, useCurrentFrame} from 'remotion';
+import {Exhibit} from '../../../lib/remotion/Exhibit';
 import {colors} from '../../../lib/remotion/brand';
 import {ease, tween} from '../../../lib/remotion/motion';
 import {Cam, project, Vec3} from './tee3d';
-import {Chip, Honesty, T, vis} from './kit';
+import {Chip, Honesty, media, Pop, T, vis} from './kit';
 
 // Shot pieces every act uses: a record photograph on the lit mount, a point on it, the RECONSTRUCTION label, a pinned
 // 3D label.
@@ -58,3 +59,45 @@ export const Pin: React.FC<{cam: Cam; at: Vec3; text: string; o: number; dx?: nu
 	);
 };
 
+// ── Record pages ──
+export const PAGE = {w: 1700, h: 2200};
+export const K = 1700 / 612;
+export type Box = {x: number; y: number; w: number; h: number};
+export const box = (x0: number, y0: number, x1: number, y1: number): Box => ({x: x0 * K - 6, y: y0 * K - 4, w: (x1 - x0) * K + 12, h: (y1 - y0) * K + 8});
+export const around = (a: Box, b: Box): Box => ({x: Math.min(a.x, b.x) - 30, y: a.y - 40, w: Math.max(a.x + a.w, b.x + b.w) - Math.min(a.x, b.x) + 60, h: b.y + b.h - a.y + 80});
+
+/** One record page on the desk: a rostrum push to `focus`, the highlights drawn on their words. */
+export const Doc: React.FC<{
+	src: string;
+	from: number;
+	to: number;
+	pushTo: number;
+	focus: Box;
+	hl: (Box & {start: number; draw: number})[];
+	label: string;
+	source: string;
+	note?: string;
+	page?: {w: number; h: number};
+	children?: React.ReactNode;
+	inF?: number;
+}> = ({src, from, to, pushTo, focus, hl, label, source, note, page = PAGE, children, inF = 12}) => {
+	const f = useCurrentFrame();
+	const k = vis(f, from, to, inF, 10);
+	return (
+		<AbsoluteFill style={{opacity: k, background: colors.void}}>
+			<Exhibit page={page} start={from} push={{from: from + 4, to: pushTo, focus}} highlights={hl} label={label} source={source} note={note} move="rostrum">
+				<Img src={media(src)} style={{width: page.w, height: page.h}} />
+			</Exhibit>
+			{children}
+		</AbsoluteFill>
+	);
+};
+
+export const PopChip: React.FC<{at: number; text: string; tone?: string; top?: number}> = ({at, text, tone = colors.amber, top = 120}) => {
+	const f = useCurrentFrame();
+	return (
+		<Pop f={f} at={at} style={{right: 110, top}}>
+			<Chip text={text} tone={tone} size={30} />
+		</Pop>
+	);
+};

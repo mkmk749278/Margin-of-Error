@@ -43,3 +43,6 @@ page "$C" 9 complaint_p9 200
 page "$C" 30 complaint_p30 200
 page "$M" 1 mediation_p1 200
 page "$R" 92 pir_p92 200
+page "$R" 70 pir_p70 200
+page "$R" 71 pir_p71 200
+page "$R" 72 pir_p72 200

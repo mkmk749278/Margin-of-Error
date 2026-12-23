@@ -1,12 +1,11 @@
 import React from 'react';
-import {AbsoluteFill, Img, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {colors} from '../../../../lib/remotion/brand';
-import {Exhibit} from '../../../../lib/remotion/Exhibit';
 import {lead} from '../../../../lib/remotion/Kinetic';
 import {ease, tween} from '../../../../lib/remotion/motion';
 import {Cam, camOn, P, Tee3D} from '../tee3d';
-import {Chip, Honesty, media, Pop, prog, T, vis} from '../kit';
-import {Pin, Recon} from '../shared';
+import {Chip, Honesty, Pop, prog, T, vis} from '../kit';
+import {around, box, Doc, PopChip, Pin, Recon} from '../shared';
 import {hold, sf, wf} from '../timing';
 import {SceneDef} from './types';
 
@@ -18,11 +17,6 @@ import {SceneDef} from './types';
 
 const W = 1920;
 const H = 1080;
-const PAGE = {w: 1700, h: 2200};
-const K = 1700 / 612;
-type Box = {x: number; y: number; w: number; h: number};
-const box = (x0: number, y0: number, x1: number, y1: number): Box => ({x: x0 * K - 6, y: y0 * K - 4, w: (x1 - x0) * K + 12, h: (y1 - y0) * K + 8});
-const around = (a: Box, b: Box): Box => ({x: Math.min(a.x, b.x) - 30, y: a.y - 40, w: Math.max(a.x + a.w, b.x + b.w) - Math.min(a.x, b.x) + 60, h: b.y + b.h - a.y + 80});
 
 const F = {
 	day58: wf(58, 'day'),
@@ -95,33 +89,6 @@ const CUT = {
 export const ACT3_FROM = CUT.dig;
 export const ACT3_TO = CUT.end;
 
-/** One record page on the desk: a rostrum push to `focus`, the highlights drawn on their words. */
-const Doc: React.FC<{
-	src: string;
-	from: number;
-	to: number;
-	pushTo: number;
-	focus: Box;
-	hl: (Box & {start: number; draw: number})[];
-	label: string;
-	source: string;
-	note?: string;
-	page?: {w: number; h: number};
-	children?: React.ReactNode;
-	inF?: number;
-}> = ({src, from, to, pushTo, focus, hl, label, source, note, page = PAGE, children, inF = 12}) => {
-	const f = useCurrentFrame();
-	const k = vis(f, from, to, inF, 10);
-	return (
-		<AbsoluteFill style={{opacity: k, background: colors.void}}>
-			<Exhibit page={page} start={from} push={{from: from + 4, to: pushTo, focus}} highlights={hl} label={label} source={source} note={note} move="rostrum">
-				<Img src={media(src)} style={{width: page.w, height: page.h}} />
-			</Exhibit>
-			{children}
-		</AbsoluteFill>
-	);
-};
-
 // ── 58: back to the 2021 dig ─────────────────────────────────────────────────────────────────────────────────────
 const G_A: Cam = {pos: [-4, 46, -60], look: [-6, 10, 6], fov: 34};
 const G_B: Cam = {pos: [-4, 22, -46], look: [-4, 4, 4], fov: 34};
@@ -181,15 +148,6 @@ const ShotOneCall: React.FC = () => (
 		<PopChip at={F.digsafe} text="PA ONE CALL · THE STATE'S DIG-SAFE LINE" />
 	</Doc>
 );
-
-const PopChip: React.FC<{at: number; text: string; tone?: string; top?: number}> = ({at, text, tone = colors.amber, top = 120}) => {
-	const f = useCurrentFrame();
-	return (
-		<Pop f={f} at={at} style={{right: 110, top}}>
-			<Chip text={text} tone={tone} size={30} />
-		</Pop>
-	);
-};
 
 const ShotProc: React.FC = () => (
 	<Doc src="pir_p78.png" from={CUT.proc} to={CUT.street + 12} pushTo={F.records63} focus={around(L78PROC, L78FIND)} hl={[{...L78PROC, start: F.records63 - 30, draw: F.procedure63 - F.records63 + 40}, {...L78FIND, start: F.found64 - 20, draw: F.identified - F.found64 + 40}]} label="PIR-25-01 · P. 78" source="NTSB PIR-25-01, SECTION 2.3">

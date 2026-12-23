@@ -36,5 +36,8 @@ second record."). Rebuild: `scripts/vo_timing.py` → `film_timing.py` → `word
 - `remotion/scenes/act3.tsx`: **Act III, 5:00–7:20, built and checked** (the 2021 dig; p. 78 crewmember; the unseen pipe;
   p. 17 PA One Call; p. 78 procedure finding; the street going dark; the complaint p. 1, ¶ 25, ¶ 29, ¶ 176 with the T3
   label; the mediation order caption; p. 65 with the JUN 2023 → 23 APR 2024 bar and the stated reason (T6); p. 92).
-- Next: Act IV from sentence 79 ("So how hot did the ground get?"), then Act V per the treatment's beat
+- `remotion/scenes/act4a.tsx`: **Act IV part A, 7:14–9:10, built and checked** (T1/T2 scale: +27–40°F bracket beside it,
+  nothing plotted to 100°F; 237°F on its own inset per Palmer; p. 71 "limited capacity"; the flare; p. 72 driver; the patch
+  reconstruction; Fig. 17 with "not determined"; p. 72 Palmer records; heat tape ruled out; Building 1 tee on Fig. 4).
+- Next: Act IV part B from sentence 104 (the three witnesses in the soil, the failure, the valves), then Act V per the treatment's beat
   sheet and its "Screen text after fairness v1" (T1–T14); SI beside every unit; then sound, the 720p cut, slide_audit.
