@@ -218,12 +218,9 @@ const ShotModel: React.FC = () => {
 // ── 85: "limited capacity", p. 71 (with the simulation line from p. 70 behind it) ──────────────────────────────────
 const L71 = box(72, 87, 526, 117);
 const ShotP71: React.FC = () => {
-	const f = useCurrentFrame();
 	return (
-		<Doc src="pir_p71.png" from={CUT.p71} to={CUT.fail + 12} pushTo={F.without} focus={around(L71, L71)} hl={[{...L71, start: F.without - 24, draw: F.limited - F.without + 50, steps: [wf(85, 'without'), wf(85, 'capacity')]}]} label="PIR-25-01 · P. 71" source="NTSB PIR-25-01, SECTION 2.4">
-			<Pop f={f} at={F.limited} style={{right: 110, top: 180}}>
-				<Chip text="LIMITED CAPACITY · NTSB" tone={colors.amber} size={36} />
-			</Pop>
+		<Doc src="pir_p71.png" from={CUT.p71} to={CUT.fail + 12} pushTo={F.without} focus={around(L71, L71)} hl={[{...L71, start: F.without - 24, draw: F.limited - F.without + 50, steps: [wf(85, 'without'), wf(85, 'capacity')]}]} label="PIR-25-01 · P. 60" source="NTSB PIR-25-01, SECTION 2.2.1">
+			<PopChip at={F.limited} text="LIMITED CAPACITY · NTSB" />
 		</Doc>
 	);
 };
@@ -247,7 +244,7 @@ const ShotFail: React.FC = () => {
 // ── 87–88: the driver's account, p. 72 ───────────────────────────────────────────────────────────────────────────
 const L72DRV = box(108, 328, 538, 422);
 const ShotDriver: React.FC = () => (
-	<Doc src="pir_p72.png" from={CUT.driver} to={CUT.wisps + 12} pushTo={F.chocolate87} focus={around(L72DRV, L72DRV)} hl={[{...L72DRV, start: F.man - 10, draw: F.patch88 - F.man + 30, steps: [wf(87, 'man'), wf(87, 'chocolate'), wf(87, 'job'), wf(88, 'cold'), wf(88, 'steam'), wf(88, 'patch')]}]} label="PIR-25-01 · P. 72" source="NTSB PIR-25-01, SECTION 2.4 · INTERVIEW">
+	<Doc src="pir_p72.png" from={CUT.driver} to={CUT.wisps + 12} pushTo={F.chocolate87} focus={around(L72DRV, L72DRV)} hl={[{...L72DRV, start: F.man - 10, draw: F.patch88 - F.man + 30, steps: [wf(87, 'man'), wf(87, 'chocolate'), wf(87, 'job'), wf(88, 'cold'), wf(88, 'steam'), wf(88, 'patch')]}]} label="PIR-25-01 · P. 61" source="NTSB PIR-25-01, SECTION 2.2.1 · INTERVIEW">
 		<PopChip at={F.man} text="A DELIVERY DRIVER · NTSB INTERVIEW" />
 	</Doc>
 );
@@ -327,7 +324,7 @@ const ShotFig17: React.FC<{iw: number; ih: number}> = ({iw, ih}) => {
 const L72BOIL = box(72, 492, 533, 537);
 const L72MAINT = box(72, 539, 529, 570);
 const ShotP72: React.FC = () => (
-	<Doc src="pir_p72.png" from={CUT.p72} to={CUT.tape + 12} pushTo={F.boiler} focus={around(L72BOIL, L72MAINT)} hl={[{...L72BOIL, start: F.boiler - 20, draw: F.day95 - F.boiler + 30, steps: [wf(95, 'boiler'), wf(95, 'contractor'), wf(95, 'checked')]}, {...L72MAINT, start: F.maintenance96 - 30, draw: F.maintained - F.maintenance96 + 40, steps: [wf(96, 'maintenance'), wf(96, 'maintained')]}]} label="PIR-25-01 · P. 72" source="NTSB PIR-25-01, SECTION 2.4">
+	<Doc src="pir_p72.png" from={CUT.p72} to={CUT.tape + 12} pushTo={F.boiler} focus={around(L72BOIL, L72MAINT)} hl={[{...L72BOIL, start: F.boiler - 20, draw: F.day95 - F.boiler + 30, steps: [wf(95, 'boiler'), wf(95, 'contractor'), wf(95, 'checked')]}, {...L72MAINT, start: F.maintenance96 - 30, draw: F.maintained - F.maintenance96 + 40, steps: [wf(96, 'maintenance'), wf(96, 'maintained')]}]} label="PIR-25-01 · P. 61" source="NTSB PIR-25-01, SECTION 2.2.1">
 		<PopChip at={F.palmers94} text="PALMER'S STEAM PIPE" />
 	</Doc>
 );

@@ -1,23 +1,24 @@
 # West Reading: YouTube package (PLAYBOOK §13.7)
 
-**Status: draft on the 720p round 2 cut (24 DEC 2026). Not released.** The owner still approves: the cut, the 4K, the title, the
+**Status: draft, checked against the 720p round 5 cut (24 DEC 2026). Not released.** The owner still approves: the cut, the 4K, the title, the
 right-of-reply notes and the release date. Every fact below is a confirmed row of `claims.csv`.
 
-## Title: a plainer main option (PLAYBOOK §16, the two-second test; owner to choose)
+## Title (approved with the treatment, 22 DEC 2026)
 
-Recommended: no agency, no part name to know; it goes with thumbnail B (RETIRED / STILL CONNECTED). Same promise, W02.
-```
-Chocolate Factory Explosion: Retired in 2021, Still Full of Gas
-```
-The three locked on 22 DEC 2026:
+Main, kept after the round 3 review: it carries the case name, the number and the picture on the thumbnail.
 ```
 Chocolate Factory Explosion: A 100°F Gas Fitting Under a Steam Pipe
 ```
+Test & Compare challengers:
 ```
 Chocolate Factory Explosion: The Retired Gas Tee Still Connected
 ```
 ```
 Chocolate Factory Explosion: A Marker Ball Crushed by Heat
+```
+A plainer spare, if the owner wants no part name (same promise, W02):
+```
+Chocolate Factory Explosion: Retired in 2021, Still Full of Gas
 ```
 
 ## Description

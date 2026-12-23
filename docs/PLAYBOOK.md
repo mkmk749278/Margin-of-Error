@@ -860,6 +860,9 @@ block of regulatory history drifted. Ask for two takes of a re-take and keep the
 - `Exhibit.tsx`: a page in 2.5D (`perspective: 1000px`) that slides onto the desk, pulls in to a focus rectangle and
   draws highlights; the tag names the source (docket, filing, record id). Real scans as `<Img>` children; our own
   transcriptions are labelled `TRANSCRIPTION`.
+- **The page number on the tag is the one printed on the page, never the PDF's** (24 DEC 2026). Before the first render, crop every
+  page image's foot beside its label, and check each section number against the report's headings. *Why:* West Reading ran four
+  rounds with 24 labels 11 pages off and seven wrong section numbers; a viewer who opened the report would not have found the line.
 - `Telemetry.tsx`: `Readout` (rows with `warn`/`fail` thresholds that turn amber and red, every row sourced or
   ILLUSTRATIVE), `Clock` (a running timestamp), `TimelineBar` (events lighting up as the head passes).
 - `motion.ts`: `tween`, `envelope`, `settle` (the channel spring), `microPush`, `shudder`. `sfx.ts`: cue names.

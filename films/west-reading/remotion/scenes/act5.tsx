@@ -249,7 +249,6 @@ const ShotAdb: React.FC = () => {
 };
 
 // ── 146–150: UGI's own estimate, Table 3, p. 58 ─────────────────────────────────────────────────────────────
-const T3 = box(72, 372, 532, 546);
 const T3TOT = box(383, 531, 423, 546);
 const T3POT = box(386, 487, 420, 501);
 const T3RET = box(481, 487, 510, 501);
@@ -257,7 +256,7 @@ const T3UNK = box(473, 531, 518, 546);
 const ShotT3: React.FC = () => {
 	const f = useCurrentFrame();
 	return (
-		<Doc foot={290} src="pir_p58.png" from={CUT.t3} to={CUT.ugi + 12} pushTo={F.estimate146} focus={around(T3, T3)} hl={[{...T3TOT, start: F.six147 - 16, draw: 20}, {...T3POT, start: F.eightysix - 16, draw: 20}, {...T3RET, start: F.retired147 - 16, draw: 20}, {...T3UNK, start: F.unknown148 - 16, draw: 20}]} label="PIR-25-01 · P. 47 · TABLE 3" source="NTSB PIR-25-01 · UGI ESTIMATE AFTER THE ACCIDENT">
+		<Doc foot={290} src="pir_p58.png" from={CUT.t3} to={CUT.ugi + 12} pushTo={F.estimate146} focus={around(box(72, 338, 532, 560), box(72, 338, 532, 560))} hl={[{...T3TOT, start: F.six147 - 16, draw: 20}, {...T3POT, start: F.eightysix - 16, draw: 20}, {...T3RET, start: F.retired147 - 16, draw: 20}, {...T3UNK, start: F.unknown148 - 16, draw: 20}]} label="PIR-25-01 · P. 47 · TABLE 3" source="NTSB PIR-25-01 · UGI ESTIMATE AFTER THE ACCIDENT">
 			<PopChip at={F.estimate146} text="UGI'S OWN ESTIMATE" top={180} />
 			<Pop f={f} at={F.seven147} style={{right: 110, bottom: 210}}>
 				<Chip text="ABOUT 1 IN 7 ACTIVE SERVICES · POTENTIAL ALDYL A" tone={colors.amber} size={30} style={{background: 'rgba(10,13,18,0.92)'}} />
@@ -336,7 +335,7 @@ const ShotEnd: React.FC = () => {
 				</Pop>
 			</div>
 			<div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: fade}}>
-				<div style={{fontFamily: 'Inter', fontWeight: 800, fontSize: 64, letterSpacing: '0.22em', color: colors.ink}}>MARGIN OF ERROR</div>
+				<div style={{fontFamily: 'Inter', fontWeight: 800, fontSize: 64, letterSpacing: '0.22em', color: colors.ink, transform: `scale(${1 + 0.05 * tween(f, CUT.outro - 30, FILM_FRAMES, 0, 1, (t) => t)})`}}>MARGIN OF ERROR</div>
 			</div>
 		</AbsoluteFill>
 	);

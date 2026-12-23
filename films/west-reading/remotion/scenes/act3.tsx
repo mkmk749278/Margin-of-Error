@@ -117,7 +117,7 @@ const L78PROC = box(72, 350, 531, 396);
 const L78FIND = box(72, 397, 537, 490);
 
 const ShotCrew: React.FC = () => (
-	<Doc src="pir_p78.png" from={CUT.crew} to={CUT.unseen + 12} pushTo={F.recalled} focus={around(L78CREW, L78CREW)} hl={[{...L78CREW, start: F.crewmember - 20, draw: F.steam59 - F.crewmember + 30}]} label="PIR-25-01 · P. 78" source="NTSB PIR-25-01, SECTION 2.3" />
+	<Doc src="pir_p78.png" from={CUT.crew} to={CUT.unseen + 12} pushTo={F.recalled} focus={around(L78CREW, L78CREW)} hl={[{...L78CREW, start: F.crewmember - 20, draw: F.steam59 - F.crewmember + 30}]} label="PIR-25-01 · P. 67" source="NTSB PIR-25-01, SECTION 2.3" />
 );
 
 // ── 60: he did not see the pipe itself ──────────────────────────────────────────────────────────────────────────
@@ -144,13 +144,13 @@ const ShotUnseen: React.FC = () => {
 const L17CALL = box(72, 482, 518, 496);
 const L17READ = box(72, 560, 522, 606);
 const ShotOneCall: React.FC = () => (
-	<Doc src="pir_p17.png" from={CUT.onecall} to={CUT.proc + 12} pushTo={F.digsafe} focus={around(L17CALL, L17READ)} hl={[{...L17CALL, start: F.digsafe - 20, draw: 30}, {...L17READ, start: F.reading62 - 24, draw: F.require - F.reading62 + 40}]} label="PIR-25-01 · P. 17" source="NTSB PIR-25-01, SECTION 1.1.2">
+	<Doc src="pir_p17.png" from={CUT.onecall} to={CUT.proc + 12} pushTo={F.digsafe} focus={around(L17CALL, L17READ)} hl={[{...L17CALL, start: F.digsafe - 20, draw: 30}, {...L17READ, start: F.reading62 - 24, draw: F.require - F.reading62 + 40}]} label="PIR-25-01 · P. 6" source="NTSB PIR-25-01, SECTION 1.1.2">
 		<PopChip at={F.digsafe} text="PA ONE CALL · THE STATE'S DIG-SAFE LINE" />
 	</Doc>
 );
 
 const ShotProc: React.FC = () => (
-	<Doc src="pir_p78.png" from={CUT.proc} to={CUT.street + 12} pushTo={F.records63} focus={around(L78PROC, L78FIND)} hl={[{...L78PROC, start: F.records63 - 30, draw: F.procedure63 - F.records63 + 40}, {...L78FIND, start: F.found64 - 20, draw: F.identified - F.found64 + 40}]} label="PIR-25-01 · P. 78" source="NTSB PIR-25-01, SECTION 2.3">
+	<Doc src="pir_p78.png" from={CUT.proc} to={CUT.street + 12} pushTo={F.records63} focus={around(L78PROC, L78FIND)} hl={[{...L78PROC, start: F.records63 - 30, draw: F.procedure63 - F.records63 + 40}, {...L78FIND, start: F.found64 - 20, draw: F.identified - F.found64 + 40}]} label="PIR-25-01 · P. 67" source="NTSB PIR-25-01, SECTION 2.3">
 		<PopChip at={F.found64} text="NTSB CONCLUSION" />
 	</Doc>
 );
@@ -286,7 +286,7 @@ const ShotP65: React.FC = () => {
 				{...L65PUB, start: F.member75 - 20, draw: 34},
 				{...L65REV, start: F.revoked - 24, draw: F.nine76 - F.revoked + 40},
 			]}
-			label="PIR-25-01 · P. 65"
+			label="PIR-25-01 · P. 54"
 			source="NTSB PIR-25-01, SECTION 1.10"
 		>
 			<ReportsBar f={f} o={lead(f, F.declined - 10, 12)} />
@@ -303,10 +303,10 @@ const ShotP92: React.FC = () => {
 	return (
 		<AbsoluteFill>
 			{f < P92B + 10 ? (
-				<Doc src="pir_p92.png" from={CUT.p92} to={P92B + 10} pushTo={F.responsive} focus={around(box(72, 87, 534, 133), L92RESP)} hl={[{...L92RESP, start: F.responsive - 24, draw: 34}]} label="PIR-25-01 · P. 92" source="NTSB PIR-25-01, SECTION 2.7" />
+				<Doc src="pir_p92.png" from={CUT.p92} to={P92B + 10} pushTo={F.responsive} focus={around(box(72, 87, 534, 133), L92RESP)} hl={[{...L92RESP, start: F.responsive - 24, draw: 34}]} label="PIR-25-01 · P. 81" source="NTSB PIR-25-01, SECTION 2.7" />
 			) : null}
 			{f >= P92B ? (
-				<Doc src="pir_p92.png" from={P92B} to={CUT.end + 12} pushTo={F.recognized + 10} focus={around(L92REC, L92REC)} hl={[{...L92REC, start: F.recognized - 24, draw: F.change78 - F.recognized + 40}]} label="PIR-25-01 · P. 92" source="NTSB PIR-25-01, SECTION 2.7" inF={10}>
+				<Doc src="pir_p92.png" from={P92B} to={CUT.end + 12} pushTo={F.recognized + 10} focus={around(L92REC, L92REC)} hl={[{...L92REC, start: F.recognized - 24, draw: F.change78 - F.recognized + 40}]} label="PIR-25-01 · P. 81" source="NTSB PIR-25-01, SECTION 2.7" inF={10}>
 					<PopChip at={F.asked78} text="NTSB RECOMMENDATION · TO PENNSYLVANIA" top={180} />
 				</Doc>
 			) : null}

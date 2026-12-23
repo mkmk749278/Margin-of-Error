@@ -153,7 +153,7 @@ const ShotPage: React.FC = () => {
 				start={CUT.page}
 				push={{from: CUT.page + 4, to: F.ground, focus: {x: SPEC.x - 120, y: SPEC.y - 260, w: SPEC.w + 240, h: SPEC.h + 520}}}
 				highlights={[{...SPEC, start: F.maximum - 15, draw: F.one + 6 - (F.maximum - 15)}]}
-				label="PIR-25-01 · P. 28"
+				label="PIR-25-01 · P. 17"
 				source="NTSB PIR-25-01, SECTION 1.5.1"
 				move="rostrum"
 			>
@@ -215,7 +215,7 @@ const ShotSite: React.FC = () => {
 	return (
 		<AbsoluteFill>
 			<Photo src={media('fig11_dig.png')} iw={F11.w} ih={F11.h} from={CUT.site} to={CUT.retire} focus={F11.focus} z0={1.0} z1={1.06} credit="NTSB PIR-25-01 · FIG. 11 · EXCAVATION AT THE SITE" />
-			<DatePill f={f} fps={fps} day={24} month={3} year={2023} dayWord={F.twentyFourth} monthWord={F.march} yearWord={F.year} size={40} style={{position: 'absolute', left: 96, top: 80, background: 'rgba(10,13,18,0.9)', padding: '6px 14px'}} />
+			<DatePill f={f} fps={fps} day={24} month={3} year={2023} dayWord={F.twentyFourth} monthWord={F.march} yearWord={F.year} size={40} style={{position: 'absolute', right: 96, top: 80, background: 'rgba(10,13,18,0.9)', padding: '6px 14px'}} />
 		</AbsoluteFill>
 	);
 };
@@ -343,7 +343,7 @@ const ShotDesk: React.FC = () => {
 			) : null}
 			{f >= tW ? (
 				<AbsoluteFill style={{opacity: lead(f, tW + 10, 10)}}>
-					<Exhibit bezel={{top: 92, bottom: 0}} page={P50} start={tW} push={{from: tW + 4, to: F.warnings + 6, focus: {x: BULLETIN.x - 60, y: BULLETIN.y - 200, w: BULLETIN.w + 120, h: BULLETIN.h + 420}}} highlights={[{...BULLETIN, start: F.warnings - 15, draw: 40}]} label="PIR-25-01 · P. 50" source="NTSB PIR-25-01, SECTION 1.7.1" move="rostrum">
+					<Exhibit bezel={{top: 92, bottom: 0}} page={P50} start={tW} push={{from: tW + 4, to: F.warnings + 6, focus: {x: BULLETIN.x - 60, y: BULLETIN.y - 200, w: BULLETIN.w + 120, h: BULLETIN.h + 420}}} highlights={[{...BULLETIN, start: F.warnings - 15, draw: 40}]} label="PIR-25-01 · P. 39" source="NTSB PIR-25-01, SECTION 1.7.1" move="rostrum">
 						<Img src={media('pir_p50_bulletin.png')} style={{width: P50.w, height: P50.h}} />
 					</Exhibit>
 				</AbsoluteFill>

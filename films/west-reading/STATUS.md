@@ -1,13 +1,11 @@
 # West Reading: status and handoff (23 DEC 2026)
 
 ## RESUMED by the owner, 23 DEC 2026 (late evening IST): full production
-- **Round 3 (720p) is the current cut:** Drive `west-reading/renders/west-reading_r3_720p.mp4` (run 51420415983). Our gate:
-  `review/picture_gate_r2.md`, every measurement passes. Fixed in code since: the RECONSTRUCTION label at 13:59 (blocks 46800-48600 and
-  50400-52200 to re-render).
-- **Gemini cut audit** asked 24 DEC 2026, 1:25 AM IST, `--pr 215`. Next: `gemini_handoff.sh pull west-reading`, write
-  `review/gemini_cut-audit_check.md`, fix, render round 4, independent viewer and forensic reviews, then the owner.
-- `youtube/package.md` and the SRT are drafted; a plainer main title is offered there.
-- Reusing blocks: `reuse_from` 51410155165, `reuse_from2` 51414878721 (not 51420415983's two), kept 7 days.
+- **Round 5 (720p) is rendering**, 24 DEC 2026, the whole film: Drive `west-reading/renders/west-reading_r5_720p.mp4`. Rounds 3
+  and 4 passed every measurement and the Gemini cut audit was checked (`review/gemini_cut-audit_check.md`); round 5 corrects the
+  page and section numbers on the NTSB pages and the last label faults (`review/picture_gate_r4.md`).
+- Next: measure and look at round 5; independent viewer and forensic reviews; then the owner approves the cut; 4K.
+- `youtube/package.md` and the SRT are drafted, with the approved title as the main one.
 - Still the owner's to approve: the cut, sending the right-of-reply notes, the release, a plainer main title.
 - `public/films/west-reading/clips/` needs the board clips from Drive `west-reading/clips`.
 

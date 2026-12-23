@@ -5,7 +5,7 @@ import {lead} from '../../../../lib/remotion/Kinetic';
 import {ease, tween} from '../../../../lib/remotion/motion';
 import {Cam, Tee3D} from '../tee3d';
 import {Chip, Pop, T, media, vis} from '../kit';
-import {Clip, Photo, Recon} from '../shared';
+import {Clip, Photo, photoPt, Recon} from '../shared';
 import {sf, wf} from '../timing';
 import {SceneDef} from './types';
 import {SfxName} from '../../../../lib/remotion/sfx';
@@ -310,7 +310,7 @@ const Aerial: React.FC<{from: number; to: number; z0: number; z1: number; credit
 	const pic = (src: string, k: number, o: number): React.ReactNode => <Img src={media(src)} style={{position: 'absolute', left: 0, top: 0, width: W, height: H, transform: `scale(${(z * k).toFixed(5)})`, opacity: o}} />;
 	return (
 		<AbsoluteFill style={{overflow: 'hidden'}}>
-			{z < 3.4 ? pic('usgs_town.jpg', 1, 1) : null}
+			{z < 3.75 ? pic('usgs_town.jpg', 1, 1) : null}
 			{pic('usgs_site.jpg', 1 / RATIO, Math.min(1, Math.max(0, (z - 1.5) / 0.7)))}
 			<div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 45%, rgba(6,9,13,0.6) 100%)'}} />
 			<div style={{position: 'absolute', right: 96, ...(creditTop ? {top: 64} : {bottom: 64}), ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.82)', padding: '4px 12px'})}}>{AERIAL}</div>
@@ -415,12 +415,24 @@ const FtBrigade: React.FC = () => (
 	</Over>
 );
 const O121 = R(121, sf(122) - 12);
-const FtValves: React.FC = () => (
+const FtValves: React.FC = () => {
+	const f = useCurrentFrame();
+	// the grey dot: the valve not closed during the response (S. 2nd and Penn), at 950, 389 in the figure
+	const [vx, vy] = photoPt(f, 1428, 880, O121.from - 14, O121.to + 10, [0.7, 0.42], 950, 389, 1.0, 1.7);
+	const on = lead(f, wf(121, 'paved'), 10);
+	return (
 	<Over {...O121}>
 		<Photo src={media('fig06_valves.png')} iw={1428} ih={880} from={O121.from - 14} to={O121.to + 10} focus={[0.7, 0.42]} z0={1.0} z1={1.7} credit="NTSB PIR-25-01 · FIG. 6 · VALVES IN THE RESPONSE" />
-		<PopAt at={wf(121, 'paved')} text="GAS VALVE · PAVED OVER" tone={colors.red} />
+		<svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: on}}>
+			<circle cx={vx} cy={vy} r={34 + 30 * (1 - on)} fill="none" stroke={colors.red} strokeWidth={6} />
+			<line x1={vx + 24} y1={vy - 24} x2={vx + 90} y2={vy - 104} stroke={colors.red} strokeWidth={4} />
+		</svg>
+		<div style={{position: 'absolute', left: vx + 60, top: vy - 164, opacity: on}}>
+			<Chip text="GAS VALVE · PAVED OVER" tone={colors.red} size={36} style={{background: 'rgba(10,13,18,0.94)'}} />
+		</div>
 	</Over>
-);
+	);
+};
 
 const s = (id: string, o: {from: number; to: number}, C: React.FC, cue: number, sfx: SfxName = 'paper_slide'): SceneDef => ({id, from: o.from, to: o.to + 10, C, cues: [{frame: cue, sfx, gainDb: -14}]});
 export const footage: SceneDef[] = [

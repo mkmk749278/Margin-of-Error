@@ -178,7 +178,7 @@ const ShotAlarm: React.FC = () => {
 					{...ALARM2, start: F.alarm - 40, draw: 40},
 					{...ALARM1, start: F.order - 30, draw: 24},
 				]}
-				label="PIR-25-01 · P. 23"
+				label="PIR-25-01 · P. 12"
 				source="NTSB PIR-25-01, SECTION 1.1.3.2"
 				move="rostrum"
 			>

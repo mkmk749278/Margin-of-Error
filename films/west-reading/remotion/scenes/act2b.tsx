@@ -143,7 +143,7 @@ const ShotP75: React.FC = () => {
 							{...L1998, start: F.nineteen48 - 15, draw: 30},
 							{...LOVER, start: F.overstated - 30, draw: F.eighties - F.overstated + 20},
 						]}
-						label="PIR-25-01 · P. 75"
+						label="PIR-25-01 · P. 64"
 						source="NTSB PIR-25-01, SECTION 2.3"
 						move="rostrum"
 					>
@@ -163,7 +163,7 @@ const ShotP75: React.FC = () => {
 							{...L2002, start: F.named - 20, draw: F.same51 - F.named + 20},
 							{...L2007, start: F.seven52 - 15, draw: F.delrin52 - F.seven52 + 20},
 						]}
-						label="PIR-25-01 · P. 75"
+						label="PIR-25-01 · P. 64"
 						source="NTSB PIR-25-01, SECTION 2.3"
 						move="rostrum"
 					>
@@ -190,7 +190,7 @@ const ShotP76: React.FC = () => {
 					{...LRANK, start: F.rank - 20, draw: 34},
 					{...LSAME, start: F.same54 - 30, draw: F.counter - F.same54 + 40},
 				]}
-				label="PIR-25-01 · P. 76"
+				label="PIR-25-01 · P. 65"
 				source="NTSB PIR-25-01, SECTION 2.3"
 				move="rostrum"
 			>
@@ -217,7 +217,7 @@ const ShotP78: React.FC = () => {
 					{...LCAPS, start: F.leaking - 30, draw: F.serious - F.leaking + 50},
 					{...LNOT, start: F.not57 - 20, draw: F.weighed - F.not57 + 20},
 				]}
-				label="PIR-25-01 · P. 78"
+				label="PIR-25-01 · P. 67"
 				source="NTSB PIR-25-01, SECTION 2.3"
 				move="rostrum"
 			>
