@@ -2,7 +2,7 @@
 repo: Margin-of-Error
 slug: west-reading
 task_type: cut-audit
-created_ist: 2026-12-24 01:25 IST
+created_ist: 2026-12-24 02:25 IST
 return_path: west-reading/handoff/from_gemini.md
 ---
 
@@ -12,7 +12,18 @@ A 14:45 documentary on the 24 MARCH 2023 gas explosion at the R.M. Palmer chocol
 NTSB's report PIR-25-01 and a pending state complaint. Audience: US and UK viewers who are not engineers.
 
 ## Files in Drive to inspect
-- The cut: https://drive.google.com/file/d/10FR4LUDDoD4c8geR-GHYnuATHOcxBMGb/view (1280x720, 60 fps, mixed at -14 LUFS)
+- The cut, in eight parts under 10 MB each (480p, 30 fps; each file name gives its start and end in the film; add the start to every
+  timestamp you report) and its full soundtrack:
+  - `wr_r3_full_audio.mp3`: https://drive.google.com/file/d/1CIkE6IdGiz9Ae8MqeARJJLE3BqZScx2y/view
+  - `wr_r3_part1_00m00-01m51.mp4`: https://drive.google.com/file/d/1i7iW5FccciHn5lUopGa9TXeTKd8GAP1C/view
+  - `wr_r3_part2_01m51-03m42.mp4`: https://drive.google.com/file/d/1eVX0ymbHRyijc-Rd8TwA6feKmEd6tx3L/view
+  - `wr_r3_part3_03m42-05m33.mp4`: https://drive.google.com/file/d/1tbLpFYoFEF_D-xqG1yqzj_T1ZyHQkcOb/view
+  - `wr_r3_part4_05m33-07m24.mp4`: https://drive.google.com/file/d/1k2w8PEZ058OM_q7qFfV1ad6n6HPBwrf2/view
+  - `wr_r3_part5_07m24-09m15.mp4`: https://drive.google.com/file/d/1QQ_AS6WBlQdbRQ5-Dvl2p8uWNiiwYYiG/view
+  - `wr_r3_part6_09m15-11m06.mp4`: https://drive.google.com/file/d/1imGK2KFtIuJ2zyhiA70aeA8KuabrZfxn/view
+  - `wr_r3_part7_11m06-12m57.mp4`: https://drive.google.com/file/d/1pgLbjReLeMaznX4dS9vIO-eti7hcW9-A/view
+  - `wr_r3_part8_12m57-14m45.mp4`: https://drive.google.com/file/d/1MOhs8lWlRao8zBbxGQr9Fg9AByYE1CRd/view
+  The 720p original is too large for your reader: judge small text as MAYBE, never as failed, and name it; we check it at full size.
 - The narration as recorded: https://drive.google.com/file/d/103LvnP3KdjDHyCGepGH-53Fe_dUHs9Nh/view
 - English captions with times: https://drive.google.com/file/d/1wJiowLHKyfNq75xM0uqoFhJHF01_Z8_s/view
 - Every fact with its record: https://drive.google.com/file/d/1kvpdngy-6WJJAnpbM71pf8GV2ggGuBXl/view

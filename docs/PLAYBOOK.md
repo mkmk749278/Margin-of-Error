@@ -2086,6 +2086,10 @@ the legal risk.
 
 ## 17. Decisions and open questions
 
+- **A cut audit needs small parts (24 DEC 2026):** Gemini's Drive reader stops at 10 MB a file, so a 720p cut (about 690 MB) can't be
+  opened and the audit comes back as a QUESTION. Send the cut as 480p parts of about 111 s (video 520 kb/s, audio 80 kb/s) with their
+  start and end times in the file names, plus a mono MP3 of the whole mix, in `<slug>/review-rN/`; small text is still judged by us at 720p.
+
 ### 17.1 Owner's decisions
 1. **2026-11-02: the repo stays public; nothing in it names the owner or other channels.**
 2. Handoff spec received 2026-11-02 (Part G): brand, five-act structure, look, George, the launch trilogy.
