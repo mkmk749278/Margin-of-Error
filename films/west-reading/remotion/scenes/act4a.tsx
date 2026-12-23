@@ -324,9 +324,9 @@ const ShotFig17: React.FC<{iw: number; ih: number}> = ({iw, ih}) => {
 
 // ── 94–96: the pipe was Palmer's; p. 72 ─────────────────────────────────────────────────────────────────────────
 const L72BOIL = box(72, 492, 533, 537);
-const L72MAINT = box(72, 539, 529, 585);
+const L72MAINT = box(72, 539, 529, 570);
 const ShotP72: React.FC = () => (
-	<Doc src="pir_p72.png" from={CUT.p72} to={CUT.tape + 12} pushTo={F.boiler} focus={around(L72BOIL, L72MAINT)} hl={[{...L72BOIL, start: F.boiler - 20, draw: F.day95 - F.boiler + 30, steps: [wf(95, 'boiler'), wf(95, 'contractor'), wf(95, 'checked')]}, {...L72MAINT, start: F.maintenance96 - 30, draw: F.maintained - F.maintenance96 + 40, steps: [wf(96, 'maintenance'), wf(96, 'corrosion'), wf(96, 'maintained')]}]} label="PIR-25-01 · P. 72" source="NTSB PIR-25-01, SECTION 2.4">
+	<Doc src="pir_p72.png" from={CUT.p72} to={CUT.tape + 12} pushTo={F.boiler} focus={around(L72BOIL, L72MAINT)} hl={[{...L72BOIL, start: F.boiler - 20, draw: F.day95 - F.boiler + 30, steps: [wf(95, 'boiler'), wf(95, 'contractor'), wf(95, 'checked')]}, {...L72MAINT, start: F.maintenance96 - 30, draw: F.maintained - F.maintenance96 + 40, steps: [wf(96, 'maintenance'), wf(96, 'maintained')]}]} label="PIR-25-01 · P. 72" source="NTSB PIR-25-01, SECTION 2.4">
 		<PopChip at={F.palmers94} text="PALMER'S STEAM PIPE" />
 	</Doc>
 );
