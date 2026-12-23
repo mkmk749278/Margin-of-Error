@@ -79,6 +79,19 @@ const CameraRig: React.FC<{cam: Cam}> = ({cam}) => {
 };
 
 /** Packed soil: layered fill with stones, by a fixed hash. */
+const vnoise = (x: number, y: number, s: number): number => {
+	const gx = x / s;
+	const gy = y / s;
+	const x0 = Math.floor(gx);
+	const y0 = Math.floor(gy);
+	const tx = gx - x0;
+	const ty = gy - y0;
+	const sx = tx * tx * (3 - 2 * tx);
+	const sy = ty * ty * (3 - 2 * ty);
+	const a = hash(x0, y0) + (hash(x0 + 1, y0) - hash(x0, y0)) * sx;
+	const b = hash(x0, y0 + 1) + (hash(x0 + 1, y0 + 1) - hash(x0, y0 + 1)) * sx;
+	return a + (b - a) * sy;
+};
 const useSoil = (): THREE.DataTexture =>
 	useMemo(() => {
 		const W = 512;
@@ -86,14 +99,14 @@ const useSoil = (): THREE.DataTexture =>
 		const d = new Uint8Array(W * H * 4);
 		for (let y = 0; y < H; y++) {
 			for (let x = 0; x < W; x++) {
-				const n = 0.55 * hash(x, y) + 0.45 * hash(Math.floor(x / 5), Math.floor(y / 5));
+				const n = 0.2 * hash(x, y) + 0.45 * vnoise(x, y, 6) + 0.35 * vnoise(x, y, 23);
 				const band = 0.08 * Math.sin(y * 0.09 + 3 * hash(Math.floor(x / 60), 1));
-				const stone = hash(Math.floor(x / 11), Math.floor(y / 9)) > 0.93 ? 0.18 : 0;
+				const stone = vnoise(x, y, 9) > 0.82 ? 0.16 : 0;
 				const k = 0.5 + 0.28 * n + band + stone;
 				const i = (y * W + x) * 4;
-				d[i] = Math.min(255, 74 * k);
-				d[i + 1] = Math.min(255, 58 * k);
-				d[i + 2] = Math.min(255, 44 * k);
+				d[i] = Math.min(255, 150 * k);
+				d[i + 1] = Math.min(255, 108 * k);
+				d[i + 2] = Math.min(255, 70 * k);
 				d[i + 3] = 255;
 			}
 		}
@@ -101,6 +114,10 @@ const useSoil = (): THREE.DataTexture =>
 		t.wrapS = THREE.RepeatWrapping;
 		t.wrapT = THREE.RepeatWrapping;
 		t.repeat.set(3, 2);
+		t.magFilter = THREE.LinearFilter;
+		t.minFilter = THREE.LinearMipmapLinearFilter;
+		t.generateMipmaps = true;
+		t.anisotropy = 8;
 		t.needsUpdate = true;
 		return t;
 	}, []);
@@ -221,7 +238,8 @@ const Scene: React.FC<Omit<TeeProps, 'width' | 'height'>> = ({cam, cap = 1, crac
 			<CameraRig cam={cam} />
 			<color attach="background" args={['#0a0d12']} />
 			<fog attach="fog" args={['#0a0d12', 90, 260]} />
-			<hemisphereLight args={['#b8c7d6', '#3a2c20', 0.9]} />
+			<hemisphereLight args={['#b8c7d6', '#3a2c20', 1.1]} />
+			<pointLight position={[-14, 20, 8]} intensity={260} distance={90} color="#ffe2b8" decay={1.6} />
 			<directionalLight position={[30, 60, -40]} intensity={1.25} color="#e8eef5" castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-camera-left={-60} shadow-camera-right={60} shadow-camera-top={50} shadow-camera-bottom={-30} />
 			<directionalLight position={[-40, 10, -30]} intensity={0.35} color="#38bdf8" />
 			<pointLight position={[P.steam[0], P.steam[1], -6]} intensity={heat * 900} distance={70} color="#f59e0b" decay={2} />
