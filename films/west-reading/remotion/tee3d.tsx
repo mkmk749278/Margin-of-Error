@@ -239,7 +239,7 @@ const Scene: React.FC<Omit<TeeProps, 'width' | 'height'>> = ({cam, cap = 1, crac
 			<color attach="background" args={['#0a0d12']} />
 			<fog attach="fog" args={['#0a0d12', 90, 260]} />
 			<hemisphereLight args={['#b8c7d6', '#3a2c20', 1.1]} />
-			<pointLight position={[-14, 20, 8]} intensity={260} distance={90} color="#ffe2b8" decay={1.6} />
+			<pointLight position={[-14, 20, 8]} intensity={520} distance={110} color="#ffe2b8" decay={1.6} />
 			<directionalLight position={[30, 60, -40]} intensity={1.25} color="#e8eef5" castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-camera-left={-60} shadow-camera-right={60} shadow-camera-top={50} shadow-camera-bottom={-30} />
 			<directionalLight position={[-40, 10, -30]} intensity={0.35} color="#38bdf8" />
 			<pointLight position={[P.steam[0], P.steam[1], -6]} intensity={heat * 900} distance={70} color="#f59e0b" decay={2} />

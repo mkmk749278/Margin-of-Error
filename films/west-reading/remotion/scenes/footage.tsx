@@ -35,14 +35,14 @@ const PopAt: React.FC<{at: number; text: string; tone?: string; top?: number; si
 };
 
 // a lit 3D beat: the street cut seen wide, drifting
-const Street: React.FC<{from: number; to: number; steam?: number; cam0: Cam; cam1: Cam}> = ({from, to, steam = 0, cam0, cam1}) => {
+const Street: React.FC<{from: number; to: number; steam?: number; cam0: Cam; cam1: Cam; intact?: boolean}> = ({from, to, steam = 0, cam0, cam1, intact = false}) => {
 	const f = useCurrentFrame();
 	const t = tween(f, from, to, 0, 1, ease.camera);
 	const mix = (a: number[], b: number[]): [number, number, number] => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 	const cam: Cam = {pos: mix(cam0.pos, cam1.pos), look: mix(cam0.look, cam1.look), fov: cam0.fov};
 	return (
 		<>
-			<Tee3D width={W} height={H} cam={cam} cap={0} crack={1} newTee={1} ball={0} soil={1} asphalt={0} steamLit={steam} heat={0.2 + 0.5 * steam} exposure={1.4} />
+			<Tee3D width={W} height={H} cam={cam} cap={intact ? 1 : 0} crack={intact ? 0 : 1} newTee={1} ball={intact ? 1 : 0} soil={1} asphalt={0} steamLit={steam} heat={0.2 + 0.5 * steam} exposure={1.4} />
 			<Recon />
 		</>
 	);
@@ -118,7 +118,7 @@ const FtDais: React.FC = () => (
 );
 
 // ── 126: the chair; the probable cause names its parts ──────────────────────────────────────────────────────
-const O126 = R(126, sf(127) - 12);
+const O126 = R(126, wf(127, 'soil') - 12);
 const FtChair: React.FC = () => (
 	<Over {...O126}>
 		<Clip src="board_chair.mp4" from={O126.from} to={O126.to} at={20} crop={[300, 40, 760, 428]} z0={1.0} z1={1.07} credit={`${BOARD} · THE CHAIR`} />
@@ -215,8 +215,73 @@ const FtHeat: React.FC = () => {
 	);
 };
 
+
+// ── 16: into the basement (Act I) ──────────────────────────────────────────────────────────────────────────
+const O16 = R(16, sf(17) - 12);
+const B_A: Cam = {pos: [-30, 22, -40], look: [-38, 13, 6], fov: 34};
+const B_B: Cam = {pos: [-36, 18, -30], look: [-42, 12, 10], fov: 34};
+const FtBasement: React.FC = () => (
+	<Over {...O16}>
+		<Street from={O16.from} to={O16.to} intact cam0={B_A} cam1={B_B} />
+		<PopAt at={wf(16, 'four')} text="4:54 P.M." tone={colors.amber} size={36} />
+		<PopAt at={wf(16, 'basement')} text="TOWARD THE BUILDING 2 BASEMENT" tone={colors.ink} top={186} />
+	</Over>
+);
+
+// ── 50 and 53 (Act II): the buried plastic itself ────────────────────────────────────────────────────────────
+const P_A: Cam = {pos: [-6, 9, -26], look: [-2, 4, 2], fov: 34};
+const P_B: Cam = {pos: [2, 8, -22], look: [2, 4, 2], fov: 34};
+const O50 = R(50, sf(51) - 12);
+const FtBulletins: React.FC = () => (
+	<Over {...O50}>
+		<Street from={O50.from} to={O50.to} intact cam0={P_A} cam1={P_B} />
+		<PopAt at={wf(50, 'four')} text="4 FEDERAL ADVISORY BULLETINS" tone={colors.amber} />
+	</Over>
+);
+const O53 = R(53, sf(54) - 12);
+const FtRank: React.FC = () => (
+	<Over {...O53}>
+		<Street from={O53.from} to={O53.to} intact cam0={WIDE_A} cam1={WIDE_B} />
+		<PopAt at={wf(53, 'threats')} text="EACH OPERATOR RANKS ITS OWN THREATS" tone={colors.ink} />
+	</Over>
+);
+
+// ── 56–57 (Act II): the safety board weighs UGI's study ──────────────────────────────────────────────────────
+const O56 = R(56, sf(58) - 12);
+const FtWeigh: React.FC = () => (
+	<Over {...O56}>
+		<Clip src="board_dais.mp4" from={O56.from} to={O56.to} at={22} crop={[200, 70, 900, 506]} z0={1.06} z1={1.0} credit={BOARD} />
+		<PopAt at={wf(57, 'caps')} text="NTSB · NOT THE ONLY RISK" tone={colors.ink} />
+	</Over>
+);
+
+// ── 62 (Act III): the private line ──────────────────────────────────────────────────────────────────────────
+const O62 = R(62, sf(63) - 12);
+const S_A: Cam = {pos: [-36, 22, -26], look: [-23, 15.5, 6], fov: 34};
+const S_B: Cam = {pos: [-30, 18, -18], look: [-22, 15, 4], fov: 34};
+const FtPrivate: React.FC = () => (
+	<Over {...O62}>
+		<Street from={O62.from} to={O62.to} intact cam0={S_A} cam1={S_B} steam={0.5} />
+		<PopAt at={wf(62, 'state')} text="PALMER'S PRIVATE STEAM LINE" tone={colors.amber} />
+	</Over>
+);
+
+// ── 75 (Act III): "a member of the public" ──────────────────────────────────────────────────────────────────
+const O75 = R(75, sf(76) - 12);
+const FtPublic: React.FC = () => (
+	<Over {...O75}>
+		<Clip src="board_dais.mp4" from={O75.from} to={O75.to} at={50} crop={[0, 40, 1280, 720]} z0={1.0} z1={1.07} credit={BOARD} />
+	</Over>
+);
+
 const s = (id: string, o: {from: number; to: number}, C: React.FC, cue: number, sfx: SfxName = 'paper_slide'): SceneDef => ({id, from: o.from, to: o.to + 10, C, cues: [{frame: cue, sfx, gainDb: -14}]});
 export const footage: SceneDef[] = [
+	s('ft-basement', O16, FtBasement, wf(16, 'basement'), 'relay_click'),
+	s('ft-bulletins', O50, FtBulletins, wf(50, 'four'), 'stamp'),
+	s('ft-rank', O53, FtRank, wf(53, 'threats'), 'relay_click'),
+	s('ft-weigh', O56, FtWeigh, wf(57, 'caps'), 'whoosh'),
+	s('ft-private', O62, FtPrivate, wf(62, 'state'), 'relay_click'),
+	s('ft-public', O75, FtPublic, wf(75, 'public'), 'whoosh'),
 	s('ft-pipe', O7, FtPipe, wf(7, 'steam'), 'relay_click'),
 	s('ft-main', O104, FtMain, wf(105, 'half'), 'stamp'),
 	s('ft-ball', O112, FtBall, wf(112, 'collapsed'), 'stamp'),

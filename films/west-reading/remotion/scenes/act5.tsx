@@ -286,8 +286,8 @@ const ShotUgi: React.FC = () => {
 	const fixed = prog(f, F.four155 - 8, F.four155 + 14);
 	return (
 		<AbsoluteFill style={{opacity: k}}>
-			<Tee3D width={W} height={H} cam={{pos: [-30, 30, -70], look: [-14, 6, 8], fov: 38}} cap={0} crack={1} newTee={1} ball={0} soil={1} asphalt={1} steamLit={lead(f, F.steam152, 14)} exposure={1.2} />
-			<div style={{position: 'absolute', inset: 0, background: 'rgba(10,13,18,0.72)'}} />
+			<Tee3D width={W} height={H} cam={{pos: [-30, 30, -70], look: [-14, 6, 8], fov: 38}} cap={0} crack={1} newTee={1} ball={0} soil={1} asphalt={0} steamLit={lead(f, F.steam152, 14)} exposure={1.5} />
+			<div style={{position: 'absolute', inset: 0, background: 'rgba(10,13,18,0.38)'}} />
 			<div style={{position: 'absolute', left: 96, top: 120, opacity: lead(f, F.recording, 10)}}>
 				<Chip text="UGI · SINCE THE EXPLOSION · RETIRED TEES NOW RECORDED AND FIXED WHEN UNCOVERED" tone={colors.cyan} size={30} />
 			</div>
