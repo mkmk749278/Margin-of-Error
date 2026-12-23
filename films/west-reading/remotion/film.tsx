@@ -1,0 +1,25 @@
+// The whole film on one timeline: every built scene, by its absolute frame from vo/timing.json. Acts not yet built
+// show the void. The runners render this composition (remotion-render.yml); sound is laid at the join.
+import React from 'react';
+import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {colors} from '../../../lib/remotion/brand';
+import {open} from './scenes/open';
+import timing from '../vo/timing.json';
+
+export const scenes = [...open].map((s, i) => ({...s, key: `${i}-${s.id}`}));
+export const FILM_FRAMES: number = timing.durationInFrames;
+
+export const WestReadingFilm: React.FC = () => {
+	const f = useCurrentFrame();
+	return (
+		<AbsoluteFill style={{background: colors.void}}>
+			{scenes
+				.filter((s) => f >= s.from && f < s.to)
+				.map((s) => (
+					<AbsoluteFill key={s.key}>
+						<s.C />
+					</AbsoluteFill>
+				))}
+		</AbsoluteFill>
+	);
+};

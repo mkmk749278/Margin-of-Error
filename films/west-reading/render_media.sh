@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Builds public/films/west-reading/ (the render media) from the records, every one public domain (media_manifest.csv):
+# the NTSB report PIR-25-01 (ntsb.gov) and the PA PUC enforcement bureau's complaint, docket C-2026-3061133 (PUC
+# document 1918492, puc.pa.gov). REC defaults to the local records folder; on a runner the files download.
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+REC=${REC:-assets/west-reading/records}; OUT=public/films/west-reading; mkdir -p "$REC" "$OUT"
+R=$REC/PIR2501.pdf; C=$REC/1918492.pdf
+[[ -s $R ]] || curl -fsSL -o "$R" https://www.ntsb.gov/investigations/AccidentReports/Reports/PIR2501.pdf
+[[ -s $C ]] || curl -fsSL -o "$C" https://www.puc.pa.gov/pcdocs/1918492.pdf
+# report figures as embedded (no re-render), by page and image index (pdfimages -p names: fig-PPP-NNN)
+t=$(mktemp -d); pdfimages -png -p "$R" "$t/fig"
+fig() { cp "$t/fig-$1.png" "$OUT/$2.png"; echo "$2"; }
+fig 015-003 fig03_pipes      # Palmer-owned pipes: steam, condensate, chocolate conduits (NTSB)
+fig 017-004 fig04_plan       # gas system and Palmer pipes, plan (NTSB)
+fig 019-005 fig05_tees       # the retired 1982 tee and the 2021 replacement on the main (NTSB)
+fig 029-007 fig07_tee        # Aldyl A service tee components (NTSB)
+fig 035-009 fig09_barhole    # bar hole readings (NTSB)
+fig 038-010 fig10_smoke      # smoke from the conduit (NTSB)
+fig 038-011 fig11_dig        # excavation at the accident location (NTSB)
+fig 040-012 fig12_conduit    # chocolate pipe conduit from the basement (NTSB)
+fig 042-013 fig13_crack      # the retired tee's longitudinal fracture (NTSB)
+fig 043-014 fig14_tower      # tower interior, insert top missing (NTSB)
+fig 044-016 fig15_scg        # slow crack growth region (NTSB)
+fig 045-017 fig16_delrin     # Delrin insert fracture surface (NTSB)
+fig 047-018 fig17_steam      # through-wall cracks in the steam pipe (NTSB)
+rm -rf "$t"
+# pages as scans for the desk (white paper): the report cover, the spec page (p. 28), the complaint's first page
+page() { pdftoppm -f "$2" -l "$2" -r "$4" -png -singlefile "$1" "$OUT/$3"; echo "$3"; }
+page "$R" 1 pir_cover 170
+page "$R" 28 pir_p28_spec 200
+page "$C" 1 complaint_p1 170
+page "$R" 50 pir_p50_bulletin 200

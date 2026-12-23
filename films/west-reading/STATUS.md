@@ -1,0 +1,29 @@
+# West Reading: status and handoff (23 DEC 2026)
+
+Read this first in a new session, then `CLAUDE.md`, `brief.md`, `treatment.md` and `script/narration.md`.
+
+## Gates passed
+- Treatment v2, title "Chocolate Factory" and three thumbnails approved by the owner (22 DEC 2026).
+- Narration v2 approved by the owner (22 DEC 2026); right of reply YES (notes to UGI, R.M. Palmer and the PA PUC about
+  7 days before release; drafts to the owner first; "we asked" in the description).
+- **Audio approved** (Claude and Gemini, 23 DEC 2026): masters in Drive `west-reading/vo/final/` (block 1 enhanced;
+  block 2 enhanced with the "Reading firefighters" re-take spliced). `vo/audio_check.md`, `review/gemini_audio-audit_check.md`.
+
+## Timing (done)
+`vo/timing.json`: 14:45.4, 161 sentences, 2,442 words measured (word_align) and 28 fixed by Whisper word times
+(`vo/word_fix.json`). Holds in `script/holds.json` (9). Open loop 300.8 s (promise sentence 9, reveal "There is a
+second record."). Rebuild: `scripts/vo_timing.py` → `film_timing.py` → `word_align.py` → `word_fix.py` (takes linked in
+`films/west-reading/assets/vo/takes/`, gitignored).
+
+## Picture (in progress)
+- `render_media.sh` rebuilds `public/films/west-reading/` from the NTSB report and the PUC complaint (both public domain).
+- `remotion/tee3d.tsx`: the hero, the Cherry Street section in inches from the record (W71–W74); RECONSTRUCTION always.
+- `remotion/scenes/open.tsx`: **the cold open, 0:00–1:00, built and checked one frame a second** (two rounds).
+  Fixed in round 2: brackets now inside an svg (BracketLock is an SVG group); the 100°F spec lands fixed (no roll);
+  place and date chips off Fig. 11's own labels; both tees framed; the method shot reads three different pages
+  (cover, complaint with ALLEGATION, p. 50's 2002 bulletin highlighted on "warnings"); section tags 1.5.1 and 1.7.1.
+- **Slot to fill:** sentence 7 ("A crewmember recalled...") shows Fig. 3 until the NTSB board-meeting spans arrive
+  (`research/board_meeting_spans.md`; the phone's fetch_media job has been stuck in running/ since 22 DEC 18:21 IST,
+  fetch_clip waits behind it; the owner chose not to stop it).
+- Next: Act I (sentences 13–27: the afternoon, the explosion, the question), then Acts II–V per the treatment's beat
+  sheet and its "Screen text after fairness v1" (T1–T14); SI beside every unit; then sound, the 720p cut, slide_audit.

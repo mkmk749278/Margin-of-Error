@@ -28,6 +28,9 @@ import {AirCheck, CaravanCheck, SpeedTraceCheck} from '../films/bering-air-445/r
 import {Act4 as BeringAct4, ACT4_TO as BERING_ACT4_TO} from '../films/bering-air-445/remotion/scenes/act4';
 import {Act2 as BeringAct2, ACT2_TO as BERING_ACT2_TO} from '../films/bering-air-445/remotion/scenes/act2';
 import {Act3 as BeringAct3, ACT3_TO as BERING_ACT3_TO} from '../films/bering-air-445/remotion/scenes/act3';
+import {TeeCheck as WestTeeCheck} from '../films/west-reading/remotion/dev';
+import {WestReadingFilm, FILM_FRAMES as WEST_FILM_FRAMES} from '../films/west-reading/remotion/film';
+import {Open as WestOpen, OPEN_FRAMES as WEST_OPEN_FRAMES} from '../films/west-reading/remotion/scenes/open';
 import {BeringFilm, FILM_FRAMES as BERING_FILM_FRAMES} from '../films/bering-air-445/remotion/film';
 import {Open as BeringOpen, OPEN_FRAMES as BERING_OPEN_FRAMES} from '../films/bering-air-445/remotion/scenes/open';
 
@@ -62,6 +65,11 @@ export const Root: React.FC = () => (
 		<Folder name="Potomac">
 			<Composition id="Potomac" component={Potomac} durationInFrames={POTOMAC_FRAMES} fps={video.fps} width={video.width} height={video.height} />
 			<Composition id="PotomacXCheck" component={PotomacXCheck} durationInFrames={3} fps={video.fps} width={video.width} height={video.height} />
+		</Folder>
+		<Folder name="WestReading">
+			<Composition id="WestReadingFilm" component={WestReadingFilm} durationInFrames={WEST_FILM_FRAMES} fps={video.fps} width={video.width} height={video.height} />
+			<Composition id="WestOpen" component={WestOpen} durationInFrames={WEST_OPEN_FRAMES} fps={video.fps} width={video.width} height={video.height} />
+			<Composition id="WestTeeCheck" component={WestTeeCheck} durationInFrames={240} fps={video.fps} width={video.width} height={video.height} />
 		</Folder>
 		<Folder name="Bering">
 			<Composition id="BeringFilm" component={BeringFilm} durationInFrames={BERING_FILM_FRAMES} fps={video.fps} width={video.width} height={video.height} />
