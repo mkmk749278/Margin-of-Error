@@ -21,3 +21,7 @@ Found in round 6, fixed in round 7 (blocks 7200, 9000 and 28800 only):
 **Round 7 checked** (`west-reading_r7_720p.mp4`, run 51471590529): 891.42 s picture and sound, -14.0 LUFS, -1.3 dBFS; both fixes seen in the cut;
 the four joins are continuous; no flash or freeze of 2.9 s or more in the new blocks; the unchanged picture is identical to round 6 where compared.
 Ready for the owner's approval.
+
+**4K master checked, 24 DEC 2026** (`west-reading_master_4k.mp4`, run 51516793395, 60 blocks): 3840x2160, 60 fps, 53,485 frames, 891.42 s
+picture and sound, H.264 at 17.9 Mbit/s, -14.0 LUFS, -1.3 dBFS. Every frame compared with the approved round 7 at 720p: mean SSIM 0.978, lowest
+0.934, none out of place, and the 59 joins no lower than 0.951. Full-size crops of a report page and the 3D trench are clean.
