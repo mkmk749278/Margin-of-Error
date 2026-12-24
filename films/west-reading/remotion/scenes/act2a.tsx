@@ -160,7 +160,7 @@ const ShotLayers: React.FC = () => {
 	void steamUnder;
 	return (
 		<AbsoluteFill style={{opacity: k}}>
-			<Tee3D width={W} height={H} cam={cam} cap={0} newTee={0} steel={steel} plastic={plastic} tees={tees} privates={priv} steamLit={steamLit} soil={1} asphalt={0} exposure={1.7} />
+			<Tee3D width={W} height={H} cam={cam} cap={1} newTee={0} steel={steel} plastic={plastic} tees={tees} privates={priv} steamLit={steamLit} soil={1} asphalt={0} exposure={1.7} />
 			<Recon />
 			<Pop f={f} at={F.nineteen29} style={{left: 96, top: 150}}>
 				<Chip text="1911 · STEEL MAIN" tone={colors.ink} size={36} />
@@ -221,7 +221,8 @@ const ShotRetire: React.FC = () => {
 	]);
 	const k = vis(f, CUT.retire, CUT.fig5, 12, 10);
 	const nt = prog(f, F.new35 - 12, F.new35 + 14);
-	const cap = prog(f, F.cap36 - 4, F.screwed + 26);
+	// in service it is capped; the crew opens it to retire it; the cap goes back on the words
+	const cap = Math.max(1 - prog(f, wf(35, 'replaced') - 6, wf(35, 'replaced') + 24), prog(f, F.cap36 - 4, F.screwed + 26));
 	const gas = prog(f, F.full36 - 10, F.pressure36 + 10);
 	const psi = tween(f, F.full36 - 6, F.pressure36 + 8, 0, 53, ease.camera);
 	return (

@@ -299,7 +299,7 @@ const ShotFig17: React.FC<{iw: number; ih: number}> = ({iw, ih}) => {
 	const k = vis(f, CUT.fig17, CUT.p72 + 12, 12, 10);
 	return (
 		<AbsoluteFill style={{opacity: k}}>
-			<Photo src={media('fig17_steam.png')} iw={iw} ih={ih} from={CUT.fig17} to={CUT.p72 + 12} focus={[0.35, 0.5]} z0={1.0} z1={1.3} credit="NTSB PIR-25-01 · FIG. 17 · PALMER'S STEAM PIPE" />
+			<Photo src={media('fig17_steam.png')} iw={iw} ih={ih} from={CUT.fig17} to={CUT.p72 + 12} focus={[0.35, 0.5]} z0={1.0} z1={1.3} credit="NTSB PIR-25-01 · FIG. 17 · PALMER'S STEAM PIPE" creditStyle={{right: undefined, left: 96}} />
 			<Pop f={f} at={F.fifth} style={{left: 96, top: 120}}>
 				<Chip text="WALL < 20% OF ORIGINAL · NTSB" tone={colors.red} size={36} />
 			</Pop>

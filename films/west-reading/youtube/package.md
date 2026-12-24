@@ -1,6 +1,6 @@
 # West Reading: YouTube package (PLAYBOOK §13.7)
 
-**Status: draft, checked against the 720p round 6 cut (24 DEC 2026). Not released.** The owner still approves: the cut, the 4K, the title, the
+**Status: draft, checked against the 720p round 7 cut (24 DEC 2026). Not released.** The owner still approves: the cut, the 4K, the title, the
 right-of-reply notes and the release date. Every fact below is a confirmed row of `claims.csv`.
 
 ## Title (approved with the treatment, 22 DEC 2026)
