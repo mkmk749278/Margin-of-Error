@@ -1,7 +1,7 @@
 # Channel Shorts: "It Was in the Report" (PLAYBOOK §13.5b)
 
 Status, 24 DEC 2026: the owner recorded the NTSB-first versions below (Marcus, three takes, every word as written). **CS2 Boeing is
-public:** https://youtu.be/-nmKPckJPks (23 DEC, 18:41 UTC). **CS3 Titan** is uploaded, public from
+public:** https://youtu.be/-nmKPckJPks (23 DEC, 18:41 UTC). **CS3 Titan** is public (confirmed 17:10 UTC) since
 24 DEC 2026, 17:00 UTC (owner's word): https://youtu.be/S9ou_m_50y8. CS1 is a finished file, not uploaded.
 Build: `scripts/channel_short_audio.py` (pauses tightened, bed, -14 LUFS), composition `Channel-<id>` (`remotion/`), media in `media_manifest.csv`.
 Next: Studio -> Related video (not in the API); read stayed-to-watch, average % viewed and subscribers after 7 days.
