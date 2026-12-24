@@ -17,3 +17,7 @@ Found in round 6, fixed in round 7 (blocks 7200, 9000 and 28800 only):
 - 2:22-2:51: with the hovering cap gone, the 1982 tee in service stood open. It is capped now, as the report describes a tee in service;
   the crew opens it on "replaced" and the cap goes back on for the retirement.
 - 8:13-8:24: the credit covered the NTSB's tape measure; it is on the left now.
+
+**Round 7 checked** (`west-reading_r7_720p.mp4`, run 51471590529): 891.42 s picture and sound, -14.0 LUFS, -1.3 dBFS; both fixes seen in the cut;
+the four joins are continuous; no flash or freeze of 2.9 s or more in the new blocks; the unchanged picture is identical to round 6 where compared.
+Ready for the owner's approval.
