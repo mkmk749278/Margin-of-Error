@@ -44,7 +44,7 @@ first**: case, angle, narration and story building carry the film; everything el
 Run `python3 scripts/channel_stats.py` (this channel's token only) and read the numbers before any work: what is
 working, what is going wrong, what to change. **The goal until monetisation: watch hours and subscribers** (1,000
 subscribers and 4,000 public watch hours; 8,000 for applications from 01 FEB 2027). Long-form earns the hours, Shorts
-earn the subscribers, case choice and packaging earn both. Current read: `docs/research/2026-11-09_channel_review.md`.
+earn the subscribers, case choice and packaging earn both. Current read: `docs/research/2026-12-24_channel_read.md`.
 
 **Read the Opportunity Radar at the start of every session** (owner, 12 DEC 2026: grow every day against the competition and the real world): `scripts/radar.sh pull` shows the COMMON section (all projects) and this channel's section from Drive `My Drive/Radar/` (Gemini's daily Doc, Claude's `where_we_are.md`, the daily `scorecard.csv`). Act on what fits, add a dated line under this project's notes in `radar/where_we_are.md`, then `scripts/radar.sh push`. Never write personal details there.
 

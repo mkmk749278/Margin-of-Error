@@ -8,7 +8,7 @@ description: Hand a finished Margin of Error cut or master to the phone-only own
 Rules: `CLAUDE.md`; PLAYBOOK §1 (delivery), §13 (package, launch, comments), §13.7 (checklist).
 
 1. **Video to Drive:** `scripts/upload_gdrive.sh --sub <slug> FILE…` (needs `GDRIVE_RCLONE_TOKEN`; if missing, say so
-   and stop). Review cuts at 720p; the final as the 4K master plus a 1080p copy. Links private.
+   and stop). Review cuts at 720p; the final as the 4K master only (no 1080p copy; owner, 24 DEC 2026). Links private.
 2. **Files with SendUserFile:** the contact sheet, the round's `_check.md` or picture gate, the SRT.
 3. **YouTube package (final films)** in `films/<slug>/youtube/`:
    - the three locked titles, one per angle and one shared promise (re-run the promise check, §5.1), each word on a

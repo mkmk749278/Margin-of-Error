@@ -31,7 +31,7 @@ carried over from earlier production work are written as our own, with the measu
 - **Google Drive is the delivery shelf.** Channel folder **`Margin-of-Error`** at the top of My Drive, one folder per
   film (`Margin-of-Error/<slug>/`), channel art in `_Channel/`. `scripts/upload_gdrive.sh --sub <slug> FILE…` finds or
   uses the pinned folder id `1-_G3XZkhZNlziKrdMrc3baMqOFcxjcfn`; text files can go through the Google Drive connector. Never write in any other
-  top-level folder. Deliver the 4K master and a 1080p copy (the phone plays the 1080p one smoothly).
+  top-level folder. Deliver the 4K master only: no 1080p copy (owner, 24 DEC 2026).
   **Our own OAuth client (06 DEC 2026):** the Drive scripts and workflows use the channel's own Google OAuth client
   when `GDRIVE_CLIENT_ID` and `GDRIVE_CLIENT_SECRET` are set (Claude environment and GitHub Actions secrets, beside
   `GDRIVE_RCLONE_TOKEN`), and then drop the upload throttle. The owner mints all three on the phone with
@@ -1558,6 +1558,8 @@ source. This replaces cuts from a film (§13.5). First batch: three (the vision 
   understands; then the exact line in the report, highlighted; the last 4 s say who we are and loop to the start.
 - **Prove accuracy, don't claim it:** the page is on screen. Never the NTSB's seal, never wording that suggests it works
   with us. Boeing's factory photo (AIR-25-04 Fig. 18) stays a labelled RECONSTRUCTION: say "a photo", never "this photo".
+- *Measured 24 DEC 2026:* film-cut Shorts sent 2 viewers to a film in 3,781 views, and 0 subscribed. A Short is judged by subscribers
+  and by who stayed, not by views alone (`docs/research/2026-12-24_channel_read.md`).
 - **Read after 7 days:** share who stayed, average percentage viewed, subscribers gained. Scripts: `films/channel-shorts/`.
 - The two old-form Bering Air Shorts (`9vx1B3uj7Ak`, `RNodZlx_tV0`) are held private with no schedule.
 
