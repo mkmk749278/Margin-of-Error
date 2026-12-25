@@ -11,9 +11,10 @@ return_path: titan-warned/handoff/from_gemini.md
 One reply in two parts. Part 1 first.
 
 ## Files in Drive to inspect
-- `narration.md`: the full narration as the voice will read it (attached). About 1,990 words, about 14 minutes.
+- `narration.md`: the full narration as the voice will read it (attached). About 2,330 words plus five hearing clips in the witnesses' own voices, about 16 to 17 minutes (version 2, after an independent fact and fairness pass)
 - `claims.csv`: every fact with its source record and exact quote (attached).
 - `treatment.md`: the approved treatment and beat sheet (attached).
+This request replaces an earlier copy of 22:44 IST: use only the files attached here.
 
 **The case:** in February 2018 the US workplace safety agency emailed the Coast Guard about OceanGate, the company behind the Titan submersible. The Coast
 Guard's own 2025 report found the email was not received. Titan imploded on 18 JUN 2023.
@@ -27,11 +28,11 @@ A US airline pilot, a UK civil engineer, a Canadian finance analyst, someone who
 3. Any line that sounds like commentary, outrage or an AI script; any US body not explained for UK viewers; any line a listener would mishear.
 4. Does anyone (the CEO who died, the two agencies, the Canadian ministry, the fired director) come out worse or better than claims.csv supports?
 5. Is it clear that the 2018 complaint was about the first hull, and that no report says the email would have saved anyone?
-6. Scores 1-10 per viewer: watch to the end, trust, subscribe. Then `verdict: APPROVED` or `verdict: CHANGES` with a numbered list.
+6. Length: name any paragraph that drags. Don't propose cutting a line that gives a party's own answer: those are there for fairness.
+7. Scores 1-10 per viewer: watch to the end, trust, subscribe. Then `verdict: APPROVED` or `verdict: CHANGES` with a numbered list.
 
 ### Part 2: real footage and photos
-1. Find the official recordings, whole videos only: the Coast Guard's Titan hearing of SEPTEMBER 2024, day of 17 SEP (David Lochridge) and the day the former
-   Coast Guard Reserve member who worked for OceanGate testified; the Coast Guard's AUG 2025 report release; Coast Guard recovery and St. John's footage;
+1. Find the official recordings, whole videos only: the Coast Guard's Titan hearing of SEPTEMBER 2024, day of 17 SEP (David Lochridge) and and 27 SEP (a former Coast Guard Reserve member): we already have clips of both, so only extra views of the room and the board; the Coast Guard's AUG 2025 report release; Coast Guard recovery and St. John's footage;
    the Transportation Safety Board of Canada's JUNE 2026 report release; NTSB material on Titan.
 2. Real footage of places and things, public domain or Creative Commons: Coast Guard headquarters in Washington, the US Department of Labor building, Seattle and Everett waterfront,
    St. John's harbour, a government office mail room or in-tray, the federal court in Norfolk, Virginia, deep-sea water column shots (NOAA Ocean Exploration).
