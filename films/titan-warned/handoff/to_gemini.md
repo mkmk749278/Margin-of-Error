@@ -1,42 +1,41 @@
 ---
 repo: Margin-of-Error
 slug: titan-warned
-task_type: thumbnail
-created_ist: 2026-12-25 22:45 IST
+task_type: narration-review
+created_ist: 2026-12-26 09:00 IST
 return_path: titan-warned/handoff/from_gemini.md
 ---
 
-# Request for Gemini: thumbnail, titan-warned (Part 1) and an independent treatment review (Part 2)
+# Request for Gemini: narration-review (Part 1) and media-scout (Part 2), titan-warned
 
-One reply in two parts. Part 1 first; the images matter most.
+One reply in two parts. Part 1 first.
 
 ## Files in Drive to inspect
-- The brief with the promise: attached as `brief.md` (handoff/ folder)
-- The treatment to review: attached as `treatment.md`
-- Facts the images and the film may use: attached as `claims.csv`
+- `narration.md`: the full narration as the voice will read it (attached). About 1,990 words, about 14 minutes.
+- `claims.csv`: every fact with its source record and exact quote (attached).
+- `treatment.md`: the approved treatment and beat sheet (attached).
+
+**The case:** in February 2018 the US workplace safety agency emailed the Coast Guard about OceanGate, the company behind the Titan submersible. The Coast
+Guard's own 2025 report found the email was not received. Titan imploded on 18 JUN 2023.
+**Locked package:** "Titan: The 2018 Email the Coast Guard Never Received" with thumbnail `UNDELIVERED` (an envelope sinking past a submersible).
 
 ## Specific checks requested
-### Part 1: make the three thumbnail images
-1. Concepts, from the promise (a 2018 email about OceanGate was sent to the Coast Guard and never received):
-   main **A, word `UNDELIVERED`** (red): one sealed plain white paper envelope sinking through dark blue-green deep water, lit from above by a
-   shaft of light, close and large; behind and below it a small generic white cylindrical research submersible with its lights on. No stamp text, no address, no seal.
-   challenger 1 **B, words `NEVER ARRIVED`** ("NEVER" red, "ARRIVED" white): an empty wire in-tray on a plain wooden government-style desk in warm
-   morning light, sharp in the foreground; through the window behind it, soft, a generic white submersible on a harbour dock.
-   challenger 2 **C, words `11 CASES AHEAD`** ("11" amber, the rest white): a tall leaning stack of plain manila folders with no writing, seen from the side, the
-   bottom one with a small photo-like corner showing the white shape of a submersible sticking out.
-   Same promise, different composition and words.
-2. 16:9, 2560x1440 preferred (at least 1280x720), photographic and broadcast-level: natural light, one hero subject readable at phone size in one
-   second, the words exactly as given (big, heavy, high contrast), bottom-right corner empty (the duration badge).
-3. Honest: the submersible is generic, never a copy of the real Titan; no real person's face, no company or agency logo, seal, flag or livery; no
-   fake email, document, screenshot, record id or date. No dark slide look, no neon, no HUD readouts.
-4. Save them in Drive `Margin-of-Error/titan-warned/thumbnails/` as `thumb_a_undelivered.png`, `thumb_b_never_arrived.png`,
-   `thumb_c_11_cases.png`, and reply with their links.
+### Part 1: the narration, as five viewers
+A US airline pilot, a UK civil engineer, a Canadian finance analyst, someone who has watched two big Titan films, and a casual US viewer on a TV.
+1. Do the first three sentences keep the title's promise? Is there a new hook by 0:30?
+2. Where would each viewer stop watching? Quote the line, and give the smallest fix using only rows in claims.csv.
+3. Any line that sounds like commentary, outrage or an AI script; any US body not explained for UK viewers; any line a listener would mishear.
+4. Does anyone (the CEO who died, the two agencies, the Canadian ministry, the fired director) come out worse or better than claims.csv supports?
+5. Is it clear that the 2018 complaint was about the first hull, and that no report says the email would have saved anyone?
+6. Scores 1-10 per viewer: watch to the end, trust, subscribe. Then `verdict: APPROVED` or `verdict: CHANGES` with a numbered list.
 
-### Part 2: review the treatment
-Read `treatment.md` as three viewers: someone who has already watched two big Titan films, a UK engineer, and a casual US viewer on a TV.
-1. Would each click title 1 with thumbnail A? If not, which pair, and why?
-2. Does the cold open keep the title's promise in the first 10 seconds? Where would each viewer leave? Name the beat.
-3. A story of emails and offices can feel dry. Name the two weakest beats and one better picture or turn for each, using only the listed records.
-4. Is anything unfair to a person or an agency, or stated more strongly than its claims.csv row?
-5. Search YouTube: has any film above 50,000 views already told the story of the 2018 email that the Coast Guard did not receive? Link it.
-6. One change that would most improve the film. Scores 1-10 per viewer: click, watch to the end, trust.
+### Part 2: real footage and photos
+1. Find the official recordings, whole videos only: the Coast Guard's Titan hearing of SEPTEMBER 2024, day of 17 SEP (David Lochridge) and the day the former
+   Coast Guard Reserve member who worked for OceanGate testified; the Coast Guard's AUG 2025 report release; Coast Guard recovery and St. John's footage;
+   the Transportation Safety Board of Canada's JUNE 2026 report release; NTSB material on Titan.
+2. Real footage of places and things, public domain or Creative Commons: Coast Guard headquarters in Washington, the US Department of Labor building, Seattle and Everett waterfront,
+   St. John's harbour, a government office mail room or in-tray, the federal court in Norfolk, Virginia, deep-sea water column shots (NOAA Ocean Exploration).
+3. For each: URL, publisher, length, licence, which beat it serves, the credit line, and how you know it shows what it says. Name whole videos, not timestamps.
+4. One click-to-copy Termux line for the whole videos, in exactly this form:
+   curl -sL https://raw.githubusercontent.com/mkmk749278/Margin-of-Error/main/scripts/termux_fetch_to_drive.sh | bash -s -- titan-warned "URL" "URL"
+Never victims' faces, no reposts, no AI-generated images or video. OceanGate's own promotional footage only as a lead, not for use.

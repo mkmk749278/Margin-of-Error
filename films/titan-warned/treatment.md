@@ -1,6 +1,6 @@
 # Titan, the undelivered email: treatment v2 (25 DEC 2026; after the independent review, `review/gemini_thumbnail_check.md`)
 
-## The promise (locks when the owner approves)
+## The promise: LOCKED (owner approved treatment v2, titles and thumbnails, 26 DEC 2026 IST)
 In February 2018 a US safety investigator emailed the Coast Guard about OceanGate. The Coast Guard's own report found it was never received,
 and follows who else was told in the five years before Titan imploded.
 Main pair: **Titan: The 2018 Email the Coast Guard Never Received** + A `UNDELIVERED`. Challengers in `brief.md`.
