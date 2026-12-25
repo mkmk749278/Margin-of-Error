@@ -1,7 +1,7 @@
 # Titan, the undelivered email: narration v2 (after the fact and fairness pass)
 
-About 2,330 words for the voice, plus five hearing clips in the witnesses' own voices: about 16 to 17 minutes. Voice text: `vo.txt` (`vo_lint` passes); lines marked
-HEARING CLIP are not read by the narrator (spare readings in `spares.txt`). Every fact sits on a confirmed `claims.csv` row (T01-T99). Length: over the
+About 2,340 words for the voice, plus five hearing clips in the witnesses' own voices: about 16 to 17 minutes. Voice text: `vo.txt` (`vo_lint` passes); lines marked
+HEARING CLIP are not read by the narrator (spare readings in `spares.txt`). Every fact sits on a confirmed `claims.csv` row (T01-T100). Length: over the
 treatment's 14:50 because the fairness pass added each side's answer and the first hull's crewed dives; each addition is a new fact.
 
 ## Promise check on the opening (0:00-0:45): PASS
@@ -9,9 +9,9 @@ The email, sent and never received, is in the first three sentences (T09, T10, F
 
 ## Signature moments, as written
 1. "Those arrived. Those were forwarded. This one was not."
-2. "So now, two people were relying on the same message."
+2. "So now, two people thought it was being handled."
 3. The replies in Lochridge's own voice: "eleven cases that are older than yours".
-4. 12 DEC 2018: the chief executive dives alone, deeper than the Titanic. "The next day, the complaint was closed."
+4. DEC 2018: the chief executive dives alone, deeper than the Titanic. "The same week, the complaint was closed."
 5. "Now, the board says, there is someone on duty to read it."
 
 ## The narration
@@ -53,7 +53,7 @@ Nine days later, Osha wrote to Lochridge. In September twenty twenty-four, at th
 > **HEARING CLIP L1 (real voice, public record):** We sent a letter to you and OceanGate, notifying you that Osha will be investigating your complaint of retaliation. The U - S Coast Guard has also been notified of your complaint.
 
 
-What was there for the Coast Guard to find? Not yet an illegal trip. That February, Titan was still being tested in shallow water. What there was, was a plan.
+What was there for the Coast Guard to find? Not yet a paying passenger. That February, Titan was still being tested in shallow water. What there was, was a plan.
 
 Under American law, a submersible that carries even one paying passenger must be inspected by the Coast Guard. OceanGate never applied for an inspection of either Titan hull. It never registered them, with any state, or any country.
 
@@ -61,7 +61,7 @@ The question was not a new one. In twenty twelve, two Coast Guard offices, in Mi
 
 The label changed. The payment did not. The board of investigation found the company used it to conceal illegal passenger operations. That is an inquiry's finding, not a court's. The company's co-founder testified that he had been open about the idea with the Coast Guard.
 
-And the rules left very little room to say yes. Coast Guard policy lets certified passenger submersibles go no deeper than one hundred and fifty feet. The Titanic is more than twelve thousand feet down.
+And the rules left very little room to say yes. At the time, Coast Guard policy limited certified passenger submersibles to one hundred and fifty feet. The Titanic is more than twelve thousand feet down.
 
 The seats already had a price. In early twenty seventeen, OceanGate announced trips to the Titanic at one hundred and five thousand, one hundred and twenty-nine dollars each. It was the cost of a first-class suite on the Titanic's only voyage, adjusted for inflation. The chief executive, Stockton Rush, said all fifty-four places for the next year were filled. That was more than five million dollars, for a submersible that was not yet finished.
 
@@ -73,9 +73,9 @@ Mr. Rush, he testified, said that Titan would be registered in the Bahamas, and 
 
 That is one man's account, given under oath. He said he felt Mr. Rush was trying either to intimidate him, or to impress him. Mr. Rush died on board Titan, and cannot answer it.
 
-The reservist resigned. He told the board he had considered notifying the Coast Guard himself, and had not. Titan had not yet dived, so as he saw it, no rule had been broken. Later, he learned that Lochridge had filed a complaint. He assumed that it would take that route.
+The reservist resigned. He told the board he had considered notifying the Coast Guard himself, and had not. Titan had not yet dived, so as he saw it, no rule had been broken. Later, he learned that Lochridge had filed a complaint. He testified that he assumed Osha would get involved, and the Coast Guard too, if it was passed on.
 
-So now, two people were relying on the same message.
+So now, two people thought it was being handled.
 
 
 In June, OceanGate sued Lochridge. It accused him, among other things, of breaking a confidentiality agreement by sharing information with Osha. He wrote to his investigator. This was the reply.
@@ -84,15 +84,15 @@ In June, OceanGate sued Lochridge. It accused him, among other things, of breaki
 
 At the end of August, he asked again. The answer came the same day.
 
-> **HEARING CLIP L3 (real voice, public record):** I have not started actively investigating your complaint. I still have several other older complaints that I'm trying to finish up.
+> **HEARING CLIP L3 (real voice, public record):** I have not started actively investigating your complaint. I still have other older complaints that I'm trying to finish up.
 
 The investigator later told the inquiry that his office had been extremely backlogged. The lawsuit, he said, had been a big red flag.
 
 By then, Lochridge had sued OceanGate in return. In November, they settled. There was no ruling, and he testified that no money changed hands. But the settlement required him to withdraw his complaint.
 
-On the twelfth of December, in the Bahamas, Stockton Rush took that first hull down, alone, to three thousand nine hundred and thirty-nine metres. That is deeper than the Titanic.
+In December, in the Bahamas, Stockton Rush took that first hull down, alone, to three thousand nine hundred and thirty-nine metres. That is deeper than the Titanic.
 
-The next day, the complaint was closed.
+The same week, the complaint was closed.
 
 And the investigation that the email said was being conducted? The board found that Osha never started it. Osha has said that it did open one.
 
@@ -107,7 +107,7 @@ In April twenty nineteen, Mr. Rush took three more people down in that same hull
 
 The next month, a pilot shone a light behind the hull's lining, and saw a crack. A former director of engineering said it ran about four feet. The board found that the company told no government authority about it. The hull was later retired.
 
-That is what cuts the other way. The hull Lochridge complained about never went to the Titanic. But while his complaint sat in a queue, people were diving in it.
+That is what cuts the other way. The hull Lochridge complained about never went to the Titanic. But in twenty eighteen, while his complaint sat in a queue, people were already diving in it.
 
 A second hull was built to replace it, using titanium end pieces from the first. And something else carried over. The board found there was no independent oversight of Titan.
 
@@ -143,7 +143,7 @@ Stockton Rush. Paul-Henri Nargeolet. Shahzada Dawood. Suleman Dawood. Hamish Har
 
 The Osha investigator told the inquiry that a few days later, he was reading an article, and recognized the name. OceanGate. The case came back to him. Looking back, he called it an accident waiting to happen.
 
-Would that email have saved them? None of these reports says so. The N - T - S - B, America's accident investigator, put the probable cause inside the company: an inadequate engineering process, that never established how strong the hull really was. It also named American rules, and international guidance, that were not enough to hold OceanGate to the industry's standards.
+Would that email have saved them? None of these reports says so. The N - T - S - B, America's accident investigator, put the probable cause inside the company: an inadequate engineering process, that never established how strong the hull really was. It also named, as contributing, American rules and international guidance that were not enough to hold OceanGate to the industry's standards.
 
 But the Coast Guard's board did look at its own side. The absence of a timely Osha investigation, it wrote, combined with a lack of effective communication between the two agencies, was a missed opportunity to step in, before that first hull was tested. Early intervention may have led OceanGate to comply with the rules, or to abandon its plans for the Titanic.
 
