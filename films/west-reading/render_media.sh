@@ -15,6 +15,7 @@ fig() { cp "$t/fig-$1.png" "$OUT/$2.png"; echo "$2"; }
 fig 015-003 fig03_pipes      # Palmer-owned pipes: steam, condensate, chocolate conduits (NTSB)
 fig 017-004 fig04_plan       # gas system and Palmer pipes, plan (NTSB)
 fig 019-005 fig05_tees       # the retired 1982 tee and the 2021 replacement on the main (NTSB)
+fig 026-006 fig06_valves    # valves involved in the response (NTSB)
 fig 029-007 fig07_tee        # Aldyl A service tee components (NTSB)
 fig 035-009 fig09_barhole    # bar hole readings (NTSB)
 fig 038-010 fig10_smoke      # smoke from the conduit (NTSB)

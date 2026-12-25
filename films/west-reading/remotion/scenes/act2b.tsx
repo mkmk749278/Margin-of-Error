@@ -5,7 +5,7 @@ import {Exhibit} from '../../../../lib/remotion/Exhibit';
 import {lead} from '../../../../lib/remotion/Kinetic';
 import {ease, tween} from '../../../../lib/remotion/motion';
 import {Chip, media, Pop, T, vis} from '../kit';
-import {Photo} from '../shared';
+import {Photo, PopChip} from '../shared';
 import {sf, wf} from '../timing';
 import {SceneDef} from './types';
 
@@ -135,6 +135,7 @@ const ShotP75: React.FC = () => {
 			{f < P75B + 10 ? (
 				<AbsoluteFill style={{opacity: kA}}>
 					<Exhibit
+						bezel={{top: 92, bottom: 165}}
 						page={PAGE}
 						start={CUT.p75}
 						push={{from: CUT.p75 + 4, to: F.rated, focus: {x: L1998.x - 30, y: L1998.y - 40, w: L1998.w + 60, h: LOVER.y + LOVER.h - L1998.y + 80}}}
@@ -142,7 +143,7 @@ const ShotP75: React.FC = () => {
 							{...L1998, start: F.nineteen48 - 15, draw: 30},
 							{...LOVER, start: F.overstated - 30, draw: F.eighties - F.overstated + 20},
 						]}
-						label="PIR-25-01 · P. 75"
+						label="PIR-25-01 · P. 64"
 						source="NTSB PIR-25-01, SECTION 2.3"
 						move="rostrum"
 					>
@@ -153,6 +154,7 @@ const ShotP75: React.FC = () => {
 			{f >= P75B ? (
 				<AbsoluteFill style={{opacity: kB}}>
 					<Exhibit
+						bezel={{top: 152, bottom: 165}}
 						page={PAGE}
 						start={P75B}
 						push={{from: P75B + 2, to: F.two51, focus: {x: LFOUR.x - 30, y: LFOUR.y - 40, w: L2002.w + 60, h: L2007.y + L2007.h - LFOUR.y + 80}}}
@@ -161,12 +163,13 @@ const ShotP75: React.FC = () => {
 							{...L2002, start: F.named - 20, draw: F.same51 - F.named + 20},
 							{...L2007, start: F.seven52 - 15, draw: F.delrin52 - F.seven52 + 20},
 						]}
-						label="PIR-25-01 · P. 75"
+						label="PIR-25-01 · P. 64"
 						source="NTSB PIR-25-01, SECTION 2.3"
 						move="rostrum"
 					>
 						<Img src={media('pir_p75.png')} style={{width: PAGE.w, height: PAGE.h}} />
 					</Exhibit>
+					<PopChip at={F.same51} text={'NTSB: "THE SAME MATERIAL AS THE RETIRED BUILDING 2 SERVICE TEE"'} top={92} />
 				</AbsoluteFill>
 			) : null}
 			<YearBar f={f} o={lead(f, F.nineteen48 - 8, 10)} />
@@ -180,6 +183,7 @@ const ShotP76: React.FC = () => {
 	return (
 		<AbsoluteFill style={{opacity: k, background: colors.void}}>
 			<Exhibit
+				bezel={{top: 152, bottom: 0}}
 				page={PAGE}
 				start={CUT.p76}
 				push={{from: CUT.p76 + 4, to: F.risk54, focus: {x: LRANK.x - 30, y: LRANK.y - 40, w: LRANK.w + 60, h: LSAME.y + LSAME.h - LRANK.y + 80}}}
@@ -187,13 +191,13 @@ const ShotP76: React.FC = () => {
 					{...LRANK, start: F.rank - 20, draw: 34},
 					{...LSAME, start: F.same54 - 30, draw: F.counter - F.same54 + 40},
 				]}
-				label="PIR-25-01 · P. 76"
+				label="PIR-25-01 · P. 65"
 				source="NTSB PIR-25-01, SECTION 2.3"
 				move="rostrum"
 			>
 				<Img src={media('pir_p76.png')} style={{width: PAGE.w, height: PAGE.h}} />
 			</Exhibit>
-			<Pop f={f} at={F.counter} style={{right: 110, top: 120}}>
+			<Pop f={f} at={F.counter} style={{right: 110, top: 88}}>
 				<Chip text="NTSB FINDING · RISK MODEL" tone={colors.amber} size={36} />
 			</Pop>
 		</AbsoluteFill>
@@ -206,6 +210,7 @@ const ShotP78: React.FC = () => {
 	return (
 		<AbsoluteFill style={{opacity: k, background: colors.void}}>
 			<Exhibit
+				bezel={{top: 152, bottom: 0}}
 				page={PAGE}
 				start={CUT.p78}
 				push={{from: CUT.p78 + 4, to: F.leaking, focus: {x: LCAPS.x - 30, y: LCAPS.y - 40, w: LCAPS.w + 60, h: LNOT.y + LNOT.h - LCAPS.y + 80}}}
@@ -213,7 +218,7 @@ const ShotP78: React.FC = () => {
 					{...LCAPS, start: F.leaking - 30, draw: F.serious - F.leaking + 50},
 					{...LNOT, start: F.not57 - 20, draw: F.weighed - F.not57 + 20},
 				]}
-				label="PIR-25-01 · P. 78"
+				label="PIR-25-01 · P. 67"
 				source="NTSB PIR-25-01, SECTION 2.3"
 				move="rostrum"
 			>

@@ -149,7 +149,7 @@ const L73EMP = box(72, 656, 539, 717);
 const ShotEmp: React.FC = () => (
 	<Doc src="pir_p73.png" from={CUT.emp} to={CUT.since + 12} pushTo={F.chief130} focus={around(L73CEO, L73EMP)} hl={[{...L73CEO, start: F.chief130 - 20, draw: F.evacuate130 - F.chief130 + 20}, {...L73EMP, start: F.some131 - 10, draw: F.instructions - F.some131, steps: [wf(131, 'employees'), wf(131, 'attendance'), wf(131, 'survivor'), wf(131, "supervisor's")]}]} label="PIR-25-01 · P. 62" source="NTSB PIR-25-01, SECTION 2.2.2 · INTERVIEWS">
 		<PopChip at={F.chief130} text="PALMER'S CEO · TO THE NTSB" top={180} />
-		<PopChip at={F.some131} text="EMPLOYEES · TO THE NTSB" top={246} />
+		<PopChip at={F.some131} text="BUILDING 1 EMPLOYEES · TO THE NTSB" top={246} />
 	</Doc>
 );
 
@@ -202,9 +202,9 @@ const L37PEN = box(72, 589, 536, 688);
 const ShotPuc: React.FC = () => {
 	const f = useCurrentFrame();
 	return (
-		<Doc src="complaint_p37.png" from={CUT.puc} to={CUT.law + 12} pushTo={F.two138} focus={around(L37PEN, L37PEN)} hl={[{...box(72, 589, 536, 605), start: wf(138, 'seeks') - 14, draw: 22}, {...box(72, 616, 536, 632), start: wf(138, 'two') - 14, draw: 22}, {...box(72, 644, 471, 660), start: wf(138, 'million') - 14, draw: 22}, {...box(72, 672, 527, 688), start: wf(138, 'maximum') - 14, draw: 22}]} label="PA PUC DOCKET C-2026-3061133 · P. 35" source="PA PUC BUREAU OF INVESTIGATION & ENFORCEMENT · FORMAL COMPLAINT">
-			<Honesty text="ALLEGATIONS · PENDING · UGI HAS ANSWERED" style={{left: 96, top: 120, fontSize: 32}} />
-			<Pop f={f} at={F.mediation139} style={{right: 110, top: 180}}>
+		<Doc head={156} src="complaint_p37.png" from={CUT.puc} to={CUT.law + 12} pushTo={F.two138} focus={around(L37PEN, L37PEN)} hl={[{...box(72, 589, 536, 605), start: wf(138, 'seeks') - 14, draw: 22}, {...box(72, 616, 536, 632), start: wf(138, 'two') - 14, draw: 22}, {...box(72, 644, 471, 660), start: wf(138, 'million') - 14, draw: 22}, {...box(72, 672, 527, 688), start: wf(138, 'maximum') - 14, draw: 22}]} label="PA PUC DOCKET C-2026-3061133 · P. 35" source="PA PUC BUREAU OF INVESTIGATION & ENFORCEMENT · FORMAL COMPLAINT">
+			<Honesty text="ALLEGATIONS · PENDING · UGI HAS ANSWERED" style={{left: 96, top: 92, fontSize: 32}} />
+			<Pop f={f} at={F.mediation139} style={{right: 110, top: 92}}>
 				<Chip text="IN MEDIATION · AS OF DEC 2026" tone={colors.amber} size={36} />
 			</Pop>
 		</Doc>
@@ -249,7 +249,6 @@ const ShotAdb: React.FC = () => {
 };
 
 // ── 146–150: UGI's own estimate, Table 3, p. 58 ─────────────────────────────────────────────────────────────
-const T3 = box(72, 372, 532, 546);
 const T3TOT = box(383, 531, 423, 546);
 const T3POT = box(386, 487, 420, 501);
 const T3RET = box(481, 487, 510, 501);
@@ -257,14 +256,19 @@ const T3UNK = box(473, 531, 518, 546);
 const ShotT3: React.FC = () => {
 	const f = useCurrentFrame();
 	return (
-		<Doc src="pir_p58.png" from={CUT.t3} to={CUT.ugi + 12} pushTo={F.estimate146} focus={around(T3, T3)} hl={[{...T3TOT, start: F.six147 - 16, draw: 20}, {...T3POT, start: F.eightysix - 16, draw: 20}, {...T3RET, start: F.retired147 - 16, draw: 20}, {...T3UNK, start: F.unknown148 - 16, draw: 20}]} label="PIR-25-01 · P. 47 · TABLE 3" source="NTSB PIR-25-01 · UGI ESTIMATE AFTER THE ACCIDENT">
+		<Doc foot={290} src="pir_p58.png" from={CUT.t3} to={CUT.ugi + 12} pushTo={F.estimate146} focus={around(box(72, 338, 532, 560), box(72, 338, 532, 560))} hl={[{...T3TOT, start: F.six147 - 16, draw: 20}, {...T3POT, start: F.eightysix - 16, draw: 20}, {...T3RET, start: F.retired147 - 16, draw: 20}, {...T3UNK, start: F.unknown148 - 16, draw: 20}]} label="PIR-25-01 · P. 47 · TABLE 3" source="NTSB PIR-25-01 · UGI ESTIMATE AFTER THE ACCIDENT">
 			<PopChip at={F.estimate146} text="UGI'S OWN ESTIMATE" top={180} />
-			<Pop f={f} at={F.seven147} style={{right: 110, bottom: 210}}>
-				<Chip text="ABOUT 1 IN 7 ACTIVE SERVICES · POTENTIAL ALDYL A" tone={colors.amber} size={30} style={{background: 'rgba(10,13,18,0.92)'}} />
-			</Pop>
-			<Pop f={f} at={F.near150} style={{right: 110, bottom: 150}}>
-				<Chip text="NEAR HEAT · NOT IN THE TABLE" tone={colors.red} size={30} style={{background: 'rgba(10,13,18,0.92)'}} />
-			</Pop>
+			{([
+				[F.six147, '617,069', 'ACTIVE SERVICE LINES', colors.ink],
+				[F.eightysix, '86,891', 'MAY BE ALDYL A · 1 IN 7', colors.amber],
+				[F.retired147, '6,482', 'RETIRED · MAY BE ALDYL A', colors.amber],
+				[F.unknown148, 'UNKNOWN', 'ALL RETIRED LINES', colors.red],
+			] as [number, string, string, string][]).map(([at, v, l, tone], i) => (
+				<div key={v} style={{position: 'absolute', left: 96 + i * 436, top: 838, width: 420, opacity: lead(f, at - 8, 10)}}>
+					<div style={T(84, {fontWeight: 700, color: tone, fontVariantNumeric: 'tabular-nums'})}>{v}</div>
+					<div style={T(26, {color: colors.ink})}>{l}</div>
+				</div>
+			))}
 		</Doc>
 	);
 };
@@ -274,7 +278,7 @@ const Count: React.FC<{f: number; at: number; to: number; label: string; tone: s
 	const v = Math.round(tween(f, at - 8, at + 14, 0, to, ease.camera));
 	const o = lead(f, at - 8, 10);
 	return (
-		<div style={{position: 'absolute', left: x, top: 380, width: 360, textAlign: 'center', opacity: o}}>
+		<div style={{position: 'absolute', left: x, top: 215, width: 350, minHeight: 250, textAlign: 'center', opacity: o, background: 'rgba(10,13,18,0.82)', border: `1px solid ${colors.border}`, padding: '8px 6px 14px'}}>
 			<div style={T(150, {fontWeight: 700, color: tone, fontVariantNumeric: 'tabular-nums'})}>{v}</div>
 			<div style={T(30, {color: colors.ink})}>{label}</div>
 		</div>
@@ -286,19 +290,20 @@ const ShotUgi: React.FC = () => {
 	const fixed = prog(f, F.four155 - 8, F.four155 + 14);
 	return (
 		<AbsoluteFill style={{opacity: k}}>
-			<Tee3D width={W} height={H} cam={{pos: [-30, 30, -70], look: [-14, 6, 8], fov: 38}} cap={0} crack={1} newTee={1} ball={0} soil={1} asphalt={0} steamLit={lead(f, F.steam152, 14)} exposure={1.5} />
-			<div style={{position: 'absolute', inset: 0, background: 'rgba(10,13,18,0.38)'}} />
+			<Tee3D width={W} height={H} cam={{pos: [-30 + 16 * tween(f, CUT.ugi, CUT.end, 0, 1, ease.camera), 30 - 10 * tween(f, CUT.ugi, CUT.end, 0, 1, ease.camera), -70], look: [-14, 6, 8], fov: 38}} cap={0} crack={1} newTee={1} ball={0} soil={1} asphalt={0} steamLit={lead(f, F.steam152, 14)} exposure={2.4} />
+			<div style={{position: 'absolute', inset: 0, background: 'rgba(10,13,18,0.16)'}} />
+			<Recon />
 			<div style={{position: 'absolute', left: 96, top: 120, opacity: lead(f, F.recording, 10)}}>
 				<Chip text="UGI · SINCE THE EXPLOSION · RETIRED TEES NOW RECORDED AND FIXED WHEN UNCOVERED" tone={colors.cyan} size={30} />
 			</div>
 			<Count f={f} at={F.thirtyfour} to={34} label="CUSTOMERS CONTACTED" tone={colors.ink} x={100} />
 			<Count f={f} at={F.fourteen} to={14} label="LOCATIONS TO INVESTIGATE" tone={colors.amber} x={480} />
 			<Count f={f} at={F.five154} to={5} label="WITH OLDER PLASTIC" tone={colors.red} x={860} />
-			<div style={{position: 'absolute', left: 1230, top: 380, width: 480, textAlign: 'center', opacity: lead(f, F.four155 - 8, 10)}}>
-				<div style={T(150, {fontWeight: 700, color: colors.cyan, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap'})}>{`${Math.round(4 * fixed)} / 5`}</div>
+			<div style={{position: 'absolute', left: 1240, top: 215, width: 480, minHeight: 250, textAlign: 'center', background: 'rgba(10,13,18,0.82)', border: `1px solid ${colors.border}`, padding: '8px 6px 14px', opacity: lead(f, F.four155 - 8, 10)}}>
+				<div style={T(150, {fontWeight: 700, color: colors.cyan, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap'})}>{`${Math.round(4 * fixed)}/5`}</div>
 				<div style={T(30, {color: colors.ink})}>FIXED BY 30 JUN 2025</div>
 			</div>
-			<div style={{position: 'absolute', left: 96, bottom: 120, ...T(26, {color: colors.ink})}}>UGI RESPONSE TO NTSB RECOMMENDATION P-25-17 · AS REPORTED TO THE NTSB</div>
+			<div style={{position: 'absolute', left: 96, bottom: 120, background: 'rgba(10,13,18,0.82)', padding: '4px 12px', ...T(26, {color: colors.ink})}}>UGI RESPONSE TO NTSB RECOMMENDATION P-25-17 · AS REPORTED TO THE NTSB</div>
 		</AbsoluteFill>
 	);
 };
@@ -306,21 +311,23 @@ const ShotUgi: React.FC = () => {
 // ── 156–160: the fitting, the rating, no reading; one utility counted, the rest encouraged ──────────────────────
 const E_A: Cam = {pos: [-5, 7, -15], look: [0, 3, 0], fov: 32};
 const E_B: Cam = {pos: [-26, 40, -88], look: [-10, 6, 8], fov: 38};
+const E_C: Cam = {pos: [-34, 52, -112], look: [-10, 6, 8], fov: 38};
 const ShotEnd: React.FC = () => {
 	const f = useCurrentFrame();
 	const cam = camOn(f, [
 		{frame: CUT.end, cam: E_A},
 		{frame: F.one158 - 20, cam: E_A},
 		{frame: F.require160, cam: E_B},
+		{frame: FILM_FRAMES, cam: E_C},
 	]);
 	const k = vis(f, CUT.end, FILM_FRAMES, 12, 1);
 	const fade = prog(f, CUT.outro - 30, CUT.outro);
 	return (
 		<AbsoluteFill style={{opacity: k, background: colors.void}}>
-			<div style={{position: 'absolute', inset: 0, opacity: 1 - fade}}>
+			<div style={{position: 'absolute', inset: 0, opacity: 1 - 0.78 * fade}}>
 				<Tee3D width={W} height={H} cam={cam} cap={0} crack={1} newTee={1} ball={0} soil={1} asphalt={0} heat={0.25} exposure={1.5} />
-				<Recon />
 				<Thermo f={f} o={1 - prog(f, F.one158 - 30, F.one158)} noteAt={F.measurement157} />
+				<div style={{opacity: 1 - fade}}>
 				<Pop f={f} at={F.hundred156} style={{left: 96, top: 120}}>
 					<Chip text="RATED FOR 100°F (38°C)" tone={colors.amber} size={36} />
 				</Pop>
@@ -333,9 +340,11 @@ const ShotEnd: React.FC = () => {
 				<Pop f={f} at={F.require160} style={{left: 96, top: 294}}>
 					<Chip text="NOT REQUIRED" tone={colors.red} size={36} />
 				</Pop>
+				</div>
 			</div>
-			<div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: fade}}>
-				<div style={{fontFamily: 'Inter', fontWeight: 800, fontSize: 64, letterSpacing: '0.22em', color: colors.ink}}>MARGIN OF ERROR</div>
+			<Recon />
+			<div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'flex-start', justifyContent: 'center', paddingTop: 170, opacity: fade}}>
+				<div style={{fontFamily: 'Inter', fontWeight: 800, fontSize: 64, letterSpacing: '0.22em', color: colors.ink, transform: `scale(${1 + 0.05 * tween(f, CUT.outro - 30, FILM_FRAMES, 0, 1, (t) => t)})`}}>MARGIN OF ERROR</div>
 			</div>
 		</AbsoluteFill>
 	);

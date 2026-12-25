@@ -160,7 +160,7 @@ const ShotLayers: React.FC = () => {
 	void steamUnder;
 	return (
 		<AbsoluteFill style={{opacity: k}}>
-			<Tee3D width={W} height={H} cam={cam} cap={0} newTee={0} steel={steel} plastic={plastic} tees={tees} privates={priv} steamLit={steamLit} soil={1} asphalt={0} exposure={1.7} />
+			<Tee3D width={W} height={H} cam={cam} cap={1} newTee={0} steel={steel} plastic={plastic} tees={tees} privates={priv} steamLit={steamLit} soil={1} asphalt={0} exposure={1.7} />
 			<Recon />
 			<Pop f={f} at={F.nineteen29} style={{left: 96, top: 150}}>
 				<Chip text="1911 · STEEL MAIN" tone={colors.ink} size={36} />
@@ -172,7 +172,7 @@ const ShotLayers: React.FC = () => {
 				<Chip text="STEEL ABANDONED" tone={colors.ink} size={30} />
 			</Pop>
 			<Pin cam={cam} at={[0, P.teeTop, -0.8]} text="SERVICE TEE → BUILDING 2" o={lead(f, F.tee31, 12) * (1 - prog(f, F.private32 - 10, F.private32 + 10))} dx={70} dy={-120} tone={colors.cyan} size={30} />
-			<Pin cam={cam} at={[P.conduits[0][0], P.conduits[0][1] + 3, -6]} text="CHOCOLATE PIPE CONDUITS · PALMER" o={lead(f, F.chocolate, 12) * (1 - prog(f, F.crossed - 10, F.crossed + 10))} dx={-40} dy={-120} tone={colors.ink} size={30} />
+			<Pin cam={cam} at={[P.conduits[0][0], P.conduits[0][1] + 3, -6]} text="CHOCOLATE PIPE CONDUITS · PALMER" o={lead(f, F.chocolate, 12) * (1 - prog(f, F.crossed - 10, F.crossed + 10))} dx={-40} dy={200} tone={colors.ink} size={30} />
 			<Pin cam={cam} at={[P.steam[0], P.steam[1] + P.steamR, -6]} text="STEAM PIPE · PALMER" o={lead(f, F.steam32, 12) * (1 - prog(f, F.crossed + 10, F.crossed + 30))} dx={60} dy={-110} tone={colors.amber} size={30} />
 			<Dim a={[ax, ay]} b={[bx, by]} k={kx} label="23 IN (58 cm) WEST" tone={colors.amber} side="below" />
 			<Dim a={[cx, cy]} b={[dx, dy]} k={ky} label="15 IN (38 cm) ABOVE" tone={colors.red} />
@@ -221,7 +221,8 @@ const ShotRetire: React.FC = () => {
 	]);
 	const k = vis(f, CUT.retire, CUT.fig5, 12, 10);
 	const nt = prog(f, F.new35 - 12, F.new35 + 14);
-	const cap = prog(f, F.cap36 - 4, F.screwed + 26);
+	// in service it is capped; the crew opens it to retire it; the cap goes back on the words
+	const cap = Math.max(1 - prog(f, wf(35, 'replaced') - 6, wf(35, 'replaced') + 24), prog(f, F.cap36 - 4, F.screwed + 26));
 	const gas = prog(f, F.full36 - 10, F.pressure36 + 10);
 	const psi = tween(f, F.full36 - 6, F.pressure36 + 8, 0, 53, ease.camera);
 	return (
@@ -274,7 +275,7 @@ const ShotSoap: React.FC = () => {
 				{ring > 0 ? <ellipse cx={rx} cy={ry} rx={150 * ring + 40} ry={(150 * ring + 40) * 0.5} fill="none" stroke={ok > 0.5 ? colors.cyan : colors.ink} strokeWidth={4} strokeDasharray="14 10" opacity={0.9} /> : null}
 			</svg>
 			<Pop f={f} at={F.passed} style={{left: rx + 190, top: ry - 30}}>
-				<Chip text="SOAP TEST · PASSED · 2021" tone={colors.cyan} size={36} />
+				<Chip text="CAPPED AND LEAK TESTED · 2021" tone={colors.cyan} size={36} />
 			</Pop>
 		</AbsoluteFill>
 	);
@@ -341,8 +342,8 @@ const Scale: React.FC<{f: number; o: number; land: number; pulse?: number[]}> = 
 				<div key={t} style={{position: 'absolute', left: x + 32, top: yOf(t) - 17, ...T(28, {color: colors.ink})}}>{`${t}°F`}</div>
 			))}
 			<div style={{position: 'absolute', left: x + 32, top: yOf(100) - 74, opacity: lineK, ...T(36, {color: colors.amber, fontWeight: 700})}}>100°F (38°C)</div>
-			<div style={{position: 'absolute', left: x + 32, top: yOf(100) + 12, opacity: lineK, ...T(26, {color: colors.amber})}}>MAX GROUND TEMP · SPEC</div>
-			<div style={{position: 'absolute', left: x - 12, top: bot + 14, ...T(26, {color: colors.ink})}}>NTSB PIR-25-01 · 1.5.1</div>
+			<div style={{position: 'absolute', left: x + 32, top: yOf(100) + 12, opacity: lineK, ...T(26, {color: colors.amber})}}>GROUND MAX · SPEC</div>
+			<div style={{position: 'absolute', left: x - 12, top: bot + 14, ...T(26, {color: colors.ink})}}>PIR-25-01 · 1.5.1</div>
 		</div>
 	);
 };
@@ -369,6 +370,7 @@ const ShotSpec: React.FC = () => {
 
 // ── 44–46: stress, temperature, the material itself; the capped tower at main pressure every hour ─────────────────
 const D_A: Cam = {pos: [-16, 12, -40], look: [-10, 6, 4], fov: 38};
+const D_C: Cam = {pos: [-3, 6.5, -19], look: [-2.5, 3.4, 1], fov: 34};
 const D_B: Cam = {pos: [-8, 9, -30], look: [-6, 4, 2], fov: 36};
 const ShotDrivers: React.FC = () => {
 	const f = useCurrentFrame();
@@ -376,6 +378,8 @@ const ShotDrivers: React.FC = () => {
 		{frame: CUT.drivers, cam: D_A},
 		{frame: F.material44 + 20, cam: D_A},
 		{frame: F.tower45 + 10, cam: D_B},
+		{frame: F.hour - 6, cam: D_B},
+		{frame: F.outside46 + 10, cam: D_C},
 		{frame: CUT.end, cam: D_B},
 	]);
 	const k = vis(f, CUT.drivers, CUT.end + 10, 12, 10);

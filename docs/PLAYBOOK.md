@@ -31,7 +31,7 @@ carried over from earlier production work are written as our own, with the measu
 - **Google Drive is the delivery shelf.** Channel folder **`Margin-of-Error`** at the top of My Drive, one folder per
   film (`Margin-of-Error/<slug>/`), channel art in `_Channel/`. `scripts/upload_gdrive.sh --sub <slug> FILE…` finds or
   uses the pinned folder id `1-_G3XZkhZNlziKrdMrc3baMqOFcxjcfn`; text files can go through the Google Drive connector. Never write in any other
-  top-level folder. Deliver the 4K master and a 1080p copy (the phone plays the 1080p one smoothly).
+  top-level folder. Deliver the 4K master only: no 1080p copy (owner, 24 DEC 2026).
   **Our own OAuth client (06 DEC 2026):** the Drive scripts and workflows use the channel's own Google OAuth client
   when `GDRIVE_CLIENT_ID` and `GDRIVE_CLIENT_SECRET` are set (Claude environment and GitHub Actions secrets, beside
   `GDRIVE_RCLONE_TOKEN`), and then drop the upload throttle. The owner mints all three on the phone with
@@ -860,6 +860,15 @@ block of regulatory history drifted. Ask for two takes of a re-take and keep the
 - `Exhibit.tsx`: a page in 2.5D (`perspective: 1000px`) that slides onto the desk, pulls in to a focus rectangle and
   draws highlights; the tag names the source (docket, filing, record id). Real scans as `<Img>` children; our own
   transcriptions are labelled `TRANSCRIPTION`.
+- **The page number on the tag is the one printed on the page, never the PDF's** (24 DEC 2026). Before the first render, crop every
+  page image's foot beside its label, and check each section number against the report's headings. *Why:* West Reading ran four
+  rounds with 24 labels 11 pages off and seven wrong section numbers; a viewer who opened the report would not have found the line.
+- **Point at the right building before you name it** (24 DEC 2026). An aerial that names a building carries a bracket on it, checked against
+  the report's own map and photographs, neighbours included. *Why:* West Reading said "Building 2 exploded" over Building 1 for three
+  rounds, and the first correction offered took in the apartment building next door.
+- **A label that names a person never sits over footage of someone else**, and a dated plate never sits on a photograph from another day.
+  *Why:* "PALMER'S CEO" was over a table of NTSB staff, and the explosion's date was on a photograph taken a month later.
+- **A readout appears on its number; it doesn't count up from 0** when the values in between were never measured ("0 PSIG, per Palmer").
 - `Telemetry.tsx`: `Readout` (rows with `warn`/`fail` thresholds that turn amber and red, every row sourced or
   ILLUSTRATIVE), `Clock` (a running timestamp), `TimelineBar` (events lighting up as the head passes).
 - `motion.ts`: `tween`, `envelope`, `settle` (the channel spring), `microPush`, `shudder`. `sfx.ts`: cue names.
@@ -1539,6 +1548,21 @@ isn't what the report says; here's the report; watch the film"), voiced with Mar
 `Reel`. The same file serves Instagram and Shorts (the end card says FULL INVESTIGATION ON YOUTUBE, which reads on
 both). First one: EP4, https://youtu.be/4igl4ERkZBk, public 12 NOV 2026.
 
+### 13.5b Channel Shorts: "It Was in the Report" (owner, 23 DEC 2026)
+**New Shorts sell the channel, not one film:** our work, our accuracy, the official record (NTSB, Coast Guard) named as the
+source. This replaces cuts from a film (§13.5). First batch: three (the vision Short, Boeing, Titan), then read the numbers.
+- *Why:* the first eight Shorts (3,654 views) brought 0 subscribers. Their picture filled a third of the frame under a fixed
+  headline, and most lost a third to half of their viewers by halfway. The one that held (40 of 41 s) told a plain human
+  story: the machine knew, the crew wasn't told.
+- **Form:** full-frame 9:16, 20-25 s, no intro. 0-2 s the real photo, page or recording; then one warning anyone
+  understands; then the exact line in the report, highlighted; the last 4 s say who we are and loop to the start.
+- **Prove accuracy, don't claim it:** the page is on screen. Never the NTSB's seal, never wording that suggests it works
+  with us. Boeing's factory photo (AIR-25-04 Fig. 18) stays a labelled RECONSTRUCTION: say "a photo", never "this photo".
+- *Measured 24 DEC 2026:* film-cut Shorts sent 2 viewers to a film in 3,781 views, and 0 subscribed. A Short is judged by subscribers
+  and by who stayed, not by views alone (`docs/research/2026-12-24_channel_read.md`).
+- **Read after 7 days:** share who stayed, average percentage viewed, subscribers gained. Scripts: `films/channel-shorts/`.
+- The two old-form Bering Air Shorts (`9vx1B3uj7Ak`, `RNodZlx_tV0`) are held private with no schedule.
+
 ### 13.5a Instagram reels (owner, 2026-11-12)
 A reel is **its own script**, not a cut of a Short: Instagram has no related-video link, so the reel's whole job is
 to make the viewer go and search for the film. **Set up the case, keep back the answer** (owner, 12 NOV: "make it
@@ -2050,6 +2074,19 @@ the legal risk.
   before the bar rises; no bar height before its number is said. (4) *Truncated quotes end with an ellipsis.*
   (5) *Attribution on screen too:* a claim the record disputes reads "SAID …" on screen, as it does in the narration.
 
+**24 DEC 2026, West Reading round 3 audit**
+- *Labels sat on the printed text of almost every page.* **Rule:** documents use `Exhibit`'s `bezel` (dark margins above and below the
+  paper); a chip, clock or timeline lives there, never on the paper. In a film's `Doc`, count the label rows and let the margin grow.
+- *A texture that tiles is seen as wallpaper.* **Rule:** the hero's largest surface gets one texture that never repeats, and one cue
+  that names the place without a label (here the road's asphalt and gravel cut through).
+- *Events above ground were told over the underground model.* **Rule:** the picture is where the sentence is. USGS / USDA aerials
+  (imagery.nationalmap.gov, public domain, dated tiles) show any US site before an accident.
+
+**23 DEC 2026, West Reading round 1 review**
+- *A procedural texture can say the wrong material.* The hero's soil had sine bands and a tile stretched sideways; every
+  gate passed and it read as wooden boards in a third of the film. **Rule:** show one still of each hero material with no
+  labels and ask what it is before any scene is built on it; textures tile at the same size on every face, no bands.
+
 **23 DEC 2026, West Reading build and the owner's pause**
 - *Broader packaging and picture when the channel resumes (owner).* Titles and thumbnails pass a two-second test with
   someone who is not an engineer; documents are brief proof between moving pictures; the documented disagreement is told
@@ -2059,13 +2096,18 @@ the legal risk.
   real footage and lit 3D brought it to 46% and 21 s. **Rule:** plan the footage slots in the treatment, before the document
   scenes are built.
 - *A one-frame black flash can be in the code.* At a cut, the new scene's outer layer was already opaque while its first
-  photo was still at zero opacity. The render's flash check caught it twice in the same place. **Rule:** the first picture
+  photo was still at zero opacity. The render's flash check caught it twice in the same place. (Again on 24 DEC: an overlay's aerial photo at
+  opacity 0 on its first frame, caught by `render_shards.mjs` at 6038.) **Rule:** the first picture
   inside an opaque scene never fades in; a flash that repeats at the same frame is a bug, not a renderer fault.
 - *A sync audit of 0 failures is not proof of choreography.* On this film 414 of the 884 cues are small camera accents
   generated to fill gaps. **Rule:** before the cut goes to the owner, read `scenes/choreography/` and replace accents with
   a real picture change wherever a sentence has only accents.
 
 ## 17. Decisions and open questions
+
+- **A cut audit needs small parts (24 DEC 2026):** Gemini's Drive reader stops at 10 MB a file, so a 720p cut (about 690 MB) can't be
+  opened and the audit comes back as a QUESTION. Send the cut as 480p parts of about 111 s (video 520 kb/s, audio 80 kb/s) with their
+  start and end times in the file names, plus a mono MP3 of the whole mix, in `<slug>/review-rN/`; small text is still judged by us at 720p.
 
 ### 17.1 Owner's decisions
 1. **2026-11-02: the repo stays public; nothing in it names the owner or other channels.**

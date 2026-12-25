@@ -38,7 +38,8 @@ The film says, attributing each point to its record:
 4. The PUC enforcement bureau's complaint of March 2026 alleges UGI knew of the factory's lines in 1968 and 1982 and
    that its design manual did not consider the operating temperature of older plastic exposed to outside heat. The film
    calls these allegations every time, says UGI filed an answer admitting or denying each one, and that the case is in
-   mediation.
+   mediation. The film's description also reports the complaint's allegation that a 2005 edition of UGI's manual covered older plastic
+   pipe near buried steam lines and that later editions removed that section.
 5. UGI's own response after the NTSB report (that it fully cooperated and works with customers who run steam lines), and
    its reported work since: recording and fixing retired tees, and contacting 34 steam customers, finding 14 locations
    for a closer look, older plastic at 5, and 4 of those 5 fixed by the end of June 2025.

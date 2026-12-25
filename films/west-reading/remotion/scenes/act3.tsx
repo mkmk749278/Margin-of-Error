@@ -117,7 +117,7 @@ const L78PROC = box(72, 350, 531, 396);
 const L78FIND = box(72, 397, 537, 490);
 
 const ShotCrew: React.FC = () => (
-	<Doc src="pir_p78.png" from={CUT.crew} to={CUT.unseen + 12} pushTo={F.recalled} focus={around(L78CREW, L78CREW)} hl={[{...L78CREW, start: F.crewmember - 20, draw: F.steam59 - F.crewmember + 30}]} label="PIR-25-01 · P. 78" source="NTSB PIR-25-01, SECTION 2.3" />
+	<Doc src="pir_p78.png" from={CUT.crew} to={CUT.unseen + 12} pushTo={F.recalled} focus={around(L78CREW, L78CREW)} hl={[{...L78CREW, start: F.crewmember - 20, draw: F.steam59 - F.crewmember + 30}]} label="PIR-25-01 · P. 67" source="NTSB PIR-25-01, SECTION 2.3" />
 );
 
 // ── 60: he did not see the pipe itself ──────────────────────────────────────────────────────────────────────────
@@ -130,7 +130,7 @@ const ShotUnseen: React.FC = () => {
 		{frame: CUT.onecall + 10, cam: U_B},
 	]);
 	const k = vis(f, CUT.unseen, CUT.onecall + 12, 12, 10);
-	const ghost = 1 - 0.75 * prog(f, F.not60 - 6, F.see + 10);
+	const ghost = 1 - prog(f, F.not60 - 6, F.see + 10);
 	return (
 		<AbsoluteFill style={{opacity: k}}>
 			<Tee3D width={W} height={H} cam={cam} cap={1} newTee={1} privates={ghost} soil={1} asphalt={0} exposure={1.5} />
@@ -144,13 +144,13 @@ const ShotUnseen: React.FC = () => {
 const L17CALL = box(72, 482, 518, 496);
 const L17READ = box(72, 560, 522, 606);
 const ShotOneCall: React.FC = () => (
-	<Doc src="pir_p17.png" from={CUT.onecall} to={CUT.proc + 12} pushTo={F.digsafe} focus={around(L17CALL, L17READ)} hl={[{...L17CALL, start: F.digsafe - 20, draw: 30}, {...L17READ, start: F.reading62 - 24, draw: F.require - F.reading62 + 40}]} label="PIR-25-01 · P. 17" source="NTSB PIR-25-01, SECTION 1.1.2">
+	<Doc src="pir_p17.png" from={CUT.onecall} to={CUT.proc + 12} pushTo={F.digsafe} focus={around(L17CALL, L17READ)} hl={[{...L17CALL, start: F.digsafe - 20, draw: 30}, {...L17READ, start: F.reading62 - 24, draw: F.require - F.reading62 + 40}]} label="PIR-25-01 · P. 6" source="NTSB PIR-25-01, SECTION 1.1.2">
 		<PopChip at={F.digsafe} text="PA ONE CALL · THE STATE'S DIG-SAFE LINE" />
 	</Doc>
 );
 
 const ShotProc: React.FC = () => (
-	<Doc src="pir_p78.png" from={CUT.proc} to={CUT.street + 12} pushTo={F.records63} focus={around(L78PROC, L78FIND)} hl={[{...L78PROC, start: F.records63 - 30, draw: F.procedure63 - F.records63 + 40}, {...L78FIND, start: F.found64 - 20, draw: F.identified - F.found64 + 40}]} label="PIR-25-01 · P. 78" source="NTSB PIR-25-01, SECTION 2.3">
+	<Doc src="pir_p78.png" from={CUT.proc} to={CUT.street + 12} pushTo={F.records63} focus={around(L78PROC, L78FIND)} hl={[{...L78PROC, start: F.records63 - 30, draw: F.procedure63 - F.records63 + 40}, {...L78FIND, start: F.found64 - 20, draw: F.identified - F.found64 + 40}]} label="PIR-25-01 · P. 67" source="NTSB PIR-25-01, SECTION 2.3">
 		<PopChip at={F.found64} text="NTSB CONCLUSION" />
 	</Doc>
 );
@@ -187,7 +187,7 @@ const DOCKET = 'PA PUC DOCKET C-2026-3061133';
 const ShotSecond: React.FC = () => {
 	const f = useCurrentFrame();
 	return (
-		<Doc src="complaint_p1.png" page={COMPLAINT} from={CUT.second} to={CUT.p8 + 12} pushTo={F.second67 + 40} focus={{x: 100, y: 80, w: 1245, h: 760}} hl={[]} label={DOCKET} source="PA PUC BUREAU OF INVESTIGATION AND ENFORCEMENT · COMPLAINT, 18 MAR 2026">
+		<Doc foot={215} src="complaint_p1.png" page={COMPLAINT} from={CUT.second} to={CUT.p8 + 12} pushTo={F.second67 + 40} focus={{x: 100, y: 80, w: 1245, h: 760}} hl={[]} label={DOCKET} source="PA PUC BUREAU OF INVESTIGATION AND ENFORCEMENT · COMPLAINT, 18 MAR 2026">
 			<Honesty text="ALLEGATIONS · PENDING" o={lead(f, F.second67, 12)} style={{left: 96, bottom: 140}} />
 		</Doc>
 	);
@@ -200,17 +200,17 @@ const Labels: React.FC<{big?: boolean}> = ({big}) => {
 	return <Honesty text={big ? LABEL : 'ALLEGATION · PENDING'} o={1} style={{left: 96, bottom: 140, fontSize: big ? 30 : 36, transform: `scale(${1 + 0.04 * Math.max(0, 1 - Math.abs(f - F.allegations70) / 20)})`, transformOrigin: 'left bottom'}} />;
 };
 const ShotP8: React.FC = () => (
-	<Doc src="complaint_p8.png" from={CUT.p8} to={CUT.p9 + 10} pushTo={F.complaint68} focus={around(L8_25, L8_25)} hl={[{...L8_25, start: F.knew - 20, draw: F.sixtyeight - F.knew + 30}]} label={DOCKET} source="COMPLAINT ¶ 25 · 18 MAR 2026">
+	<Doc foot={215} src="complaint_p8.png" from={CUT.p8} to={CUT.p9 + 10} pushTo={F.complaint68} focus={around(L8_25, L8_25)} hl={[{...L8_25, start: F.knew - 20, draw: F.sixtyeight - F.knew + 30}]} label={DOCKET} source="COMPLAINT ¶ 25 · 18 MAR 2026">
 		<Labels />
 	</Doc>
 );
 const ShotP9: React.FC = () => (
-	<Doc src="complaint_p9.png" from={CUT.p9} to={CUT.p30 + 12} pushTo={F.eightytwo68 - 10} focus={around(L9_29, box(108, 91, 537, 162))} hl={[{...L9_29, start: F.again68 - 6, draw: F.eightytwo68 - F.again68 + 24}]} label={DOCKET} source="COMPLAINT ¶ 29 · 18 MAR 2026" inF={10}>
+	<Doc foot={215} src="complaint_p9.png" from={CUT.p9} to={CUT.p30 + 12} pushTo={F.eightytwo68 - 10} focus={around(L9_29, box(108, 91, 537, 162))} hl={[{...L9_29, start: F.again68 - 6, draw: F.eightytwo68 - F.again68 + 24}]} label={DOCKET} source="COMPLAINT ¶ 29 · 18 MAR 2026" inF={10}>
 		<Labels />
 	</Doc>
 );
 const ShotP30: React.FC = () => (
-	<Doc src="complaint_p30.png" from={CUT.p30} to={CUT.med + 12} pushTo={F.manual69} focus={around(L30_176, L30_176)} hl={[{...L30_176, start: F.manual69 - 30, draw: F.heat69 - F.manual69 + 40}]} label={DOCKET} source="COMPLAINT ¶ 176 · 18 MAR 2026">
+	<Doc foot={215} src="complaint_p30.png" from={CUT.p30} to={CUT.med + 12} pushTo={F.manual69} focus={around(L30_176, L30_176)} hl={[{...L30_176, start: F.manual69 - 30, draw: F.heat69 - F.manual69 + 40}]} label={DOCKET} source="COMPLAINT ¶ 176 · 18 MAR 2026">
 		<Labels big />
 	</Doc>
 );
@@ -220,7 +220,7 @@ const MED_CAPTION = box(72, 140, 476, 349);
 const ShotMed: React.FC = () => {
 	const f = useCurrentFrame();
 	return (
-		<Doc src="mediation_p1.png" from={CUT.med} to={CUT.p65 + 12} pushTo={F.answer71} focus={MED_CAPTION} hl={[{...box(179, 319, 433, 349), start: F.mediation71 - 20, draw: 26}]} label={DOCKET} source="PA PUC · ORDER TRANSFERRING CASE TO MEDIATION UNIT">
+		<Doc foot={215} src="mediation_p1.png" from={CUT.med} to={CUT.p65 + 12} pushTo={F.answer71} focus={MED_CAPTION} hl={[{...box(179, 319, 433, 349), start: F.mediation71 - 20, draw: 26}]} label={DOCKET} source="PA PUC · ORDER TRANSFERRING CASE TO MEDIATION UNIT">
 			<Honesty text={LABEL} o={1} style={{left: 96, bottom: 140, fontSize: 30}} />
 			<Pop f={f} at={F.said72} style={{right: 110, top: 120}}>
 				<Chip text="UGI STATEMENT · AFTER THE NTSB REPORT" tone={colors.ink} size={30} />
@@ -275,6 +275,7 @@ const ShotP65: React.FC = () => {
 	const f = useCurrentFrame();
 	return (
 		<Doc
+			foot={250}
 			src="pir_p65.png"
 			from={CUT.p65}
 			to={CUT.p92 + 12}
@@ -285,7 +286,7 @@ const ShotP65: React.FC = () => {
 				{...L65PUB, start: F.member75 - 20, draw: 34},
 				{...L65REV, start: F.revoked - 24, draw: F.nine76 - F.revoked + 40},
 			]}
-			label="PIR-25-01 · P. 65"
+			label="PIR-25-01 · P. 54"
 			source="NTSB PIR-25-01, SECTION 1.10"
 		>
 			<ReportsBar f={f} o={lead(f, F.declined - 10, 12)} />
@@ -302,10 +303,10 @@ const ShotP92: React.FC = () => {
 	return (
 		<AbsoluteFill>
 			{f < P92B + 10 ? (
-				<Doc src="pir_p92.png" from={CUT.p92} to={P92B + 10} pushTo={F.responsive} focus={around(box(72, 87, 534, 133), L92RESP)} hl={[{...L92RESP, start: F.responsive - 24, draw: 34}]} label="PIR-25-01 · P. 92" source="NTSB PIR-25-01, SECTION 2.7" />
+				<Doc src="pir_p92.png" from={CUT.p92} to={P92B + 10} pushTo={F.responsive} focus={around(box(72, 87, 534, 133), L92RESP)} hl={[{...L92RESP, start: F.responsive - 24, draw: 34}]} label="PIR-25-01 · P. 81" source="NTSB PIR-25-01, SECTION 2.7" />
 			) : null}
 			{f >= P92B ? (
-				<Doc src="pir_p92.png" from={P92B} to={CUT.end + 12} pushTo={F.recognized + 10} focus={around(L92REC, L92REC)} hl={[{...L92REC, start: F.recognized - 24, draw: F.change78 - F.recognized + 40}]} label="PIR-25-01 · P. 92" source="NTSB PIR-25-01, SECTION 2.7" inF={10}>
+				<Doc src="pir_p92.png" from={P92B} to={CUT.end + 12} pushTo={F.recognized + 10} focus={around(L92REC, L92REC)} hl={[{...L92REC, start: F.recognized - 24, draw: F.change78 - F.recognized + 40}]} label="PIR-25-01 · P. 81" source="NTSB PIR-25-01, SECTION 2.7" inF={10}>
 					<PopChip at={F.asked78} text="NTSB RECOMMENDATION · TO PENNSYLVANIA" top={180} />
 				</Doc>
 			) : null}

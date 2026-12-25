@@ -1,0 +1,281 @@
+{
+"id": "boeing",
+"duration": 20.8,
+"words": [
+{
+"w": "The",
+"start": 0.0,
+"end": 0.26
+},
+{
+"w": "NTSB",
+"start": 0.26,
+"end": 1.42
+},
+{
+"w": "found",
+"start": 1.42,
+"end": 1.8
+},
+{
+"w": "a",
+"start": 1.8,
+"end": 2.04
+},
+{
+"w": "photo",
+"start": 2.04,
+"end": 2.3
+},
+{
+"w": "in",
+"start": 2.3,
+"end": 2.7
+},
+{
+"w": "Boeing",
+"start": 2.7,
+"end": 2.96
+},
+{
+"w": "workers'",
+"start": 2.96,
+"end": 3.3
+},
+{
+"w": "text",
+"start": 3.3,
+"end": 3.68
+},
+{
+"w": "messages.",
+"start": 3.68,
+"end": 4.2
+},
+{
+"w": "It",
+"start": 4.54,
+"end": 4.56
+},
+{
+"w": "shows",
+"start": 4.56,
+"end": 4.84
+},
+{
+"w": "a",
+"start": 4.84,
+"end": 5.06
+},
+{
+"w": "door",
+"start": 5.06,
+"end": 5.26
+},
+{
+"w": "panel,",
+"start": 5.26,
+"end": 5.66
+},
+{
+"w": "closed.",
+"start": 6.04,
+"end": 6.44
+},
+{
+"w": "Three",
+"start": 6.78,
+"end": 7.02
+},
+{
+"w": "bolt",
+"start": 7.02,
+"end": 7.36
+},
+{
+"w": "positions",
+"start": 7.36,
+"end": 7.82
+},
+{
+"w": "are",
+"start": 7.82,
+"end": 8.08
+},
+{
+"w": "in",
+"start": 8.08,
+"end": 8.24
+},
+{
+"w": "view.",
+"start": 8.24,
+"end": 8.48
+},
+{
+"w": "There",
+"start": 8.82,
+"end": 8.88
+},
+{
+"w": "are",
+"start": 8.88,
+"end": 9.04
+},
+{
+"w": "no",
+"start": 9.04,
+"end": 9.24
+},
+{
+"w": "bolts.",
+"start": 9.24,
+"end": 9.74
+},
+{
+"w": "108",
+"start": 10.08,
+"end": 10.46
+},
+{
+"w": "days",
+"start": 10.46,
+"end": 10.98
+},
+{
+"w": "later,",
+"start": 10.98,
+"end": 11.42
+},
+{
+"w": "that",
+"start": 11.74,
+"end": 11.9
+},
+{
+"w": "panel",
+"start": 11.9,
+"end": 12.3
+},
+{
+"w": "blew",
+"start": 12.3,
+"end": 12.62
+},
+{
+"w": "out",
+"start": 12.62,
+"end": 12.9
+},
+{
+"w": "in",
+"start": 12.9,
+"end": 13.08
+},
+{
+"w": "flight.",
+"start": 13.08,
+"end": 13.4
+},
+{
+"w": "It's",
+"start": 13.74,
+"end": 13.9
+},
+{
+"w": "on",
+"start": 13.9,
+"end": 14.06
+},
+{
+"w": "page",
+"start": 14.06,
+"end": 14.28
+},
+{
+"w": "51",
+"start": 14.28,
+"end": 14.86
+},
+{
+"w": "of",
+"start": 14.86,
+"end": 15.1
+},
+{
+"w": "the",
+"start": 15.1,
+"end": 15.22
+},
+{
+"w": "report.",
+"start": 15.22,
+"end": 15.62
+},
+{
+"w": "We",
+"start": 15.96,
+"end": 16.08
+},
+{
+"w": "read",
+"start": 16.08,
+"end": 16.24
+},
+{
+"w": "the",
+"start": 16.24,
+"end": 16.44
+},
+{
+"w": "record,",
+"start": 16.44,
+"end": 16.74
+},
+{
+"w": "so",
+"start": 16.88,
+"end": 17.06
+},
+{
+"w": "you",
+"start": 17.06,
+"end": 17.24
+},
+{
+"w": "can",
+"start": 17.24,
+"end": 17.42
+},
+{
+"w": "check",
+"start": 17.42,
+"end": 17.56
+},
+{
+"w": "it",
+"start": 17.56,
+"end": 17.7
+},
+{
+"w": "yourself.",
+"start": 17.7,
+"end": 18.2
+},
+{
+"w": "Margin",
+"start": 18.54,
+"end": 18.86
+},
+{
+"w": "of",
+"start": 18.86,
+"end": 19.08
+},
+{
+"w": "Error.",
+"start": 19.08,
+"end": 19.3
+}
+]
+}

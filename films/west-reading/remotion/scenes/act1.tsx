@@ -100,7 +100,7 @@ const Timeline: React.FC<{f: number; o: number; red?: number}> = ({f, o, red = 0
 				<div style={T(92, {fontWeight: 700, color: tone, letterSpacing: 2, fontVariantNumeric: 'tabular-nums', textShadow: `0 0 ${(24 * flash(f, F.t455, 0)).toFixed(1)}px ${colors.red}`})}>{`4:${String(mm).padStart(2, '0')}`}</div>
 			</div>
 			<svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
-				<rect x={x0 - 20} y={938} width={x1 - x0 + 40} height={92} fill="rgba(10,13,18,0.86)" />
+				<rect x={0} y={932} width={W} height={H - 932} fill="rgba(10,13,18,0.95)" />
 				<line x1={x0} y1={968} x2={x1} y2={968} stroke={colors.border} strokeWidth={4} />
 				<line x1={x0} y1={968} x2={xOf(m)} y2={968} stroke={tone} strokeWidth={4} />
 				{ticks.map((t) => {
@@ -170,6 +170,7 @@ const ShotAlarm: React.FC = () => {
 	return (
 		<AbsoluteFill style={{opacity: k, background: colors.void}}>
 			<Exhibit
+				bezel={{top: 252, bottom: 215}}
 				page={P23}
 				start={CUT.alarm}
 				push={{from: CUT.alarm + 4, to: F.alarm, focus: {x: ALARM2.x - 40, y: ALARM1.y - 60, w: ALARM2.w + 80, h: 360}}}
@@ -177,7 +178,7 @@ const ShotAlarm: React.FC = () => {
 					{...ALARM2, start: F.alarm - 40, draw: 40},
 					{...ALARM1, start: F.order - 30, draw: 24},
 				]}
-				label="PIR-25-01 · P. 23"
+				label="PIR-25-01 · P. 12"
 				source="NTSB PIR-25-01, SECTION 1.1.3.2"
 				move="rostrum"
 			>

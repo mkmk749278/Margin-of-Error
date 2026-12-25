@@ -78,49 +78,132 @@ const CameraRig: React.FC<{cam: Cam}> = ({cam}) => {
 	return null;
 };
 
-/** Packed soil: layered fill with stones, by a fixed hash. */
-const vnoise = (x: number, y: number, s: number): number => {
-	const gx = x / s;
-	const gy = y / s;
-	const x0 = Math.floor(gx);
-	const y0 = Math.floor(gy);
-	const tx = gx - x0;
-	const ty = gy - y0;
+/** Lattice noise that wraps every `n` cells, so the texture tiles without a seam. */
+const tnoise = (x: number, y: number, n: number, seed: number): number => {
+	const x0 = Math.floor(x);
+	const y0 = Math.floor(y);
+	const tx = x - x0;
+	const ty = y - y0;
 	const sx = tx * tx * (3 - 2 * tx);
 	const sy = ty * ty * (3 - 2 * ty);
-	const a = hash(x0, y0) + (hash(x0 + 1, y0) - hash(x0, y0)) * sx;
-	const b = hash(x0, y0 + 1) + (hash(x0 + 1, y0 + 1) - hash(x0, y0 + 1)) * sx;
+	const h = (i: number, j: number): number => hash((((i % n) + n) % n) + seed * 131, (((j % n) + n) % n) + seed * 57);
+	const a = h(x0, y0) + (h(x0 + 1, y0) - h(x0, y0)) * sx;
+	const b = h(x0, y0 + 1) + (h(x0 + 1, y0 + 1) - h(x0, y0 + 1)) * sx;
 	return a + (b - a) * sy;
 };
-const useSoil = (): THREE.DataTexture =>
+/** Stones on a grid of `n` cells per 22 in, wrapping only after 5 x 22 in: 0 outside, a rounded height inside, and a tone. */
+const stones = (u: number, v: number, n: number, keep: number, seed: number): {h: number; tone: number} => {
+	const gx = Math.floor(u * n);
+	const gy = Math.floor(v * n);
+	const per = n * 5;
+	let best = {h: 0, tone: 0};
+	for (let j = -1; j <= 1; j++) {
+		for (let i = -1; i <= 1; i++) {
+			const cx = gx + i;
+			const cy = gy + j;
+			const wx = ((cx % per) + per) % per;
+			const wy = ((cy % per) + per) % per;
+			if (hash(wx + seed * 17, wy + seed * 29) > keep) continue;
+			const px = cx + 0.25 + 0.5 * hash(wx + seed, wy + 7);
+			const py = cy + 0.25 + 0.5 * hash(wx + 11, wy + seed);
+			const r = 0.18 + 0.3 * hash(wx + 3, wy + seed * 5);
+			const an = 6.283 * hash(wx + 5, wy + seed * 3);
+			const dx = u * n - px;
+			const dy = v * n - py;
+			const ex = (dx * Math.cos(an) + dy * Math.sin(an)) / r;
+			const ey = (dy * Math.cos(an) - dx * Math.sin(an)) / (r * 0.68);
+			const q = 1 - (ex * ex + ey * ey);
+			if (q > 0 && Math.sqrt(q) > best.h) best = {h: Math.sqrt(q), tone: hash(wx + 23, wy + seed * 7)};
+		}
+	}
+	return best;
+};
+/** Wall geometry (inches): the back wall runs from WALL0 up WALLH; the road's gravel base and asphalt sit at its top. */
+const WALL0 = -12;
+const WALLH = 44;
+const GRAVEL = 21.5;
+/**
+ * Excavated ground, unique over the whole 110 x 44 in face: nothing repeats, nothing is stretched (r3 tiled every 22 in and read as
+ * wallpaper; the first version's bands read as wood). The wall is cut through the road: asphalt, its gravel base, then earth
+ * that darkens with depth. An illustration of a street section, not a record of this one.
+ */
+const useSoil = (road: boolean, W: number): {map: THREE.DataTexture; bump: THREE.DataTexture} =>
 	useMemo(() => {
-		const W = 512;
-		const H = 512;
+		const H = Math.round(W * 0.4);
 		const d = new Uint8Array(W * H * 4);
+		const e = new Uint8Array(W * H * 4);
 		for (let y = 0; y < H; y++) {
+			const v = (y / H) * 2;
+			const up = WALL0 + (WALLH * y) / H;
 			for (let x = 0; x < W; x++) {
-				const n = 0.2 * hash(x, y) + 0.45 * vnoise(x, y, 6) + 0.35 * vnoise(x, y, 23);
-				const band = 0.08 * Math.sin(y * 0.09 + 3 * hash(Math.floor(x / 60), 1));
-				const stone = vnoise(x, y, 9) > 0.82 ? 0.16 : 0;
-				const k = 0.5 + 0.28 * n + band + stone;
+				const u = (x / W) * 5 + (road ? 0 : 2.37);
+				const wide = tnoise(u * 1.3, v * 1.3, 97, 31);
+				const clump = tnoise(u * 6, v * 6, 97, 1);
+				const crumb = 0.5 * tnoise(u * 26, v * 26, 997, 2) + 0.3 * tnoise(u * 74, v * 74, 997, 3) + 0.2 * tnoise(u * 170, v * 170, 997, 4);
+				const edge = 1.7 * (tnoise(u * 2.2, 3, 97, 41) - 0.5) + 0.9 * (tnoise(u * 11, 5, 97, 42) - 0.5);
+				const inGravel = road && up > GRAVEL + edge;
+				const inRoad = road && up > P.asphalt - 0.6 + 0.35 * edge;
+				const wu = u + 0.02 * (tnoise(u * 30, v * 30, 997, 6) - 0.5) + 0.007 * (tnoise(u * 90, v * 90, 997, 7) - 0.5);
+				const wv = v + 0.02 * (tnoise(u * 30, v * 30, 997, 8) - 0.5) + 0.007 * (tnoise(u * 90, v * 90, 997, 9) - 0.5);
 				const i = (y * W + x) * 4;
-				d[i] = Math.min(255, 150 * k);
-				d[i + 1] = Math.min(255, 108 * k);
-				d[i + 2] = Math.min(255, 70 * k);
+				let r: number;
+				let g: number;
+				let b: number;
+				let h: number;
+				if (inRoad) {
+					const s1 = stones(wu, wv, 44, 0.55, 17);
+					const k = 0.62 + 0.5 * crumb + (s1.h > 0 ? 0.3 * s1.tone : 0);
+					r = 58 * k;
+					g = 60 * k;
+					b = 64 * k;
+					h = 0.3 + 0.4 * crumb;
+				} else if (inGravel) {
+					const s1 = stones(wu, wv, 15, 0.95, 21);
+					const s2 = stones(wu + 0.41, wv + 0.17, 27, 0.9, 23);
+					const st = s1.h > 0.2 ? s1 : s2;
+					const t = st.h > 0 ? (0.55 + 0.45 * st.tone) * (0.45 + 0.55 * st.h) * (0.75 + 0.5 * crumb) : 0.24;
+					r = 158 * t;
+					g = 152 * t;
+					b = 143 * t;
+					h = st.h > 0 ? 0.35 + 0.6 * st.h : 0.1;
+				} else {
+					const big = stones(wu, wv, 6, 0.1, 5);
+					const mid = stones(wu, wv, 17, 0.12, 9);
+					const small = stones(wu, wv, 48, 0.16, 13);
+					const st = big.h > 0 ? big : mid.h > 0 ? mid : small;
+					const deep = road ? 0.86 + 0.2 * Math.min(1, Math.max(0, (up - WALL0) / 30)) : 0.95;
+					const k = (0.52 + 0.4 * (clump - 0.45) + 0.42 * (wide - 0.5) + 0.75 * (crumb - 0.42)) * deep;
+					r = 150 * k;
+					g = (108 + 8 * wide) * k;
+					b = (72 + 12 * wide) * k;
+					h = 0.16 + 0.34 * crumb + 0.12 * clump;
+					if (st.h > 0) {
+						const t = (0.42 + 0.3 * st.tone) * (0.5 + 0.5 * Math.min(1, 1.6 * st.h)) * (0.6 + 0.8 * crumb);
+						r = 158 * t;
+						g = 137 * t;
+						b = 112 * t;
+						h = 0.4 + 0.34 * Math.min(1, 1.6 * st.h) + 0.2 * crumb;
+					}
+				}
+				d[i] = Math.max(0, Math.min(255, r));
+				d[i + 1] = Math.max(0, Math.min(255, g));
+				d[i + 2] = Math.max(0, Math.min(255, b));
 				d[i + 3] = 255;
+				e[i] = e[i + 1] = e[i + 2] = Math.max(0, Math.min(255, 255 * h));
+				e[i + 3] = 255;
 			}
 		}
-		const t = new THREE.DataTexture(d, W, H);
-		t.wrapS = THREE.RepeatWrapping;
-		t.wrapT = THREE.RepeatWrapping;
-		t.repeat.set(3, 2);
-		t.magFilter = THREE.LinearFilter;
-		t.minFilter = THREE.LinearMipmapLinearFilter;
-		t.generateMipmaps = true;
-		t.anisotropy = 8;
-		t.needsUpdate = true;
-		return t;
-	}, []);
+		const tex = (data: Uint8Array): THREE.DataTexture => {
+			const t = new THREE.DataTexture(data, W, H);
+			t.magFilter = THREE.LinearFilter;
+			t.minFilter = THREE.LinearMipmapLinearFilter;
+			t.generateMipmaps = true;
+			t.anisotropy = 8;
+			t.needsUpdate = true;
+			return t;
+		};
+		return {map: tex(d), bump: tex(e)};
+	}, [road, W]);
 
 /** A pipe along an axis: centre, radius, length. */
 const Pipe: React.FC<{at: Vec3; r: number; len: number; axis: 'x' | 'z' | 'y'; color: string; metal?: number; rough?: number; opacity?: number; emissive?: string; glow?: number; open?: boolean}> = ({
@@ -149,6 +232,7 @@ const Pipe: React.FC<{at: Vec3; r: number; len: number; axis: 'x' | 'z' | 'y'; c
 const Tee: React.FC<{at: Vec3; shell: string; cap?: number; crack?: number; ghost?: number; outletLen?: number; hot?: number}> = ({at, shell, cap = 1, crack = 0, ghost = 0, outletLen = 3.2, hot = 0}) => {
 	const shellCol = new THREE.Color(shell).lerp(new THREE.Color('#f59e0b'), hot * 0.55);
 	const op = ghost > 0 ? 1 - ghost * 0.75 : 1;
+	const capO = op * Math.min(1, cap / 0.3); // off is gone: the cap was never found, so it doesn't hover
 	const tr = ghost > 0;
 	return (
 		<group position={at}>
@@ -168,15 +252,15 @@ const Tee: React.FC<{at: Vec3; shell: string; cap?: number; crack?: number; ghos
 				<meshStandardMaterial color={shellCol} roughness={0.72} transparent={tr} opacity={op} />
 			</mesh>
 			{/* the cap screws down onto the tower: cap 0 = off and above, 1 = seated */}
-			<group position={[0, 3.6 + 2.4 * (1 - cap), 0]} rotation={[0, (1 - cap) * Math.PI * 3, 0]}>
+			<group visible={capO > 0.01} position={[0, 3.6 + 2.4 * (1 - cap), 0]} rotation={[0, (1 - cap) * Math.PI * 3, 0]}>
 				<mesh castShadow>
 					<cylinderGeometry args={[0.95, 0.95, 0.7, 48]} />
-					<meshStandardMaterial color="#5c6672" metalness={0.15} roughness={0.55} transparent opacity={op} />
+					<meshStandardMaterial color="#5c6672" metalness={0.15} roughness={0.55} transparent opacity={capO} />
 				</mesh>
 				{Array.from({length: 24}, (_, i) => (
 					<mesh key={i} position={[Math.cos((i / 24) * Math.PI * 2) * 0.96, 0, Math.sin((i / 24) * Math.PI * 2) * 0.96]}>
 						<boxGeometry args={[0.07, 0.62, 0.07]} />
-						<meshStandardMaterial color="#48515c" transparent opacity={op} />
+						<meshStandardMaterial color="#48515c" transparent opacity={capO} />
 					</mesh>
 				))}
 			</group>
@@ -231,7 +315,8 @@ const Scene: React.FC<Omit<TeeProps, 'width' | 'height'>> = ({cam, cap = 1, crac
 	const pv = privates ?? context;
 	const stOp = st * (0.95 - 0.63 * Math.min(1, plastic * 1.4));
 	const slide = -120 * (1 - ease.camera(Math.min(1, Math.max(0, plastic))));
-	const soilTex = useSoil();
+	const wall = useSoil(true, 2560);
+	const floor = useSoil(false, 1600);
 	const steamCol = new THREE.Color('#8a949f').lerp(new THREE.Color('#b45309'), steamLit * 0.35);
 	return (
 		<>
@@ -248,15 +333,15 @@ const Scene: React.FC<Omit<TeeProps, 'width' | 'height'>> = ({cam, cap = 1, crac
 			<group visible={soil > 0.01}>
 				<mesh position={[-14, 10, 34]} receiveShadow>
 					<planeGeometry args={[110, 44]} />
-					<meshStandardMaterial map={soilTex} roughness={1} transparent opacity={soil} side={THREE.DoubleSide} />
+					<meshStandardMaterial map={wall.map} bumpMap={wall.bump} bumpScale={3.2} roughness={1} transparent opacity={soil} side={THREE.DoubleSide} />
 				</mesh>
 				<mesh position={[-14, -8, 14]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
 					<planeGeometry args={[110, 44]} />
-					<meshStandardMaterial map={soilTex} roughness={1} transparent opacity={soil} />
+					<meshStandardMaterial map={floor.map} bumpMap={floor.bump} bumpScale={3.2} roughness={1} transparent opacity={soil} />
 				</mesh>
 				<mesh position={[-14, P.asphalt + 1.5, 14]} castShadow receiveShadow>
 					<boxGeometry args={[110, 3, 40]} />
-					<meshStandardMaterial color="#26282b" roughness={0.95} transparent opacity={asphalt ?? soil} />
+					<meshStandardMaterial color="#3a3d42" roughness={0.95} transparent opacity={asphalt ?? soil} />
 				</mesh>
 			</group>
 
@@ -296,12 +381,22 @@ const Scene: React.FC<Omit<TeeProps, 'width' | 'height'>> = ({cam, cap = 1, crac
 				))}
 			</group>
 
-			{/* the plastic marker ball buried by the 2021 crew; collapsing flattens it */}
+			{/* the plastic marker ball buried by the 2021 crew; collapsing pushes its top half down inside the lower one (the NTSB's photograph) */}
 			{ball !== undefined ? (
-				<mesh position={[P.ball[0], P.ball[1] - (1 - ball) * 0.5, P.ball[2]]} scale={[1 + (1 - ball) * 0.25, 0.45 + 0.55 * ball, 1 + (1 - ball) * 0.25]} castShadow>
-					<sphereGeometry args={[1.6, 40, 24]} />
-					<meshStandardMaterial color="#e2c044" roughness={0.45} />
-				</mesh>
+				<group position={P.ball}>
+					<mesh castShadow>
+						<sphereGeometry args={[1.6, 48, 16, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2]} />
+						<meshStandardMaterial color="#e2c044" roughness={0.45} side={THREE.DoubleSide} />
+					</mesh>
+					<mesh scale={[0.985, -0.8 + 1.8 * ball, 0.985]} castShadow>
+						<sphereGeometry args={[1.6, 48, 16, 0, Math.PI * 2, 0, Math.PI / 2]} />
+						<meshStandardMaterial color="#e2c044" roughness={0.45} side={THREE.DoubleSide} />
+					</mesh>
+					<mesh rotation={[Math.PI / 2, 0, 0]}>
+						<torusGeometry args={[1.62, 0.07, 10, 60]} />
+						<meshStandardMaterial color="#c9a834" roughness={0.5} />
+					</mesh>
+				</group>
 			) : null}
 		</>
 	);

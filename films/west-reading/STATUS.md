@@ -1,6 +1,14 @@
 # West Reading: status and handoff (23 DEC 2026)
 
-## PAUSED by the owner, 23 DEC 2026: where it stopped
+## RESUMED by the owner, 23 DEC 2026 (late evening IST): full production
+- **Round 7 (720p) was approved by the owner, 24 DEC 2026: no more edits to the cut**, 14:51.4 (run 51471590529, three blocks over round 6): Drive `west-reading/renders/west-reading_r7_720p.mp4`. It carries every
+  confirmed point of the independent forensic review (`review/forensic_review_r5_720p_check.md`); round 5 passed every measurement.
+- Round 6 passed every measurement (`review/picture_gate_r6.md`). **The 4K master is done and checked** (24 DEC 2026, run 51516793395): Drive `west-reading/renders/west-reading_master_4k.mp4`, 2.03 GB.
+- `youtube/package.md` and the SRT are drafted, with the approved title as the main one.
+- Still the owner's to approve: sending the right-of-reply notes, the release date.
+- `public/films/west-reading/clips/` needs the board clips from Drive `west-reading/clips`.
+
+## The earlier pause, 23 DEC 2026: where it stopped
 - **Done:** picture complete (0:00–14:45), sync audit 0 of 161 failing, sound mixed (−14.0 LUFS, −1.4 dBTP; Drive
   `west-reading/mix/mix.wav`), media in Drive `west-reading/render-media/`.
 - **720p round 1 is rendered** (run 51279863107, finished 23 DEC 2026 after the pause; joined without errors): Drive

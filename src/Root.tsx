@@ -17,6 +17,7 @@ import {Short, calcShortMetadata, SHORT_W, SHORT_H} from '../lib/remotion/Short'
 import type {ShortProps} from '../lib/remotion/Short';
 import {Reel, calcReelMetadata, REEL_W, REEL_H} from '../lib/remotion/Reel';
 import type {ReelProps} from '../lib/remotion/Reel';
+import {ChannelShort, CS_W, CS_H, csFrames} from '../films/channel-shorts/remotion/ChannelShort';
 import {ReelMyths} from '../lib/remotion/ReelMyths';
 import {HeroCheck as LptHeroCheck} from '../films/lpt-goes-steel/remotion/dev';
 import {LptSteel} from '../films/lpt-goes-steel/remotion/Film';
@@ -83,6 +84,11 @@ export const Root: React.FC = () => (
 		</Folder>
 		<Folder name="Shorts">
 			<Composition id="Short" component={Short} durationInFrames={60} fps={video.fps} width={SHORT_W} height={SHORT_H} defaultProps={shortDefaults} calculateMetadata={calcShortMetadata} />
+		</Folder>
+		<Folder name="ChannelShorts">
+			{(['boeing', 'titan', 'channel'] as const).map((id) => (
+				<Composition key={id} id={`Channel-${id}`} component={ChannelShort} durationInFrames={csFrames(id)} fps={video.fps} width={CS_W} height={CS_H} defaultProps={{id}} />
+			))}
 		</Folder>
 		<Folder name="Reels">
 			<Composition id="Reel" component={Reel} durationInFrames={60} fps={video.fps} width={REEL_W} height={REEL_H} defaultProps={reelDefaults} calculateMetadata={calcReelMetadata} />

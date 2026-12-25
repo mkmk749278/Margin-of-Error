@@ -1,8 +1,8 @@
 {
  "fps": 60,
  "source": "assets/vo/timing.json + script/holds.json",
- "duration": 885.411,
- "durationInFrames": 53125,
+ "duration": 891.417,
+ "durationInFrames": 53485,
  "holds": [
   {
    "after": 0,

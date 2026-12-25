@@ -247,3 +247,47 @@ Sources: NTSB final report AIR-26-05; NTSB docket ANC25MA018.
 
 #BeringAir #NTSB #Alaska
 ```
+
+## CS2 · `cs_boeing.mp4` (21 s) · channel Short, "It Was in the Report" (PLAYBOOK §13.5b)
+```
+What the NTSB Found in Boeing Workers' Texts | Alaska Airlines 1282
+```
+```
+Alaska Airlines Flight 1282: the NTSB found a photo in Boeing workers' text messages, sent on 19 September 2023. It shows the door plug closed, with no attachment hardware in the three positions visible. 108 days later, on 5 January 2024, the plug separated in flight. Page 51 of the report.
+
+Margin of Error reads the official record, and shows you the line.
+
+Full investigation: https://youtu.be/2IEMyDxu4yU
+Source: NTSB final report AIR-25-04, page 51 and Figure 18 (a Boeing photograph; shown here as a labelled reconstruction). Photos: NTSB.
+
+#Alaska1282 #Boeing #NTSB
+```
+
+## CS3 · `cs_titan.mp4` (27 s) · channel Short
+```
+The NTSB Found Titan Was Likely Damaged 11 Months Before It Imploded
+```
+```
+Titan submersible: the NTSB found the hull likely sustained damage at the end of dive 80, on 15 July 2022, after a loud bang. The submersible's own strain gauges recorded a jump. It dived to 3,840 m twice more that month. On 18 June 2023 it imploded, and five people died. Figure 20 of the report.
+
+Margin of Error reads the official record, and shows you the line.
+
+Full investigation: https://youtu.be/OdV_50qoRRk
+Source: NTSB final report MIR-25-36. Video: U.S. Coast Guard.
+
+#Titan #OceanGate #NTSB
+```
+
+## CS1 · `cs_channel.mp4` (31 s) · channel Short
+```
+Three Warnings, All in NTSB Reports: Titan, East Palestine, Boeing
+```
+```
+Three NTSB reports, three warnings: Titan's hull, likely damaged 11 months before it imploded. A trackside detector at Salem, Ohio, that read a hot wheel bearing while the train's crew wasn't told. A Boeing door plug, photographed with no attachment hardware in view 108 days before it separated in flight.
+
+Margin of Error reads the official record, and shows you the line.
+
+Sources: NTSB MIR-25-36, RIR-24-05 (page 104) and AIR-25-04 (page 51). Video: NTSB and U.S. Coast Guard.
+
+#NTSB #Engineering #Investigation
+```

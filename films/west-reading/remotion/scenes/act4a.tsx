@@ -101,8 +101,8 @@ const SX = 1470;
 const STOP = 170;
 const SBOT = 860;
 const yOf = (t: number): number => SBOT - ((t - 30) / 90) * (SBOT - STOP);
-export const Thermo: React.FC<{f: number; o: number; ground?: {t: number; at: number}[]; bracketAt?: number; noteAt?: number}> = ({f, o, ground = [], bracketAt, noteAt}) => {
-	const bk = bracketAt !== undefined ? prog(f, bracketAt - 10, bracketAt + 24) : 0;
+export const Thermo: React.FC<{f: number; o: number; ground?: {t: number; at: number}[]; riseAt?: number; noteAt?: number}> = ({f, o, ground = [], riseAt, noteAt}) => {
+	const bk = riseAt !== undefined ? prog(f, riseAt - 10, riseAt + 10) : 0; // a rise above the ground, never a band on the scale (W21)
 	return (
 		<div style={{position: 'absolute', inset: 0, opacity: o}}>
 			<svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
@@ -116,18 +116,12 @@ export const Thermo: React.FC<{f: number; o: number; ground?: {t: number; at: nu
 					const k = lead(f, g.at, 12);
 					return k > 0 ? <line key={g.t} x1={SX - 40} y1={yOf(g.t)} x2={SX - 40 + 62 * k} y2={yOf(g.t)} stroke={colors.cyan} strokeWidth={4} /> : null;
 				})}
-				{bk > 0 ? (
-					<g stroke={colors.amber} strokeWidth={3} fill="none" opacity={bk}>
-						<line x1={SX - 60} y1={yOf(40)} x2={SX - 60} y2={yOf(40) - (yOf(40) - yOf(67)) * bk} />
-						<line x1={SX - 72} y1={yOf(40)} x2={SX - 48} y2={yOf(40)} />
-						<line x1={SX - 72} y1={yOf(67)} x2={SX - 48} y2={yOf(67)} />
-					</g>
-				) : null}
 			</svg>
 			{[40, 60, 80, 120].map((t) => (
 				<div key={t} style={{position: 'absolute', left: SX + 30, top: yOf(t) - 17, ...T(28, {color: colors.ink})}}>{`${t}°F`}</div>
 			))}
-			<div style={{position: 'absolute', left: SX + 30, top: yOf(100) - 62, ...T(32, {color: colors.amber, fontWeight: 700})}}>100°F (38°C) SPEC</div>
+			<div style={{position: 'absolute', left: SX + 30, top: yOf(100) - 62, ...T(36, {color: colors.amber, fontWeight: 700})}}>100°F SPEC</div>
+			<div style={{position: 'absolute', left: SX + 30, top: yOf(100) + 12, ...T(26, {color: colors.amber})}}>38°C · GROUND MAX</div>
 			{ground.map((g) => (
 				<div key={g.t} style={{position: 'absolute', left: SX + 110, top: yOf(g.t) - 17, opacity: lead(f, g.at, 12), ...T(26, {color: colors.cyan})}}>GROUND</div>
 			))}
@@ -175,14 +169,14 @@ const ShotSteam: React.FC = () => {
 		{frame: CUT.model + 10, cam: ST_B},
 	]);
 	const k = vis(f, CUT.steam, CUT.model + 12, 12, 10);
-	const psi = tween(f, F.nine81 - 10, F.nine81 + 12, 0, 9, ease.camera);
+	const psi = 9;
 	const inset = lead(f, F.two82 - 6, 12);
-	const t = tween(f, F.two82 - 6, F.fahrenheit82, 0, 237, ease.camera);
+	const t = 237;
 	return (
 		<AbsoluteFill style={{opacity: k}}>
 			<Tee3D width={W} height={H} cam={cam} cap={1} newTee={1} soil={1} asphalt={0} steamLit={lead(f, F.steam80, 12)} exposure={1.5} />
 			<Recon />
-			<div style={{position: 'absolute', left: 96, top: 120, opacity: lead(f, F.palmer81, 10), background: 'rgba(10,13,18,0.9)', border: `2px solid ${colors.ink}`, padding: '10px 20px 8px'}}>
+			<div style={{position: 'absolute', left: 96, top: 120, opacity: lead(f, F.nine81 - 6, 10), background: 'rgba(10,13,18,0.9)', border: `2px solid ${colors.ink}`, padding: '10px 20px 8px'}}>
 				<div style={T(26, {color: colors.ink})}>STEAM PRESSURE · PER PALMER</div>
 				<div style={T(64, {fontWeight: 700, color: colors.ink, fontVariantNumeric: 'tabular-nums'})}>{`${Math.round(psi)} PSIG`}</div>
 				<div style={T(26, {color: colors.ink})}>{`(${Math.round(psi * 6.895)} kPa)`}</div>
@@ -196,7 +190,7 @@ const ShotSteam: React.FC = () => {
 	);
 };
 
-// ── 83–84: the NTSB model, intact pipe: ground 40 and 60°F, the rise as a bracket beside the scale ─────────────────
+// ── 83–84: the NTSB model, intact pipe: ground 40 and 60°F, the rise as a number of its own, off the scale ─────────────────
 const M_A: Cam = {pos: [-20, 14, -44], look: [-12, 7, 6], fov: 36};
 const ShotModel: React.FC = () => {
 	const f = useCurrentFrame();
@@ -208,7 +202,7 @@ const ShotModel: React.FC = () => {
 			<Tee3D width={W} height={H} cam={cam} cap={1} newTee={1} soil={1} asphalt={0} heat={0.15 + 0.35 * prog(f, F.raised, F.above84)} steamLit={0.4} exposure={1.4} />
 			<Recon />
 			<Honesty text="ILLUSTRATION · HEAT FIELD" o={lead(f, F.raised, 12)} style={{left: 96, bottom: 140, fontSize: 30}} />
-			<Thermo f={f} o={1} ground={[{t: 40, at: F.forty83}, {t: 60, at: F.sixty83}]} bracketAt={F.twentyseven} />
+			<Thermo f={f} o={1} ground={[{t: 40, at: F.forty83}, {t: 60, at: F.sixty83}]} riseAt={F.twentyseven} />
 			<PopChip at={F.modeled} text="NTSB MATERIALS LABORATORY · SIMULATION" top={60} />
 		</AbsoluteFill>
 	);
@@ -217,12 +211,9 @@ const ShotModel: React.FC = () => {
 // ── 85: "limited capacity", p. 71 (with the simulation line from p. 70 behind it) ──────────────────────────────────
 const L71 = box(72, 87, 526, 117);
 const ShotP71: React.FC = () => {
-	const f = useCurrentFrame();
 	return (
-		<Doc src="pir_p71.png" from={CUT.p71} to={CUT.fail + 12} pushTo={F.without} focus={around(L71, L71)} hl={[{...L71, start: F.without - 24, draw: F.limited - F.without + 50, steps: [wf(85, 'without'), wf(85, 'capacity')]}]} label="PIR-25-01 · P. 71" source="NTSB PIR-25-01, SECTION 2.4">
-			<Pop f={f} at={F.limited} style={{right: 110, top: 180}}>
-				<Chip text="LIMITED CAPACITY · NTSB" tone={colors.amber} size={36} />
-			</Pop>
+		<Doc src="pir_p71.png" from={CUT.p71} to={CUT.fail + 12} pushTo={F.without} focus={around(L71, L71)} hl={[{...L71, start: F.without - 24, draw: F.limited - F.without + 50, steps: [wf(85, 'without'), wf(85, 'capacity')]}]} label="PIR-25-01 · P. 60" source="NTSB PIR-25-01, SECTION 2.2.1">
+			<PopChip at={F.limited} text="LIMITED CAPACITY · NTSB" />
 		</Doc>
 	);
 };
@@ -246,7 +237,7 @@ const ShotFail: React.FC = () => {
 // ── 87–88: the driver's account, p. 72 ───────────────────────────────────────────────────────────────────────────
 const L72DRV = box(108, 328, 538, 422);
 const ShotDriver: React.FC = () => (
-	<Doc src="pir_p72.png" from={CUT.driver} to={CUT.wisps + 12} pushTo={F.chocolate87} focus={around(L72DRV, L72DRV)} hl={[{...L72DRV, start: F.man - 10, draw: F.patch88 - F.man + 30, steps: [wf(87, 'man'), wf(87, 'chocolate'), wf(87, 'job'), wf(88, 'cold'), wf(88, 'steam'), wf(88, 'patch')]}]} label="PIR-25-01 · P. 72" source="NTSB PIR-25-01, SECTION 2.4 · INTERVIEW">
+	<Doc src="pir_p72.png" from={CUT.driver} to={CUT.wisps + 12} pushTo={F.chocolate87} focus={around(L72DRV, L72DRV)} hl={[{...L72DRV, start: F.man - 10, draw: F.patch88 - F.man + 30, steps: [wf(87, 'man'), wf(87, 'chocolate'), wf(87, 'job'), wf(88, 'cold'), wf(88, 'steam'), wf(88, 'patch')]}]} label="PIR-25-01 · P. 61" source="NTSB PIR-25-01, SECTION 2.2.1 · INTERVIEW">
 		<PopChip at={F.man} text="A DELIVERY DRIVER · NTSB INTERVIEW" />
 	</Doc>
 );
@@ -256,18 +247,18 @@ const WP_A: Cam = {pos: [-2, 52, -52], look: [3, 28, 4], fov: 34};
 const WP_B: Cam = {pos: [0, 47, -44], look: [3, 28, 4], fov: 34};
 const Wisps: React.FC<{f: number; cam: Cam; o: number}> = ({f, cam, o}) => {
 	const pts: Vec3[] = [];
-	for (let i = 0; i < 9; i++) pts.push([-4 + i * 2.2, P.asphalt + 3, -4 + (i % 3) * 5]);
+	for (let i = 0; i < 18; i++) pts.push([-4 + (i % 9) * 2.2, P.asphalt + 3, -4 + (i % 4) * 4.4]);
 	return (
 		<svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: o}}>
 			<defs>
-				<filter id="blur8">
-					<feGaussianBlur stdDeviation="8" />
+				<filter id="blur8" x="-100%" y="-100%" width="300%" height="300%">
+					<feGaussianBlur stdDeviation="26" />
 				</filter>
 			</defs>
 			{pts.map((p, i) => {
 				const [x, y] = project(cam, p);
 				const ph = (f / 60) * 0.5 + i * 0.37;
-				const rise = (ph % 1) * 160;
+				const rise = (ph % 1) * 190;
 				const a = Math.sin((ph % 1) * Math.PI);
 				return <ellipse key={i} cx={x + 24 * Math.sin(ph * 6.28 + i)} cy={y - rise * 1.6} rx={60 + rise * 0.6} ry={34 + rise * 0.3} fill="#e5ebf1" opacity={0.42 * a} filter="url(#blur8)" />;
 			})}
@@ -308,7 +299,7 @@ const ShotFig17: React.FC<{iw: number; ih: number}> = ({iw, ih}) => {
 	const k = vis(f, CUT.fig17, CUT.p72 + 12, 12, 10);
 	return (
 		<AbsoluteFill style={{opacity: k}}>
-			<Photo src={media('fig17_steam.png')} iw={iw} ih={ih} from={CUT.fig17} to={CUT.p72 + 12} focus={[0.5, 0.5]} z0={1.0} z1={1.16} credit="NTSB PIR-25-01 · FIG. 17 · PALMER'S STEAM PIPE" />
+			<Photo src={media('fig17_steam.png')} iw={iw} ih={ih} from={CUT.fig17} to={CUT.p72 + 12} focus={[0.35, 0.5]} z0={1.0} z1={1.3} credit="NTSB PIR-25-01 · FIG. 17 · PALMER'S STEAM PIPE" creditStyle={{right: undefined, left: 96}} />
 			<Pop f={f} at={F.fifth} style={{left: 96, top: 120}}>
 				<Chip text="WALL < 20% OF ORIGINAL · NTSB" tone={colors.red} size={36} />
 			</Pop>
@@ -326,7 +317,7 @@ const ShotFig17: React.FC<{iw: number; ih: number}> = ({iw, ih}) => {
 const L72BOIL = box(72, 492, 533, 537);
 const L72MAINT = box(72, 539, 529, 570);
 const ShotP72: React.FC = () => (
-	<Doc src="pir_p72.png" from={CUT.p72} to={CUT.tape + 12} pushTo={F.boiler} focus={around(L72BOIL, L72MAINT)} hl={[{...L72BOIL, start: F.boiler - 20, draw: F.day95 - F.boiler + 30, steps: [wf(95, 'boiler'), wf(95, 'contractor'), wf(95, 'checked')]}, {...L72MAINT, start: F.maintenance96 - 30, draw: F.maintained - F.maintenance96 + 40, steps: [wf(96, 'maintenance'), wf(96, 'maintained')]}]} label="PIR-25-01 · P. 72" source="NTSB PIR-25-01, SECTION 2.4">
+	<Doc src="pir_p72.png" from={CUT.p72} to={CUT.tape + 12} pushTo={F.boiler} focus={around(L72BOIL, L72MAINT)} hl={[{...L72BOIL, start: F.boiler - 20, draw: F.day95 - F.boiler + 30, steps: [wf(95, 'boiler'), wf(95, 'contractor'), wf(95, 'checked')]}, {...L72MAINT, start: F.maintenance96 - 30, draw: F.maintained - F.maintenance96 + 40, steps: [wf(96, 'maintenance'), wf(96, 'maintained')]}]} label="PIR-25-01 · P. 61" source="NTSB PIR-25-01, SECTION 2.2.1">
 		<PopChip at={F.palmers94} text="PALMER'S STEAM PIPE" />
 	</Doc>
 );
@@ -345,7 +336,7 @@ const ShotTape: React.FC = () => {
 		<AbsoluteFill style={{opacity: k}}>
 			<Tee3D width={W} height={H} cam={cam} cap={1} newTee={1} soil={1} asphalt={0} exposure={1.5} />
 			<Recon />
-			<Pin cam={cam} at={[P.conduits[0][0], P.conduits[0][1] + 3, -6]} text="CHOCOLATE PIPES · HEAT TAPE · INSIDE A CONDUIT" o={lead(f, F.heat98, 10)} dx={60} dy={-140} tone={colors.ink} size={30} />
+			<Pin cam={cam} at={[P.conduits[0][0], P.conduits[0][1] + 3, -6]} text="CHOCOLATE PIPES · HEAT TAPE IN A CONDUIT" o={lead(f, F.heat98, 10)} dx={60} dy={-140} tone={colors.ink} size={30} />
 			<Pop f={f} at={F.enough} style={{left: 96, bottom: 150}}>
 				<Chip text="RULED OUT AS THE HEAT SOURCE · NTSB" tone={colors.cyan} size={36} />
 			</Pop>
@@ -368,6 +359,9 @@ const ShotB1: React.FC = () => {
 				<BracketLock f={f} fps={fps} word={F.tee99} x={x0} y={y0} w={x1 - x0} h={y1 - y0} tone="cyan" arm={36} />
 			</svg>
 			<div style={{position: 'absolute', left: 80, bottom: 134, padding: 0}}>
+				<Pop f={f} at={F.tee99} style={{position: 'relative', marginBottom: 14}}>
+					<Chip text="25–30 FT (8–9 m) FROM THE STEAM PIPE · NTSB" tone={colors.ink} size={30} style={{background: 'rgba(10,13,18,0.92)'}} />
+				</Pop>
 				<Pop f={f} at={F.cracking100} style={{position: 'relative'}}>
 					<Chip text="BUILDING 1 TEE · 1982 · NO CRACKING, NO DECOMPOSITION · NTSB" tone={colors.cyan} size={30} style={{background: 'rgba(10,13,18,0.92)'}} />
 				</Pop>
