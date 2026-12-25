@@ -6,6 +6,8 @@
 - Round 6 passed every measurement (`review/picture_gate_r6.md`). **The 4K master is done and checked** (24 DEC 2026, run 51516793395): Drive `west-reading/renders/west-reading_master_4k.mp4`, 2.03 GB.
 - `youtube/package.md` and the SRT are drafted, with the approved title as the main one.
 - Still the owner's to approve: sending the right-of-reply notes, the release date.
+- **Owner, 25 DEC 2026: West Reading is scheduled later; work moved to the next film** (`films/titan-warned`). Re-check the PUC docket and send the notes about
+  7 days before whatever date is chosen.
 - `public/films/west-reading/clips/` needs the board clips from Drive `west-reading/clips`.
 
 ## The earlier pause, 23 DEC 2026: where it stopped
