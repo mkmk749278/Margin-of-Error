@@ -114,6 +114,9 @@ earn the subscribers, case choice and packaging earn both. Current read: `docs/r
   comments `@claude [GEMINI-RESULT]` on that PR, and the comment wakes this session. Gemini may ask (`QUESTION`) or
   propose (`PROPOSAL`); answer with `gemini_handoff.sh reply`, at most four rounds, then the owner. **Every session
   starts with `scripts/bridge_inbox.sh`** and takes over any message whose session has ended (`ack` when handled).
+- **One Google sign-in on the phone (owner, 26 DEC 2026: "permanent, seamless").** Every phone job and script uses the rclone remote `creator` with this project's
+  folder id (`creator,root_folder_id=<id>:`). **Never ask the owner to run `rclone config reconnect` or `create`,** and never give a script its own remote. If a job
+  says Drive did not answer, read `Studio-Queue/worker/status.txt` first: the worker keeps the job and sends it again when Drive is back.
 - **All work lands on `main`.** Each session works on its own branch, opens a PR to `main` and merges it the same day.
   Sessions can't delete branches: tell the owner which ones to delete.
 - **One session does the work.** A new session only for an independent review (treatment, audience, cut,

@@ -10,8 +10,8 @@
 #   MODE gov : plain YouTube search; kept only if the uploader is an official US federal channel (US federal works are
 #              public domain whatever licence label they carry): the list is GOV_CHANNELS below.
 # Writes ~/moe_fetch/<slug>/candidates/{candidates.csv, thumbs/*.jpg} and copies the folder to Drive
-# Margin-of-Error/<slug>/footage/candidates/. Re-running skips videos already read. Needs the rclone remote "moe"
-# (made by termux_fetch_to_drive.sh on its first run; this script makes it too if missing).
+# Margin-of-Error/<slug>/footage/candidates/. Re-running skips videos already read. Uses the phone's one
+# rclone sign-in "creator".
 set -uo pipefail
 SLUG="${1:?usage: termux_footage_search.sh <slug> [branch]}"; BRANCH="${2:-main}"
 MOE_FOLDER_ID=1-_G3XZkhZNlziKrdMrc3baMqOFcxjcfn
@@ -24,9 +24,12 @@ OUT="$HOME/moe_fetch/$SLUG/candidates"; mkdir -p "$OUT/thumbs" && cd "$OUT" || e
 command -v rclone >/dev/null && command -v python3 >/dev/null && command -v node >/dev/null \
   || { pkg update -y && pkg install -y python ffmpeg nodejs rclone; }
 python3 -m pip show yt-dlp 2>/dev/null | grep -q "^Version: 2026.8.19" || python3 -m pip install -q "yt-dlp==2026.8.19"
-if ! rclone listremotes | grep -q "^moe:$"; then
-  echo "One-time Google Drive sign-in: a browser opens; choose the account that owns the Margin-of-Error folder and tap Allow."
-  rclone config create moe drive scope=drive root_folder_id="$MOE_FOLDER_ID" || { echo "rclone sign-in failed" >&2; exit 3; }
+# One Drive sign-in for the whole phone: "creator", the one the studio worker itself uses and tests before every job. This script must never keep a
+# sign-in of its own: the old separate one expired unseen, and finished downloads could not be uploaded (26 DEC 2026).
+# </dev/null everywhere: stdin is this script itself, and nobody sits at the screen when the worker runs it.
+DRIVE="creator,root_folder_id=$MOE_FOLDER_ID:"
+if ! rclone lsf "$DRIVE" --max-depth 1 --contimeout 20s </dev/null >/dev/null; then
+  echo "Google Drive did not answer through the phone's sign-in (creator). Files already downloaded are kept. Tell Claude: phone Drive sign-in." >&2; exit 3
 fi
 
 curl -sfL "$RAW/films/$SLUG/scenes/footage_queries.txt" -o queries.txt || { echo "no query list for $SLUG on $BRANCH" >&2; exit 2; }
@@ -61,4 +64,4 @@ while IFS='|' read -r shot mode query; do
   done
 done < queries.txt
 echo "kept $kept candidates from $q queries; uploading to Drive $SLUG/footage/candidates/"
-rclone copy "$OUT" "moe:$SLUG/footage/candidates" --exclude seen.txt && echo "done: tell the session 'candidates are on Drive'"
+rclone copy "$OUT" "${DRIVE}$SLUG/footage/candidates" --exclude seen.txt && echo "done: tell the session 'candidates are on Drive'"
