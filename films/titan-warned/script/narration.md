@@ -130,7 +130,7 @@ The board's next sentence reads: However, this was not the case.
 
 In July twenty twenty-one, Canada's fisheries department sent an observer out on a mission. It had been discussing research work with the company. The observer came back with three facts. Titan had not been approved or certified by any regulatory body. It was made of a material not widely used for submersibles that carry people. And OceanGate was not carrying insurance.
 
-Those observations were reported back to the department. The next year, asked about an OceanGate application, it stated no reservations. Transport Canada, the board found, had no process for obtaining information like that from other departments. Its safety side did not visit, and did not contact OceanGate. It had concluded that the operation of the submersible was outside their jurisdiction.
+Those observations were reported back to the department. The next year, asked about an OceanGate application, it stated no reservations. Transport Canada, the board found, had no process for obtaining information like that from other departments. Its safety side did not visit, and did not contact OceanGate. It had concluded that the operation of the submersible was outside its jurisdiction.
 
 One more message, in May twenty twenty-one, was wrong. A lawyer for OceanGate wrote to the American federal court that oversees the wreck. The letter said Titan was registered in the Bahamas. The authorities there told investigators that the company had asked about it, in twenty nineteen, and never registered it. The American board called the statement false. Its report does not say what the lawyer had been told.
 
