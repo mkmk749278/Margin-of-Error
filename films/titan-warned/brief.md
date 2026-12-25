@@ -26,7 +26,7 @@ an edge). Track A. Our first Titan film (`films/titan`) read the hull's data; th
 - **Warm audience:** the home feed gave our first Titan film 1,883 views, and its viewers come from other Titan videos. We had no second one.
 - **News hook:** none dated. The Commandant's answer to the board's report was still unpublished on 22 OCT 2026 (first film, C97); check at release.
 
-## The promise: LOCKED (owner approved the treatment, titles and thumbnails, 26 DEC 2026 IST)
+## The promise: LOCKED (owner approved the treatment, titles and thumbnails, 25 DEC 2026)
 **In February 2018 a US safety investigator emailed the Coast Guard about OceanGate; the Coast Guard's own report found the email was never
 received, and it follows who else was told in the five years before Titan imploded.**
 

@@ -2,7 +2,7 @@
 repo: Margin-of-Error
 slug: titan-warned
 task_type: narration-review
-created_ist: 2026-12-26 09:00 IST
+created_ist: 2026-12-25 22:44 IST
 return_path: titan-warned/handoff/from_gemini.md
 ---
 
