@@ -8,7 +8,7 @@ We read three official investigations, two American and one Canadian, and testim
 
 It begins with David Lochridge. He was OceanGate's director of marine operations, responsible for the safety of its crews and its clients. In January twenty eighteen, he inspected the first Titan submersible, and listed twenty-six parts that needed correcting, or a closer look. Five days later, the company fired him. Its letter said that he and the chief executive were at an impasse over the hull.
 
-That hull is not the one that imploded. It cracked the following year, and a second one was built. Keep that in mind, because it cuts both ways.
+That hull is not the one that imploded. It cracked the following year, and a second one was built. Both facts matter here.
 
 Two weeks after he was fired, Lochridge filed a complaint with the federal government.
 
@@ -19,7 +19,7 @@ In America, the agency that hears a worker's complaint, and the agency that can 
 
 The workplace safety agency is called Osha. It protects seafarers who are punished for raising a danger. It can investigate the punishment. But if the danger is a vessel, Osha says, that belongs to the Coast Guard. So when Osha opens a seafarer's case, it writes to the Coast Guard. One message connects the people who heard the danger to the people who can act.
 
-Lochridge filed on the sixth of February. He told an Osha investigator that sections cut off the hull were like Swiss cheese. In a recorded meeting, the chief executive had already answered that: the pieces were scrap, cut off for that reason. Twenty days after he filed, the email went out.
+Lochridge filed on the sixth of February. He told an Osha investigator that sections cut off the hull were like Swiss cheese. The chief executive had already told him they were scrap, cut off for that reason. Twenty days after he filed, the email went out.
 
 It is three sentences long. None of them mentions a hull, or the Titanic. It says that a complaint of retaliation is enclosed, and that an investigation is currently being conducted. An agency worksheet on the case gave his allegation in one line: that he was discharged in retaliation for raising safety concerns about the development and testing of a submersible.
 
@@ -73,7 +73,7 @@ The investigator later told the inquiry that his office had been extremely backl
 
 By then, Lochridge had sued OceanGate in return. In November, they settled. There was no ruling, and he testified that no money changed hands. But the settlement required him to withdraw his complaint.
 
-In December, in the Bahamas, Stockton Rush took that first hull down, alone, to three thousand nine hundred and thirty-nine metres. That is deeper than the Titanic.
+In December, in the Bahamas, Stockton Rush took that first hull down, alone, to nearly thirteen thousand feet: three thousand nine hundred and thirty-nine metres. That is deeper than the Titanic.
 
 The same week, the complaint was closed.
 
@@ -86,11 +86,11 @@ Why didn't Lochridge call the Coast Guard himself? He confirmed to the board tha
 After the settlement, he testified, he understood that he could not go to the Coast Guard, or to any other agency.
 
 
-In April twenty nineteen, Mr. Rush took three more people down in that same hull, to three thousand seven hundred and sixty metres. Almost as deep as the Titanic.
+In April twenty nineteen, Mr. Rush took three more people down in that same hull, to more than twelve thousand three hundred feet. Almost as deep as the Titanic.
 
 The next month, a pilot shone a light behind the hull's lining, and saw a crack. A former director of engineering said it ran about four feet. The board found that the company told no government authority about it. The hull was later retired.
 
-That is what cuts the other way. The hull Lochridge complained about never went to the Titanic. But in twenty eighteen, while his complaint sat in a queue, people were already diving in it.
+The hull Lochridge complained about never went to the Titanic. But in twenty eighteen, while his complaint sat in a queue, people were already diving in it.
 
 A second hull was built to replace it, using titanium end pieces from the first. And something else carried over. The board found there was no independent oversight of Titan.
 
@@ -98,29 +98,29 @@ That August, Osha emailed the Coast Guard again. This time, it went to the perso
 
 Attached were two lists of cases. On the older list, the case against OceanGate was marked open. On the newer one, it was marked settled. The Coast Guard took no action. There was no longer a complaint to act on. There was only a name, on a list.
 
-The Coast Guard knew that name from elsewhere. In July twenty eighteen, while Lochridge was waiting, its Puget Sound office gave OceanGate a letter for another of its submersibles, Cyclops One, designating it a research vessel. In February twenty twenty, its engineers refused to certify an OceanGate submersible for passengers. The design, they wrote, did not meet the regulations.
+The Coast Guard knew that name from elsewhere. In July twenty eighteen, while Lochridge was waiting, its office in Washington State gave OceanGate a letter for another of its submersibles, Cyclops One, designating it a research vessel. In February twenty twenty, its engineers refused to certify an OceanGate submersible for passengers. The design, they wrote, did not meet the regulations.
 
-A research letter. A refusal. For Titan, there was neither, because there was no application.
+Research letters, and a refusal. For Titan, there was neither, because there was no application.
 
 
 In twenty twenty-one, Titan began diving to the Titanic from Saint John's, Newfoundland. And in Canada, something similar happened.
 
-Canada's Transportation Safety Board found that in twenty nineteen and twenty twenty, one branch of the transport ministry had been told who would be on board: paid employees, or paying passengers. But that branch handles policy. It is not responsible for safety.
+Canada's Transportation Safety Board found that in twenty nineteen and twenty twenty, one branch of Transport Canada, the transport ministry, had been told who would be on board: paid employees, or paying passengers. But that branch handles policy. It is not responsible for safety.
 
-The safety side of the ministry focused on the support ship. The ship was Canadian, and it was certified. So officials concluded that there was appropriate oversight of Titan.
+Transport Canada's safety side focused on the support ship. The ship was Canadian, and it was certified. So officials concluded that there was appropriate oversight of Titan.
 
-The board's next sentence is six words long. However, this was not the case.
+The board's next sentence reads: However, this was not the case.
 
-In July twenty twenty-one, another department, fisheries, sent an observer out on a mission. It had been discussing research work with the company. The observer came back with three facts. Titan had not been approved or certified by any regulatory body. It was made of a material not widely used for submersibles that carry people. And OceanGate was not carrying insurance.
+In July twenty twenty-one, Canada's fisheries department sent an observer out on a mission. It had been discussing research work with the company. The observer came back with three facts. Titan had not been approved or certified by any regulatory body. It was made of a material not widely used for submersibles that carry people. And OceanGate was not carrying insurance.
 
-Those observations were reported back to the fisheries department. The next year, asked about an OceanGate application, it stated no reservations. The transport ministry, the board found, had no process for obtaining information like that from other departments. Its safety side did not visit, and did not contact OceanGate. Its officials had concluded that the operation of the submersible was outside their jurisdiction.
+Those observations were reported back to the department. The next year, asked about an OceanGate application, it stated no reservations. Transport Canada, the board found, had no process for obtaining information like that from other departments. Its safety side did not visit, and did not contact OceanGate. It had concluded that the operation of the submersible was outside their jurisdiction.
 
 One more message, in May twenty twenty-one, was wrong. A lawyer for OceanGate wrote to the American federal court that oversees the wreck. The letter said Titan was registered in the Bahamas. The authorities there told investigators that the company had asked about it, in twenty nineteen, and never registered it. The American board called the statement false. Its report does not say what the lawyer had been told.
 
-Three countries. An email that was not received. A list that was. A ship that was certified, and a submersible that was not.
+By the end of twenty twenty-two, Titan had reached the Titanic thirteen times. No government had inspected it.
 
 
-On the eighteenth of June, twenty twenty-three, more than three thousand three hundred metres down, Titan's second hull failed.
+On the eighteenth of June, twenty twenty-three, about eleven thousand feet down, more than three thousand three hundred metres, Titan's second hull failed.
 
 Stockton Rush. Paul-Henri Nargeolet. Shahzada Dawood. Suleman Dawood. Hamish Harding.
 
@@ -138,7 +138,7 @@ The report shows that the email was sent. It also shows that it was not received
 
 OceanGate has been wound down. It offered its condolences to the families, and said it was fully cooperating with the investigation.
 
-Since then, some of this has been repaired. Osha now sends these cases to a shared Coast Guard mailbox, watched by a full-time duty rotation. The two agencies have agreed to train together. The board recommended a formal agreement between them. As of late October twenty twenty-six, the Coast Guard's final response to that board's recommendations had not been published. In April twenty twenty-six, Canada's transport ministry published its requirements for passenger submersibles.
+Since then, some of this has been repaired. Osha now sends these cases to a shared Coast Guard mailbox, watched by a full-time duty rotation. The two agencies have agreed to train together. The board recommended a formal agreement between them. As of late October twenty twenty-six, the Coast Guard's final response to that board's recommendations had not been published. In April twenty twenty-six, Transport Canada published its requirements for passenger submersibles.
 
 On the twenty-sixth of February, twenty eighteen, at one forty-four in the afternoon, a procedure was followed. A worker had raised a danger. An investigator had opened a case, and written to the agency that could act.
 
