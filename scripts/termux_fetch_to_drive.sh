@@ -1,8 +1,7 @@
 #!/data/data/com.termux/files/usr/bin/bash
 # Download clips and files on the owner's phone and put them straight into Google Drive, in
 # Margin-of-Error/<slug>/footage/, where a cloud session pulls them with scripts/gdrive_pull.sh (PLAYBOOK §11.1).
-# Carried over from our earlier tooling): Drive folder Margin-of-Error, rclone
-# remote "moe", a list file in this repo, and direct file links (images, PDFs, audio) fetched with curl.
+# Drive folder Margin-of-Error, through the phone's one rclone sign-in "creator", a list file in this repo, and direct file links (images, PDFs, audio) fetched with curl.
 # Why on the phone: YouTube refuses the cloud container; the phone's mobile IP works. Only footage we may use: short,
 # credited excerpts of official or news footage, owner-cleared (PLAYBOOK §11.1).
 #
@@ -15,8 +14,8 @@
 # (.jpg .png .tif .pdf .mp3 .wav .mp4 …) are fetched as files. Bare URLs are named yt_<id>, dvids_<id> or url_<hash>,
 # so a file already in the folder is the same source and is skipped, so a re-run only
 # fetches what failed.
-# First run only: installs python, ffmpeg, nodejs, rclone and a pinned yt-dlp, then creates the rclone remote "moe"
-# (Google Drive): a browser opens, sign in with the account that owns the Margin-of-Error folder, tap Allow.
+# First run only: installs python, ffmpeg, nodejs, rclone and a pinned yt-dlp. The Drive sign-in "creator" is
+# already on the phone; this script never asks for one.
 set -uo pipefail
 SLUG="${1:?usage: termux_fetch_to_drive.sh <slug> [--list repo/path.txt] [URL[@START-END] ...]}"; shift
 MOE_FOLDER_ID=1-_G3XZkhZNlziKrdMrc3baMqOFcxjcfn   # the owner's Drive "Margin-of-Error" folder (created 2026-11-02)
@@ -60,9 +59,12 @@ if ! ffmpeg -hide_banner -version >/dev/null 2>&1; then
 fi
 python3 -m pip show yt-dlp 2>/dev/null | grep -q "^Version: 2026.8.19" || python3 -m pip install -q "yt-dlp==2026.8.19"
 
-if ! rclone listremotes | grep -q "^moe:$"; then
-  echo "One-time Google Drive sign-in: a browser opens; choose the account that owns the Margin-of-Error folder and tap Allow."
-  rclone config create moe drive scope=drive root_folder_id="$MOE_FOLDER_ID" || { echo "rclone sign-in failed" >&2; exit 3; }
+# One Drive sign-in for the whole phone: "creator", the one the studio worker itself uses and tests before every job. This script must never keep a
+# sign-in of its own: the old separate one expired unseen, and finished downloads could not be uploaded (26 DEC 2026).
+# </dev/null everywhere: stdin is this script itself, and nobody sits at the screen when the worker runs it.
+DRIVE="creator,root_folder_id=$MOE_FOLDER_ID:"
+if ! rclone lsf "$DRIVE" --max-depth 1 --contimeout 20s </dev/null >/dev/null; then
+  echo "Google Drive did not answer through the phone's sign-in (creator). Files already downloaded are kept. Tell Claude: phone Drive sign-in." >&2; exit 3
 fi
 
 [[ -f fetched.csv ]] || echo "name,file,url,section,title,uploader,duration_s" > fetched.csv
@@ -97,14 +99,8 @@ for e in "${entries[@]}"; do
   fi
 done
 echo "$ok of $n ready. Uploading to Drive: Margin-of-Error/$SLUG/footage/"
-# A Drive sign-in can expire with no refresh token (20 DEC 2026: every upload failed with "token expired and there's
-# no refresh token"). Check before copying and reconnect once (a browser opens: same account, tap Allow).
-if ! rclone lsd moe: --max-depth 1 >/dev/null 2>&1; then
-  echo "Drive sign-in has expired: reconnecting (a browser opens; choose the account that owns the Margin-of-Error folder, tap Allow)."
-  rclone config reconnect moe: || { echo "Drive reconnect failed: run  rclone config reconnect moe:  then this command again (finished files are kept)." >&2; exit 3; }
-fi
 rclone copy --drive-chunk-size 64M --retries 4 --stats-one-line --stats 20s \
-  --exclude "list.txt" --exclude "meta.txt" --exclude "*.part" --exclude "*.ytdl" . "moe:$SLUG/footage" && {
+  --exclude "list.txt" --exclude "meta.txt" --exclude "*.part" --exclude "*.ytdl" . "${DRIVE}$SLUG/footage" && {
   echo "Done. Tell Claude: footage is in Drive, Margin-of-Error/$SLUG/footage ($ok of $n)."
-  rclone link "moe:$SLUG/footage" 2>/dev/null || true
+  rclone link "${DRIVE}$SLUG/footage" 2>/dev/null || true
 }
