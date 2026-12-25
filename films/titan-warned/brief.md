@@ -15,7 +15,7 @@ an edge). Track A. Our first Titan film (`films/titan`) read the hull's data; th
 - **Smoking-gun document:** the email itself, printed as Figure 117 of the Coast Guard's own report, page 143.
 - **Our edge in one sentence:** every big Titan film tells how the hull failed or how the CEO ignored people; the official record also shows,
   date by date, which government offices were told, and where each message stopped.
-- **Target length:** 15-16 minutes, argued beat by beat in `treatment.md`.
+- **Target length:** about 15 minutes, argued beat by beat in `treatment.md`.
 
 ## Demand sheet (measured 25 DEC 2026, `scripts/demand_scan.py`)
 - **As typed:** "Titan submersible", "OceanGate Titan", "Titan submersible implosion".

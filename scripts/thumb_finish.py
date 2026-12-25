@@ -93,6 +93,10 @@ def template_mark(img: Image.Image):
         # edges; measured by eye on three images). The 1376 position scaled up lands ~80 px too far left and up.
         s = 43 / 48 * 0.75
         cx, cy = w - 113.5 * 0.75, h - 113.5 * 0.75
+    elif (w, h) == (2720, 1530):
+        # 25 DEC 2026: about 48 px, centred 120 px from both edges (measured by eye on three images).
+        s = 1.0
+        cx, cy = w - 120, h - 120
     else:
         cx, cy = MARK_CENTRE[0] * s, MARK_CENTRE[1] * h / 768
     tpl = Image.open(TEMPLATE).convert("L")

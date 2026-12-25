@@ -1,4 +1,4 @@
-# Titan, the undelivered email: treatment v1 (25 DEC 2026)
+# Titan, the undelivered email: treatment v2 (25 DEC 2026; after the independent review, `review/gemini_thumbnail_check.md`)
 
 ## The promise (locks when the owner approves)
 In February 2018 a US safety investigator emailed the Coast Guard about OceanGate. The Coast Guard's own report found it was never received,
@@ -26,39 +26,39 @@ that the offices able to stop it each held one piece.
 3. The date line of the email again, then 18 JUN 2023.
 
 ## The viewers' real questions, and where they are answered
-Would it have saved them (13:20: the board says "may")? Wasn't that a different hull (1:20 and 9:10)? Why didn't he call the Coast Guard himself (5:40)? Who lost the email (4:40:
-not in the record)? How was it legal (2:30: by the investigators' reading, it wasn't)? What has changed (14:10)?
+Would it have saved them (12:50: the board says "may")? Wasn't that a different hull (0:45 and 8:20)? Why didn't he call the Coast Guard himself (7:50)? Who lost the email (2:35:
+not in the record)? How was it legal (3:40: by the investigators' reading, it wasn't)? What has changed (14:00)?
 
 ## The device: depth is time
 Titan descends through the film; each dated chance is a marker it passes, 2017 near the surface, 18 JUN 2023 at 3,363 m. The marker lights for "told" and goes dark for "stopped".
 Labelled ILLUSTRATION. It gives a paper story a moving object in every act and never states that one chance equals another.
 
-## Beat sheet (target 15:30)
+## Beat sheet (target 14:50; v2 moves the missing email from 4:40 to 2:35 and cuts the law to one line)
 | Time | Act | Question | Turn | Exhibit + record |
 |---|---|---|---|---|
 | 0:00 | I | What is this? | the email, sent, never received | Fig. 117 (T09, T10) by 0:03 |
 | 0:12 | I | What did it concern? | OceanGate; five years and four months later, five people die | descent; recovery footage |
 | 0:25 | I | **open loop** | it was not the only message: another list did arrive | 2019 list, held back (T23) |
-| 0:45 | I | Who sent it, about whom? | a director fired after a 26-item report, on the FIRST hull | hearing video; report page (T05, T06, T40) |
-| 1:50 | I | **the question** | five years, two governments: where did each message stop? | the descent and its markers |
-| 2:20 | II | How is a passenger submersible kept safe? | one paying passenger means inspection; Titan never applied | law page, NTSB (T26) |
-| 3:10 | II | **re-hook:** then how did it sail? | the passengers were renamed | "mission specialist" (T37); Fig. 271 |
-| 4:00 | II | What joins the two agencies? | one regulator takes the complaint, the other can stop the boat, and a mailbox joins them | the route, map |
-| 4:40 | II | **signature 1** | other emails to that address arrived; this one did not; the reason is not known | T10, T11 |
-| 5:40 | III | Did he try elsewhere? | he was told it would be handled on his behalf | testimony (T12, T18, T19) |
-| 6:10 | III | **re-hook, new exhibit** | $105,129 a seat, over $5 million for 2018 | announcement (T04) |
-| 6:50 | III | Did anyone inside say it was illegal? | the reservist's lunch; his testimony; he resigns | hearing audio (T01-T03) |
-| 7:50 | III | What did the complaint get? | eleven cases ahead; not started; sued; withdrawn | the emails read under oath (T13-T17), **signature 2** |
-| 9:10 | IV | So the danger passed? | the first hull cracks and is retired; a second is built | T40 |
-| 9:40 | IV | **pays 0:25** | AUG 2019: a list naming OceanGate reaches the Coast Guard, marked settled; no action | T23, T24, **signature 3** |
-| 10:30 | IV | Did they deal with OceanGate at all? | a letter in 2018, a refusal in 2020, both for other submersibles | T22, T25 |
-| 11:10 | IV | And Canada? | "paying passengers"; the ship is checked, not Titan; an observer goes aboard the mission and reports back | T29-T34 |
-| 12:20 | IV | What was a court told? | registered in the Bahamas; it never was | T27, T28 |
-| 12:50 | V | The end of the descent | 18 JUN 2023; five names, no faces | first film's rows |
-| 13:20 | V | Would it have mattered? | "a missed opportunity"; "may have" | the finding, page vii-viii (T35, T36) |
-| 14:00 | V | What do the agencies say? | OSHA: it referred promptly, the Coast Guard had jurisdiction | T41 |
-| 14:30 | V | What changed? | a shared mailbox, someone on duty; the agreement recommended | T38, T39 |
-| 15:10 | V | sign-off 1 | | the email's date line |
+| 0:45 | I | Who sent it, about whom? | a director fired after a 26-item report, on the FIRST hull; 40 seconds, no more: other films tell this | hearing video; report page (T05, T06, T40) |
+| 1:30 | I | **the question** | five years, two governments: where did each message stop? | the descent and its markers |
+| 1:55 | II | What joins the two agencies? | the workplace-safety regulator takes the complaint; the Coast Guard can stop the boat; one mailbox joins them | the desk, the route (T07, T09) |
+| 2:35 | II | **signature 1, re-hook** | a mail log: messages to that address arrive and are passed on, before and after; on 26 FEB 2018 a gap. The reason is not in the record | T10, T11 |
+| 3:40 | II | So how is a passenger submersible kept safe? | one paying passenger means inspection; OceanGate never applied for Titan | law, one line; NTSB (T26) |
+| 4:15 | II | Then how did it sail? | the passengers were renamed; the board says to conceal illegal passenger trips | "mission specialist" (T37); Fig. 271 |
+| 5:00 | III | **new exhibit** | $105,129 a seat; the CEO says all 54 places are sold, over $5 million | announcement (T04) |
+| 5:40 | III | Did anyone inside say it was illegal? | the reservist's lunch, as he testified; he resigns; 35 seconds | hearing audio (T01-T03) |
+| 6:15 | III | **re-hook:** what did the complaint get? | eleven cases ahead; not started; sued; withdrawn; the suits settled with no ruling | the emails read under oath (T13-T17), **signature 2** |
+| 7:50 | III | Why not call the Coast Guard himself? | he was told it would be handled on his behalf | testimony (T12, T18, T19) |
+| 8:20 | IV | So the danger passed? | the first hull cracks and is retired; a second is built | T40 |
+| 8:55 | IV | **pays 0:25** | AUG 2019: a list naming OceanGate reaches the Coast Guard, already marked settled; no action | T23, T24, **signature 3** |
+| 9:45 | IV | Did they deal with OceanGate at all? | one board, three lines: a letter for one submersible, a refusal for another, and for Titan, no application | Fig. 272; T22, T25, T26 |
+| 10:25 | IV | And Canada? | "paying passengers"; the ship is checked, not Titan; an observer sails with the mission and reports back | T29-T34 |
+| 11:45 | IV | What was a court told? | registered in the Bahamas; it never was | T27, T28 |
+| 12:20 | V | The end of the descent | 18 JUN 2023; five names, no faces | first film's rows |
+| 12:50 | V | Would it have mattered? | "a missed opportunity"; "may have" | the board's finding (T35, T36) |
+| 13:30 | V | What do the agencies say? | the safety agency: it referred promptly, the Coast Guard had jurisdiction | T41 |
+| 14:00 | V | What changed? | a shared mailbox, someone on duty; the agreement recommended | T38, T39 |
+| 14:35 | V | sign-off 1 | ends 14:50 | the email's date line |
 
 ## Fairness flags
 As in `brief.md`. The three that decide the script: first hull said twice; "may have"; no reason given for the lost email.
