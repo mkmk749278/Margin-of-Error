@@ -309,7 +309,7 @@ shown, so the demand gate, Shorts as doors and the 48-hour reach read are steps,
   frames early so it completes on its word; a readout and its trace share one driver. Word times are **measured**
   (`scripts/word_align.py`, §10.4). Every scripted or coded block gets a choreography table (§10.6) in
   `scenes/choreography/`; `scripts/sync_audit.py` gates it: no uncued stretch over 1.5 s, no uncued number.
-- **No dead air (owner, 2026-11-03):** holds ≤ 0.8 s except act turns and signature beats; music continuous, a dip
+- **No dead air (owner, 2026-11-03):** holds ≤ 0.8 s except act turns and signature beats; music continuous (silent under real testimony and for 1–2 s at act turns, 26 DEC 2026), a dip
   never a dropout (§12). To change a locked spoken word, regenerate that one sentence and cut it in at its pauses (§10.4).
 - In the session, pass `--browser-executable` (PLAYBOOK §10.5): Remotion's own browser download is blocked here.
 - Loop: `npx tsc --noEmit` → stills at key frames → look at every image → fix → render.

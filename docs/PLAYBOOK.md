@@ -1871,6 +1871,19 @@ the legal risk.
 # Part D
 
 ## 16. Lessons log
+
+**26 DEC 2026: what Gemini's full watch of our six films changes** (`films/channel-growth/review/gemini_parts_b_f_check.md`; every film from Titan 2 on)
+1. **0:00 is a real thing** (wreck, sea, aircraft, street, a real voice), never a data panel or a schematic; the picture changes every 5-7 s for the first minute. *Why:* four of our openings started on panels;
+   three Titan films over 1M views start on the wreck, the ship or the inside of the hull.
+2. **Nothing about the film inside the film:** no method, no "we will come to it", no list of what it won't cover.
+3. **A document is 2-4 lines, large.** Crop to the lines that matter (42 px or more at 1080); never two pages in a row. *Why:* 49% of our minutes are watched on a TV.
+4. **A reference value never counts up.** The limit line, the rated number and the label stand at their final value from the first frame; only the live reading moves.
+5. **Silence is a tool.** Music leaves fully under real testimony and for 1-2 s at an act turn. This replaces "music continuous, a dip never a dropout" at those two places.
+6. **Sentence endings vary.** Measure the pitch fall at sentence ends on each take; a run of the same fall is a retake of the lines that need a turn.
+7. **The film ends on a bridge:** one spoken line into the next film, and 15-20 s of picture with room for the end screen.
+8. **Title and thumbnail say what happened,** in words a stranger knows, exact to the record; no subtraction, no part name, no rule name. The case must sit inside a live wave (a rival film of 0.5M+ views in the last 180 days).
+9. **No new Shorts for now** (4,915 views, no subscribers, 2 clicks to a film). One test later: a cliffhanger cut from a live film; it earns more only at 2% clicks to the film or 3 subscribers per 1,000 views.
+
 *(Newest first. Each: what happened, the rule, why.)*
 
 **Slides and the opening hook (owner, 2026-11-18).**
