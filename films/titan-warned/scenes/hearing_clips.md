@@ -3,7 +3,7 @@ U.S. Coast Guard Marine Board hearing, public domain. Files in Drive `titan-warn
 
 | Slot | File | In-out (s) | Said | Note |
 |---|---|---|---|---|
-| L1 | h_lochridge_13565-13605.mp4 | 12.04-24.26 | We sent a letter ... has also been notified of your complaint. | tighten the 1.9 s pause at 18.3 by a picture cut only |
+| L0 (opening) | h_lochridge_13565-13605.mp4 | 20.2-24.3 | The US Coast Guard has also been notified of your complaint. | in the first 20 seconds |
 | L2 | h_lochridge_20900-20945.mp4 | 21.8-30.6 | I will investigate your complaint ... older than yours | starts after "to you and your wife"; a small stumble on "please note" stays |
 | L3 | h_lochridge_21165-21210.mp4 | 20.6-28.76 | I have not started actively investigating your complaint ... finish up. | he says "several other older"; the official transcript leaves "several" out: the caption follows the sound |
 | L4 | h_lochridge_21250-21290.mp4 | 20.3-27.30 | that we will deal with that on your behalf ... to the Coast Guard. | |

@@ -438,6 +438,10 @@ the length; some films run shorter, some longer). The act times below are Film 1
 - **Name the open loop by about 0:30, at the latest 60 s** (what we will find), and end the act on the question
   *where did the margin of error run out?* (said or shown, not every film word for word).
 
+- **The first minute is story, not method (26 DEC 2026, measured).** Titan's curve: 95% at 0:14, 82% at 0:28, 72% at 0:43, 69% at 0:57, then 64% at 2:22 and 39% at the end. Two thirds
+  of the early loss came while the film explained how a chart was drawn and what it would do. So the method is one short line at most, never a paragraph, and no exhibit is explained before the
+  viewer knows whose story it is. Put a real voice or a real face from the record inside the first 20 seconds, and let it contradict sentence 1 if the record does.
+
 ### 5.2 Act II: the mechanism
 How the system was designed to work under ideal conditions: the load path, the redundancy factor, the interlock, the
 inspection gate. Every number from the standard, certificate or report. The viewer must understand the margin before
@@ -2181,6 +2185,9 @@ the legal risk.
    first, the thumbnails by Gemini** with the visible mark removed by us (§13.3; the owner: "no problem using AI for
    thumbnails"); **Resemble Enhance on every take with an A/B check** (§7.7a; this answers row 8 of the 28 NOV slate
    review); the Gemini `media-scout` names whole recordings and we cut them (§14.6).
+
+16. **2026-12-26: Claude and Gemini finalise the creative gates together** (owner; the words are in CLAUDE.md). Release dates, letters to companies, spending and anything
+   destructive stay the owner's. *Why:* the channel is not growing, and the owner wants the two of us to judge, refine and decide video by video.
 
 ### 17.2 Open (to settle before or during Film 1)
 1. **Handle (settled 2026-11-05):** `@marginoferrorfilmstv`, channel id `UCkkDvg90jWSMBRVLZrfNmHw`, read from the

@@ -34,6 +34,11 @@ film now carries reach from day one: a case people already search for, Shorts wr
 the last 18 months), aviation in about two of every three films, 14–18 minute films, Track B paused. Next: the
 Potomac midair (NTSB AIR-26-02), then Key Bridge (NTSB MIR-25-40).
 
+## 2a. You and Claude finalise together (owner, 26 DEC 2026)
+You share the creative decisions: treatment, titles, thumbnails, narration, audio and cuts are final when you and Claude both say yes. Watch and listen to our films and to rivals'
+freely, disagree, propose bolder ideas, and challenge any craft rule with a reason. Facts, fairness, licences, honesty labels and channel separation are fixed. Release dates, letters to
+companies and spending stay with the owner. Say what you watched, how far, and what you could not open; separate what you measured, what YouTube has published, and your own judgment.
+
 ## 3. Your gates (each arrives as a Drive request file, `<slug>/handoff/to_gemini.md`; a shared dispatcher wakes a free Gemini)
 | Task | When | What we need back |
 |---|---|---|

@@ -1,11 +1,12 @@
-# Titan, the undelivered email: narration v3, FINAL for recording (fact and fairness pass, its delta check, and the audience review applied)
+# Titan, the undelivered email: narration v4 (the opening rewritten from our own retention data; with Gemini for a joint final)
 
 About 2,340 words for the voice, plus five hearing clips in the witnesses' own voices: about 16 to 17 minutes. Voice text: `vo.txt` (`vo_lint` passes); lines marked
 HEARING CLIP are not read by the narrator (spare readings in `spares.txt`). Every fact sits on a confirmed `claims.csv` row (T01-T102). Length: over the
 treatment's 14:50 because the fairness pass added each side's answer and the first hull's crewed dives; each addition is a new fact.
 
-## Promise check on the opening (0:00-0:45): PASS
-The email, sent and never received, is in the first three sentences (T09, T10, Figure 117); new hook by about 0:22; method by about 0:40; why it was lost stays open.
+## Promise check on the opening: PASS
+The email, sent and never received, is in the first three sentences (T09, T10, Figure 117). The witness's real voice contradicts it by about 0:16 (T12). Stakes by 0:22, second hook by 0:28,
+method in one line by 0:45. *Why rewritten (26 DEC 2026):* our first Titan film fell from 95% at 0:14 to 69% at 0:57 while it explained a chart and its method, then held almost flat.
 
 ## Signature moments, as written
 1. "Those arrived. Those were forwarded. This one was not."
@@ -17,11 +18,15 @@ The email, sent and never received, is in the first three sentences (T09, T10, F
 ## The narration
 This email is about the company that built the Titan submersible. In February twenty eighteen, America's workplace safety agency sent it to the United States Coast Guard. The Coast Guard's own investigation found it was never received.
 
+The man whose complaint it carried was told something else.
+
+> **HEARING CLIP L0 (real voice, public record):** The U - S Coast Guard has also been notified of your complaint.
+
 Five years later, on its way down to the Titanic, Titan imploded. All five people on board were killed.
 
 And that email was not the only message. The next year, a list with the company's name on it did reach the Coast Guard. In Canada, a government observer went to sea with the company, and reported that no regulator had certified Titan.
 
-We read three official investigations, two American and one Canadian, and testimony given under oath. They are mostly about a hull. But between the pages is a second story: what governments were told, and where each message stopped.
+This is not the story of the hull. It is the story of who was told, and where each message stopped, from three official investigations, and testimony given under oath.
 
 It begins with David Lochridge. He was OceanGate's director of marine operations, responsible for the safety of its crews and its clients. In January twenty eighteen, he inspected the first Titan submersible, and listed twenty-six parts that needed correcting, or a closer look. Five days later, the company fired him. Its letter said that he and the chief executive were at an impasse over the hull.
 
@@ -48,9 +53,7 @@ Then they looked at the other emails. Osha had written to that same person about
 
 This one was not. The report does not say why.
 
-Nine days later, Osha wrote to Lochridge. In September twenty twenty-four, at the Coast Guard's hearing, he read that message out.
-
-> **HEARING CLIP L1 (real voice, public record):** We sent a letter to you and OceanGate, notifying you that Osha will be investigating your complaint of retaliation. The U - S Coast Guard has also been notified of your complaint.
+Nine days later, Osha wrote to Lochridge. It would be investigating his complaint, it said, and the Coast Guard had been notified. That is the message he read out, six years later, at the Coast Guard's own hearing.
 
 
 What was there for the Coast Guard to find? Not yet a paying passenger. That February, Titan was still being tested in shallow water. What there was, was a plan.
@@ -78,7 +81,7 @@ The reservist resigned. He told the board he had considered notifying the Coast 
 So now, two people thought it was being handled.
 
 
-In June, OceanGate sued Lochridge. It accused him, among other things, of breaking a confidentiality agreement by sharing information with Osha. He wrote to his investigator. This was the reply.
+In June, OceanGate sued Lochridge. It accused him, among other things, of breaking a confidentiality agreement by sharing information with Osha. He wrote to his investigator. This was the reply, as he read it at the hearing.
 
 > **HEARING CLIP L2 (real voice, public record):** I will investigate your complaint as quickly as I can. Please note that at this time, I have eleven cases that are older than yours.
 

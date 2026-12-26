@@ -34,7 +34,7 @@ received, and it follows who else was told in the five years before Titan implod
 |---|---|---|---|
 | 1 (main) | Titan: The 2018 Email the Coast Guard Never Received | **A** `UNDELIVERED`: a sealed envelope sinking past a small submersible | T09, T10 |
 | 2 | The Titan Email Lost Between Two US Agencies in 2018 | **B** `NEVER ARRIVED`: an empty wire in-tray on a government desk, a submersible beyond the window | T09, T10 |
-| 3 | OceanGate Titan: The 2018 Complaint That Was Never Investigated | **C** `11 CASES AHEAD`: a stack of plain folders, one at the bottom pulled out | T14, T16 |
+| 3 | OceanGate Titan: The 2018 Complaint With 11 Cases Ahead of It | **C** `11 CASES AHEAD`: a stack of plain folders, one at the bottom pulled out | T14, T16 |
 
 31 variants: `youtube/title_variants.txt`. "Warning email" is not used: the email says a retaliation complaint is enclosed and names no defect.
 
