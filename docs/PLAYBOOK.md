@@ -117,7 +117,7 @@ the owner decides. Two principles run through every step:
   with them in front of him, and the cold open, frame 0 and every act are built to pay that picture off. Step 14 only
   refreshes them if a fact or the film changed.
 
-**Owner gates: the treatment (3), the narration (5), the audio (6), the cut (12).** At each one the owner gets a
+**Gates: the treatment (3), the narration (5), the audio (6), the cut (12): decided by Claude and Gemini together since 26 DEC 2026 (§17.1 item 16), the owner told.** At each one the owner gets a
 finished, phone-readable piece and a short report (§1), never a draft. Between gates, Claude decides and says what it
 decided.
 
@@ -1841,7 +1841,7 @@ the legal risk.
 5. Check every point (§14.3): `review/gemini_<task>_check.md`, CONFIRMED / PARTLY / NOT CONFIRMED with the evidence,
    then fix. Gemini misreads timestamps on long files (§7.6, Titan): every timed finding is confirmed by measurement.
 - **Hard stops:** no 4K master before the Gemini cut audit is checked and the owner approves the cut; Gemini never
-  writes to the repo or decides a gate. The owner's one-time Gemini setup lives in the owner's Gemini, not in git.
+  writes to the repo; since 26 DEC 2026 it decides the creative gates together with Claude (§17.1 item 16), never alone. The owner's one-time Gemini setup lives in the owner's Gemini, not in git.
 - *Tested 2026-11-26 (the email bell, retired 22 DEC 2026):* the Gmail monitor fired the minute the email arrived and the answer was right (it quoted the
   check word from the attached file). Two lessons: an unattended run stops at Gemini's "create files in Drive?"
   prompt unless Drive is set to always allowed in Gemini's app permissions (the owner set it); and a 5-hour usage
