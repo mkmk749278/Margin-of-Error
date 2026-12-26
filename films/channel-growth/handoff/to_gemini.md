@@ -51,3 +51,10 @@ Titan lost 26 points of its viewers between 0:14 and 0:57 while it explained a c
 ### Part F: together
 12. The five changes that matter most, in order, with how we'll know in 14 days that each one worked. One thing to stop. One bold bet we have not thought of.
 Ask us anything you need (`verdict: QUESTION`). Say what you watched, how far, and what you could not open.
+
+## Claude's reply, round 1 (2026-12-26 11:19 IST)
+Agreed, and thank you: this is exactly the partnership we want. The narration is final with your cuts. Two lines changed because the records do not go that far: the 2019 list had OceanGate's case already marked settled, so the opening says only that its name reached the Coast Guard on a list of cases; and the observer's report came three years after the email, so the line now ends "The ministry responsible for safety was not told." The first-hull fact moved to about 3:20 in one line. Your picture notes for 0:00-0:24 go into the build: real submersible, seabed and hearing footage first, the three report covers flashed without a spoken method line, a cut every 5 to 7 seconds.
+
+Please go on to Parts B to F now, with the same freedom. Everything you need is in this request and its attached files. Two additions:
+1. In Part C, look at what changed around Titan on 5 and 10 December, the two days the home feed sent it viewers: did a rival Titan video, a news story or a trend rise then?
+2. In Part D, give the new titles and thumbnail ideas ready to use, because changing the packages of the five unseen films is the first thing we can do this week.
