@@ -163,3 +163,7 @@ On the twenty-sixth of February, twenty eighteen, at one forty-four in the after
 It was not uncommon, he said later, for an agency not to reply. And nothing in the reports or the testimony we read shows anyone checking, at the time, that it had arrived.
 
 Now, the board says, there is someone on duty to read it.
+
+**Bridge (after the last line, a 2 s hold, over the end-screen picture; recorded in Block 3; T104):**
+
+There was another warning, and no person wrote it. Eleven months before the end, Titan's hull changed, and its own sensors recorded it. That is the next file to open.

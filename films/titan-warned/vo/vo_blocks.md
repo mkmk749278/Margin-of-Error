@@ -280,7 +280,7 @@ It was not uncommon, he said later, for an agency not to reply. And nothing in t
 Now, the board says, there is someone on duty to read it.
 ```
 
-### Block 3 · spare lines (only used if a hearing clip can't be) · save as `titan-warned_vo_b03.mp3`
+### Block 3 · spare lines (used only if a hearing clip can't be) and the closing bridge (always used) · save as `titan-warned_vo_b03.mp3`
 
 ```
 The U - S Coast Guard has also been notified of your complaint.
@@ -292,6 +292,8 @@ I will investigate your complaint as quickly as I can. Please note that at this 
 I have not started actively investigating your complaint. I still have other older complaints that I'm trying to finish up.
 
 That we will deal with that on your behalf. They will pass all the information on to the Coast Guard.
+
+There was another warning, and no person wrote it. Eleven months before the end, Titan's hull changed, and its own sensors recorded it. That is the next file to open.
 ```
 
 "Lockridge" is spelled for the voice; the film and captions use Lochridge.
