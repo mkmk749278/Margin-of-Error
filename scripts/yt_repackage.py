@@ -4,7 +4,7 @@
   python3 scripts/yt_repackage.py VIDEO_ID --title "New title" [--thumbnail FILE.jpg] --log films/<slug>/youtube/package_log.md [--dry-run]
 Only after Claude and Gemini both agree the pair and every word sits on a confirmed claims.csv row. The old thumbnail is saved beside the log.
 """
-import argparse, json, os, urllib.error, urllib.parse, urllib.request
+import argparse, json, os, time, urllib.error, urllib.parse, urllib.request
 from datetime import date
 from pathlib import Path
 Y = "https://www.googleapis.com/youtube/v3/"
@@ -36,7 +36,12 @@ def main() -> int:
     if a.thumbnail:
         urllib.request.urlopen(urllib.request.Request(f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={a.video}",
             Path(a.thumbnail).read_bytes(), {**h, "Content-Type": "image/jpeg"}, method="POST"))
-    n = read()["snippet"]
+    for _ in range(6):                                # YouTube can serve the old title for some seconds
+        n = read()["snippet"]
+        if not a.title or n["title"] == a.title: break
+        time.sleep(5)
+    else:
+        print("  title not confirmed live yet: read it again before trusting this log")
     same = all(n.get(k) == s.get(k) for k in ("description", "tags", "categoryId"))
     print("  live now:", n["title"], "| description, tags and category kept:", same)
     new = not log.exists()
