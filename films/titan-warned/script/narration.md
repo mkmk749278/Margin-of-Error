@@ -164,6 +164,6 @@ It was not uncommon, he said later, for an agency not to reply. And nothing in t
 
 Now, the board says, there is someone on duty to read it.
 
-**Bridge (after the last line, a 2 s hold, over the end-screen picture; recorded in Block 3; T104):**
+**Bridge (after the last line, a 3.5-4 s hold and a clean cut, over the end-screen picture; recorded in Block 3; T104):**
 
-There was another warning, and no person wrote it. Eleven months before the end, Titan's hull changed, and its own sensors recorded it. That is the next file to open.
+There was another warning, and no person wrote it. Eleven months before the implosion, on dive eighty, Titan's own sensors recorded a bang, and a change in the strain on the hull. That record is next.

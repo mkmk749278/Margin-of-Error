@@ -293,7 +293,7 @@ I have not started actively investigating your complaint. I still have other old
 
 That we will deal with that on your behalf. They will pass all the information on to the Coast Guard.
 
-There was another warning, and no person wrote it. Eleven months before the end, Titan's hull changed, and its own sensors recorded it. That is the next file to open.
+There was another warning, and no person wrote it. Eleven months before the implosion, on dive eighty, Titan's own sensors recorded a bang, and a change in the strain on the hull. That record is next.
 ```
 
 "Lockridge" is spelled for the voice; the film and captions use Lochridge.
