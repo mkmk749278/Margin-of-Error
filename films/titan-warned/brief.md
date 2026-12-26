@@ -32,9 +32,11 @@ received, and it follows who else was told in the five years before Titan implod
 
 | # | Title | Thumbnail | Record |
 |---|---|---|---|
-| 1 (main) | Titan: The 2018 Email the Coast Guard Never Received | **A** `UNDELIVERED`: a sealed envelope sinking past a small submersible | T09, T10 |
-| 2 | The Titan Email Lost Between Two US Agencies in 2018 | **B** `NEVER ARRIVED`: an empty wire in-tray on a government desk, a submersible beyond the window | T09, T10 |
-| 3 | OceanGate Titan: The 2018 Complaint With 11 Cases Ahead of It | **C** `11 CASES AHEAD`: a stack of plain folders, one at the bottom pulled out | T14, T16 |
+| 1 (main) | Titan: The 2018 Email the Coast Guard Never Received | `thumb_main_5years.jpg`: the submersible close in dark water, `5 YEARS EARLIER` | T09, T10 |
+| 2 | The Titan Email Lost Between Two US Agencies in 2018 | `thumb_b_never_arrived.jpg`: an empty in-tray, the submersible beyond the window, `NEVER ARRIVED` | T09, T10 |
+| 3 | OceanGate Titan: The 2018 Complaint With 11 Cases Ahead of It | `thumb_c_warned.jpg`: the submersible on a crane over a grey sea, `WARNED IN 2018` | T05, T07, T14 |
+
+Changed 26 DEC 2026 by Claude and Gemini: the envelope and the folder stack are retired (the submersible has to fill the frame beside the big Titan films).
 
 31 variants: `youtube/title_variants.txt`. "Warning email" is not used: the email says a retaliation complaint is enclosed and names no defect.
 

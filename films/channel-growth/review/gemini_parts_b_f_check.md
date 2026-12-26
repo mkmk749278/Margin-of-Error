@@ -24,3 +24,10 @@
 | Bering Air | 736 Pounds Overweight in Freezing Rain | Bering Air 445: 736 Pounds Overweight, Headed Into Ice | C02, C14; the record says icing, not freezing rain |
 | Transformer | One Steel Mill Away From a US Power Grid Crisis | keep as is | "crisis" is ours, and the subject isn't searched |
 | West Reading | The Retired Gas Pipe Still Live | Chocolate Factory Explosion: Retired in 2021, Still Full of Gas | W02, W20 |
+
+## Round 2 (26 DEC 2026): settled
+- Agreed as written: Potomac, Alaska 1282, East Palestine. Gemini's better versions taken: "The Overweight Plane That Flew Into Forecast Ice", "The Retired Gas Fitting Left Full of Gas". **Live on the four public films the same day.**
+- Read again on 09 JAN 2027 (14 days): views and home-feed views per film against 3, 11, 24 and 4 on the day of the change. Impressions only in Studio.
+- West Reading, heard in full: nothing false; the two weak stretches are the legal minutes (5:42 and 11:12) with stacked pages. Lessons for the next film: legal detours under 30 s, one short crop at a time, 2-4 s of silence before a
+  major turn, no 10 s of music after the last word, and a slower, softer line where people died.
+- Titan takes: listen for three lines most ("Those arrived...", the five names, the last line), a clean settle and 0.25-0.35 s of room before each hearing clip.

@@ -21,6 +21,13 @@ A plainer spare, if the owner wants no part name (same promise, W02):
 Chocolate Factory Explosion: Retired in 2021, Still Full of Gas
 ```
 
+## Package changed by Claude and Gemini, 26 DEC 2026 (this is the one to use)
+Title, in words a stranger knows, W02 and W20:
+```
+Chocolate Factory Explosion: The Retired Gas Fitting Left Full of Gas
+```
+Main thumbnail: `thumbnails/thumb_d_still_live.jpg` (`STILL LIVE`). The titles above become the Test & Compare challengers.
+
 ## Description
 
 ```
