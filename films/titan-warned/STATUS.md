@@ -1,5 +1,8 @@
 # Titan, the undelivered email: status (28 DEC 2026)
 
+**ON HOLD FOR A SCRIPT REWRITE (28 DEC 2026):** a first-time viewer gets lost (`review/first_time_viewer.md`). Don't polish, audit or master the present cut.
+The script files wait for the owner to say which project carries the film.
+
 **Round 4 of the 720p cut is rendering** (run 52275153631: four blocks, the rest reused from round 3, run 52266220677). Film 15:29.6, 55,775 frames.
 Gemini audited round 2: voice APPROVED (enhanced takes), cut CHANGES; its points are fixed (`review/gemini_cut-audit_check.md`). Next: Gemini's second look at
 round 4 (the request is `handoff/to_gemini.md`), then the forensic review in a fresh session, then the 4K master.
