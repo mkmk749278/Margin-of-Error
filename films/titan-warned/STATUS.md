@@ -1,7 +1,9 @@
 # Titan, the undelivered email: status (28 DEC 2026)
 
-**The first 720p cut is rendering** (run 52243073252, picture on commit 57ae8e9, the raw voice in the mix). Film 15:31.2, 55,875 frames.
-Voice: all three blocks passed `vo_review.py` (99.7%, 99.8%, 100%) and `rhotic_check.py`, no re-takes. All five acts, the bridge and the sound mix are built.
+**Round 4 of the 720p cut is rendering** (run 52275153631: four blocks, the rest reused from round 3, run 52266220677). Film 15:29.6, 55,775 frames.
+Gemini audited round 2: voice APPROVED (enhanced takes), cut CHANGES; its points are fixed (`review/gemini_cut-audit_check.md`). Next: Gemini's second look at
+round 4 (the request is `handoff/to_gemini.md`), then the forensic review in a fresh session, then the 4K master.
+Title: "Titan: The 2018 Email the Coast Guard Never Received" (both agreed).
 
 ## Done
 - Treatment v2, titles and thumbnails approved by the owner (25 DEC); thumbnails remade 26 DEC by Claude and Gemini (`brief.md`).
@@ -16,11 +18,13 @@ Voice: all three blocks passed `vo_review.py` (99.7%, 99.8%, 100%) and `rhotic_c
 
 ## Next, in order
 1. DONE: the enhanced voice (Kaggle) is in the mix; numbers in `vo/audio_check.md`.
-2. Gemini `audio-audit` (asked 28 DEC): `gemini_handoff.sh pull titan-warned`, then `review/gemini_audio-audit_check.md`.
-3. Review the cut (`/review-cut`: slide, stillness, sync, frames against the audio), fix, round 2, Gemini `cut-audit`, the forensic review. No 4K before the cut is approved.
+2. DONE: Gemini audio-audit (approved) and cut-audit of round 2.
+3. Gemini's second look, the forensic review (`prompts/forensic_review_v1.md`), their points checked. No 4K before the cut is approved.
 4. Release day: T75 (the Commandant's final response) and T39 read again; the first film's end screen should point here.
 
 ## Open
+- The first Titan film uses two clips with the wrong author on screen: `stj_aerial` is Meandering Newfoundlander's (youtube.com/watch?v=TImOrzteBRI), `atl_surface`
+  is Real Navigation's (its description names Real Navigation but not Meandering Newfoundlander). Its description needs that line.
 - The API account is on ElevenLabs' free plan (10,000 characters, narration 13,700), so the session can't generate the voice. ElevenLabs says free-plan audio has no
   commercial licence; the owner was told on 27 DEC and may record from another account.
 - Branches are stacked: PR #216, #218, #219, then #220 (`claude/project-thread-eyikxa`). Merge in that order.
