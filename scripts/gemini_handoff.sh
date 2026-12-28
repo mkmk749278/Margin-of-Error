@@ -199,8 +199,15 @@ if not cands:
     sys.exit(4)
 f = cands[-1]
 with tempfile.TemporaryDirectory() as t:
-    r = subprocess.run(R + ["backend", "copyid", "gd:", f["ID"], t + "/"], capture_output=True, text=True)
-    got = os.listdir(t)
+    for _ in range(3):
+        r = subprocess.run(R + ["backend", "copyid", "gd:", f["ID"], t + "/"], capture_output=True, text=True)
+        got = os.listdir(t)
+        if got:
+            break
+    # by path only when the name is unique: Drive keeps every round as "from_gemini.md", and a copy by path can hand
+    # back an old round as if it were the new answer (titan-warned, 28 DEC 2026)
+    if not got and sum(i["Path"] == f["Path"] for i in items) > 1:
+        sys.exit(f"could not fetch reply {f['ID']} by id: {r.stderr.strip()[-300:]}")
     if not got:
         subprocess.run(R + ["copy", f"gd:{folder}/{f['Path']}", t], check=True)
         got = os.listdir(t)

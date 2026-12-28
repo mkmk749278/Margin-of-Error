@@ -1,143 +1,303 @@
----
-
-## repo: Margin-of-Error slug: titan-warned task_type: narration-review created_ist: 2026-12-25 23:32 IST verdict: CHANGES
-
-# Gemini Review: titan-warned (Part 1: Narration Review · Part 2: Media Scout)
-
-## Part 1: Narration Review (as five viewers)
-
-### 1. Opening promise (first 3 sentences) and 0:30 hook
-
-- **First three sentences:** *"This email is about the company that built the Titan submersible. In February twenty eighteen, America's workplace safety agency sent it to the United States Coast Guard. The Coast Guard's own investigation found it was never received."* — **PASS.** Pays off the locked title ("Titan: The 2018 Email the Coast Guard Never Received") and thumbnail (`UNDELIVERED`) immediately, grounded in T09 and T10.
-- **New hook by 0:30:** *"And that email was not the only message. The next year, a list with the company's name on it did reach the Coast Guard. In Canada, a government observer went to sea with the company, and reported that no regulator had certified Titan."* — **PASS.** Opens a strong second loop around ~0:22–0:26 (T23, T29) before introducing Lochridge.
-
-### 2. Where each viewer would stop watching (quote + smallest claims.csv fix)
-
-1. **US airline pilot**
-   - **Drop-off risk:** *"In December, in the Bahamas, Stockton Rush took that first hull down, alone, to three thousand nine hundred and thirty-nine metres. That is deeper than the Titanic."*
-   - **Why:** Earlier the script uses feet (*"one hundred and fifty feet"*, *"more than twelve thousand feet"*), then switches abruptly to metres for the Bahamas dives and implosion depth. A US aviator tracking depth limits mentally will trip on the unannounced unit switch.
-   - **Smallest fix (T80, T81, T43):** Keep the record's dual units in the spoken line or anchor to feet as the record does: *"to three thousand nine hundred and thirty-nine metres—nearly thirteen thousand feet"* (T80: `3,939 m (12,923 feet)`), and in April 2019 *"to three thousand seven hundred and sixty metres—more than twelve thousand three hundred feet"* (T81: `3,760 m (12,336 feet)`).
-2. **UK civil engineer**
-   - **Drop-off risk:** *"In July twenty eighteen, while Lochridge was waiting, its Puget Sound office gave OceanGate a letter for another of its submersibles, Cyclops One, designating it a research vessel. In February twenty twenty, its engineers refused to certify an OceanGate submersible for passengers. The design, they wrote, did not meet the regulations. A research letter. A refusal."*
-   - **Why:** Two issues: (a) *"Puget Sound"* is unglossed US local geography for UK viewers; (b) *"A research letter."* implies only one was issued, whereas T22 explicitly notes a second research-vessel letter followed for Antipodes on 11 JUL 2020 (*"never say one letter"*).
-   - **Smallest fix (T22, T25, T26):** Change *"its Puget Sound office"* to *"its Washington state office in Puget Sound"* and *"A research letter. A refusal."* to *"Research-vessel letters. A passenger refusal. For Titan, there was neither, because there was no application."*
-3. **Canadian finance analyst**
-   - **Drop-off risk:** *"Canada's Transportation Safety Board found that in twenty nineteen and twenty twenty, one branch of the transport ministry had been told who would be on board: paid employees, or paying passengers... In July twenty twenty-one, another department, fisheries, sent an observer out on a mission."*
-   - **Why:** Canada does not call federal departments *"the transport ministry"* or *"another department, fisheries"*. Calling Transport Canada *"the transport ministry"* sounds oddly generic to a Canadian professional and undercuts the clinical, primary-record authority.
-   - **Smallest fix (T29–T34, T64–T68):** Use the real agency names from `claims.csv`: *"Transport Canada"* (policy branch vs. safety side) and *"Canada's fisheries department"* (or *"Fisheries and Oceans Canada"*).
-4. **Viewer who has watched two big Titan films**
-   - **Drop-off risk:** *"Lochridge filed on the sixth of February. He told an Osha investigator that sections cut off the hull were like Swiss cheese. In a recorded meeting, the chief executive had already answered that: the pieces were scrap, cut off for that reason. Twenty days after he filed, the email went out."*
-   - **Why:** The Swiss-cheese quote is already famous from prior Titan documentaries; placing it as a standalone two-sentence tangent right before the email briefly feels like a recap of the old story.
-   - **Smallest fix (T07, T08, T100, T09):** Keep both sides (fairness requires T100) but subordinate it tightly to the filing so the email stays the subject: *"Lochridge filed on the sixth of February, telling an Osha investigator that cut-off hull sections looked like Swiss cheese—pieces the chief executive had already told him in a recorded meeting were scrap, cut off for that reason. Twenty days later, the email went out."*
-5. **Casual US viewer on a TV**
-   - **Drop-off risk:** The four-paragraph Canada block (*"Canada's Transportation Safety Board found..."* through *"...outside their jurisdiction."*).
-   - **Why:** Four consecutive paragraphs juggling *"one branch of the transport ministry"*, *"the safety side of the ministry"*, *"another department, fisheries"*, *"the transport ministry"*, and *"its safety side"* blur together when watching across a living room.
-   - **Smallest fix (T29–T34, T64–T67):** Name **Transport Canada** and **Canada's fisheries department** cleanly and trim the repeated *"transport ministry / safety side"* phrasing so the viewer tracks two clear agencies rather than four vague labels.
-
-### 3. Commentary/AI-script tells, unglossed US terms for UK viewers, and mishear risks
-
-- **Commentary / AI-script / YouTube-cadence lines:**
-  - *"So where did the margin of error run out?"* — Reads like a channel-title plug rather than an inquiry line. Replace with a plain investigative question (e.g., *"Where did each warning stop?"*).
-  - *"Keep that in mind, because it cuts both ways."* / *"That is what cuts the other way."* — Conversational essayist signposting; slightly host-y.
-  - *"The board's next sentence is six words long. However, this was not the case."* — Classic YouTube-essayist framing (*"is six words long"*). Cutting *"is six words long"* to *"The board's next sentence is plain: 'However, this was not the case.'"* (or simply letting *"However, this was not the case."* land after a beat) feels more clinical.
-  - *"Three countries. An email that was not received. A list that was. A ship that was certified, and a submersible that was not."* — Trailer-style staccato recap; slightly melodramatic for Marcus's understated register.
-- **US bodies / terms not explained for UK viewers:**
-  - *"Osha"* — Properly explained on first mention (*"America's workplace safety agency"* / *"The workplace safety agency is called Osha"*). Good.
-  - *"N - T - S - B"* — Properly explained (*"America's accident investigator"*). Good.
-  - *"Puget Sound office"* — **Not explained** for UK viewers; add *"Washington state"* (near Seattle).
-  - *"the American federal court that oversees the wreck"* — Clear, no US jargon leak.
-- **Lines a listener would mishear:**
-  - *"A research letter. A refusal."* — Can blur in speech and violates T22's *"never say one letter"* note (fix above).
-  - Unit switch from feet (*150 feet*, *12,000 feet*) to metres (*3,939 metres*, *3,760 metres*, *3,300 metres*) — US listeners may mis-scale depth in real time without feet paired.
-  - Pronunciation check for VO: *Paul-Henri Nargeolet*, *Shahzada Dawood*, *Suleman Dawood*, *Newfoundland* (and *St. John's*), *Osha*.
-
-### 4. Fairness check against `claims.csv`
-
-- **Stockton Rush (deceased CEO):** **Fair.** His scrap explanation is included (T100); the reservist's "buy a congressman" testimony is explicitly framed as one man's account under oath that Mr. Rush cannot answer (T02, T89); the "conceal illegal passenger operations" line is explicitly flagged as an inquiry's finding, not a court's (T37); the co-founder's testimony that he was open with the Coast Guard is included (T92).
-- **US Coast Guard:** **Fair, with one minor fix.** Includes the board's finding of no misconduct or negligence by Coast Guard employees (T86), notes no Titan application was ever filed (T26), notes the 2019 list arrived after settlement (T24, T46), and credits the post-accident shared-mailbox fix (T38). Fix *"A research letter."* to *"Research-vessel letters."* per T22 so prior dealings are not understated.
-- **OSHA:** **Fair.** Includes the severe office backlog (T51), OSHA's September 2024 statement dated before the board's report (T41), and the investigator's context that agencies commonly did not reply (T93).
-- **Transport Canada / Canadian fisheries:** **Fair.** Clearly separates policy branch from safety side (T31, T33, T64), states Transport Canada's own jurisdictional conclusion (T67), and includes the April 2026 Ship Safety Bulletin (T97).
-- **David Lochridge:** **Fair.** Explicitly states he did not contact the Coast Guard directly (T18) alongside his testimony that OSHA told him they would handle it (T19) and that after the settlement he understood he could not approach agencies (T88).
-
-### 5. First hull clarity & "no report says email would have saved anyone"
-
-- **First hull:** **PASS.** Explicitly stated twice: early (*"That hull is not the one that imploded. It cracked the following year, and a second one was built."*) and in Act IV (*"The hull Lochridge complained about never went to the Titanic. But in twenty eighteen, while his complaint sat in a queue, people were already diving in it. A second hull was built to replace it..."*).
-- **No report says the email would have saved anyone:** **PASS.** Explicitly stated (*"Would that email have saved them? None of these reports says so."*), followed by NTSB's probable cause (T44) and USCG MBI's *"missed opportunity"* / *"May have"* (T35, T36).
-
-### 6. Length — paragraphs that drag (preserving all fairness lines)
-
-- **Canada section (Act IV, 4 paragraphs):** Drags slightly due to repetitive phrasing (*"one branch of the transport ministry"* / *"the safety side of the ministry"* / *"the transport ministry"* / *"its safety side"*). Tightening to named agencies (**Transport Canada**, **Canada's fisheries department**) trims ~40–50 words with zero loss of fairness or facts.
-- **Act I-to-II bridge (`From there, it is five years...` + `In America, the agency...`):** Slightly repetitive before getting to the 26 FEB 2018 email; cutting *"So where did the margin of error run out?"* and tightening one setup sentence trims ~30 words and gets to the email faster.
-- All fairness lines (T18, T41, T67, T86, T89, T92, T93, T97, T99, T100) should stay intact.
-
-### 7. Scores (1–10) and Verdict
-
-| Viewer | Watch to the end | Trust | Subscribe |
-| :---- | :---- | :---- | :---- |
-| US airline pilot | 8 | 9 | 8 |
-| UK civil engineer | 8 | 9 | 8 |
-| Canadian finance analyst | 7 | 8 | 7 |
-| Watched two big Titan films | 8 | 9 | 8 |
-| Casual US TV viewer | 7 | 8 | 7 |
-
-`verdict: CHANGES`
-
-### Required fixes before VO lock
-
-1. **Fix T22 wording:** Replace *"A research letter. A refusal."* with *"Research-vessel letters. A passenger refusal."* (T22 explicitly warns against saying one letter, since Antipodes received a second letter on 11 JUL 2020).
-2. **Gloss US geography for UK viewers:** Change *"its Puget Sound office"* to *"its Washington state office in Puget Sound"*.
-3. **Fix Canadian agency names & tighten Act IV Canada block:** Use *"Transport Canada"* and *"Canada's fisheries department"* instead of *"the transport ministry"* and *"another department, fisheries"*, trimming ~40 words of repeated "safety side" phrasing while keeping every fairness line (T31–T34, T64–T67, T95–T97).
-4. **Keep depth units consistent for US/UK viewers:** Pair feet with metres on the 3,939 m (`12,923 feet`, T80) and 3,760 m (`12,336 feet`, T81) dives so US viewers who just heard *150 feet* and *12,000 feet* do not lose scale.
-5. **Trim 3 scripted/AI-cadence lines:** Cut or flatten *"So where did the margin of error run out?"*, *"The board's next sentence is six words long."*, and the staccato *"Three countries. An email that was not received..."* montage so the whole script stays in Marcus's understated NTSB register.
+CHANGES NEEDED
 
 ---
 
-## Part 2: Media Scout (real official recordings, public domain & CC footage/photos)
+## repo: Margin-of-Error slug: titan-warned task_type: narration-review reviewed_file: narration.md (v6, 28 DEC 2026) verdict: CHANGES NEEDED
 
-> **Notes on verification & gaps:**
->
+# Narration Review: titan-warned (v6)
 
-> - **No victims' faces, no reposts, no AI imagery, no OceanGate promo used.**
-> - **USCG Aug 2025 report release:** The USCG Marine Board of Investigation released its Report of Investigation on 05 AUG 2025 via press release and docket (`news.uscg.mil`) rather than a standalone official USCG YouTube briefing video; news outlets (e.g. NBC News, ABC News 4) covered it, so no third-party news repost is included in the Termux fetch line.
-> - **NTSB Titan material:** NTSB published its Marine Investigative Report `MIR-25-36` and public docket `DCA23FM036` (68 items, including two Pelagic ROV videos in docket items 54–55) without a separate NTSB board-meeting livestream video on YouTube; the official NTSB docket TOC and investigation page are listed below as primary sources, plus the USCG DVIDS Pelagic ROV salvage videos released with the MBI hearing.
-> - **Government office mailroom / in-tray:** No clean modern public-domain/CC government mailroom video was confirmed on DVIDS/Wikimedia (Wikimedia's closest match was a 1935 historic post office photo, which does not fit a 2018 digital-email story). Recommend shooting a clean real tabletop in-tray/desk insert or pulling a verified CC0/Pexels office desk clip during assembly.
+This is a major leap forward in clarity. Heard once in order with zero prior knowledge, all three blind listeners can follow the timeline, tell the first hull from the second, and retell the core story. It is close to recording-ready, but needs targeted tightening in the opening, a cleaner chronological pass through the lawsuit/settlement/closed-complaint stretch, and a handful of US-voice consistency fixes before locking audio.
 
-### Verified whole videos & primary media table
+---
 
-| Beat | URL | Publisher | Length / Type | Licence | Credit line | Verification (how we know what it shows) |
-| :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| Act I / III — Hearing room, board & wide views (16 SEP 2024, Day 1) | [https\://www.youtube.com/watch?v=avp_-wN3ekA](https://www.youtube.com/watch?v=avp_-wN3ekA) | U.S. Coast Guard (`@U.S.CoastGuard`) | 7:35:01 (whole video) | US Federal Public Domain (17 U.S.C. § 105) | Video: U.S. Coast Guard Marine Board of Investigation | Official `@U.S.CoastGuard` livestream archive titled *"USCG Titan Submersible Hearing, Sept. 16, Day 1"* from North Charleston, SC; includes board seating, opening wide room views, and exhibits. |
-| Act I / III — Hearing room & board views (17 SEP 2024, Day 2 — Lochridge day) | [https\://www.youtube.com/watch?v=B9tqlpARlqQ](https://www.youtube.com/watch?v=B9tqlpARlqQ) | U.S. Coast Guard (`@U.S.CoastGuard`) | Full day hearing stream (whole video) | US Federal Public Domain (17 U.S.C. § 105) | Video: U.S. Coast Guard Marine Board of Investigation | Official `@U.S.CoastGuard` upload titled *"USCG Titan Submersible Hearing, Sept. 17"*; provides full room/board reaction shots around David Lochridge's testimony. |
-| Act III — Hearing room & board views (27 SEP 2024 — Reservist day) | [https\://www.youtube.com/watch?v=AvAw9YFW2i0](https://www.youtube.com/watch?v=AvAw9YFW2i0) | U.S. Coast Guard (`@U.S.CoastGuard`) | 3:48:43 (whole video) | US Federal Public Domain (17 U.S.C. § 105) | Video: U.S. Coast Guard Marine Board of Investigation | Official `@U.S.CoastGuard` upload titled *"USCG Titan Submersible Hearing, Sept. 27"*; covers closing day including Matthew McCoy testimony and board views. |
-| Act I / V — Titan ROV salvage footage (tail cone on seafloor) | [https\://www.dvidshub.net/video/936977/coast-guard-marine-board-investigation-releases-remotely-operated-vehicle-footage-titan-submersible-incident-salvage](https://www.dvidshub.net/video/936977/coast-guard-marine-board-investigation-releases-remotely-operated-vehicle-footage-titan-submersible-incident-salvage) | U.S. Coast Guard Headquarters via DVIDS | Official ROV clip (whole video) | USCG Courtesy Video (Pelagic Research Services; check courtesy terms) | U.S. Coast Guard video courtesy of Pelagic Research Services, via DVIDS | DVIDS Video ID `936977` (posted 17 SEP 2024): official MBI release showing ROV footage of Titan's tail cone and carbon-fiber fragment on the seafloor. |
-| Act I / V — Titan ROV salvage footage (aft dome & aft ring) | [https\://www.dvidshub.net/video/937093/coast-guard-marine-board-investigation-releases-remotely-operated-vehicle-footage-titan-submersible-incident-salvage](https://www.dvidshub.net/video/937093/coast-guard-marine-board-investigation-releases-remotely-operated-vehicle-footage-titan-submersible-incident-salvage) | U.S. Coast Guard Headquarters via DVIDS | 00:01:47 (whole video) | USCG Courtesy Video (Pelagic Research Services; check courtesy terms) | U.S. Coast Guard video courtesy of Pelagic Research Services, via DVIDS | DVIDS Video ID `937093` (posted 18 SEP 2024, `DOD_110571004`): official MBI release showing ROV footage of Titan's aft dome and aft ring. |
-| Act V — Coast Guard June 2023 debris discovery briefing | [https\://www.dvidshub.net/video/888022/coast-guard-holds-press-briefing-about-discovery-debris-belonging-21-ft-submersible-titan](https://www.dvidshub.net/video/888022/coast-guard-holds-press-briefing-about-discovery-debris-belonging-21-ft-submersible-titan) | U.S. Coast Guard Northeast via DVIDS | 00:17:58 (whole video) | US Federal Public Domain (17 U.S.C. § 105) | Video by Petty Officer 2nd Class Ronald Hodges, U.S. Coast Guard, via DVIDS | DVIDS Video ID `888022` (22 JUN 2023, `DOD_109724174`): Rear Adm. John Mauger briefing in Boston on discovery of Titan debris. |
-| Act IV — TSB Canada June 2026 report release | [https\://www.youtube.com/watch?v=FPBax7atIeA](https://www.youtube.com/watch?v=FPBax7atIeA) | Transportation Safety Board of Canada (`@TSBCanada`) | Official release video (whole video) | Crown Copyright Canada (non-commercial / news / attribution; verify TSB reuse terms) | Video: Transportation Safety Board of Canada (M23A0169) | Official `@TSBCanada` upload (17 JUN 2026) titled *"TSB of Canada's investigation into the Titan submersible implosion and safety recommendations"*, embedded on TSB's official news release page. |
-| Act II / IV — US Coast Guard official B-roll (assets & headquarters context) | [https\://www.dvidshub.net/video/992846/us-coast-guard-101-b-roll-assets](https://www.dvidshub.net/video/992846/us-coast-guard-101-b-roll-assets) | U.S. Coast Guard Headquarters via DVIDS | 00:05:08 (whole video) | US Federal Public Domain (17 U.S.C. § 105) | Video by Petty Officer 1st Class Ian Gray, U.S. Coast Guard Headquarters, via DVIDS | DVIDS Video ID `992846` (`260113-G-TR299-1001`): official USCG Headquarters B-roll package of Coast Guard assets and operations. |
-| Act II / IV — US Coast Guard official B-roll (personnel / office / inspections) | [https\://www.dvidshub.net/video/992848/us-coast-guard-101-b-roll-people](https://www.dvidshub.net/video/992848/us-coast-guard-101-b-roll-people) | U.S. Coast Guard Headquarters via DVIDS | 00:03:59 (whole video) | US Federal Public Domain (17 U.S.C. § 105) | Video by Petty Officer 1st Class Ian Gray, U.S. Coast Guard Headquarters, via DVIDS | DVIDS Video ID `992848` (`260113-G-TR299-1002`): official USCG Headquarters B-roll package showing Coast Guard personnel on duty. |
-| Act I / V — Deep-sea water column shots (descent backdrop) | [https\://www.youtube.com/watch?v=C04cnzfBkx8](https://www.youtube.com/watch?v=C04cnzfBkx8) | NOAA Ocean Exploration (`@oceanexplorergov`) | Official documentary clip (whole video) | US Federal Public Domain (NOAA / 17 U.S.C. § 105) | Video courtesy of NOAA Ocean Exploration, Windows to the Deep 2021 | Official `@oceanexplorergov` upload titled *"Life in the Water Column"* showing deep-ocean midwater/water-column ROV cinematography. |
-| Act I / V — Deep-sea water column & Okeanos Explorer highlights | [https\://www.youtube.com/watch?v=xYtGISQCfzI](https://www.youtube.com/watch?v=xYtGISQCfzI) | NOAA Ocean Exploration (`@oceanexplorergov`) | Official highlights clip (whole video) | US Federal Public Domain (NOAA / 17 U.S.C. § 105) | Video courtesy of NOAA Ocean Exploration | Official `@oceanexplorergov` upload *"2017 Highlights: NOAA Ship Okeanos Explorer"* with deep-water descent and dark water-column footage. |
+## 1. Blind Single-Listen Pass (3 Listeners, Section by Section)
 
-### Verified official still photos & docket pages (for Ken Burns / document cards)
+### Section 1: Opening ("Five years before..." to "...where it stopped.")
 
-| Beat | URL | Publisher | Type / Resolution | Licence | Credit line | Verification |
-| :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| Act I / III — Hearing room & MBI board still photos (92 images) | [https\://www.dvidshub.net/feature/TitanMBI](https://www.dvidshub.net/feature/TitanMBI) | U.S. Coast Guard Headquarters via DVIDS | Feature page (92 official photos, incl. ID `8661762` & 27 SEP board shots) | US Federal Public Domain | U.S. Coast Guard photo by PO2 Kate Kilroy, via DVIDS | Official DVIDS Titan MBI feature hub; includes 25–27 SEP 2024 hearing room, board, and witness photos. |
-| Act V — Titan debris recovery aboard *Gary Chouest* | [https\://www.dvidshub.net/image/9057342/titan-submersible-debris-recovery](https://www.dvidshub.net/image/9057342/titan-submersible-debris-recovery) | U.S. Coast Guard Headquarters via DVIDS | Photo (3024×4032) | US Federal Public Domain | U.S. Coast Guard photo by Lt. Cmdr. Katie Williams, via DVIDS | DVIDS Photo ID `9057342` (`230930-G-BX086-1005`): recovery team inspecting Titan debris aboard *Gary Chouest*, 30 SEP 2023. |
-| Act V — Recovered aft titanium endcap (NTSB / USCG survey) | [https\://www.dvidshub.net/image/8063285/titan-marine-board-investigation-conducts-recovery-operations](https://www.dvidshub.net/image/8063285/titan-marine-board-investigation-conducts-recovery-operations) | U.S. Coast Guard Headquarters via DVIDS | Photo (2048×1536) | US Federal Public Domain (NTSB courtesy) | Photo courtesy of the U.S. National Transportation Safety Board, via DVIDS | DVIDS Photo ID `8063285` (`231001-G-G0000-1001`): USCG Marine Safety Center engineers surveying aft titanium endcap, 01 OCT 2023. |
-| Act V — Recovered carbon-fiber fragments (evidence display) | [https\://www.dvidshub.net/image/9057369/titan-submersible-carbon-fiber-debris](https://www.dvidshub.net/image/9057369/titan-submersible-carbon-fiber-debris) | U.S. Coast Guard Headquarters via DVIDS | Photo (1500×1000) | US Federal Public Domain | U.S. Coast Guard photo by CWO Melissa Leake, via DVIDS | DVIDS Photo ID `9057369` (`230930-G-BX086-1008`): recovered carbon fiber fragments displayed as MBI evidence. |
-| Act V — NTSB Titan investigation page & public docket `DCA23FM036` | [https\://www.ntsb.gov/investigations/Pages/DCA23FM036.aspx](https://www.ntsb.gov/investigations/Pages/DCA23FM036.aspx) | National Transportation Safety Board | Official docket & report hub (68 items, `MIR-25-36`) | US Federal Public Domain | National Transportation Safety Board (DCA23FM036) | Official NTSB page linking `MIR-25-36`, recommendations `M-25-012` to `M-25-015`, and docket `https://data.ntsb.gov/Docket/TOCPrintable?data=192430`. |
-| Act II — US Coast Guard Headquarters (Washington, DC) | [https\://commons.wikimedia.org/wiki/File:Douglas_A._Munro_Coast_Guard_Headquarters_Building_-_Image_5_of_7.jpg](https://commons.wikimedia.org/wiki/File:Douglas_A._Munro_Coast_Guard_Headquarters_Building_-_Image_5_of_7.jpg) | Wikimedia Commons (from DVIDS `2235226`) | Photo (3000×2002) | US Federal Public Domain (USCG) | Photo by SCPO Michael Hvozda, U.S. Coast Guard, via Wikimedia Commons | Aerial shot of Douglas A. Munro Coast Guard Headquarters Building, St. Elizabeths West Campus, Washington, DC (21 AUG 2015). |
-| Act II — US Department of Labor (Frances Perkins Building, Washington, DC) | [https\://commons.wikimedia.org/wiki/File:Frances_Perkins_Building_(30602084122).jpg](https://commons.wikimedia.org/wiki/File:Frances_Perkins_Building_(30602084122).jpg) | Wikimedia Commons (from US Dept of Labor Flickr) | Photo (3888×2592) | CC BY 2.0 (US Dept of Labor) | Photo: Shawn T. Moore / U.S. Department of Labor (CC BY 2.0), via Wikimedia Commons | Official Department of Labor exterior photograph of the Frances Perkins Building, 200 Constitution Ave NW, Washington, DC. |
-| Act I / II — Port of Everett waterfront (OceanGate's Washington base) | [https\://commons.wikimedia.org/wiki/File:Port_of_Everett_-_panoramio.jpg](https://commons.wikimedia.org/wiki/File:Port_of_Everett_-_panoramio.jpg) | Wikimedia Commons | Photo (3648×2056) | CC BY 3.0 | Photo: Scott Cameron (CC BY 3.0), via Wikimedia Commons | Wide exterior photograph of the Port of Everett waterfront in Washington state. |
-| Act II — Seattle waterfront (Puget Sound) | [https\://commons.wikimedia.org/wiki/File:Seattle_waterfront.jpg](https://commons.wikimedia.org/wiki/File:Seattle_waterfront.jpg) | Wikimedia Commons | Photo (2912×4368) | CC BY-SA 4.0 | Photo: Daniel Schwen (CC BY-SA 4.0), via Wikimedia Commons | Wikimedia Commons Quality Image of the downtown Seattle waterfront on Puget Sound. |
-| Act IV — St. John's harbour, Newfoundland | [https\://commons.wikimedia.org/wiki/File:St_John%27s_Harbour,_Newfoundland_-_panoramio.jpg](https://commons.wikimedia.org/wiki/File:St_John%27s_Harbour,_Newfoundland_-_panoramio.jpg) | Wikimedia Commons | Photo | CC (verify file page before crop) | Photo via Wikimedia Commons (St. John's Harbour, Newfoundland) | Harbour view of St. John's, Newfoundland (additional high-res St. John's harbour photos indexed at `https://commons.wikimedia.org/wiki/Category:St._John%27s,_Newfoundland_and_Labrador`). |
-| Act IV — Federal court in Norfolk, Virginia (Walter E. Hoffman U.S. Courthouse) | [https\://commons.wikimedia.org/wiki/File:US_Post_Office_and_Courthouse,_Norfolk,_Va.jpg](https://commons.wikimedia.org/wiki/File:US_Post_Office_and_Courthouse,_Norfolk,_Va.jpg) | Wikimedia Commons | Photo (2558×3837) | CC BY-SA 4.0 | Photo: Brandon F. Gray / Fostergray82 (CC BY-SA 4.0), via Wikimedia Commons | Exterior photo of the Walter E. Hoffman United States Courthouse, 600 Granby Street, Norfolk, Virginia (Eastern District of Virginia). |
+- **US warehouse supervisor:** Thinks it is about a safety manager who spotted a bad hull, got fired for reporting it, and had his government complaint vanish in an email glitch. Wants answered: *What was actually wrong with the hull, and how does an email to the Coast Guard just disappear?* **Sentence that loses him:** *"He inspected that first hull, not the one that later failed."* — He immediately thinks, *Wait, if it wasn't even the hull that failed, why am I watching a video about it?*  
+- **UK office worker (half-watching on TV):** Gets the Titan hook and the "five years earlier" framing; recognizes the real hearing audio immediately. Wants answered: *Why would the Coast Guard stop a private sub? (In the UK, HM Coastguard is search-and-rescue, not a vessel inspector.)* **Sentence that loses her:** *"This is the story of that warning: what he saw, who was told, and where it stopped."* — Feels like generic documentary throat-clearing; she glances back at her phone.  
+- **Canadian scrolling on a phone:** Hooked by the real clip (L0) and the missing email, though the opening takes slightly too long to get to the email reveal. Wants answered: *Did the company cover it up or did the government drop the ball?* **Sentence that loses him:** *"He inspected that first hull, not the one that later failed."* — Creates a premature excuse to swipe away before Section 2 explains why Hull 1 still mattered.
 
-### Click-to-copy Termux line (whole videos only)
+### Section 2: OceanGate, Pressure, Carbon Fiber, Delamination, Firing
 
-```sh
-curl -sL https://raw.githubusercontent.com/mkmk749278/Margin-of-Error/main/scripts/termux_fetch_to_drive.sh | bash -s -- titan-warned "https://www.youtube.com/watch?v=avp_-wN3ekA" "https://www.youtube.com/watch?v=B9tqlpARlqQ" "https://www.youtube.com/watch?v=AvAw9YFW2i0" "https://www.dvidshub.net/video/936977/coast-guard-marine-board-investigation-releases-remotely-operated-vehicle-footage-titan-submersible-incident-salvage" "https://www.dvidshub.net/video/937093/coast-guard-marine-board-investigation-releases-remotely-operated-vehicle-footage-titan-submersible-incident-salvage" "https://www.dvidshub.net/video/888022/coast-guard-holds-press-briefing-about-discovery-debris-belonging-21-ft-submersible-titan" "https://www.youtube.com/watch?v=FPBax7atIeA" "https://www.dvidshub.net/video/992846/us-coast-guard-101-b-roll-assets" "https://www.dvidshub.net/video/992848/us-coast-guard-101-b-roll-people" "https://www.youtube.com/watch?v=C04cnzfBkx8" "https://www.youtube.com/watch?v=xYtGISQCfzI"
+- **US warehouse supervisor:** Understands the stakes immediately ($105,000 a seat, $5M+ collected for an unfinished sub, tube vs. sphere, layers separating). Wants answered: *Who did he call after he got fired?* **Sentence that loses him:** None in substance, though *"They showed, in his words, very visible signs of delamination. He was saying that in those pieces, the layers were coming apart."* repeats the definition he literally just heard two sentences earlier.  
+- **UK office worker (half-watching on TV):** Very clear visual picture of layers held by resin and the squeeze-release cycle. Clearly hears the Hull 1 vs. Hull 2 signpost ("hold on to what he saw here, because it comes back"). Wants answered: *What happened to his complaint?* **Sentence that loses her:** *"So how did a warning like that get lost?"* — Minor, slightly scripted-narrator pivot, but she stays with it.  
+- **Canadian scrolling on a phone:** Engaged by the concrete numbers and the "scrap" pushback from Rush (feels fair, not one-sided). Wants answered: *Where did the warning go next?* **Sentence that loses him:** None.
+
+### Section 3: OSHA Complaint & the February 26, 2018 Email
+
+- **US warehouse supervisor:** Best section so far. Knows OSHA instantly, understands the handoff to the Coast Guard, and is stunned that emails before and after arrived while this one didn't. Wants answered: *Could the Coast Guard actually have shut them down?* **Sentence that loses him:** None.  
+- **UK office worker (half-watching on TV):** Appreciates OSHA being explained ("America's workplace safety agency"). Follows the wrong-recipient email cleanly. Wants answered: *Why didn't it arrive, and what could the Coast Guard have done?* **Sentence that loses her:** *"So it was never passed on to the person now doing the job."* — Briefly trips on "now" (sounds like today rather than February 2018).  
+- **Canadian scrolling on a phone:** Riveted by the contrast between the other emails arriving and this one vanishing. Wants answered: *What happened next?* **Sentence that loses him:** None.
+
+### Section 4: Coast Guard Authority, "Mission Specialists", the Reservist, Clip M1
+
+- **US warehouse supervisor:** The 150-foot policy vs. 12,000-foot Titanic depth hits hard. Clip M1 ("buy himself a congressman") is a jaw-dropper, and the fairness caveat ("Mr. Rush died on board Titan, and cannot answer it") earns his trust. Wants answered: *So what happened to Lochridge's complaint?* **Sentence that loses him:** *"That is an inquiry's finding, not a court's."* — Sounds like a lawyer interrupting the narrator.  
+- **UK office worker (half-watching on TV):** Finally gets why the US Coast Guard mattered here (vessel inspection authority). Likes hearing the co-founder's reply. Wants answered: *Did anyone ever follow up on Lochridge's filing?* **Sentence that loses her:** *"So one man had been told that the warning was passed on. And another assumed that it would be."* — Mildly neat/scripted summary line, though clear.  
+- **Canadian scrolling on a phone:** Perks up at "register it in the Bahamas and launch it from Canada." Clip M1 locks him in. Wants answered: *Did Canada do anything?* **Sentence that loses him:** None.
+
+### Section 5: Lawsuit, Backlog, Settlement, Bahamas Dive, Closed Complaint (Clips L2 & L4)
+
+- **US warehouse supervisor:** Gets that OceanGate sued Lochridge and OSHA was swamped (Clip L2), then gets mild chronological whiplash when the script jumps to the Bahamas solo dive, then back to the complaint closing, then to OSHA vs. Coast Guard, then back to Lochridge explaining why he didn't call the Coast Guard (Clip L4), then back to the settlement again. Wants answered: *Wait — did OSHA open a case or not, and what happened to that first hull?* **Sentence that loses him:** *"That December, in the Bahamas, Stockton Rush took that first hull down, alone, to nearly thirteen thousand feet."* — Not a bad fact at all, just dropped in the middle of the settlement/agency thread before the settlement's effect on Lochridge is even finished.  
+- **UK office worker (half-watching on TV):** Half-watching, she loses track of whether the settlement ended the Coast Guard option or whether OSHA was still investigating. **Sentence that loses her:** *"Osha has said that it did open one, that it followed its normal process, and that it promptly referred the safety allegations to the Coast Guard."* — Sounds like a clipped PR quote dropped into a crowded paragraph.  
+- **Canadian scrolling on a phone:** Highest drop-off risk in the film. Two hearing clips are great, but jumping between lawsuit → backlog → settlement → Bahamas → closed complaint → agency dispute → Clip L4 → settlement again feels tangled on a phone screen. **Sentence that loses him:** *"It ended in a deal, not a court ruling."* — Redundant right after "they settled," and echoes the Section 4 "not a court's" line.
+
+### Section 6: 2019 Crack, Hull 1 Retired, Hull 2 Built, August 2019 Lists, Canada Observer, July 2022 Bang
+
+- **US warehouse supervisor:** Back on track. The four-foot crack, retiring Hull 1, building Hull 2, and the July 2022 bang ("Delamination — the same word he had used, four years before") pay off the whole setup. Wants answered: *What happened on the final dive?* **Sentence that loses him:** *"In August twenty nineteen, Osha sent the Coast Guard two lists of cases, and OceanGate was on both. On the older list, its case was open. On the newer one, it was settled."* — Understandable, though slightly dry/bureaucratic on first hear.  
+- **UK office worker (half-watching on TV):** Crystal clear that Hull 1 was retired and Hull 2 is the one diving to the Titanic. Connects the Canadian fisheries observer silo to the US email silo. Wants answered: *How does it end, and would the email have changed anything?* **Sentence that loses her:** None.  
+- **Canadian scrolling on a phone:** Very engaged by Saint John's and the Canadian observer's three findings. Notices the generic names ("the fisheries department" / "the ministry responsible for safety at sea") and thinks *DFO and Transport Canada*, but follows it cleanly. **Sentence that loses him:** None.
+
+### Section 7: June 18, 2023 Implosion, Five Names, OSHA Investigator
+
+- **US warehouse supervisor:** Sober, respectful, zero sensationalism. The OSHA investigator recognizing the name in an article is a gut-punch. Wants answered: *Would that 2018 email actually have prevented this?* **Sentence that loses him:** None.  
+- **UK office worker (half-watching on TV):** Quietly effective. Wants answered: *What changed afterward?* **Sentence that loses her:** None.  
+- **Canadian scrolling on a phone:** Stays locked in through the five names. Wants answered: *What did the official reports conclude?* **Sentence that loses him:** None.
+
+### Section 8: Would the Email Have Saved Them? NTSB, Coast Guard, Shared Mailbox, Next Film Tease
+
+- **US warehouse supervisor:** Respects the restraint ("No report says so", "May have", "no misconduct or negligence"). Likes the concrete fix (a shared mailbox watched full-time). Wants answered: *What did those sensors catch in the next film?* **Sentence that loses him:** *"Nothing in the reports or the testimony we read shows anyone checking, at the time, that the email had arrived."* — Briefly wonders who "we" is, since the narrator stayed strictly third-person until now.  
+- **UK office worker (half-watching on TV):** Clear, balanced close. Feels satisfied that the title's question was answered honestly without conspiracy-baiting. **Sentence that loses her:** *"OceanGate has been wound down. It offered its condolences to the families, and said it was cooperating fully with the investigation."* — Sits a little abruptly between the Coast Guard finding and the shared mailbox fix.  
+- **Canadian scrolling on a phone:** Strong finish; intrigued by the sensor-data hook at the end. **Sentence that loses him:** None.
+
+---
+
+## 2. Five-Sentence Retelling & Hull 1 vs. Hull 2 Clarity
+
+1. In January 2018, OceanGate's safety director David Lochridge inspected Titan's first carbon-fiber hull, warned that its layers were separating, and was fired five days later.  
+2. He filed a complaint with OSHA, which emailed the US Coast Guard — the agency with power to inspect passenger submersibles — and told Lochridge the Coast Guard had been notified, but the email went to a former contact and was never received.  
+3. While OSHA's backlogged office stalled, OceanGate sued Lochridge until he settled and withdrew his complaint, leaving both Lochridge and an earlier Coast Guard reservist at OceanGate believing the warning had already reached regulators.  
+4. That first hull developed a four-foot crack in 2019 and was retired without ever reaching the Titanic, so OceanGate built a second uninspected carbon-fiber hull, which later produced a loud bang in 2022 that investigators attributed to delamination.  
+5. In June 2023, that second hull imploded on its way to the Titanic, killing all five people on board, and while no report says the lost 2018 email would have saved them, the Coast Guard inquiry called the breakdown a missed opportunity to step in early.
+
+**Is the first hull clearly a different hull from the one that failed?** **Yes — unmistakably.** Section 2 explicitly flags it ("This was Titan's first hull. A second one, built later, is the one that failed. But hold on to what he saw here, because it comes back"), Section 6 explicitly retires it ("The first hull was retired. It never went to the Titanic. OceanGate built a second one"), and Section 6 ties it back cleanly at the 2022 bang ("It was not the hull that Lochridge had inspected. But it was the same word that he had used, four years before"). Because those three beats do the job so clearly, the premature caveat in Section 1 sentence 4 (*"not the one that later failed"*) is unnecessary and actually hurts the opening hook.
+
+---
+
+## 3. Does the Opening Keep the Title's Promise and Hold to 0:45?
+
+**Mostly yes, with two small leaks to plug.**
+
+- **Title promise:** Kept. It delivers the 2018 warning, the real hearing clip (L0), and the Coast Guard's own finding that the email never reached the person it was sent to.  
+    
+- **Hold to 0:45:** At ~145 wpm plus Clip L0, the current opening runs ~65–70 seconds, with the email reveal landing around 0:38–0:42. Two lines weaken the hold: (1) *"He inspected that first hull, not the one that later failed"* injects a premature "wait, then why does this matter?" objection at ~0:15; and (2) *"This is the story of that warning: what he saw, who was told, and where it stopped"* is generic documentary signposting that softens the cut into Section 2.  
+    
+- **Tighter opening (using only facts already in the script; hits the email reveal around 0:30–0:34):**  
+    
+  > Five years before the Titan submersible imploded on its way down to the Titanic, one man told an American government agency that something was wrong with its first hull.  
+  >   
+  > His name is David Lochridge. At OceanGate, the company that built Titan, he was responsible for the safety of the crews and the passengers. He inspected that first hull, wrote down what he saw, and was fired. So he went to the government, and he was told that his complaint had been passed on.  
+  > 
+
+  > > **HEARING CLIP L0 (real voice, public record):** The U - S Coast Guard has also been notified of your complaint.
+
+  >   
+  > The Coast Guard had the power to step in. But its own investigation found that the email about his complaint never reached the person it was sent to.  
+  >   
+  > Five years later, Titan imploded, and all five people on board were killed.  
+    
+  *(Cut straight into "OceanGate, in Washington State..." — zero throat-clearing.)*
+
+---
+
+## 4. Tightening the Weakest Stretch (Lawsuit, Settlement, Closed Complaint)
+
+**Why Section 5 sags:** It ping-pongs across four threads — lawsuit → OSHA backlog → settlement → Bahamas solo dive → complaint closed → Coast Guard vs. OSHA dispute → back to Lochridge explaining why he didn't call the Coast Guard (Clip L4) → back to the settlement again.
+
+**How to tighten it without dropping either side's answer or either hearing clip:** Keep the cause-and-effect in one straight line:
+
+1. Lawsuit + OSHA backlog (Clip L2 + seven weeks later).  
+2. Why Lochridge didn't call the Coast Guard himself (Clip L4) — right while the complaint is still open.  
+3. The November settlement and its two effects together (withdrawing the complaint + understanding he could no longer go to the Coast Guard himself).  
+4. The December irony as one punchy closing beat: Rush's solo dive deeper than the Titanic, the complaint closing the same week, and the Coast Guard vs. OSHA dispute side by side.
+
+**Exact tightened Section 5 (zero new facts, names, or numbers):**
+
+> In June twenty eighteen, OceanGate sued Lochridge, accusing him, among other things, of breaking a confidentiality agreement by sharing information with Osha. He wrote to his investigator. This was the reply, as he read it at the inquiry's hearing.  
+>   
+> > **HEARING CLIP L2 (real voice, public record):** I will investigate your complaint as quickly as I can. Please note that at this time, I have eleven cases that are older than yours.  
+>   
+> Seven weeks later, the investigator wrote that he had still not started; his office, he later said, was extremely backlogged.  
+>   
+> Lochridge confirmed that he had not called the Coast Guard himself. This is what he said he had been told.  
+>   
+> > **HEARING CLIP L4 (real voice, public record):** That we will deal with that on your behalf. They will pass all the information on to the Coast Guard.  
+>   
+> By November, Lochridge and the company had sued each other and settled, without a court ruling. As part of that deal, he had to withdraw his complaint, and he testified that he understood he could no longer go to the Coast Guard himself.  
+>   
+> That December, in the Bahamas, Stockton Rush took that first hull down alone to nearly thirteen thousand feet, deeper than the Titanic. The same week, the complaint was closed.  
+>   
+> The Coast Guard's inquiry later found that no investigation was ever started. Osha says it did open one, followed its normal process, and promptly referred the safety allegations to the Coast Guard.
+
+---
+
+## 5. Commentary / PR / Automated-VO Lines & Unexplained US/Canadian Bodies
+
+### Lines sounding like commentary, PR, automated VO, or non-US voice ("Marcus" uses US English)
+
+1. **Automated-VO / documentary template:**  
+   - Section 1: *"This is the story of that warning: what he saw, who was told, and where it stopped."* (Cut.)  
+   - Section 2: *"So how did a warning like that get lost?"* (Cut; the cut into "Two weeks later..." is stronger without the rhetorical prompt.)  
+   - Section 4: *"So one man had been told that the warning was passed on. And another assumed that it would be."* (Tighten into a single clinical sentence.)  
+2. **Legal-footnote / PR stiffness:**  
+   - Section 4: *"That is an inquiry's finding, not a court's."* (Fold cleanly into the prior sentence.)  
+   - Section 5: *"It ended in a deal, not a court ruling."* (Fold into "settled, without a court ruling.")  
+   - Section 8: *"OceanGate has been wound down. It offered its condolences to the families, and said it was cooperating fully with the investigation."* (Smooth into one sentence with US phrasing "shut down" so the company's fair-reply statement doesn't feel pasted in.)  
+3. **Voice break:**  
+   - Section 8: *"Nothing in the reports or the testimony we read shows anyone checking, at the time, that the email had arrived."* (Drop "we read" to stay strictly third-person clinical.)  
+4. **UK spelling / phrasing / date cadence in a US-voice script:**  
+   - Section 2 & Section 6: `"carbon fibre"` → `"carbon fiber"`.  
+   - Section 3: `"On the twenty-sixth of February, twenty eighteen"` → `"On February twenty-sixth, twenty eighteen"`.  
+   - Section 6: `"put it down to Titan shifting in its frame"` → `"attributed it to Titan shifting in its frame"`.  
+   - Section 7: `"On the eighteenth of June, twenty twenty-three"` → `"On June eighteenth, twenty twenty-three"`.  
+   - Section 8: `"wound down"` → `"shut down"`.  
+5. **Tense slip:**  
+   - Section 3: `"the person now doing the job"` → `"the person who had taken over the job"`.  
+6. **Expressive cues check:** Clean — zero laughter, stretched words, casual fillers, cues beside numbers, or acted interjections.
+
+### US and Canadian bodies check
+
+- **OSHA:** Explained clearly on first mention (*"America's workplace safety agency"*). Good.  
+- **US Coast Guard:** Explained clearly in Section 4 (*"Under American law, a submersible that carries even one paying passenger must be inspected by the Coast Guard"*). Good — UK viewers only wait briefly from Section 1 to Section 4 to understand its inspection authority.  
+- **NTSB:** Explained clearly on first mention (*"The N - T - S - B, America's accident investigator"*). Good.  
+- **Canadian bodies:** Described in plain English (*"the fisheries department"*, *"the ministry responsible for safety at sea"*) rather than unexplained acronyms. That works well for US and UK listeners; a Canadian listener will notice the official agency names aren't spoken, which is an acceptable trade-off here (and no new names are added).
+
+---
+
+## 6. What I Would Do Differently & What the Recommendation System Will Do
+
+### What I would do differently
+
+1. **Apply the tighter opening and straight-line Section 5 above** so the email hook lands by ~0:32 and the 6–8 minute mark doesn't lose phone viewers.  
+2. **Verify the final teaser line before locking:** *"What it did with that data is the next film."* Only keep that line if Part 2 is genuinely queued right behind this upload; otherwise a viewer who clicks through to the channel page looking for it hits a dead end.  
+3. **Watch the audio pacing on the five names in Section 7 and the two-lists sentence in Section 6:** Give the five names genuine breathing room in the edit, and let visual exhibits carry the "older list / newer list" beat in Section 6 so the ear doesn't have to parse bureaucracy alone.
+
+### What the recommendation system will do with this film
+
+- **Entry (high upside, high competition):** Titan still carries broad search and browse recognition, and *"The 2018 Email the Coast Guard Never Received"* + `5 YEARS EARLIER` is a sharp, specific angle that stands apart from generic disaster recaps. That gives it a realistic shot at above-average CTR in browse tests.  
+- **Retention (the make-or-break):** At ~13 minutes with 4 real hearing clips, average percentage viewed (APV) can hold strong *if* viewers stay past 0:45 (where the current Hull-1 caveat risks an early dip) and past minutes 6–8 (where Section 5 currently tangles).  
+- **Small-channel reality:** Because the channel is still building toward 1,000 subscribers, YouTube's initial browse test batch will be small. Pairing this upload with 2–3 tight Shorts (e.g., Clip L0 + the vanished email; Clip M1 + the 150-foot vs. 12,000-foot rule) pointing directly to the full film will matter as much as the main browse impression pool in the first 48 hours.
+
+---
+
+## 7. Exact Replacement Sentences (No New Facts, Names, or Numbers)
+
+1. **Section 1 (Opening — remove premature Hull-1 caveat):**  
+     
+   - **Replace:** `He inspected that first hull, not the one that later failed. He wrote down what he saw. And he was fired.`  
+   - **With:** `He inspected that first hull, wrote down what he saw, and was fired.`
+
+   
+
+2. **Section 1 (Opening — cut throat-clearing closer):**  
+     
+   - **Replace:** `This is the story of that warning: what he saw, who was told, and where it stopped.`  
+   - **With:** *(Delete sentence.)*
+
+   
+
+3. **Section 2 (US spelling):**  
+     
+   - **Replace:** `Titan was a tube, and its walls were carbon fibre: thin layers, one on top of another, held together with resin.`  
+   - **With:** `Titan was a tube, and its walls were carbon fiber: thin layers, one on top of another, held together with resin.`
+
+   
+
+4. **Section 2 (Tighten double definition of delamination):**  
+     
+   - **Replace:** `They showed, in his words, very visible signs of delamination. He was saying that in those pieces, the layers were coming apart.`  
+   - **With:** `They showed, in his words, very visible signs of delamination — the layers coming apart.`
+
+   
+
+5. **Section 2 (Cut rhetorical chapter prompt):**  
+     
+   - **Replace:** `So how did a warning like that get lost?`  
+   - **With:** *(Delete sentence.)*
+
+   
+
+6. **Section 3 (US date cadence):**  
+     
+   - **Replace:** `On the twenty-sixth of February, twenty eighteen, that email went out.`  
+   - **With:** `On February twenty-sixth, twenty eighteen, that email went out.`
+
+   
+
+7. **Section 3 (Fix "now" tense slip):**  
+     
+   - **Replace:** `So it was never passed on to the person now doing the job.`  
+   - **With:** `So it was never passed on to the person who had taken over the job.`
+
+   
+
+8. **Section 4 (Fold compliance footnote cleanly into the sentence):**  
+     
+   - **Replace:** `The Coast Guard's inquiry found that the company used that name to conceal illegal passenger operations. That is an inquiry's finding, not a court's.`  
+   - **With:** `The Coast Guard's inquiry, not a court, found that the company used that name to conceal illegal passenger operations.`
+
+   
+
+9. **Section 4 (Tighten chapter-ending summary line):**  
+     
+   - **Replace:** `So one man had been told that the warning was passed on. And another assumed that it would be.`  
+   - **With:** `One man had been told the warning was passed on; the other assumed it would be.`
+
+   
+
+10. **Section 5 (Replace the full Section 5 block with the straight-line version from Check 4 above, keeping Clips L2 and L4 and both sides' answers intact):**  
+      
+    - **With:**
+
+```
+In June twenty eighteen, OceanGate sued Lochridge, accusing him, among other things, of breaking a confidentiality agreement by sharing information with Osha. He wrote to his investigator. This was the reply, as he read it at the inquiry's hearing.
+
+> **HEARING CLIP L2 (real voice, public record):** I will investigate your complaint as quickly as I can. Please note that at this time, I have eleven cases that are older than yours.
+
+Seven weeks later, the investigator wrote that he had still not started; his office, he later said, was extremely backlogged.
+
+Lochridge confirmed that he had not called the Coast Guard himself. This is what he said he had been told.
+
+> **HEARING CLIP L4 (real voice, public record):** That we will deal with that on your behalf. They will pass all the information on to the Coast Guard.
+
+By November, Lochridge and the company had sued each other and settled, without a court ruling. As part of that deal, he had to withdraw his complaint, and he testified that he understood he could no longer go to the Coast Guard himself.
+
+That December, in the Bahamas, Stockton Rush took that first hull down alone to nearly thirteen thousand feet, deeper than the Titanic. The same week, the complaint was closed.
+
+The Coast Guard's inquiry later found that no investigation was ever started. Osha says it did open one, followed its normal process, and promptly referred the safety allegations to the Coast Guard.
 ```
 
-verdict: CHANGES
+11. **Section 6 (US spelling):**  
+      
+    - **Replace:** `The material was still carbon fibre.`  
+    - **With:** `The material was still carbon fiber.`
+
+    
+
+12. **Section 6 (US phrasing):**  
+      
+    - **Replace:** `The company put it down to Titan shifting in its frame.`  
+    - **With:** `The company attributed it to Titan shifting in its frame.`
+
+    
+
+13. **Section 7 (US date cadence):**  
+      
+    - **Replace:** `On the eighteenth of June, twenty twenty-three, about eleven thousand feet down, the hull failed.`  
+    - **With:** `On June eighteenth, twenty twenty-three, about eleven thousand feet down, the hull failed.`
+
+    
+
+14. **Section 8 (US phrasing + smoother transition):**  
+      
+    - **Replace:** `OceanGate has been wound down. It offered its condolences to the families, and said it was cooperating fully with the investigation.`  
+    - **With:** `OceanGate, which has since shut down, offered its condolences to the families and said it was cooperating fully with the investigation.`
+
+    
+
+15. **Section 8 (Remove third-person break "we read"):**  
+      
+    - **Replace:** `Nothing in the reports or the testimony we read shows anyone checking, at the time, that the email had arrived.`  
+    - **With:** `Nothing in the reports or testimony shows anyone checking, at the time, that the email had arrived.`
+
+verdict: CHANGES NEEDED

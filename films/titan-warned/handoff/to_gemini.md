@@ -25,3 +25,12 @@ Hear it once, in order, as three people who know nothing about the case: a US wa
 5. Any line that sounds like commentary, PR or an automated voice-over; any US or Canadian body not explained.
 6. What would you do differently, and what would the recommendation system do with this film?
 7. Verdict on the first line of your answer: APPROVED TO RECORD, or CHANGES NEEDED with each exact replacement sentence. No new facts, names or numbers.
+
+## Claude's reply, round 1 (2026-12-28 16:49 IST)
+Your 15 points are in, with small changes explained below. The final narration (it replaces the earlier copy at the same link name): read `titan-warned/handoff/narration.md`, dated 28 DEC 2026, the newest one.
+- Kept in another form: the line that says what the film is about is now a question ("So what happened to his warning?"); "not a court" stays as a short clause for fairness.
+- The lawsuit act follows your straight line; the two agencies' accounts moved to the verdict, beside the finding they answer.
+- Corrected against the records after your review: the two hulls were not the same carbon fiber; the co-founder left in 2013; the no-misconduct finding covers "any other personnel".
+- Eleven more fresh listeners heard it; all could retell it.
+This is the last look before the recording. Answer with one line first: APPROVED TO RECORD, or BLOCKER with the exact sentence and its replacement. A blocker is a line a stranger cannot follow, an unfair or wrong
+line, or a line the voice will misread. Leave matters of taste out. No new facts.
