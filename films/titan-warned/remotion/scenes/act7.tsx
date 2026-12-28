@@ -86,8 +86,15 @@ const ShotFall: React.FC = () => {
 			<Pop f={f} at={wf(118, 'eighteenth')} style={{left: 96, bottom: 150}} until={CUT.names - 14}>
 				<Chip text="18 JUN 2023" tone={colors.red} size={52} />
 			</Pop>
+			{/* the names stand over the real ocean, darkened: a place, not a card */}
+			{f >= CUT.names ? (
+				<AbsoluteFill style={{opacity: lead(f, CUT.names, 40)}}>
+					<Clip src="footage/atl_passage.mp4" from={CUT.names} to={CUT.article + 30} at={1} crop={[250, 180, 1100, 619]} z1={1.08} credit="NORTH ATLANTIC · REAL NAVIGATION · CC BY" />
+					<AbsoluteFill style={{background: 'rgba(8,12,17,0.5)'}} />
+				</AbsoluteFill>
+			) : null}
 			{NAMES.map((n, i) => (
-				<div key={n.name} style={{position: 'absolute', left: 0, right: 0, top: 290 + i * 100, textAlign: 'center', opacity: lead(f, sf(n.s) + 8, 18), fontFamily: 'Inter', fontWeight: 600, fontSize: 60, letterSpacing: 8, color: colors.ink}}>{n.name}<span style={{color: colors.ink, fontWeight: 400}}>{`  ${n.age}`}</span></div>
+				<div key={n.name} style={{position: 'absolute', left: 0, right: 0, top: 290 + i * 100, textAlign: 'center', opacity: lead(f, sf(n.s) + 8, 18), fontFamily: 'Inter', fontWeight: 600, fontSize: 60, letterSpacing: 8, color: colors.ink, textShadow: '0 2px 18px rgba(0,0,0,0.8)'}}>{n.name}<span style={{color: colors.ink, fontWeight: 400}}>{`  ${n.age}`}</span></div>
 			))}
 		</AbsoluteFill>
 	);

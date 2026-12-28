@@ -61,7 +61,7 @@ const ShotOpen: React.FC = () => {
 		<AbsoluteFill style={{opacity: vis(f, -30, CUT.man0, 1, 12)}}>
 			<FallingSub width={W} height={H} cam={mixCam({pos: [6.6, 1.6, 13.5], look: [1.7, 1.2, 0], fov: 34}, {pos: [8, 5.4, 18], look: [2.6, 1.5, 0], fov: 34}, k)} fall={f * 0.05} deep={0.12 + 0.75 * k} lamps={0.5 + 0.5 * k} pitch={-9 + 1.5 * Math.sin(f / 60)} roll={1.5 * Math.sin(f / 75)} />
 			<AbsoluteFill style={{perspective: 1000}}>
-				<div style={{position: 'absolute', left: 960, top: 250 - 60 * k, width: 830, height: 116, transform: `rotateX(${(10 + 8 * k).toFixed(2)}deg) rotateY(${(-13 + 6 * Math.sin(f / 70)).toFixed(2)}deg) rotateZ(${(-3 + 4 * Math.sin(f / 95)).toFixed(2)}deg) scale(${s.toFixed(4)})`, transformOrigin: '50% 50%', overflow: 'hidden', background: '#fff', boxShadow: '0 30px 80px rgba(0,0,0,0.6)', filter: `brightness(${(1 - 0.35 * k).toFixed(3)})`}}>
+				<div style={{position: 'absolute', left: 960, top: 250 - 60 * k, width: 880, height: 102, transform: `rotateX(${(10 + 8 * k).toFixed(2)}deg) rotateY(${(-13 + 6 * Math.sin(f / 70)).toFixed(2)}deg) rotateZ(${(-3 + 4 * Math.sin(f / 95)).toFixed(2)}deg) scale(${s.toFixed(4)})`, transformOrigin: '50% 50%', overflow: 'hidden', background: '#fff', boxShadow: '0 30px 80px rgba(0,0,0,0.6)', filter: `brightness(${(1 - 0.35 * k).toFixed(3)})`}}>
 					<Img src={media('pages/email_fig117.jpg')} style={{position: 'absolute', left: -36, top: -100, width: 1236 * 1.62, height: 454 * 1.62}} />
 					<div style={{position: 'absolute', left: 334, top: 54, width: 538 * lead(f, wf(0, 'years'), 20), height: 38, background: 'rgba(250,204,21,0.42)', mixBlendMode: 'multiply'}} />
 				</div>
@@ -184,14 +184,22 @@ const ShotSearch: React.FC = () => {
 		</AbsoluteFill>
 	);
 };
-/** The question falls on empty water: the submersible sinks out of the frame. */
+/** The question: the submersible sinks out of the frame, and his complaint's email comes down after it, alone in the water. */
 const ShotWater: React.FC = () => {
 	const f = useCurrentFrame();
 	const k = clamp01((f - CUT.water) / (hold(9).from - CUT.water));
 	const up = 11 * k * k;
+	const fallIn = smooth((f - wf(9, 'happened')) / 110);
+	const d = Math.max(0, f - wf(9, 'happened'));
 	return (
 		<AbsoluteFill style={{opacity: vis(f, CUT.water, CUT.end, 14, 24)}}>
 			<FallingSub width={W} height={H} cam={{pos: [5, 3 + up, 19], look: [0, 0.6 + up, 0], fov: 34}} fall={f * 0.03 - up} deep={0.35 + 0.6 * k} lamps={1 - 0.7 * k} pitch={-12} />
+			<AbsoluteFill style={{perspective: 1000}}>
+				<div style={{position: 'absolute', left: 430, top: -260 + 620 * fallIn + 0.35 * d, width: 1130, height: 130, transform: `rotateX(${(14 + 5 * Math.sin(f / 60)).toFixed(2)}deg) rotateY(${(9 * Math.sin(f / 70)).toFixed(2)}deg) rotateZ(${(-4 + 5 * Math.sin(f / 85)).toFixed(2)}deg)`, overflow: 'hidden', background: '#fff', boxShadow: '0 30px 80px rgba(0,0,0,0.6)', filter: `brightness(${(1 - 0.0012 * d).toFixed(3)})`}}>
+					<Img src={media('pages/email_fig117.jpg')} style={{position: 'absolute', left: -46, top: -129, width: 1236 * 2.08, height: 454 * 2.08}} />
+				</div>
+			</AbsoluteFill>
+			<div style={{position: 'absolute', right: 96, bottom: 64, opacity: fallIn, ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.78)', padding: '4px 12px'})}}>EMAIL: U.S. COAST GUARD REPORT · FIG. 117</div>
 			<Illustration />
 		</AbsoluteFill>
 	);

@@ -25,7 +25,7 @@ export const TitanWarnedFilm: React.FC = () => {
 			{scenes
 				.filter((s) => f >= s.from && f < s.to)
 				.map((s) => (
-					<AbsoluteFill key={s.id}>
+					<AbsoluteFill key={s.id} style={{transform: `scale(${(1 + (0.035 * (f - s.from)) / (s.to - s.from)).toFixed(5)})`, transformOrigin: '50% 50%'}}>
 						<s.C />
 					</AbsoluteFill>
 				))}
@@ -34,6 +34,7 @@ export const TitanWarnedFilm: React.FC = () => {
 	);
 };
 
+/** Every shot also creeps in by 3.5% over its whole length, so a finished move never leaves a frozen picture (round 1: 11 holds). */
 /** The word-beat camera: on each beat the picture pushes in about 1.6% and slides 6 px (alternating sides), landing on
  * the word's first frame, then settles over about 1.6 s. A pure function of the frame; overlaps sum, capped at 2.2%. */
 export const beatCamera = (f: number): {scale: number; x: number} => {
