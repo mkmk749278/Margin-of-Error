@@ -96,7 +96,7 @@ const ShotSeats: React.FC = () => {
 	const n = interpolate(f, [a, wf(69, 'places') + 10, b], [0, 36, 54], clamp);
 	return (
 		<AbsoluteFill>
-			<Clip src="footage/atl_surface.mp4" from={CUT.seats} to={CUT.five} at={5} z1={1.1} credit="NORTH ATLANTIC · SAGA47SWAN SAILING · CC BY" />
+			<Clip src="footage/atl_passage.mp4" from={CUT.seats} to={CUT.five} at={5} z1={1.1} credit="NORTH ATLANTIC · REAL NAVIGATION · CC BY" />
 			<AbsoluteFill style={{background: 'rgba(8,12,16,0.35)'}} />
 			<svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
 				{Array.from({length: 54}, (_, i) => {

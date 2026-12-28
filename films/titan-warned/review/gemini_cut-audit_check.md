@@ -23,3 +23,5 @@ Voice APPROVED (enhanced takes), verdict CHANGES. Each point was checked in the 
 
 Found while fixing: the harbour aerial (`stj_aerial`) was credited to the wrong author. It comes from "St John's Harbour" by Meandering
 Newfoundlander (CC BY), shown by matching frames. Corrected on screen and in the manifest. The first Titan film uses the same clip with the same wrong credit.
+Every other on-screen credit was then compared with the manifest: the open-sea clip (now `atl_passage`) was credited to Saga47swan Sailing and is
+Real Navigation's. Corrected. It also had 5:4 pixels and showed black bars in rounds 1-3; now square.

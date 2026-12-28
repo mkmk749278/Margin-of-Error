@@ -232,16 +232,24 @@ const ShotLetter: React.FC = () => {
 };
 const ShotRefuse: React.FC = () => <Doc src="pages/roi_p091.jpg" from={CUT.refuse} to={CUT.design} pushTo={wf(128, 'engineers')} focus={{x: 330, y: 1660, w: 1320, h: 270}} hl={[{x: 678, y: 1738, w: 925, h: 46, start: wf(128, 'refused') - 10, draw: wf(128, 'submersible') - wf(128, 'refused')}, {x: 335, y: 1784, w: 285, h: 46, start: wf(128, 'passengers') - 14, draw: 22}]} label="4.7.27 · 18 FEB 2020" source={`${ROI}P. 83`} />;
 const ShotDesign: React.FC = () => <Doc src="pages/roi_p091.jpg" from={CUT.design} to={CUT.neither} pushTo={wf(129, 'wrote')} focus={{x: 330, y: 1760, w: 1320, h: 230}} hl={[{x: 789, y: 1829, w: 799, h: 46, start: wf(129, 'design') - 8, draw: wf(129, 'meet') - wf(129, 'design')}, {x: 335, y: 1874, w: 224, h: 46, start: wf(129, 'regulations') - 10, draw: 18}]} label="4.7.27 · 18 FEB 2020" source={`${ROI}P. 83`} inF={8} />;
-const ShotNeither: React.FC = () => (
-	<Chart from={CUT.neither} to={CUT.john} at={(g) => {
-		const t = tween(g, wf(131, 'titan') - 30, wf(131, 'neither'), 0, 1, ease.camera);
-		return {cx: 940 + 180 * t, cy: 470 + 90 * t, s: 1.14 + 0.3 * t + 0.0001 * (g - CUT.neither)};
-	}}>
-		<Ring x={908} w={345} at={wf(131, 'titan')} tone={colors.red} />
-		<Ring x={1205} w={350} at={wf(131, 'titan') + 8} tone={colors.red} />
-		<NeitherLine />
-	</Chart>
-);
+/** The water the letters were about for the two answers there were; then the chart for the two hulls that had none. */
+const ShotNeither: React.FC = () => {
+	const f = useCurrentFrame();
+	const page = sf(131) - 16;
+	return (
+		<AbsoluteFill>
+			{f < page + 14 ? <Clip src="footage/everett_boats.mp4" from={CUT.neither} to={page + 2} at={10} z0={1.0} z1={1.05} credit="EVERETT, WASHINGTON · BRIGHT2026 · CC BY" /> : null}
+			<Chart from={page} to={CUT.john} at={(g) => {
+				const t = tween(g, wf(131, 'titan') - 30, wf(131, 'neither'), 0, 1, ease.camera);
+				return {cx: 940 + 180 * t, cy: 470 + 90 * t, s: 1.14 + 0.3 * t + 0.0001 * (g - page)};
+			}}>
+				<Ring x={908} w={345} at={wf(131, 'titan')} tone={colors.red} />
+				<Ring x={1205} w={350} at={wf(131, 'titan') + 8} tone={colors.red} />
+				<NeitherLine />
+			</Chart>
+		</AbsoluteFill>
+	);
+};
 const NeitherLine: React.FC = () => {
 	const f = useCurrentFrame();
 	return <div style={{position: 'absolute', left: 386, top: 754, width: 1132 * tween(f, wf(131, 'neither') - 10, wf(131, 'application') + 10, 0, 1, ease.draw), height: 38, background: 'rgba(250,204,21,0.45)', mixBlendMode: 'multiply'}} />;
@@ -317,7 +325,7 @@ const ShotShip: React.FC = () => {
 	const f = useCurrentFrame();
 	return (
 		<AbsoluteFill>
-			<Clip src="footage/atl_surface.mp4" from={CUT.ship} to={CUT.oversight} at={3} z1={1.08} credit="NORTH ATLANTIC · SAGA47SWAN SAILING · CC BY" />
+			<Clip src="footage/atl_passage.mp4" from={CUT.ship} to={CUT.oversight} at={3} z1={1.08} credit="NORTH ATLANTIC · REAL NAVIGATION · CC BY" />
 			<Pop f={f} at={wf(138, 'canadian')} style={{left: 96, bottom: 210}}>
 				<Chip text="THE SHIP: CANADIAN" size={46} tone={colors.cyan} />
 			</Pop>

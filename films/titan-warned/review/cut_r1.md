@@ -15,3 +15,10 @@ Kept on purpose: 16 s of dark water at 12:07 (over the 12 s card gate): the five
 ## Round 2 (titan-warned_720p_r2.mp4), measured
 Enhanced voice in the mix; picture and sound the same length; -14.0 LUFS, -1.3 dBTP; no still run; cards 11%, pages 29%, longest page run 17 s, busiest minute 57%.
 The 16 s of dark water stays. The eight re-rendered blocks were looked at. Sent to Gemini for the cut audit.
+
+## Round 3 (titan-warned_720p_r3.mp4), measured
+15:29.6, 55,775 frames, picture and sound the same length; -14.0 LUFS, -1.3 dBTP; no still run; Gemini's round 2 points fixed (`gemini_cut-audit_check.md`). Found by us:
+| Found | Where | Done for round 4 |
+|---|---|---|
+| Black bars above and below the open-sea clip (5:4 pixels), and the wrong author on it | 2:48, 5:15, 10:27 | square pixels; "REAL NAVIGATION · CC BY" |
+| 22 s of report pages in a row | 9:40-10:02 | the harbour carries "Research letters, and a refusal" |

@@ -40,3 +40,5 @@ A=films/titan-warned/assets/footage; V=public/films/titan-warned/footage; mkdir 
 cut() { [[ -f "$A/$1" ]] || return 0; ffmpeg -v error -y -ss "$2" -t "$3" -i "$A/$1" -an -vf "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30" -c:v libx264 -preset medium -crf 19 -pix_fmt yuv420p -movflags +faststart "$V/$4.mp4"; }
 cut yt_tXXvL2OPz04.mp4 382 14 everett_boats
 cut dvids_992846.mp4 121.17 4.7 cg_cutter
+# The first film's cut of this clip has 5:4 pixels, which a browser shows with black bars: made square, sides cropped.
+[[ -f "$V/atl_surface.mp4" ]] && ffmpeg -v error -y -i "$V/atl_surface.mp4" -an -vf "scale=2400:1080,setsar=1,crop=1920:1080:240:0" -c:v libx264 -preset medium -crf 17 -pix_fmt yuv420p -movflags +faststart "$V/atl_passage.mp4"

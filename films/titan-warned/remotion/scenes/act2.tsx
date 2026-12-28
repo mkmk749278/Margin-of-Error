@@ -229,7 +229,7 @@ const ShotRack: React.FC = () => {
 		</AbsoluteFill>
 	);
 };
-const ShotAfter: React.FC = () => <Clip src="footage/atl_surface.mp4" from={CUT.after} to={CUT.page} at={1} z1={1.08} credit="NORTH ATLANTIC · SAGA47SWAN SAILING · CC BY" />;
+const ShotAfter: React.FC = () => <Clip src="footage/atl_passage.mp4" from={CUT.after} to={CUT.page} at={1} z1={1.08} credit="NORTH ATLANTIC · REAL NAVIGATION · CC BY" />;
 const ShotPage: React.FC = () => (
 	<Doc src="pages/roi_p150.jpg" from={CUT.page} to={CUT.log} pushTo={wf(36, 'email')} focus={{x: 330, y: 700, w: 1260, h: 340}} hl={[
 		{x: 335, y: 828, w: 885, h: 46, start: wf(36, 'not') - 12, draw: wf(36, 'person') - wf(36, 'not') + 12},
