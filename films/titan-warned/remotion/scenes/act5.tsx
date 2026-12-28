@@ -243,7 +243,7 @@ const EmailLine: React.FC<{from: number; to: number; at: number; out?: number}> 
 		</AbsoluteFill>
 	);
 };
-const ShotCompany: React.FC = () => <Statement src="photos/everett_port.jpg" iw={3000} ih={1691} credit="EVERETT, WASHINGTON" from={CUT.company} to={CUT.since} who="OCEANGATE'S STATEMENT · AUG 2025" at={wf(185, 'oceangate')} focus={[0.5, 0.45]} z0={1.18} z1={1.02} tone={colors.ink} />;
+const ShotCompany: React.FC = () => <Statement src="photos/everett_port.jpg" iw={3000} ih={1691} credit="EVERETT, WASHINGTON · SCOTT CAMERON · CC BY" from={CUT.company} to={CUT.since} who="OCEANGATE'S STATEMENT · AUG 2025" at={wf(185, 'oceangate')} focus={[0.5, 0.45]} z0={1.18} z1={1.02} tone={colors.ink} />;
 
 // ── 14:09 what was repaired ─────────────────────────────────────────────────────────────────────────────────────
 const slotCam = (t: number): Cam => mixCam({pos: [-3, 0.6, 15.4], look: [0, 0, 0], fov: 36}, {pos: [1.6, -0.6, 10.2], look: [0, -0.5, 0], fov: 34}, t);

@@ -72,7 +72,7 @@ const CUT = {
 };
 
 // ── 4:59 the seats ──────────────────────────────────────────────────────────────────────────────────────────────
-const ShotPort: React.FC = () => <Photo src={media('photos/everett_port.jpg')} iw={3000} ih={1691} from={CUT.port} to={CUT.price} focus={[0.4, 0.5]} z1={1.12} credit="EVERETT, WASHINGTON" />;
+const ShotPort: React.FC = () => <Photo src={media('photos/everett_port.jpg')} iw={3000} ih={1691} from={CUT.port} to={CUT.price} focus={[0.4, 0.5]} z1={1.12} credit="EVERETT, WASHINGTON · SCOTT CAMERON · CC BY" />;
 const ShotPrice: React.FC = () => {
 	const f = useCurrentFrame();
 	const hundred = wf(67, 'hundred');
@@ -318,7 +318,7 @@ const ShotL3: React.FC = () => {
 const INT = 'MBI EXHIBIT CG-082 · INTERVIEW, P. 13';
 const ShotBacklog: React.FC = () => <Doc src="pages/cg082_p1093.jpg" from={CUT.backlog} to={CUT.flagRed} pushTo={wf(91, 'inquiry')} focus={{x: 220, y: 300, w: 1600, h: 330}} hl={[{x: 1172, y: 398, w: 395, h: 50, start: wf(91, 'extremely') - 16, draw: 30}, {x: 325, y: 475, w: 232, h: 50, start: wf(91, 'backlogged') - 8, draw: 20}]} label="THE INVESTIGATOR" source={INT} />;
 const ShotFlagRed: React.FC = () => <Doc src="pages/cg082_p1093.jpg" from={CUT.flagRed} to={CUT.counter} pushTo={wf(92, 'had')} focus={{x: 220, y: 1220, w: 1600, h: 330}} hl={[{x: 325, y: 1316, w: 1065, h: 50, start: wf(92, 'lawsuit') - 8, draw: 40}, {x: 1400, y: 1316, w: 315, h: 50, start: wf(92, 'been') - 4, draw: 22}, {x: 325, y: 1393, w: 185, h: 50, start: wf(92, 'red') - 6, draw: 18}]} label="THE INVESTIGATOR" source={INT} inF={8} />;
-const ShotCounter: React.FC = () => <Photo src={media('photos/everett_port.jpg')} iw={3000} ih={1691} from={CUT.counter} to={CUT.settled} focus={[0.66, 0.4]} z0={1.22} z1={1.06} credit="EVERETT, WASHINGTON" />;
+const ShotCounter: React.FC = () => <Photo src={media('photos/everett_port.jpg')} iw={3000} ih={1691} from={CUT.counter} to={CUT.settled} focus={[0.66, 0.4]} z0={1.22} z1={1.06} credit="EVERETT, WASHINGTON · SCOTT CAMERON · CC BY" />;
 const ShotSettled: React.FC = () => (
 	<Doc src="pages/tr_settle.jpg" page={{w: 1630, h: 305}} from={CUT.settled} to={CUT.pull} pushTo={wf(95, 'ruling')} focus={{x: 60, y: 0, w: 1520, h: 300}} hl={[
 		{x: 150, y: 90, w: 392, h: 54, start: wf(95, 'no', 1) - 8, draw: 24},

@@ -832,6 +832,9 @@ its Drive reader stops at 10 MB; a WAV-sourced enhanced MP3 can pass 10 MB, so `
 raw take, said in `vo/review/`. The raw MP3 starts about 15 ms later than the WAV (encoder priming): time the words
 on the file the film uses. *Why:* the owner asked for it; ElevenLabs takes have no room noise, so the gain is clarity
 and top end (+2.5 dB above 6 kHz in the first run), not repair, and a step that can only help must still prove it.
+- **Kaggle is the second machine** (owner, 28 DEC 2026: "Use kaggle"): when Modal refuses for its monthly spend limit, `tools/kaggle/enhance.py
+  --slug <slug> --indir DIR --outdir DIR` runs the same pinned enhancer on a free Kaggle T4, with the takes in a private dataset and a private notebook.
+  The A/B check is the same. *Why:* a spend limit must not hold a film; the free card can queue, so start it before the picture work, not after.
 - **Only new takes are enhanced** (03 DEC 2026): the workflow skips any raw take that already has an `_enh.wav` in
   Drive (input `redo` re-does them all). *Why:* re-enhancing three short re-takes re-uploaded both 10-minute blocks
   too, and the Drive upload took 13 of the run's 20 minutes while Modal took 4.

@@ -1,8 +1,7 @@
 # Titan, the undelivered email: status (28 DEC 2026)
 
-**All three voice blocks are recorded (28 DEC).** First check: `vo/audio_check.md`, nothing to re-record found so far; the full audio gate is open.
-**This needs a session on the "Full" cloud environment** (Drive, the speech model, the record sites). The built-in environment reaches GitHub only: it can dispatch
-workflows but can't read their artifacts.
+**The first 720p cut is rendering** (run 52243073252, picture on commit 57ae8e9, the raw voice in the mix). Film 15:31.2, 55,875 frames.
+Voice: all three blocks passed `vo_review.py` (99.7%, 99.8%, 100%) and `rhotic_check.py`, no re-takes. All five acts, the bridge and the sound mix are built.
 
 ## Done
 - Treatment v2, titles and thumbnails approved by the owner (25 DEC); thumbnails remade 26 DEC by Claude and Gemini (`brief.md`).
@@ -16,12 +15,13 @@ workflows but can't read their artifacts.
   **Still to check:** the submersible's outside shape against the report's own photographs (drawn without them, so ILLUSTRATION and no dimensions).
 
 ## Next, in order
-1. Takes to Drive `titan-warned/vo/raw/`; `vo_review.py` (medium.en) and `rhotic_check.py` on all three blocks; Resemble Enhance and the A/B check; Gemini `audio-audit`.
-2. `vo_timing.py`, `word_align.py`: measured words.
-3. Scenes on the measured words, from `scenes/picture_plan.md`.
+1. Voice enhancement: Modal is over its spend limit, so it runs on Kaggle (`tools/kaggle/enhance.py`, private). Then the A/B check (PLAYBOOK §7.7a). A changed voice
+   only needs `mix_film.py` again and a remux: the picture stands on the same word times.
+2. Gemini `audio-audit` (asked 28 DEC): `gemini_handoff.sh pull titan-warned`, then `review/gemini_audio-audit_check.md`.
+3. Review the cut (`/review-cut`: slide, stillness, sync, frames against the audio), fix, round 2, Gemini `cut-audit`, the forensic review. No 4K before the cut is approved.
 4. Release day: T75 (the Commandant's final response) and T39 read again; the first film's end screen should point here.
 
 ## Open
 - The API account is on ElevenLabs' free plan (10,000 characters, narration 13,700), so the session can't generate the voice. ElevenLabs says free-plan audio has no
   commercial licence; the owner was told on 27 DEC and may record from another account.
-- Branches are stacked: PR #216, then #218, then this one (`claude/project-thread-6adljp`). Merge in that order.
+- Branches are stacked: PR #216, #218, #219, then #220 (`claude/project-thread-eyikxa`). Merge in that order.
