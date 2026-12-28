@@ -1,7 +1,9 @@
 # act title | opening words of its first paragraph (scripts/vo_timing.py)
-Act I: The email | In February twenty eighteen, America's workplace safety agency emailed
-Act II: The handoff | In America, the agency that hears a worker's complaint
-Act III: The price of a seat | The seats already had a price.
-Act IV: The messages | In April twenty nineteen, Mr. Rush took three more people
+Act I: The warning | Five years before the Titan submersible imploded
+Act II: The hull | OceanGate, in Washington State, was building Titan
+Act II: The email | Two weeks later, Lochridge filed a complaint
+Act III: The loophole | What could the Coast Guard have done?
+Act III: The complaint | In June twenty eighteen, OceanGate sued Lochridge
+Act IV: The second hull | In April twenty nineteen, Mr. Rush took three more
 Act V: The verdict | On the eighteenth of June, twenty twenty-three
-Bridge | There was another warning, and no person wrote it.
+Act V: The question | Would that email have saved them?

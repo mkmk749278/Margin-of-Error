@@ -36,3 +36,18 @@ The hearing clips, the 3D work, the footage, the map and most record pages stay.
 ## Order of work once the owner says which project carries the film
 1. Claim rows for the hull material, what he feared, and what the record says of the second hull. 2. Opening, then the rest; `claims_check`, `vo_lint`, fairness.
 3. Cold listeners again, more than one, until they can retell it and none leaves early. 4. New recording blocks. 5. Picture re-timed. Until then: no Gemini look at round 4, no 4K.
+
+
+## v6 results (28 DEC 2026)
+Three fresh listeners, one part at a time, told nothing (US, UK, Canada personas). Listener C heard the version after A and B's fixes.
+| | v5 | v6 |
+|---|---|---|
+| Would leave | for good at 4:04 | all three "probably finish"; weakest stretch is the lawsuit and settlement (6/10) |
+| Knew the first hull from the second | no | yes, all three |
+| Point in one sentence | unclear | "everyone assumed someone else was handling it, and nobody checked" |
+
+Changed because of them: ages for the five, one of the two near-identical replies cut (L3), the case lists and the Canadian bodies shortened, the margin line replaced by a plain question.
+Kept although one called it dull: each side's answer (Osha's statement, the no-misconduct finding), for fairness.
+
+Fairness pass (separate reader, all lines): 5 must-fix and 16 softenings; all must-fixes and nearly all softenings are in. Kept as written: "Titan went back down", "The company had the data".
+The fixes were made after listener C, so the final wording has not been heard cold again except by Gemini's review.

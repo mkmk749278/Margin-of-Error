@@ -695,6 +695,14 @@ were missing." is stronger than any adjective. No sarcasm, no outrage, no "shock
 `script/screenplay.md` has a **Q column**: the question the viewer is holding in that paragraph. Empty Q = cut or
 rewrite.
 
+### 7.4a The cold-listener test, before anyone records (28 DEC 2026)
+At least three fresh listeners who know nothing about the case (no repo, no search, US, UK and one other) hear the script one act at a time and say after each: what it is about, what is
+unclear (quoted), where they would leave. Then they retell it in six sentences and give its point in one. It passes when all three can retell it, name the point, and none leaves for good.
+Then the fairness pass on the changed lines, then Gemini, then the recording blocks. *Why:* the second Titan film passed every expert review and Gemini, was recorded and cut, and a first-time
+viewer still did not know what it was about; the same test on the words would have caught it for nothing.
+Faults it finds: opening on agencies instead of a person and a danger; a date without its year; a jump back in time; "it" or "the board" with two possible owners; three official bodies in one
+breath; near-identical exhibits back to back; a line that sounds like the ending before the end; a second object (the first and the second hull) not told apart when it first appears.
+
 ### 7.5 TTS text for the narrator (owner's spec §5, voice changed 2026-11-03 and 2026-11-06)
 - **Voice (owner, 2026-11-06):** **"Marcus - Baritone(Stoic)"**, a professional voice from the ElevenLabs Voice
   Library, added to the owner's account: a deep, calm baritone (its listing: narration, English and Korean; its
