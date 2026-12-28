@@ -835,6 +835,9 @@ and top end (+2.5 dB above 6 kHz in the first run), not repair, and a step that 
 - **Kaggle is the second machine** (owner, 28 DEC 2026: "Use kaggle"): when Modal refuses for its monthly spend limit, `tools/kaggle/enhance.py
   --slug <slug> --indir DIR --outdir DIR` runs the same pinned enhancer on a free Kaggle T4, with the takes in a private dataset and a private notebook.
   The A/B check is the same. *Why:* a spend limit must not hold a film; the free card can queue, so start it before the picture work, not after.
+- **A chosen enhanced take goes under a finished picture with `scripts/enhanced_vo.py`** (28 DEC 2026): it puts each stretch of the film's voice on the
+  same frames, so the picture and `vo/timing.json` stand. Align within 4 ms only. *Why:* a wider search locked on a whole pitch period and would
+  have moved some lines by 10 to 12 ms. The film can be built and rendered on the raw take while the enhancer queues.
 - **Only new takes are enhanced** (03 DEC 2026): the workflow skips any raw take that already has an `_enh.wav` in
   Drive (input `redo` re-does them all). *Why:* re-enhancing three short re-takes re-uploaded both 10-minute blocks
   too, and the Drive upload took 13 of the run's 20 minutes while Modal took 4.

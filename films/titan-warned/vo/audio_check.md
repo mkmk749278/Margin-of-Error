@@ -22,3 +22,17 @@ Pace 179 wpm over the whole take, the fastest of the three; the bridge alone is 
   (`script/holds.json`), as on the earlier films; no re-take for pace.
 
 Next: `vo_review.py` with medium.en and `rhotic_check.py` on all three blocks, Resemble Enhance, the A/B check, the Gemini `audio-audit`.
+
+## Enhanced against raw (28 DEC 2026): the film uses the ENHANCED takes
+Resemble Enhance on Kaggle (`tools/kaggle/enhance.py`), laid on the unchanged timing with `scripts/enhanced_vo.py` (35 stretches, all matched).
+
+| | Block 1 | Block 2 | Block 3 |
+|---|---|---|---|
+| Words heard, medium.en, raw then enhanced | 99.7% / 99.9% | 99.8% / 99.9% | 100% / 100% |
+| Loudness, raw then enhanced | -25.1 / -25.7 LUFS | -25.2 / -25.5 | -24.2 / -25.0 |
+| 6 to 16 kHz share, enhanced against raw | +2.9 dB | +2.5 dB | +1.5 dB |
+| 100 ms windows over 8 dB off | 3 of 3738 | 23 of 3371 | 1 of 375 |
+
+The four largest differences in block 2 are pauses and breath made quieter just before a word; the word itself keeps its level. The number at 289 s
+("one hundred and five thousand...") is written as "lakh" on both takes by the recogniser: a spelling, not a misreading.
+Still to hear: Gemini listens to the enhanced voice in the cut audit.

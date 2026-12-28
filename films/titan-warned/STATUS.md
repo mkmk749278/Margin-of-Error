@@ -15,8 +15,7 @@ Voice: all three blocks passed `vo_review.py` (99.7%, 99.8%, 100%) and `rhotic_c
   **Still to check:** the submersible's outside shape against the report's own photographs (drawn without them, so ILLUSTRATION and no dimensions).
 
 ## Next, in order
-1. Voice enhancement: Modal is over its spend limit, so it runs on Kaggle (`tools/kaggle/enhance.py`, private). Then the A/B check (PLAYBOOK §7.7a). A changed voice
-   only needs `mix_film.py` again and a remux: the picture stands on the same word times.
+1. DONE: the enhanced voice (Kaggle) is in the mix; numbers in `vo/audio_check.md`.
 2. Gemini `audio-audit` (asked 28 DEC): `gemini_handoff.sh pull titan-warned`, then `review/gemini_audio-audit_check.md`.
 3. Review the cut (`/review-cut`: slide, stillness, sync, frames against the audio), fix, round 2, Gemini `cut-audit`, the forensic review. No 4K before the cut is approved.
 4. Release day: T75 (the Commandant's final response) and T39 read again; the first film's end screen should point here.
