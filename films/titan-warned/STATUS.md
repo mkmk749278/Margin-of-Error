@@ -23,8 +23,8 @@ Title: "Titan: The 2018 Email the Coast Guard Never Received" (both agreed).
 4. Release day: T75 (the Commandant's final response) and T39 read again; the first film's end screen should point here.
 
 ## Open
-- The first Titan film (public) shows `stj_aerial` credited to Alick Tsui; it is Meandering Newfoundlander's (CC BY, youtube.com/watch?v=TImOrzteBRI). Its
-  description needs that author and link added; the owner is asked before the live page is changed.
+- The first Titan film (public) shows `stj_aerial` credited to Alick Tsui; it is Meandering Newfoundlander's (CC BY, youtube.com/watch?v=TImOrzteBRI). The
+  owner chose on 28 DEC 2026 to leave that live page as it is: don't change it or ask again.
 - The API account is on ElevenLabs' free plan (10,000 characters, narration 13,700), so the session can't generate the voice. ElevenLabs says free-plan audio has no
   commercial licence; the owner was told on 27 DEC and may record from another account.
 - Branches are stacked: PR #216, #218, #219, then #220 (`claude/project-thread-eyikxa`). Merge in that order.
