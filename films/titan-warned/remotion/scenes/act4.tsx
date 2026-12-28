@@ -229,10 +229,17 @@ const ShotEmpty: React.FC = () => {
 	const f = useCurrentFrame();
 	const k = clamp01((f - CUT.empty) / (CUT.resign - CUT.empty));
 	const off = lead(f, wf(70, 'died') + 6, 16);
+	const sea = wf(70, 'cannot') - 14; // the real ocean, not an empty frame
 	return (
 		<AbsoluteFill style={{opacity: vis(f, CUT.empty, CUT.resign, 14, 14)}}>
 			<FallingSub width={W} height={H} cam={{pos: [6, 3 + 5 * k * k, 18], look: [0, 0.4 + 5 * k * k, 0], fov: 34}} fall={f * 0.03} deep={0.7 + 0.3 * k} lamps={1 - off} pitch={-10} o={1 - lead(f, wf(70, 'cannot') + 10, 50)} />
-			<Illustration />
+			{f < sea ? <Illustration /> : null}
+			{f >= sea ? (
+				<AbsoluteFill style={{opacity: lead(f, sea, 24)}}>
+					<Clip src="footage/atl_passage.mp4" from={sea} to={CUT.resign + 20} at={11} crop={[250, 180, 1100, 619]} z1={1.05} credit="NORTH ATLANTIC · REAL NAVIGATION · CC BY" />
+					<AbsoluteFill style={{background: 'rgba(8,12,17,0.35)'}} />
+				</AbsoluteFill>
+			) : null}
 		</AbsoluteFill>
 	);
 };
