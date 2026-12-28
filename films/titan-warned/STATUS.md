@@ -1,6 +1,6 @@
 # Titan, the undelivered email: status (28 DEC 2026)
 
-**28 DEC 2026, 9:20 PM IST: the voice is complete.** Block 1, then `retake_v6_A` and `retake_v6_B` (both American by `rhotic_check`: 1,796 Hz / 77% and 1,766 Hz / 89%; words 100% and 99.8%),
+**28 DEC 2026, 9:00 PM IST: the voice is complete.** Block 1, then `retake_v6_A` and `retake_v6_B` (both American by `rhotic_check`: 1,796 Hz / 77% and 1,766 Hz / 89%; words 100% and 99.8%),
 then block 2 from "On June eighteenth". Joined with 0.7 s at the first joint; every piece within 0.6 dB, gain-matched. The film is 11:30 (41,423 frames), timed on this voice; 0 of 150 sentences fail the cue audit.
 - The accent slipped twice on the long re-take and held on both short pieces that opened with the film's first lines and `[American accent]` (PLAYBOOK §7.7a).
 - Enhancement on Kaggle is pending; until then the mix uses the raw takes. `enhanced_vo.py` keeps every word on its frame, so the picture doesn't change.
