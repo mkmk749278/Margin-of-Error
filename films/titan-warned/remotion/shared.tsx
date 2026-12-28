@@ -49,7 +49,7 @@ export const Clip: React.FC<{src: string; from: number; to: number; at: number; 
 				</Sequence>
 			</div>
 			<div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 60%, rgba(6,9,13,0.45) 100%)'}} />
-			<div style={{position: 'absolute', right: 96, bottom: 64, ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.78)', padding: '4px 12px'})}}>{credit}</div>
+			{credit ? <div style={{position: 'absolute', right: 96, bottom: 64, ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.78)', padding: '4px 12px'})}}>{credit}</div> : null}
 		</AbsoluteFill>
 	);
 };

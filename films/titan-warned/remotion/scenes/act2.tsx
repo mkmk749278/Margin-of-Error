@@ -5,7 +5,7 @@ import {flash, lead} from '../../../../lib/remotion/Kinetic';
 import {ease, tween} from '../../../../lib/remotion/motion';
 import timing from '../../vo/timing.json';
 import {Chip, clamp, comma, Honesty, media, Num, Pop, T, vis} from '../kit';
-import {GAP, MailRack, SLOTS, slotX} from '../mailrack';
+import {GAP, MailRack, RowTag, SLOTS, slotX} from '../mailrack';
 import {Clip, Doc, Illustration, Photo, TwoPlaces} from '../shared';
 import {FallingSub} from '../sub3d';
 import {Cam, clamp01, hash, mixCam, project, smooth} from '../three';
@@ -212,10 +212,6 @@ const ShotSheet: React.FC = () => {
 };
 
 // ── 2:40 the mail rack (signature 1) ────────────────────────────────────────────────────────────────────────────
-const RowTag: React.FC<{cam: Cam; row: 'top' | 'bottom'; text: string; o: number; tone?: string}> = ({cam, row, text, o, tone = colors.ink}) => {
-	const [, y] = project(cam, [0, row === 'top' ? 2.55 : -2.3, 0.85]);
-	return <div style={{position: 'absolute', left: 0, right: 0, top: y - (row === 'top' ? 86 : -14), textAlign: 'center', opacity: o}}><span style={T(38, {fontWeight: 700, color: tone, background: 'rgba(10,13,18,0.86)', padding: '6px 18px'})}>{text}</span></div>;
-};
 const NONE = Array.from({length: SLOTS}, () => 0);
 const ShotRack: React.FC = () => {
 	const f = useCurrentFrame();

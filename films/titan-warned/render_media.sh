@@ -16,7 +16,7 @@ page() { pdftoppm -f "$2" -l "$2" -r 220 -jpeg -jpegopt quality=90 -singlefile "
 for p in 1093 1099; do echo cg082 $p 4; done > "$REC/list"
 for p in 303 315 317 318 321 1451; do echo cg112 $p 4; done >> "$REC/list"
 for p in 1 8 67; do echo mir $p 3; done >> "$REC/list"
-for p in 1 8 68 89 91 146 148 149 150 151 157 161 212 284 285 296 298 299 300 330 331 334; do echo roi $p 3; done >> "$REC/list"
+for p in 1 8 68 89 91 146 148 149 150 151 157 161 162 168 212 284 285 296 298 299 300 329 330 331 332 334; do echo roi $p 3; done >> "$REC/list"
 export REC OUT; export -f page
 xargs -P 4 -L 1 bash -c 'page "$@"' _ < "$REC/list"
 # The email (Figure 117), cut above the line that shows an office phone number. roi_p151 itself never goes on screen.

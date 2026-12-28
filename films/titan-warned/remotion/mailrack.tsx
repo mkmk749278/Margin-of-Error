@@ -1,7 +1,9 @@
 import React, {useMemo} from 'react';
 import {ThreeCanvas} from '@remotion/three';
 import * as THREE from 'three';
-import {Cam, CameraRig, StudioEnv, Vec3, clamp01, hash, smooth} from './three';
+import {colors} from '../../../lib/remotion/brand';
+import {T} from './kit';
+import {Cam, CameraRig, StudioEnv, Vec3, clamp01, hash, project, smooth} from './three';
 
 // THE MAIL LOG (signatures 1 and 3; ROI 4.20.10; claims T10, T11, T23): a post rack instead of a screen of rows, so the
 // missing message is a thing the viewer can see: an empty slot. Top row: the person the safety agency wrote to. Bottom
@@ -157,4 +159,10 @@ export const MailRack: React.FC<RackProps> = ({width, height, cam, arrive, forwa
 			<div style={{position: 'absolute', inset: 0, pointerEvents: 'none', background: 'radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 52%, rgba(6,9,13,0.55) 100%)'}} />
 		</div>
 	);
+};
+
+/** Who a row of the rack belongs to, riding on the picture. */
+export const RowTag: React.FC<{cam: Cam; row: 'top' | 'bottom'; text: string; o: number; tone?: string}> = ({cam, row, text, o, tone = colors.ink}) => {
+	const [, y] = project(cam, [0, row === 'top' ? 2.55 : -2.3, 0.85]);
+	return <div style={{position: 'absolute', left: 0, right: 0, top: y - (row === 'top' ? 86 : -14), textAlign: 'center', opacity: o}}><span style={T(38, {fontWeight: 700, color: tone, background: 'rgba(10,13,18,0.86)', padding: '6px 18px'})}>{text}</span></div>;
 };
