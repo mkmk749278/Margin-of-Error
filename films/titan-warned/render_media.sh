@@ -13,7 +13,7 @@ pull "TITAN PRELIMINARY INTERVIEW TRANSCRIPTS COMBINED REDACTED.PDF" cg082.pdf
 pull "SUBMERSIBLE TITAN MBI REPORT (04AUG2025).PDF" roi.pdf
 [[ -f "$REC/mir.pdf" ]] || curl -fsSL -m 180 -o "$REC/mir.pdf" https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2536.pdf
 page() { pdftoppm -f "$2" -l "$2" -r 220 -jpeg -jpegopt quality=90 -singlefile "$REC/$1.pdf" "$OUT/$1_p$(printf "%0$3d" "$2")"; }
-for p in 1093 1099; do echo cg082 $p 4; done > "$REC/list"
+for p in 1093 1099 1104; do echo cg082 $p 4; done > "$REC/list"
 for p in 303 315 317 318 321 1451; do echo cg112 $p 4; done >> "$REC/list"
 for p in 1 8 67; do echo mir $p 3; done >> "$REC/list"
 for p in 1 8 68 89 91 146 148 149 150 151 157 161 162 168 212 284 285 296 298 299 300 329 330 331 332 334; do echo roi $p 3; done >> "$REC/list"
@@ -35,3 +35,8 @@ for src, out, y0, y1 in (('cg112_p0303', 'tr_notified', 540, 1000), ('cg112_p031
 # Three lines of ROI p. 143 on their own: the page also shows an office phone number, which stays off screen (trap 2).
 Image.open(f'{P}roi_p151.jpg').crop((300, 1535, 1680, 1682)).save(f'{P}roi_never.jpg', quality=93)
 PY
+# Cuts added for round 3 (28 DEC 2026); the other clips are copied from Drive titan-warned/render-media/footage/.
+A=films/titan-warned/assets/footage; V=public/films/titan-warned/footage; mkdir -p "$V"
+cut() { [[ -f "$A/$1" ]] || return 0; ffmpeg -v error -y -ss "$2" -t "$3" -i "$A/$1" -an -vf "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30" -c:v libx264 -preset medium -crf 19 -pix_fmt yuv420p -movflags +faststart "$V/$4.mp4"; }
+cut yt_tXXvL2OPz04.mp4 382 14 everett_boats
+cut dvids_992846.mp4 121.17 4.7 cg_cutter

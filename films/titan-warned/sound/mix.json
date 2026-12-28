@@ -1,5 +1,5 @@
 {
- "_doc": "Mix plan for scripts/mix_film.py (PLAYBOOK §12). Times in film seconds (vo/timing.json; film 931.25 s). Music: the channel's own library, one track per duty, in a different order from West Reading. Music is silent under every hearing clip (real testimony), after 'This one was not', after 'this was not the case', from 'failed' to the last of the five names, and after 'May have'; the room tone stays, so there is never digital silence. No effect sits on the implosion.",
+ "_doc": "Mix plan for scripts/mix_film.py (PLAYBOOK §12). Times in film seconds (vo/timing.json; film 929.58 s). Music: the channel's own library, one track per duty, in a different order from West Reading. Music is silent under every hearing clip (real testimony), after 'This one was not', after 'this was not the case', from 'failed' to the last of the five names, and after 'May have'; the room tone stays, so there is never digital silence. No effect sits on the implosion.",
  "target_lufs": -14.0,
  "max_tp": -1.0,
  "voice": {
@@ -23,22 +23,22 @@
   },
   {
    "file": "assets/clips/M1.wav",
-   "frame": 21102,
+   "frame": 21075,
    "lufs": -14.3
   },
   {
    "file": "assets/clips/L2.wav",
-   "frame": 24461,
+   "frame": 24398,
    "lufs": -14.3
   },
   {
    "file": "assets/clips/L3.wav",
-   "frame": 25332,
+   "frame": 25334,
    "lufs": -14.3
   },
   {
    "file": "assets/clips/L4.wav",
-   "frame": 29157,
+   "frame": 29112,
    "lufs": -14.3
   }
  ],
@@ -46,7 +46,7 @@
   {
    "file": "assets/music/fx07_evidence.wav",
    "start": 1.0,
-   "end": 95.0,
+   "end": 94.55,
    "rms_db": -26,
    "fade_in": 3,
    "fade_out": 4,
@@ -54,8 +54,8 @@
   },
   {
    "file": "assets/music/fx02_mechanism.wav",
-   "start": 91.0,
-   "end": 196.5,
+   "start": 90.55,
+   "end": 196.07,
    "rms_db": -25,
    "fade_in": 4,
    "fade_out": 4,
@@ -63,8 +63,8 @@
   },
   {
    "file": "assets/music/fx09_aftermath.wav",
-   "start": 195.5,
-   "end": 302.0,
+   "start": 195.07,
+   "end": 301.55,
    "rms_db": -26,
    "fade_in": 3,
    "fade_out": 4,
@@ -72,8 +72,8 @@
   },
   {
    "file": "assets/music/fx03_boardroom.wav",
-   "start": 298.0,
-   "end": 452.0,
+   "start": 297.55,
+   "end": 451.23,
    "rms_db": -25,
    "fade_in": 4,
    "fade_out": 4,
@@ -81,8 +81,8 @@
   },
   {
    "file": "assets/music/fx08_countdown.wav",
-   "start": 448.0,
-   "end": 504.0,
+   "start": 447.23,
+   "end": 502.35,
    "rms_db": -26,
    "fade_in": 4,
    "fade_out": 4,
@@ -90,8 +90,8 @@
   },
   {
    "file": "assets/music/fx04_cascade.wav",
-   "start": 500.0,
-   "end": 606.0,
+   "start": 498.35,
+   "end": 604.33,
    "rms_db": -26,
    "fade_in": 4,
    "fade_out": 4,
@@ -99,8 +99,8 @@
   },
   {
    "file": "assets/music/fx02_mechanism.wav",
-   "start": 602.0,
-   "end": 694.0,
+   "start": 600.33,
+   "end": 692.33,
    "rms_db": -26,
    "fade_in": 4,
    "fade_out": 4,
@@ -108,8 +108,8 @@
   },
   {
    "file": "assets/music/fx07_evidence.wav",
-   "start": 690.0,
-   "end": 736.0,
+   "start": 688.35,
+   "end": 734.33,
    "rms_db": -26,
    "fade_in": 4,
    "fade_out": 4,
@@ -117,8 +117,8 @@
   },
   {
    "file": "assets/music/fx09_aftermath.wav",
-   "start": 741.5,
-   "end": 802.0,
+   "start": 739.83,
+   "end": 800.33,
    "rms_db": -27,
    "fade_in": 5,
    "fade_out": 4,
@@ -126,8 +126,8 @@
   },
   {
    "file": "assets/music/fx05_verdict.wav",
-   "start": 800.5,
-   "end": 914.0,
+   "start": 798.83,
+   "end": 912.33,
    "rms_db": -25,
    "fade_in": 3,
    "fade_out": 4,
@@ -135,8 +135,8 @@
   },
   {
    "file": "assets/music/fx10_signoff.wav",
-   "start": 910.0,
-   "end": 931.24,
+   "start": 908.33,
+   "end": 929.57,
    "rms_db": -25,
    "fade_in": 4,
    "fade_out": 3,
@@ -146,47 +146,47 @@
  "silences": [
   {
    "start": 17.62,
-   "end": 23.02,
+   "end": 22.58,
    "why": "real testimony, clip L0"
   },
   {
-   "start": 194.5,
-   "end": 196.17,
+   "start": 194.05,
+   "end": 195.74,
    "why": "signature 1: after 'This one was not'"
   },
   {
-   "start": 351.4,
-   "end": 357.3,
+   "start": 350.95,
+   "end": 356.23,
    "why": "real testimony, clip M1"
   },
   {
-   "start": 407.38,
-   "end": 417.48,
+   "start": 406.33,
+   "end": 417.53,
    "why": "real testimony, clip L2"
   },
   {
-   "start": 421.9,
-   "end": 431.35,
+   "start": 421.93,
+   "end": 430.6,
    "why": "real testimony, clip L3"
   },
   {
-   "start": 485.65,
-   "end": 494.05,
+   "start": 484.9,
+   "end": 492.4,
    "why": "real testimony, clip L4"
   },
   {
-   "start": 642.42,
-   "end": 644.0,
+   "start": 640.75,
+   "end": 642.33,
    "why": "after 'this was not the case'"
   },
   {
-   "start": 732.63,
-   "end": 741.17,
+   "start": 730.96,
+   "end": 739.5,
    "why": "the hull fails; the five names"
   },
   {
-   "start": 801.48,
-   "end": 802.75,
+   "start": 799.81,
+   "end": 801.08,
    "why": "after 'May have'"
   }
  ],

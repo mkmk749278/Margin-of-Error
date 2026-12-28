@@ -81,8 +81,8 @@ const ShotPrice: React.FC = () => {
 		<Doc src="pages/roi_p068.jpg" from={CUT.price} to={CUT.seats} pushTo={wf(67, 'titanic')} focus={{x: 330, y: 1400, w: 1270, h: 330}} hl={[
 			{x: 500, y: 1483, w: 571, h: 46, start: hundred - 14, draw: each - hundred},
 			{x: 335, y: 1528, w: 385, h: 46, start: wf(68, 'suite') - 14, draw: 40},
-		]} label="4.6.2" source={`${ROI}P. 60`}>
-			<div style={{position: 'absolute', right: 110, bottom: 96, opacity: lead(f, hundred, 14), background: 'rgba(10,13,18,0.92)', border: `1px solid ${colors.amber}`, padding: '10px 28px'}}>
+		]} label="4.6.2" source={`${ROI}P. 60`} foot={210}>
+			<div style={{position: 'absolute', left: 96, bottom: 40, opacity: lead(f, hundred, 14)}}>
 				<Num f={f} keys={[{frame: hundred - 20, value: 0}, {frame: wf(67, 'thousand'), value: 105000}, {frame: each, value: 105129}]} fmt={(v) => `$${comma(v)}`} size={120} tone={colors.amber} />
 			</div>
 		</Doc>
@@ -166,7 +166,7 @@ const ShotM1: React.FC = () => {
 	return (
 		<AbsoluteFill>
 			<Clip src={RES} from={CUT.m1} to={CUT.account} at={M1.in - (a - CUT.m1) / 60} crop={WITNESS} z1={1.14} credit={HEARING} />
-			<Caption who="FORMER COAST GUARD RESERVIST · UNDER OATH" until={M1.gapEndFrame - 10} lines={[{at: a + 26, text: 'That if the Coast Guard became a problem…'}, {at: a + 145, text: '…that he would buy himself a congressman and make it go away.'}]} />
+			<Caption who="FORMER COAST GUARD RESERVIST · UNDER OATH" until={M1.gapEndFrame - 10} lines={[{at: a + 2, text: 'That if the Coast Guard became a problem…'}, {at: a + 108, text: '…that he would buy himself a congressman and make it go away.'}]} />
 		</AbsoluteFill>
 	);
 };
@@ -311,7 +311,7 @@ const ShotL3: React.FC = () => {
 	return (
 		<AbsoluteFill>
 			<Clip src={LOCH.l3} from={CUT.l3} to={CUT.backlog} at={L3.in - (a - CUT.l3) / 60} crop={WITNESS} z0={1.06} z1={1.2} credit={HEARING} />
-			<Caption who={NAME} until={L3.gapEndFrame - 6} lines={[{at: a + 60, text: 'I have not started actively investigating your complaint.'}, {at: a + 288, text: 'I still have several other older complaints that I\'m trying to finish up.'}]} />
+			<Caption who={NAME} until={L3.gapEndFrame - 6} lines={[{at: a + 12, text: 'I have not started actively investigating your complaint.'}, {at: a + 240, text: 'I still have several other older complaints that I\'m trying to finish up.'}]} />
 		</AbsoluteFill>
 	);
 };
@@ -423,7 +423,7 @@ const ShotL4: React.FC = () => {
 	return (
 		<AbsoluteFill>
 			<Clip src={LOCH.l4} from={CUT.l4} to={CUT.silence} at={L4.in - (a - CUT.l4) / 60} crop={WITNESS} z0={1.12} z1={1.24} credit={HEARING} />
-			<Caption who="DAVID LOCHRIDGE · UNDER OATH" until={L4.gapEndFrame - 6} lines={[{at: a + 34, text: '…that we will deal with that on your behalf.'}, {at: a + 262, text: 'They will pass all the information on to the Coast Guard.'}]} />
+			<Caption who="DAVID LOCHRIDGE · UNDER OATH" until={L4.gapEndFrame - 6} lines={[{at: a + 4, text: '…that we will deal with that on your behalf.'}, {at: a + 213, text: 'They will pass all the information on to the Coast Guard.'}]} />
 		</AbsoluteFill>
 	);
 };

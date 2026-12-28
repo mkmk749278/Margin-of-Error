@@ -3,10 +3,11 @@ import {AbsoluteFill, Img, interpolate, useCurrentFrame} from 'remotion';
 import {colors} from '../../../../lib/remotion/brand';
 import {lead} from '../../../../lib/remotion/Kinetic';
 import {ease, tween} from '../../../../lib/remotion/motion';
-import {Chip, clamp, comma, media, Num, Pop, T, vis} from '../kit';
+import {Chip, clamp, comma, Honesty, media, Num, Pop, T, vis} from '../kit';
 import {TwoHulls} from '../ends';
 import {Pile} from '../folders';
 import {MailRack, RowTag, SLOTS, GAP, slotX} from '../mailrack';
+import {SeaMap} from '../seamap';
 import {Clip, Doc, Illustration, Photo} from '../shared';
 import {FallingSub} from '../sub3d';
 import {Cam, clamp01, mixCam, project, smooth} from '../three';
@@ -221,7 +222,7 @@ const ShotLetter: React.FC = () => {
 				<Ring x={626} w={330} at={cyc} tone="#0b7fb3" />
 			</Chart>
 			<Pop f={f} at={wf(127, 'july')} style={{left: 96, top: 70}}>
-				<Chip text="JUL 2018" size={52} />
+				<Chip text="EARLIER · JUL 2018" size={52} />
 			</Pop>
 			<Pop f={f} at={wf(127, 'research')} style={{left: 96, bottom: 150}}>
 				<Chip text="RESEARCH VESSEL LETTER" size={48} tone={colors.cyan} />
@@ -251,14 +252,14 @@ const ShotJohn: React.FC = () => {
 	const f = useCurrentFrame();
 	return (
 		<AbsoluteFill>
-			<Clip src="footage/stj_narrows.mp4" from={CUT.john} to={CUT.canada} at={5} z1={1.12} credit="ST. JOHN'S, NEWFOUNDLAND · ALICK TSUI · CC BY" />
-			<Pop f={f} at={wf(132, 'twentyone')} style={{left: 96, bottom: 130}}>
+			<SeaMap from={CUT.john} to={CUT.canada} route={[wf(132, 'diving') - 6, wf(132, 'titanic') + 4]} port={wf(132, 'began') - 6} home={wf(132, 'saint')} wreck={wf(132, 'titanic') - 6} view={[{lat: 45.0, lon: -51.6, k: 78}, {lat: 44.75, lon: -51.4, k: 90}]} />
+			<Pop f={f} at={wf(132, 'twentyone')} style={{left: 96, bottom: 150}}>
 				<Chip text="2021" size={84} />
 			</Pop>
 		</AbsoluteFill>
 	);
 };
-const ShotCanada: React.FC = () => <Clip src="footage/stj_aerial.mp4" from={CUT.canada} to={CUT.policy} at={1} z1={1.06} credit="ST. JOHN'S, NEWFOUNDLAND · ALICK TSUI · CC BY" />;
+const ShotCanada: React.FC = () => <Clip src="footage/stj_narrows.mp4" from={CUT.canada} to={CUT.policy} at={3} z1={1.06} credit="ST. JOHN'S, NEWFOUNDLAND · ALICK TSUI · CC BY" />;
 
 type Desk = {x: number; title: string; sub: string};
 const DESKS: Desk[] = [
@@ -267,11 +268,11 @@ const DESKS: Desk[] = [
 	{x: 1590, title: 'SAFETY', sub: 'TRANSPORT CANADA'},
 ];
 /** Three offices over the harbour they answer for. `lit` per office, 0–1; `path` draws the message between them. */
-const Offices: React.FC<{from: number; to: number; at: number; lit: [number, number, number]; shown?: [number, number, number]; children?: React.ReactNode}> = ({from, to, at, lit, shown = [1, 1, 1], children}) => {
+const Offices: React.FC<{from: number; to: number; at: number; lit: [number, number, number]; shown?: [number, number, number]; src?: string; children?: React.ReactNode}> = ({from, to, at, lit, shown = [1, 1, 1], src = 'footage/stj_aerial.mp4', children}) => {
 	const f = useCurrentFrame();
 	return (
 		<AbsoluteFill style={{opacity: vis(f, from, to, 12, 12)}}>
-			<Clip src="footage/stj_aerial.mp4" from={from} to={to} at={at} z1={1.1} credit="" />
+			<Clip src={src} from={from} to={to} at={at} z1={1.1} credit="" />
 			<AbsoluteFill style={{background: 'rgba(8,12,16,0.62)'}} />
 			{DESKS.map((d, i) => (
 				<div key={d.title} style={{position: 'absolute', left: d.x - 260, top: 390, width: 520, height: 250, opacity: shown[i], background: `rgba(${Math.round(18 + 60 * lit[i])},${Math.round(26 + 30 * lit[i])},${Math.round(36 - 16 * lit[i])},0.94)`, border: `4px solid ${lit[i] > 0.5 ? colors.amber : '#5b6b7f'}`, boxShadow: `0 0 ${(70 * lit[i]).toFixed(0)}px rgba(245,158,11,${(0.55 * lit[i]).toFixed(2)})`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'}}>
@@ -280,8 +281,8 @@ const Offices: React.FC<{from: number; to: number; at: number; lit: [number, num
 				</div>
 			))}
 			{children}
-			<Illustration />
-			<div style={{position: 'absolute', left: 96, bottom: 64, ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.78)', padding: '4px 12px'})}}>ALICK TSUI · CC BY</div>
+			<Honesty text="ILLUSTRATION" style={{left: 96, top: 64}} o={Math.max(...shown)} />
+			<div style={{position: 'absolute', left: 96, bottom: 64, ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.78)', padding: '4px 12px'})}}>{`${src.includes('stj_aerial') ? 'MEANDERING NEWFOUNDLANDER' : 'ALICK TSUI'} · CC BY`}</div>
 			<div style={{position: 'absolute', right: 96, bottom: 64, ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.78)', padding: '4px 12px'})}}>{TSB}</div>
 		</AbsoluteFill>
 	);
@@ -387,7 +388,7 @@ const ShotBack: React.FC = () => {
 	const y = interpolate(f, [rep - 10, wf(147, 'department')], [120, 350], {...clamp, easing: ease.camera});
 	const nores = wf(148, 'no');
 	return (
-		<Offices from={CUT.back} to={CUT.noproc} at={2} lit={[lead(f, wf(147, 'department'), 14), 0, 0]} shown={[1, 0.001, 0.001]}>
+		<Offices src="footage/stj_ice.mp4" from={CUT.back} to={CUT.noproc} at={1} lit={[lead(f, wf(147, 'department'), 14), 0, 0]} shown={[1, 0.001, 0.001]}>
 			<Letter x={330} y={y} o={lead(f, rep, 12)} />
 			<Pop f={f} at={wf(148, 'application')} style={{left: 760, top: 420}}>
 				<Chip text="2022 · ASKED ABOUT OCEANGATE'S APPLICATION" size={36} tone={colors.ink} />
@@ -407,7 +408,7 @@ const ShotNoproc: React.FC = () => {
 	const contact = lead(f, wf(150, 'contact'), 14);
 	const cx = 1180 - 90 * tween(f, wf(150, 'visit') - 30, wf(150, 'contact'), 0, 1, ease.camera);
 	return (
-		<Offices from={CUT.noproc} to={CUT.outside} at={6} lit={[1 - 0.5 * lead(f, no, 20), 0, 0]} shown={[1, 0.35, lead(f, wf(149, 'transport'), 16)]}>
+		<Offices src="footage/stj_snow.mp4" from={CUT.noproc} to={CUT.outside} at={1} lit={[1 - 0.5 * lead(f, no, 20), 0, 0]} shown={[1, 0.35, lead(f, wf(149, 'transport'), 16)]}>
 			<svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
 				<line x1={330} y1={350} x2={x} y2={350} stroke={colors.amber} strokeWidth={6} />
 				<line x1={690} y1={300} x2={690} y2={400} stroke={colors.red} strokeWidth={10} opacity={lead(f, no, 10)} />
@@ -421,11 +422,9 @@ const ShotNoproc: React.FC = () => {
 };
 const ShotOutside: React.FC = () => {
 	const f = useCurrentFrame();
-	const k = clamp01((f - CUT.outside) / (CUT.wrong - CUT.outside));
 	return (
-		<AbsoluteFill style={{opacity: vis(f, CUT.outside, CUT.wrong, 14, 14)}}>
-			<FallingSub width={W} height={H} cam={mixCam({pos: [5, 4, 12], look: [0, 0, 0], fov: 34}, {pos: [8, 9, 26], look: [0, 1.5, 0], fov: 34}, smooth(k))} fall={f * 0.04} deep={0.45 + 0.4 * k} lamps={0.7} pitch={-10} />
-			<Illustration />
+		<AbsoluteFill>
+			<SeaMap from={CUT.outside} to={CUT.wrong} route={[CUT.outside - 40, CUT.outside - 20]} port={CUT.outside - 40} wreck={CUT.outside - 40} ring={wf(151, 'outside')} view={[{lat: 44.7, lon: -51.2, k: 100}, {lat: 42.6, lon: -50.6, k: 150}]} />
 			<Pop f={f} at={wf(151, 'outside')} style={{left: 96, bottom: 150}}>
 				<Chip text="OUTSIDE ITS JURISDICTION" size={50} tone={colors.red} />
 			</Pop>

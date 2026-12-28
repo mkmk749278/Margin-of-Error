@@ -119,8 +119,13 @@ const ShotCovers: React.FC = () => {
 	return (
 		<AbsoluteFill style={{opacity: vis(f, CUT.covers, CUT.cause, 10, 10), background: 'radial-gradient(ellipse at 50% 40%, #202b38 0%, #0a0d12 78%)', perspective: 1000}}>
 			{['pages/roi_p001.jpg', 'pages/mir_p001.jpg'].map((src, i) => (
-				<Img key={src} src={media(src)} style={{position: 'absolute', left: 330 + i * 680, top: 130 - 40 * k, width: 580, height: 580 * (2420 / 1870), transform: `rotateX(9deg) rotateZ(${i ? 1.6 : -2.4}deg) scale(${(1 + 0.05 * k).toFixed(4)})`, boxShadow: '0 40px 80px rgba(0,0,0,0.6)', opacity: lead(f, wf(171, 'none') + i * 10, 16)}} />
+				<Img key={src} src={media(src)} style={{position: 'absolute', left: 110 + i * 590, top: 150 - 40 * k, width: 530, height: 530 * (2420 / 1870), transform: `rotateX(9deg) rotateZ(${i ? 1.6 : -2.4}deg) scale(${(1 + 0.05 * k).toFixed(4)})`, boxShadow: '0 40px 80px rgba(0,0,0,0.6)', opacity: lead(f, wf(171, 'none') + i * 10, 16)}} />
 			))}
+			{/* the Canadian report is Crown copyright: its name is set in type, its cover is never shown */}
+			<div style={{position: 'absolute', left: 1300, top: 260 - 40 * k, width: 510, opacity: lead(f, wf(171, 'none') + 20, 16), background: '#223044', border: '1px solid #4b5f7a', boxShadow: '0 40px 80px rgba(0,0,0,0.6)', padding: '26px 28px', transform: `rotateX(9deg) rotateZ(2deg) scale(${(1 + 0.05 * k).toFixed(4)})`}}>
+				<div style={T(28, {color: colors.amber})}>TSB M23A0169</div>
+				<div style={T(32, {color: colors.ink, lineHeight: 1.35, marginTop: 8})}>TRANSPORTATION SAFETY BOARD OF CANADA</div>
+			</div>
 		</AbsoluteFill>
 	);
 };
@@ -150,8 +155,8 @@ const ShotContrib: React.FC = () => (
 	]} label="NTSB MIR-25-36" source="NTSB REPORT · P. VII" inF={8} />
 );
 const ShotOwn: React.FC = () => <Photo src={media('photos/cg_hq.jpg')} iw={3000} ih={2002} from={CUT.own} to={CUT.missed} focus={[0.4, 0.45]} z0={1.25} z1={1.08} credit="COAST GUARD HEADQUARTERS · USCG" />;
-const ShotMissed: React.FC = () => (
-	<Doc src="pages/roi_p008.jpg" from={CUT.missed} to={CUT.may} pushTo={wf(175, 'timely')} focus={{x: 200, y: 330, w: 1450, h: 340}} hl={[
+const MissedPage: React.FC<{from: number; to: number; pushTo: number}> = ({from, to, pushTo}) => (
+	<Doc src="pages/roi_p008.jpg" from={from} to={to} pushTo={pushTo} focus={{x: 200, y: 330, w: 1450, h: 340}} hl={[
 		{x: 782, y: 381, w: 833, h: 46, start: wf(175, 'absence') - 8, draw: wf(175, 'investigation') - wf(175, 'absence')},
 		{x: 211, y: 424, w: 439, h: 46, start: wf(175, 'investigation') - 8, draw: 22},
 		{x: 211, y: 467, w: 750, h: 46, start: wf(175, 'lack') - 8, draw: wf(175, 'between') - wf(175, 'lack')},
@@ -160,6 +165,25 @@ const ShotMissed: React.FC = () => (
 		{x: 211, y: 595, w: 455, h: 46, start: wf(175, 'first') - 8, draw: 40},
 	]} label="THE BOARD'S FINDING" source={`${ROI}P. VIII`} />
 );
+/** The finding on its page; on "lack of effective communication" the picture goes to the empty slot it is about, then back. */
+const ShotMissed: React.FC = () => {
+	const f = useCurrentFrame();
+	const away = wf(175, 'lack') - 14;
+	const back = wf(175, 'missed') - 20;
+	const cam = mixCam({pos: [-2.4, 2.4, 10.6], look: [0, 1.1, 0], fov: 34}, {pos: [0.6, 1.7, 7.6], look: [0, 1.4, 0], fov: 34}, smooth((f - away) / (back - away)));
+	return (
+		<AbsoluteFill>
+			{f < away + 14 ? <MissedPage from={CUT.missed} to={away + 12} pushTo={wf(175, 'timely')} /> : null}
+			{f >= back - 2 ? <MissedPage from={back} to={CUT.may} pushTo={back + 40} /> : null}
+			{f >= away && f < back + 14 ? (
+				<AbsoluteFill style={{opacity: vis(f, away, back + 12, 12, 12)}}>
+					<MailRack width={W} height={H} cam={cam} arrive={FULL} forward={FULL} focus={lead(f, wf(175, 'communication'), 40)} />
+					<Illustration />
+				</AbsoluteFill>
+			) : null}
+		</AbsoluteFill>
+	);
+};
 /** "May have" is the only thing that stays lit. */
 const ShotMay: React.FC = () => {
 	const f = useCurrentFrame();
@@ -208,7 +232,20 @@ const Statement: React.FC<{from: number; to: number; who: string; at: number; ch
 };
 const DOL = {src: 'photos/dol_sign.jpg', iw: 3000, ih: 2000, credit: 'U.S. DEPARTMENT OF LABOR · CC BY 2.0'};
 const ShotOsha: React.FC = () => <Statement {...DOL} from={CUT.osha} to={CUT.juris} who="OSHA'S STATEMENT · SEP 2024" at={wf(181, 'osha')} focus={[0.3, 0.45]} z0={1.1} z1={1.24} />;
-const ShotJuris: React.FC = () => <Statement src="photos/cg_hq.jpg" iw={3000} ih={2002} credit="COAST GUARD HEADQUARTERS · USCG" from={CUT.juris} to={CUT.normal} who="OSHA'S STATEMENT · SEP 2024" at={CUT.juris - 4} focus={[0.55, 0.5]} z0={1.0} z1={1.2} />;
+/** The agency's own ship for the authority, then the harbour full of hulls for what it is an authority over. */
+const ShotJuris: React.FC = () => {
+	const f = useCurrentFrame();
+	const how = wf(181, 'how') - 10;
+	return (
+		<AbsoluteFill>
+			<Clip src="footage/cg_cutter.mp4" from={CUT.juris} to={how + 10} at={0} z1={1.06} credit="U.S. COAST GUARD / DVIDS" />
+			{f >= how ? <Clip src="footage/everett_boats.mp4" from={how} to={CUT.normal + 10} at={3} z1={1.08} credit="EVERETT, WASHINGTON · BRIGHT2026 · CC BY" /> : null}
+			<Pop f={f} at={CUT.juris - 4} style={{left: 96, top: 80}}>
+				<Chip text="OSHA'S STATEMENT · SEP 2024" size={40} tone={colors.cyan} />
+			</Pop>
+		</AbsoluteFill>
+	);
+};
 const ShotNormal: React.FC = () => <Statement {...DOL} from={CUT.normal} to={CUT.sent} who="OSHA'S STATEMENT · SEP 2024" at={CUT.normal - 4} focus={[0.7, 0.4]} z0={1.28} z1={1.14} />;
 const FULL = Array.from({length: SLOTS}, (_, i) => (i === GAP ? 0 : 1));
 /** The email's own date line, then the slot where it should be: sent, not received. */
@@ -289,7 +326,7 @@ const ShotCanada: React.FC = () => {
 	const f = useCurrentFrame();
 	return (
 		<AbsoluteFill>
-			<Clip src="footage/stj_aerial.mp4" from={CUT.canada} to={CUT.date} at={6} z1={1.1} credit="ST. JOHN'S, NEWFOUNDLAND · ALICK TSUI · CC BY" />
+			<Clip src="footage/stj_aerial.mp4" from={CUT.canada} to={CUT.date} at={6} z1={1.1} credit="ST. JOHN'S, NEWFOUNDLAND · MEANDERING NEWFOUNDLANDER · CC BY" />
 			<Pop f={f} at={wf(192, 'published')} style={{left: 96, bottom: 130}}>
 				<Chip text="08 APR 2026 · REQUIREMENTS PUBLISHED" size={46} tone={colors.cyan} />
 			</Pop>
@@ -301,7 +338,12 @@ const ShotCanada: React.FC = () => {
 const ShotDate: React.FC = () => <EmailLine from={CUT.date} to={CUT.worker} at={wf(193, 'one')} out={wf(193, 'afternoon') + 30} />;
 const ShotWorker: React.FC = () => <Clip src="clips/h_lochridge_20900-20945.mp4" from={CUT.worker} to={CUT.opened} at={2} crop={WITNESS} z0={1.0} z1={1.1} credit={HEARING} />;
 const ShotOpened: React.FC = () => <TwoPlaces from={CUT.opened} to={CUT.reply} litL={wf(195, 'opened')} litR={wf(195, 'act')} />;
-const ShotReply: React.FC = () => <Photo src={media('photos/dol_sign.jpg')} iw={3000} ih={2000} from={CUT.reply} to={CUT.nobody} focus={[0.5, 0.3]} z0={1.5} z1={1.3} credit="U.S. DEPARTMENT OF LABOR · CC BY 2.0" />;
+const ShotReply: React.FC = () => (
+	<Doc src="pages/cg082_p1104.jpg" from={CUT.reply} to={CUT.nobody} pushTo={wf(196, 'uncommon') + 10} focus={{x: 220, y: 560, w: 1600, h: 400}} hl={[
+		{x: 806, y: 705, w: 979, h: 50, start: wf(196, 'not') - 10, draw: wf(196, 'agency') - wf(196, 'not')},
+		{x: 324, y: 781, w: 671, h: 50, start: wf(196, 'not', 1) - 10, draw: 34},
+	]} label="THE INVESTIGATOR" source="MBI EXHIBIT CG-082 · INTERVIEW, P. 24" />
+);
 const ShotNobody: React.FC = () => {
 	const f = useCurrentFrame();
 	const t = smooth((f - CUT.nobody) / (CUT.now - CUT.nobody));

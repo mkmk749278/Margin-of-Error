@@ -12,18 +12,22 @@ import {Chip, Honesty, media, Pop, T, vis} from './kit';
 const W = 1920;
 const H = 1080;
 
-/** A record photograph on the lit mount: fills the frame, always moving (a slow push toward `focus`, 0–1 coords). */
-export const Photo: React.FC<{src: string; iw: number; ih: number; from: number; to: number; focus: [number, number]; z0?: number; z1?: number; credit: string; creditStyle?: React.CSSProperties}> = ({src, iw, ih, from, to, focus, z0 = 1.0, z1 = 1.12, credit, creditStyle}) => {
+/** A record photograph on the lit mount: fills the frame, always moving (a slow push toward `focus`, 0–1 coords). `frame`
+ * instead names the first and last view in image px ([left, top, width], 16:9), where a printed label must never be cut. */
+export const Photo: React.FC<{src: string; iw: number; ih: number; from: number; to: number; focus?: [number, number]; z0?: number; z1?: number; frame?: [[number, number, number], [number, number, number]]; credit: string; creditStyle?: React.CSSProperties}> = ({src, iw, ih, from, to, focus = [0.5, 0.5], z0 = 1.0, z1 = 1.12, frame, credit, creditStyle}) => {
 	const f = useCurrentFrame();
 	const k = vis(f, from, to, 10, 10);
 	const t = tween(f, from, to, 0, 1, ease.camera);
 	const cover = Math.max(W / iw, H / ih);
-	const s = cover * (z0 + (z1 - z0) * t);
+	const view = frame ? frame[0].map((v, i) => v + (frame[1][i] - v) * t) : null;
+	const s = view ? W / view[2] : cover * (z0 + (z1 - z0) * t);
 	const dx = (0.5 - focus[0]) * iw * s * t * 0.6;
 	const dy = (0.5 - focus[1]) * ih * s * t * 0.6;
+	const left = view ? -view[0] * s : (W - iw * s) / 2 + dx;
+	const top = view ? -view[1] * s : (H - ih * s) / 2 + dy;
 	return (
 		<AbsoluteFill style={{opacity: k, background: colors.void, overflow: 'hidden'}}>
-			<Img src={src} style={{position: 'absolute', width: iw * s, height: ih * s, left: (W - iw * s) / 2 + dx, top: (H - ih * s) / 2 + dy}} />
+			<Img src={src} style={{position: 'absolute', width: iw * s, height: ih * s, left, top}} />
 			<div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 58%, rgba(6,9,13,0.5) 100%)'}} />
 			<div style={{position: 'absolute', right: 96, bottom: 64, ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.78)', padding: '4px 12px'}), ...creditStyle}}>{credit}</div>
 		</AbsoluteFill>

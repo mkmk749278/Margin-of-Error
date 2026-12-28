@@ -53,10 +53,10 @@ PHRASES = [
 # the hearing clips: (clip, frames after its start, words as said); the same words the film shows on screen
 HEARD = [
     ("L0", 6, "The US Coast Guard has also been notified of your complaint."),
-    ("M1", 26, "That if the Coast Guard became a problem…"), ("M1", 145, "…that he would buy himself a congressman and make it go away."),
+    ("M1", 2, "That if the Coast Guard became a problem…"), ("M1", 108, "…that he would buy himself a congressman and make it go away."),
     ("L2", 10, "I will investigate your complaint as quickly as I can."), ("L2", 270, "Please note that at this time, I have 11 cases that are older than yours."),
-    ("L3", 60, "I have not started actively investigating your complaint."), ("L3", 288, "I still have several other older complaints that I'm trying to finish up."),
-    ("L4", 34, "…that we will deal with that on your behalf."), ("L4", 262, "They will pass all the information on to the Coast Guard."),
+    ("L3", 12, "I have not started actively investigating your complaint."), ("L3", 240, "I still have several other older complaints that I'm trying to finish up."),
+    ("L4", 4, "…that we will deal with that on your behalf."), ("L4", 213, "They will pass all the information on to the Coast Guard."),
 ]
 
 

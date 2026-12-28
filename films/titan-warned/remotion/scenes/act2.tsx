@@ -47,7 +47,7 @@ const CUT = {
 	law: sf(51) - 14,
 	never: sf(52) - 14,
 	old: sf(54) - 14,
-	miami: wf(55, 'miami') - 50,
+	miami: wf(55, 'miami') - 140,
 	frisco: wf(55, 'san') - 14,
 	badge: sf(56) - 14,
 	conceal: sf(60) - 14,
@@ -110,11 +110,11 @@ const ShotHull: React.FC = () => {
 	const scrap = wf(27, 'scrap');
 	return (
 		<AbsoluteFill>
-			<Photo src={media('photos/delam_hull1.jpg')} iw={1950} ih={627} from={CUT.hull} to={CUT.days} focus={[0.3, 0.52]} z0={1.0} z1={1.16} credit="FIRST HULL, SECTION · NTSB MIR-25-36, FIG. 18" creditStyle={{right: undefined, left: 96}} />
-			<Pop f={f} at={wf(26, 'swiss')} style={{left: 96, top: 90}}>
+			<Photo src={media('photos/delam_hull1.jpg')} iw={1950} ih={627} from={CUT.hull} to={CUT.days} frame={[[8, 0, 934], [22, 0, 896]]} credit="FIRST HULL, SECTION · NTSB MIR-25-36, FIG. 18" creditStyle={{right: undefined, left: 96}} />
+			<Pop f={f} at={wf(26, 'swiss')} style={{left: 96, bottom: 140}}>
 				<Chip text="LOCHRIDGE: “LIKE SWISS CHEESE”" size={44} />
 			</Pop>
-			<Pop f={f} at={scrap} style={{right: 96, top: 90}}>
+			<Pop f={f} at={scrap} style={{right: 96, bottom: 140}}>
 				<Chip text="THE CEO: “SCRAP”" size={44} tone={colors.cyan} />
 			</Pop>
 		</AbsoluteFill>
@@ -469,7 +469,8 @@ const ShotDepth: React.FC = () => {
 				<div style={T(84, {fontWeight: 700, color: colors.amber})}>150 ft</div>
 				<div style={T(32, {color: colors.ink})}>COAST GUARD POLICY LIMIT · 46 m</div>
 			</div>
-			<div style={{position: 'absolute', left: 96, bottom: 120, background: 'rgba(10,13,18,0.82)', padding: '10px 24px', opacity: lead(f, wf(65, 'titanic'), 14)}}>
+			<Honesty text="ILLUSTRATION" style={{right: 96, top: 64}} o={1 - wreck} />
+			<div style={{position: 'absolute', right: 96, bottom: 130, textAlign: 'right', background: 'rgba(10,13,18,0.82)', padding: '10px 24px', opacity: lead(f, wf(65, 'titanic'), 14)}}>
 				<Num f={f} keys={[{frame: 0, value: Math.min(12000, Math.max(0, ft))}]} fmt={(v) => `${comma(v)}${v > 11990 ? '+' : ''} ft`} size={104} tone={colors.ink} />
 				<div style={T(32, {color: colors.ink})}>{f > wef(65, 'feet') ? 'TITANIC · 3,658+ m' : 'SAME SCALE'}</div>
 			</div>
