@@ -482,447 +482,447 @@ Lochridge had lost his job.
 Now, in June 2018, OceanGate sued him.
 
 107
-00:05:53,344 --> 00:05:57,729
+00:05:53,694 --> 00:05:58,079
 It accused him, among other things, of
 breaking a confidentiality agreement by
 
 108
-00:05:57,769 --> 00:05:59,551
+00:05:58,119 --> 00:05:59,901
 sharing information with OSHA.
 
 109
-00:05:59,712 --> 00:06:01,299
+00:06:00,062 --> 00:06:01,650
 He wrote to his investigator.
 
 110
-00:06:01,507 --> 00:06:04,616
+00:06:01,857 --> 00:06:04,966
 This was the reply, as he read
 it at the inquiry's hearing.
 
 111
-00:06:04,950 --> 00:06:09,233
+00:06:05,300 --> 00:06:09,583
 I will investigate your
 complaint as quickly as I can.
 
 112
-00:06:09,283 --> 00:06:15,383
+00:06:09,633 --> 00:06:15,733
 Please note that at this time, I have
 11 cases that are older than yours.
 
 113
-00:06:16,108 --> 00:06:19,566
+00:06:16,458 --> 00:06:19,916
 Seven weeks later, the
 investigator had still not started.
 
 114
-00:06:19,681 --> 00:06:23,313
+00:06:20,030 --> 00:06:23,683
 His office, he later said,
 was extremely backlogged.
 
 115
-00:06:23,437 --> 00:06:26,639
+00:06:23,787 --> 00:06:26,989
 Lochridge confirmed that he had
 not called the Coast Guard himself.
 
 116
-00:06:26,812 --> 00:06:28,807
+00:06:27,162 --> 00:06:29,157
 This is what he said OSHA had told him.
 
 117
-00:06:29,033 --> 00:06:32,467
+00:06:29,383 --> 00:06:32,817
 …that we will deal with
 that on your behalf.
 
 118
-00:06:32,517 --> 00:06:35,767
+00:06:32,867 --> 00:06:36,117
 They will pass all the
 information on to the Coast Guard.
 
 119
-00:06:36,492 --> 00:06:40,305
+00:06:36,842 --> 00:06:40,655
 In November, after suing the
 company back, Lochridge settled.
 
 120
-00:06:40,475 --> 00:06:43,663
+00:06:41,125 --> 00:06:44,313
 As part of the deal, he agreed
 to withdraw his complaint.
 
 121
-00:06:43,732 --> 00:06:47,885
+00:06:44,782 --> 00:06:48,935
 And from then on, he testified, he
 understood that he could no longer go to
 
 122
-00:06:47,925 --> 00:06:49,309
+00:06:48,975 --> 00:06:50,359
 the Coast Guard himself.
 
 123
-00:06:49,593 --> 00:06:54,985
+00:06:50,643 --> 00:06:56,035
 That December, in the Bahamas, Stockton
 Rush took that first hull down, alone,
 
 124
-00:06:55,025 --> 00:06:57,249
+00:06:56,075 --> 00:06:58,299
 to nearly 13,000 feet.
 
 125
-00:06:57,306 --> 00:06:59,374
+00:06:58,356 --> 00:07:00,424
 That is deeper than the Titanic.
 
 126
-00:06:59,444 --> 00:07:02,157
+00:07:00,494 --> 00:07:03,207
 The same week, the complaint was closed.
 
 127
-00:07:05,251 --> 00:07:10,601
+00:07:06,301 --> 00:07:11,651
 In April 2019, Mr. Rush took three more
 people down in that same hull, almost
 
 128
-00:07:10,641 --> 00:07:12,203
+00:07:11,691 --> 00:07:13,253
 as deep as the Titanic.
 
 129
-00:07:12,431 --> 00:07:16,482
+00:07:13,481 --> 00:07:17,524
 The next month, a pilot shone a light
 into the gap behind the inner lining,
 
 130
-00:07:16,522 --> 00:07:18,626
+00:07:17,564 --> 00:07:19,686
 and saw a crack in the hull itself.
 
 131
-00:07:18,970 --> 00:07:22,298
+00:07:20,020 --> 00:07:23,349
 A former director of engineering
 said it ran about four feet.
 
 132
-00:07:22,574 --> 00:07:25,993
+00:07:23,624 --> 00:07:27,043
 The inquiry found that the company
 told no government authority.
 
 133
-00:07:26,250 --> 00:07:27,984
+00:07:27,300 --> 00:07:29,034
 The first hull was retired.
 
 134
-00:07:28,024 --> 00:07:29,821
+00:07:29,074 --> 00:07:30,871
 It never went to the Titanic.
 
 135
-00:07:30,406 --> 00:07:32,052
+00:07:31,456 --> 00:07:33,102
 OceanGate built a second one.
 
 136
-00:07:32,104 --> 00:07:33,353
+00:07:33,154 --> 00:07:34,403
 The method was different.
 
 137
-00:07:33,393 --> 00:07:35,467
+00:07:34,443 --> 00:07:36,519
 The material was still carbon fiber.
 
 138
-00:07:35,615 --> 00:07:38,112
+00:07:36,665 --> 00:07:39,162
 And no government
 inspected that one, either.
 
 139
-00:07:39,028 --> 00:07:44,094
+00:07:40,078 --> 00:07:45,144
 In August 2019, a year and a half after
 the lost email, Lochridge's case did
 
 140
-00:07:44,134 --> 00:07:47,298
+00:07:45,184 --> 00:07:48,348
 reach the Coast Guard, in
 two lists of cases from OSHA.
 
 141
-00:07:47,618 --> 00:07:52,188
+00:07:49,118 --> 00:07:53,688
 On the latest list, it was marked settled,
 and the Coast Guard took no action.
 
 142
-00:07:52,949 --> 00:07:57,812
+00:07:54,448 --> 00:07:59,293
 In 2021, Titan began diving to the
 Titanic from Saint John's, in Canada.
 
 143
-00:07:58,070 --> 00:08:01,900
+00:07:59,570 --> 00:08:03,403
 That July, a Canadian government observer
 went out with the company, and came
 
 144
-00:08:01,940 --> 00:08:03,504
+00:08:03,443 --> 00:08:05,007
 back with three facts.
 
 145
-00:08:03,681 --> 00:08:06,522
+00:08:05,177 --> 00:08:08,022
 No regulator had approved
 or certified Titan.
 
 146
-00:08:06,787 --> 00:08:11,048
+00:08:08,287 --> 00:08:12,548
 It was made of a material not widely
 used for submersibles that carry people.
 
 147
-00:08:11,239 --> 00:08:13,569
+00:08:12,739 --> 00:08:15,069
 And OceanGate had no insurance.
 
 148
-00:08:14,209 --> 00:08:16,470
+00:08:15,809 --> 00:08:18,070
 The observer worked for
 the fisheries department.
 
 149
-00:08:16,674 --> 00:08:20,487
+00:08:18,574 --> 00:08:22,387
 The ministry responsible for safety at
 sea did not know what the observer had
 
 150
-00:08:20,527 --> 00:08:23,737
+00:08:22,427 --> 00:08:25,637
 reported, and it had no
 process for finding out.
 
 151
-00:08:23,873 --> 00:08:28,607
+00:08:25,792 --> 00:08:30,507
 By the end of 2022, Titan had
 reached the Titanic 13 times.
 
 152
-00:08:28,885 --> 00:08:34,260
+00:08:30,785 --> 00:08:36,160
 On one of those dives, in July 2022, the
 people inside heard a loud bang, near
 
 153
-00:08:34,300 --> 00:08:36,205
+00:08:36,200 --> 00:08:38,105
 the surface, at the end of the dive.
 
 154
-00:08:36,373 --> 00:08:39,605
+00:08:38,273 --> 00:08:41,505
 The company attributed it to
 Titan shifting in its frame.
 
 155
-00:08:39,826 --> 00:08:43,872
+00:08:41,726 --> 00:08:45,772
 Investigators later found that layers
 of the hull had likely come apart.
 
 156
-00:08:43,990 --> 00:08:45,145
+00:08:45,890 --> 00:08:47,045
 Delamination.
 
 157
-00:08:46,217 --> 00:08:48,890
+00:08:48,117 --> 00:08:50,791
 It was not the hull that
 Lochridge had inspected.
 
 158
-00:08:49,039 --> 00:08:52,635
+00:08:50,939 --> 00:08:54,535
 But it was the same word that
 he had used, four years before.
 
 159
-00:08:53,514 --> 00:08:55,030
+00:08:55,414 --> 00:08:56,930
 Titan went back down.
 
 160
-00:08:58,166 --> 00:09:04,060
+00:09:00,066 --> 00:09:05,960
 On June 18, 2023, about 11,000
 feet down, the hull failed.
 
 161
-00:09:04,201 --> 00:09:05,979
+00:09:06,101 --> 00:09:07,879
 Five people were inside.
 
 162
-00:09:06,721 --> 00:09:08,776
+00:09:08,620 --> 00:09:10,671
 Stockton Rush, 61.
 
 163
-00:09:09,288 --> 00:09:11,876
+00:09:11,188 --> 00:09:13,777
 Paul-Henri Nargeolet, 77.
 
 164
-00:09:12,419 --> 00:09:14,372
+00:09:14,309 --> 00:09:16,273
 Hamish Harding, 58.
 
 165
-00:09:14,911 --> 00:09:17,017
+00:09:16,809 --> 00:09:18,917
 Shahzada Dawood, 48.
 
 166
-00:09:17,491 --> 00:09:19,808
+00:09:19,390 --> 00:09:21,729
 And Suleman Dawood, 19.
 
 167
-00:09:21,654 --> 00:09:25,451
+00:09:23,554 --> 00:09:27,352
 A few days later, the OSHA investigator
 was reading an article, and
 
 168
-00:09:25,491 --> 00:09:26,796
+00:09:27,392 --> 00:09:28,697
 recognized the name.
 
 169
-00:09:27,013 --> 00:09:28,013
+00:09:28,932 --> 00:09:29,932
 OceanGate.
 
 170
-00:09:28,158 --> 00:09:31,651
+00:09:30,058 --> 00:09:33,551
 Looking back, he called it an
 accident waiting to happen.
 
 171
-00:09:34,118 --> 00:09:35,850
+00:09:36,019 --> 00:09:37,756
 Would that email have saved them?
 
 172
-00:09:36,540 --> 00:09:37,805
+00:09:38,441 --> 00:09:39,708
 No report says so.
 
 173
-00:09:38,047 --> 00:09:43,058
+00:09:39,947 --> 00:09:44,958
 The NTSB, America's accident investigator,
 found that the layers had come
 
 174
-00:09:43,098 --> 00:09:47,968
+00:09:44,998 --> 00:09:49,868
 apart, that more damage followed, and
 that the weakened hull finally gave way.
 
 175
-00:09:48,167 --> 00:09:52,396
+00:09:50,066 --> 00:09:54,302
 It put the cause inside the company,
 which had never established how strong
 
 176
-00:09:52,436 --> 00:09:53,718
+00:09:54,342 --> 00:09:55,646
 the hull really was.
 
 177
-00:09:53,878 --> 00:09:57,272
+00:09:55,778 --> 00:09:59,173
 It also said that the rules were
 too weak to hold the company to the
 
 178
-00:09:57,312 --> 00:09:58,656
+00:09:59,213 --> 00:10:00,558
 industry's standards.
 
 179
-00:09:58,797 --> 00:10:01,949
+00:10:00,695 --> 00:10:03,850
 But the Coast Guard's inquiry did
 look at the government's side.
 
 180
-00:10:02,055 --> 00:10:06,343
+00:10:03,955 --> 00:10:08,243
 It found that OSHA never started its
 investigation, and that the two agencies
 
 181
-00:10:06,383 --> 00:10:07,926
+00:10:08,283 --> 00:10:09,826
 did not communicate well.
 
 182
-00:10:08,120 --> 00:10:12,409
+00:10:10,019 --> 00:10:14,309
 It called that a missed opportunity
 to step in, before the first hull was
 
 183
-00:10:12,449 --> 00:10:13,551
+00:10:14,349 --> 00:10:15,451
 tested at depth.
 
 184
-00:10:13,797 --> 00:10:18,609
+00:10:15,697 --> 00:10:20,509
 Early action, it said, may have led
 OceanGate to follow the rules, or to give
 
 185
-00:10:18,649 --> 00:10:19,912
+00:10:20,549 --> 00:10:21,812
 up on the Titanic.
 
 186
-00:10:20,090 --> 00:10:21,090
+00:10:21,990 --> 00:10:22,990
 May have.
 
 187
-00:10:21,910 --> 00:10:25,773
+00:10:23,810 --> 00:10:27,673
 11 months before that report,
 OSHA had given its own account:
 
 188
-00:10:25,833 --> 00:10:30,317
+00:10:27,734 --> 00:10:32,217
 it did open an investigation, it followed
 its normal process, and it promptly
 
 189
-00:10:30,357 --> 00:10:32,418
+00:10:32,257 --> 00:10:34,319
 passed the safety allegations on.
 
 190
-00:10:32,551 --> 00:10:37,361
+00:10:34,451 --> 00:10:39,262
 And the inquiry found no misconduct or
 negligence by Coast Guard employees, or
 
 191
-00:10:37,401 --> 00:10:40,206
+00:10:39,302 --> 00:10:42,108
 any other personnel, that
 contributed to the loss.
 
 192
-00:10:40,428 --> 00:10:44,791
+00:10:42,327 --> 00:10:46,691
 OceanGate, which has since shut down,
 offered its condolences to the families,
 
 193
-00:10:44,831 --> 00:10:47,813
+00:10:46,731 --> 00:10:49,713
 and said it was cooperating
 fully with the investigation.
 
 194
-00:10:48,028 --> 00:10:53,586
+00:10:49,928 --> 00:10:55,486
 Today, OSHA sends these cases to a shared
 Coast Guard mailbox, watched full-time.
 
 195
-00:10:53,752 --> 00:10:58,202
+00:10:55,652 --> 00:11:00,102
 In 2018, a man reported signs of
 layers coming apart in a hull.
 
 196
-00:10:58,388 --> 00:11:00,969
+00:11:00,288 --> 00:11:02,869
 He was told that the Coast
 Guard had been notified.
 
 197
-00:11:01,155 --> 00:11:05,153
+00:11:03,054 --> 00:11:07,038
 Nothing in the records behind this film
 shows anyone checking, at the time,
 
 198
-00:11:05,193 --> 00:11:06,758
+00:11:07,078 --> 00:11:08,659
 that the email had arrived.
 
 199
-00:11:06,907 --> 00:11:09,484
+00:11:08,807 --> 00:11:11,384
 Now, there is someone on duty to read it.
 
 200
-00:11:11,407 --> 00:11:15,132
+00:11:13,307 --> 00:11:17,032
 But there was one more warning
 sign, and this one was recorded.
 
 201
-00:11:15,223 --> 00:11:19,988
+00:11:17,123 --> 00:11:21,888
 Titan's own sensors caught that
 loud bang, 11 months before the end.
 
 202
-00:11:20,083 --> 00:11:21,684
+00:11:21,983 --> 00:11:23,584
 The company had the data.
 
 203
-00:11:21,845 --> 00:11:24,431
+00:11:23,745 --> 00:11:26,331
 What it did with that
 data is the next film.

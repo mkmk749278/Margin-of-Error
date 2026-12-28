@@ -163,7 +163,7 @@
   },
   {
    "after": "And OceanGate had no insurance.",
-   "s": 0.4,
+   "s": 0.5,
    "why": "three facts stand"
   },
   {
@@ -230,6 +230,31 @@
    "after": "Now, there is someone on duty to read it.",
    "s": 1.8,
    "why": "the last line of this story"
+  },
+  {
+   "after": "Now, in June twenty eighteen, OceanGate sued him",
+   "s": 0.35,
+   "why": "a breath between dense legal and factual lines (Gemini audio-audit, 28 DEC 2026)"
+  },
+  {
+   "after": "In November, after suing the company back",
+   "s": 0.3,
+   "why": "a breath between dense legal and factual lines (Gemini audio-audit, 28 DEC 2026)"
+  },
+  {
+   "after": "As part of the deal, he agreed to withdraw",
+   "s": 0.4,
+   "why": "a breath between dense legal and factual lines (Gemini audio-audit, 28 DEC 2026)"
+  },
+  {
+   "after": "In August twenty nineteen, a year and a half",
+   "s": 0.45,
+   "why": "a breath between dense legal and factual lines (Gemini audio-audit, 28 DEC 2026)"
+  },
+  {
+   "after": "The observer worked for the fisheries department",
+   "s": 0.3,
+   "why": "a breath between dense legal and factual lines (Gemini audio-audit, 28 DEC 2026)"
   }
  ],
  "tail": 6.0,
