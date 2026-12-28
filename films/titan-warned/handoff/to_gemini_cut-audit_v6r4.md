@@ -1,3 +1,11 @@
+---
+repo: Margin-of-Error
+slug: titan-warned
+task_type: cut-audit
+created_ist: 2026-12-29 01:00 IST
+return_path: titan-warned/handoff/from_gemini.md
+---
+
 # Request for Gemini: cut-audit, titan-warned (script v6, 720p review cut, round 4)
 
 An 11:39 documentary about one man, David Lochridge, who told the US government in 2018 that something was wrong with the first hull of the Titan submersible, and about the email that carried his complaint and was
