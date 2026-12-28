@@ -1,5 +1,5 @@
 {
- "_doc": "Mix plan for scripts/mix_film.py (PLAYBOOK §12); clips, music and silences are written by make_mix.py from vo/timing.json (film 692.28 s). Music is silent under every hearing clip (real testimony), after 'This one was not', from 'failed' to the last of the five names, and after 'May have'; the room tone stays, so there is never digital silence. No effect sits on the implosion.",
+ "_doc": "Mix plan for scripts/mix_film.py (PLAYBOOK §12); clips, music and silences are written by make_mix.py from vo/timing.json (film 699.43 s). Music is silent under every hearing clip (real testimony), after 'This one was not', from 'failed' to the last of the five names, and after 'May have'; the room tone stays, so there is never digital silence. No effect sits on the implosion.",
  "target_lufs": -14.0,
  "max_tp": -1.0,
  "voice": {
@@ -9,11 +9,11 @@
   "peak_dbtp": -2.8,
   "target_lufs": -14.3
  },
- "music_duck_db": 7,
+ "music_duck_db": 10,
  "clip_duck_db": 14,
  "room": {
   "file": "assets/el/room_tone.mp3",
-  "rms_db": -31
+  "rms_db": -42
  },
  "clips": [
   {
@@ -23,17 +23,17 @@
   },
   {
    "file": "assets/clips/M1.wav",
-   "frame": 18955,
-   "lufs": -14.3
+   "frame": 18991,
+   "lufs": -12.3
   },
   {
    "file": "assets/clips/L2.wav",
-   "frame": 21908,
+   "frame": 21944,
    "lufs": -14.3
   },
   {
    "file": "assets/clips/L4.wav",
-   "frame": 23359,
+   "frame": 23395,
    "lufs": -14.3
   }
  ],
@@ -86,7 +86,7 @@
   {
    "file": "assets/music/fx02_mechanism.wav",
    "start": 246.35,
-   "end": 349.22,
+   "end": 349.82,
    "rms_db": -26,
    "fade_in": 4,
    "fade_out": 4,
@@ -94,8 +94,8 @@
   },
   {
    "file": "assets/music/fx03_boardroom.wav",
-   "start": 346.22,
-   "end": 428.2,
+   "start": 346.82,
+   "end": 430.2,
    "rms_db": -25,
    "fade_in": 4,
    "fade_out": 4,
@@ -103,8 +103,8 @@
   },
   {
    "file": "assets/music/fx04_cascade.wav",
-   "start": 425.2,
-   "end": 541.95,
+   "start": 427.2,
+   "end": 543.95,
    "rms_db": -26,
    "fade_in": 4,
    "fade_out": 4,
@@ -112,8 +112,8 @@
   },
   {
    "file": "assets/music/fx08_countdown.wav",
-   "start": 538.95,
-   "end": 545.66,
+   "start": 540.95,
+   "end": 547.66,
    "rms_db": -27,
    "fade_in": 3,
    "fade_out": 4,
@@ -121,8 +121,8 @@
   },
   {
    "file": "assets/music/fx09_aftermath.wav",
-   "start": 562.43,
-   "end": 625.67,
+   "start": 564.43,
+   "end": 627.67,
    "rms_db": -27,
    "fade_in": 5,
    "fade_out": 4,
@@ -130,8 +130,8 @@
   },
   {
    "file": "assets/music/fx05_verdict.wav",
-   "start": 622.67,
-   "end": 675.21,
+   "start": 624.67,
+   "end": 678.36,
    "rms_db": -25,
    "fade_in": 3,
    "fade_out": 4,
@@ -139,8 +139,8 @@
   },
   {
    "file": "assets/music/fx10_signoff.wav",
-   "start": 672.21,
-   "end": 692.27,
+   "start": 675.36,
+   "end": 699.42,
    "rms_db": -25,
    "fade_in": 4,
    "fade_out": 4,
@@ -154,33 +154,63 @@
    "why": "real testimony, clip L0"
   },
   {
+   "start": 161.07,
+   "end": 163.72,
+   "why": "act turn"
+  },
+  {
    "start": 235.8,
    "end": 237.31,
    "why": "signature: after 'This one was not'"
   },
   {
-   "start": 315.61,
-   "end": 320.49,
+   "start": 244.85,
+   "end": 247.25,
+   "why": "act turn"
+  },
+  {
+   "start": 316.21,
+   "end": 321.09,
    "why": "real testimony, clip M1"
   },
   {
-   "start": 364.84,
-   "end": 375.74,
+   "start": 345.36,
+   "end": 347.72,
+   "why": "act turn"
+  },
+  {
+   "start": 365.44,
+   "end": 376.34,
    "why": "real testimony, clip L2"
   },
   {
-   "start": 389.02,
-   "end": 396.12,
+   "start": 389.62,
+   "end": 396.72,
    "why": "real testimony, clip L4"
   },
   {
-   "start": 545.26,
-   "end": 562.93,
+   "start": 423.53,
+   "end": 428.1,
+   "why": "act turn"
+  },
+  {
+   "start": 538.63,
+   "end": 541.85,
+   "why": "act turn"
+  },
+  {
+   "start": 547.26,
+   "end": 564.93,
    "why": "the hull fails; the five names"
   },
   {
-   "start": 622.34,
-   "end": 623.57,
+   "start": 575.25,
+   "end": 577.82,
+   "why": "act turn"
+  },
+  {
+   "start": 624.34,
+   "end": 625.57,
    "why": "after 'May have'"
   }
  ],

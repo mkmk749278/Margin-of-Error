@@ -54,7 +54,7 @@ const ShotDeep: React.FC = () => {
 		<AbsoluteFill>
 			<Clip src="footage/noaa_bow.mp4" from={CUT.deep} to={CUT.price} at={2} z1={1.1} credit="TITANIC'S BOW · NOAA" />
 			<Pop f={f} at={wf(10, 'thousand')} style={{left: 96, bottom: 130}}>
-				<Chip text="MORE THAN 12,000 ft · 3,658 m DOWN" size={48} tone={colors.cyan} />
+				<Chip text="MORE THAN 12,000 ft · ABOUT 3,800 m DOWN" size={48} tone={colors.cyan} />
 			</Pop>
 		</AbsoluteFill>
 	);
@@ -170,11 +170,9 @@ const ShotWord: React.FC = () => {
 
 // ── 1:46 what he saw ────────────────────────────────────────────────────────────────────────────────────────────
 const ShotInspect: React.FC = () => {
-	const f = useCurrentFrame();
 	return (
 		<AbsoluteFill>
-			<Photo src={media('photos/hull1_2019.jpg')} iw={1800} ih={2400} from={CUT.inspect} to={CUT.list} focus={[0.55, 0.52]} z0={1.0} z1={1.2} credit="THE FIRST HULL, PHOTOGRAPHED LATER, IN STORAGE · USCG / DVIDS" />
-			<Pop f={f} at={wf(19, 'january')} style={{left: 96, bottom: 150}}><Chip text="JAN 2018" size={52} /></Pop>
+			<Photo src={media('photos/hull1_2019.jpg')} iw={1800} ih={2400} from={CUT.inspect} to={CUT.list} focus={[0.55, 0.52]} z0={1.0} z1={1.2} tag="THE FIRST HULL · PHOTOGRAPHED LATER" credit="IN STORAGE, EVERETT · USCG / DVIDS" />
 		</AbsoluteFill>
 	);
 };
@@ -208,7 +206,7 @@ const ShotSign: React.FC = () => {
 	const f = useCurrentFrame();
 	return (
 		<AbsoluteFill>
-			<Photo src={media(SECTION.src)} iw={SECTION.iw} ih={SECTION.ih} from={CUT.sign} to={CUT.which} frame={[[8, 80, 934], [8, 100, 760]]} credit={SECTION.credit} />
+			<Photo src={media(SECTION.src)} iw={SECTION.iw} ih={SECTION.ih} from={CUT.sign} to={CUT.which} frame={[[8, 80, 934], [8, 100, 760]]} tag="THE FIRST HULL" credit={SECTION.credit} />
 			<Pop f={f} at={wf(22, 'signs')} style={{left: 96, bottom: 140}}><Chip text="LOCHRIDGE: “VERY VISIBLE SIGNS OF DELAMINATION”" size={44} /></Pop>
 		</AbsoluteFill>
 	);
@@ -225,15 +223,15 @@ const ShotWhich: React.FC = () => {
 		<AbsoluteFill style={{opacity: vis(f, CUT.which, CUT.hold, 12, 12), background: colors.void, overflow: 'hidden', perspective: 1000}}>
 			<div style={{position: 'absolute', left: W / 2 - cx * s, top: H / 2 - cy * s, width: 1870, height: 2420, transform: `scale(${s})`, transformOrigin: '0 0'}}>
 				<Img src={media('pages/roi_p300.jpg')} style={{width: 1870, height: 2420}} />
-				{ring(908, 345, wf(23, 'first'), '#0b7fb3')}
-				{ring(1205, 350, wf(23, 'failed'), colors.red)}
+				{ring(905, 300, wf(23, 'first'), '#0b7fb3')}
+				{ring(1212, 345, wf(23, 'failed'), colors.red)}
 			</div>
 			<div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 124, background: colors.void}} />
 			<div style={{position: 'absolute', right: 96, bottom: 64, ...T(26, {color: colors.ink})}}>{`${ROI}P. 292 · FIG. 272`}</div>
 		</AbsoluteFill>
 	);
 };
-const ShotHold: React.FC = () => <Photo src={media(SECTION.src)} iw={SECTION.iw} ih={SECTION.ih} from={CUT.hold} to={CUT.squeeze} frame={[[8, 100, 760], [8, 130, 560]]} credit={SECTION.credit} />;
+const ShotHold: React.FC = () => <Photo src={media(SECTION.src)} iw={SECTION.iw} ih={SECTION.ih} from={CUT.hold} to={CUT.squeeze} frame={[[8, 100, 760], [8, 130, 560]]} tag="THE FIRST HULL" credit={SECTION.credit} />;
 /** Down and up, down and up: the sea squeezes, lets go, and the bond opens a little more each time. */
 const ShotSqueeze: React.FC = () => {
 	const f = useCurrentFrame();
@@ -251,18 +249,8 @@ const ShotSqueeze: React.FC = () => {
 		</AbsoluteFill>
 	);
 };
-/** The inspection he asked for: a line of light passes along the hull. */
-const ShotAsk: React.FC = () => {
-	const f = useCurrentFrame();
-	const x = interpolate(f, [wf(28, 'asked') - 6, CUT.scrap], [8, 92], clamp);
-	return (
-		<AbsoluteFill>
-			<Photo src={media('photos/hull1_crack.jpg')} iw={808} ih={342} from={CUT.ask} to={CUT.scrap} focus={[0.4, 0.5]} z0={1.14} z1={1.0} credit="THE FIRST HULL, PHOTOGRAPHED LATER · U.S. COAST GUARD REPORT" />
-			<AbsoluteFill style={{background: `linear-gradient(90deg, rgba(56,189,248,0) ${(x - 9).toFixed(1)}%, rgba(56,189,248,0.45) ${x.toFixed(1)}%, rgba(56,189,248,0) ${(x + 1).toFixed(1)}%)`}} />
-			<Pop f={f} at={wf(28, 'inspection')} style={{left: 96, top: 80}}><Chip text="ASKED FOR: A FULL INSPECTION" size={44} tone={colors.cyan} /></Pop>
-		</AbsoluteFill>
-	);
-};
+/** The inspection he asked for, in his own report's row on the hull. */
+const ShotAsk: React.FC = () => <Doc src="pages/roi_p147.jpg" from={CUT.ask} to={CUT.scrap} pushTo={wf(28, 'full')} focus={{x: 700, y: 1440, w: 900, h: 240}} hl={[{x: 1024, y: 1452, w: 230, h: 26, start: wf(28, 'full') - 14, draw: 14}, {x: 1024, y: 1477, w: 270, h: 25, start: wf(28, 'inspection') - 6, draw: 14}, {x: 1484, y: 1452, w: 60, h: 28, start: wf(28, 'hull') + 6, draw: 8}]} label="FIG. 116" source={`${ROI}P. 139 · HIS REPORT, 18 JAN 2018`} />;
 const ShotScrap: React.FC = () => {
 	const f = useCurrentFrame();
 	const k = smooth((f - CUT.scrap) / (CUT.fired - CUT.scrap));
@@ -299,7 +287,7 @@ export const act2: SceneDef[] = [
 	{id: 'which', from: CUT.which, to: CUT.hold + 12, C: ShotWhich, cues: [...hit(wf(23, 'first'), 'relay_click', -14), ...hit(wf(23, 'failed'), 'relay_click', -14)]},
 	{id: 'hold', from: CUT.hold, to: CUT.squeeze + 14, C: ShotHold},
 	{id: 'squeeze', from: CUT.squeeze, to: CUT.ask + 12, C: ShotSqueeze, cues: [...hit(wf(26, 'squeezes'), 'pressure_drop', -16), ...hit(wf(27, 'wear'), 'metal_snap_sub', -20)]},
-	{id: 'ask', from: CUT.ask, to: CUT.scrap + 12, C: ShotAsk},
+	{id: 'ask', from: CUT.ask, to: CUT.scrap + 12, C: ShotAsk, cues: [...slide(CUT.ask)]},
 	{id: 'scrap', from: CUT.scrap, to: CUT.fired + 12, C: ShotScrap, cues: [...hit(wf(29, 'scrap') + 14, 'relay_click', -10)]},
 	{id: 'fired2', from: CUT.fired, to: CUT.end + 30, C: ShotFired, cues: [...slide(CUT.fired), ...mark(wf(31, 'impasse') - 20)]},
 ];

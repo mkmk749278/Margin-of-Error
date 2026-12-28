@@ -15,16 +15,21 @@ const LEN = 5.2;
 /** how much of the opening sits between layer i-1 and i: uneven, as in a real section */
 const GAPS = [0, 0, 0.35, 0, 1, 0.12, 0, 0.75, 0, 0.3, 0];
 
-const layerGeo = (i: number, split: number): THREE.ExtrudeGeometry => {
+/** The second hull (NTSB MIR-25-36, p. 51): five layers of one inch, open between the first and second and between the third and fourth. */
+const FIVE = {n: 5, t: 0.18, gaps: [0, 1, 0, 1, 0], open: 0.075};
+const DRAWN = {n: N, t: T, gaps: GAPS, open: 0.26};
+type Wall = typeof FIVE;
+
+const layerGeo = (i: number, split: number, wall: Wall): THREE.ExtrudeGeometry => {
 	const steps = 72;
 	const open = (a: number): number => {
 		let g = 0;
-		for (let k = 1; k <= i; k++) g += GAPS[k] * Math.exp(-(((a - 0.12 * Math.sin(k * 2.3)) / (0.34 + 0.1 * Math.sin(k * 1.7))) ** 2));
-		return g * 0.26 * split;
+		for (let k = 1; k <= i; k++) g += wall.gaps[k] * Math.exp(-(((a - 0.12 * Math.sin(k * 2.3)) / (0.34 + 0.1 * Math.sin(k * 1.7))) ** 2));
+		return g * wall.open * split;
 	};
 	const s = new THREE.Shape();
 	const pt = (r: number, a: number): [number, number] => [r * Math.sin(a), r * Math.cos(a) - BASE];
-	const inner = (a: number): number => BASE + i * T + open(a);
+	const inner = (a: number): number => BASE + i * wall.t + open(a);
 	for (let j = 0; j <= steps; j++) {
 		const a = -HALF + (2 * HALF * j) / steps;
 		const [x, y] = pt(inner(a), a);
@@ -33,7 +38,7 @@ const layerGeo = (i: number, split: number): THREE.ExtrudeGeometry => {
 	}
 	for (let j = steps; j >= 0; j--) {
 		const a = -HALF + (2 * HALF * j) / steps;
-		s.lineTo(...pt(inner(a) + T * 0.86, a));
+		s.lineTo(...pt(inner(a) + wall.t * (wall.n === N ? 0.86 : 0.97), a));
 	}
 	return new THREE.ExtrudeGeometry(s, {depth: LEN, bevelEnabled: false, curveSegments: 1});
 };
@@ -54,9 +59,10 @@ const Arrow: React.FC<{a: number; z: number; k: number}> = ({a, z, k}) => {
 	);
 };
 
-export const Layers: React.FC<{width: number; height: number; cam: Cam; /** 0–1 */ split: number; /** 0–1 */ squeeze?: number; /** 0–1: how many layers are laid */ laid?: number; /** 0–1: the light goes down */ dim?: number}> = ({width, height, cam, split, squeeze = 0, laid = 1, dim = 0}) => {
+export const Layers: React.FC<{width: number; height: number; cam: Cam; /** 0–1 */ split: number; /** 0–1 */ squeeze?: number; /** 0–1: how many layers are laid */ laid?: number; /** 0–1: the light goes down */ dim?: number; /** the second hull's five layers and two gaps */ five?: boolean}> = ({width, height, cam, split, squeeze = 0, laid = 1, dim = 0, five}) => {
+	const wall = five ? FIVE : DRAWN;
 	const q = Math.round(smooth(split) * 200) / 200;
-	const geos = useMemo(() => Array.from({length: N}, (_, i) => layerGeo(i, q)), [q]);
+	const geos = useMemo(() => Array.from({length: wall.n}, (_, i) => layerGeo(i, q, wall)), [q, wall]);
 	const sq = 1 - 0.055 * squeeze;
 	return (
 		<div style={{position: 'relative', width, height, background: '#0a0d12'}}>
@@ -72,7 +78,7 @@ export const Layers: React.FC<{width: number; height: number; cam: Cam; /** 0–
 				<pointLight position={[0, 0.9, -LEN * 0.6]} intensity={16 * smooth(split)} color="#ff7a59" distance={9} />
 				<group scale={[sq, sq, 1]}>
 					{geos.map((g, i) => {
-						const k = Math.min(1, Math.max(0, laid * N - i));
+						const k = Math.min(1, Math.max(0, laid * wall.n - i));
 						return k <= 0 ? null : (
 							<mesh key={i} geometry={g} position={[0, (1 - smooth(k)) * 1.6, -LEN]} castShadow receiveShadow>
 								<meshPhysicalMaterial color={i % 2 ? '#3b444e' : '#23292f'} roughness={0.5} clearcoat={0.35} clearcoatRoughness={0.45} transparent={k < 1} opacity={k} />

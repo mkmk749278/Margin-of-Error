@@ -29,17 +29,25 @@ SECTIONS = [
     ("fx10_signoff", 146, -25, 4, "the bridge and the end screen"),
 ]
 
+# the reservist's microphone is thinner than the others, so the same loudness reads quieter (forensic A2, Gemini 28 DEC 2026)
+LUFS = {"M1": -12.3}
+# act turns: the music leaves for a breath, only the room stays (last sentence of the act)
+TURNS = [31, 54, 75, 90, 117, 127]
+
 
 def main() -> None:
     m["_doc"] = (f"Mix plan for scripts/mix_film.py (PLAYBOOK §12); clips, music and silences are written by make_mix.py from vo/timing.json (film {D:.2f} s). "
                  "Music is silent under every hearing clip (real testimony), after 'This one was not', from 'failed' to the last of the five names, and after "
                  "'May have'; the room tone stays, so there is never digital silence. No effect sits on the implosion.")
-    m["clips"] = [{"file": c["file"], "frame": c["startFrame"], "lufs": -14.3} for c in t["clips"]]
+    m["clips"] = [{"file": c["file"], "frame": c["startFrame"], "lufs": LUFS.get(c["clip"], -14.3)} for c in t["clips"]]
     failed = next(w for w in t["words"] if w["s"] == 118 and w["w"].startswith("failed"))
     quiet = [(c["start"] - 0.3, c["end"] + 0.3, f"real testimony, clip {c['clip']}") for c in t["clips"]]
     quiet += [(S[51]["end"], S[52]["start"] - 0.1, "signature: after 'This one was not'"),
               (failed["start"], S[125]["start"] - 0.5, "the hull fails; the five names"),
               (S[137]["end"], S[138]["start"] - 0.1, "after 'May have'")]
+    quiet += [(S[i]["end"] + 0.1, S[i + 1]["start"] - 0.1, "act turn") for i in TURNS]
+    m["room"]["rms_db"] = -42  # -31 read as music under the witnesses (forensic A1); -42 is a room, never digital silence
+    m["music_duck_db"] = 10
     m["silences"] = [{"start": round(a, 2), "end": round(b, 2), "why": w} for a, b, w in sorted(quiet)]
     starts = [1.0] + [S[s[1]]["start"] - 1.0 for s in SECTIONS[1:]]
     m["music"] = []

@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, interpolate, useCurrentFrame} from 'remotion';
 import {colors} from '../../../../lib/remotion/brand';
 import {lead} from '../../../../lib/remotion/Kinetic';
 import {ease, tween} from '../../../../lib/remotion/motion';
@@ -8,7 +8,7 @@ import {Chip, clamp, comma, Honesty, media, Num, Pop, T, vis} from '../kit';
 import {Layers} from '../layers';
 import {GAP, MailRack, SLOTS, slotX} from '../mailrack';
 import {SeaMap} from '../seamap';
-import {Clip, Doc, Illustration, Photo} from '../shared';
+import {Clip, Doc, HullTag, Illustration, Photo} from '../shared';
 import {FallingSub} from '../sub3d';
 import {Cam, clamp01, mixCam, project, smooth} from '../three';
 import {sf, wf} from '../timing';
@@ -29,7 +29,6 @@ const hit = (frame: number, sfx: 'relay_click' | 'pressure_drop' | 'quartz_tick'
 const CUT = {
 	three: sf(91) - 16,
 	light: sf(92) - 14,
-	four: sf(93) - 14,
 	told: sf(94) - 14,
 	retired: sf(95) - 14,
 	ends: sf(97) - 14,
@@ -69,32 +68,40 @@ const ShotThree: React.FC = () => {
 		</AbsoluteFill>
 	);
 };
-/** The board's own photograph of the crack, found in the dark by a light. */
+/** The Coast Guard's photograph of that hull, found in the dark by a light. The circle marks where the crack was ground out (report, Fig. 132). */
 const ShotLight: React.FC = () => {
 	const f = useCurrentFrame();
 	const on = wf(92, 'light');
 	const saw = wf(92, 'saw');
-	const x = interpolate(f, [on - 6, wf(92, 'lining'), wf(92, 'crack')], [22, 52, 71], {...clamp, easing: ease.camera});
-	const y = interpolate(f, [on - 6, wf(92, 'lining'), wf(92, 'crack')], [48, 40, 54], {...clamp, easing: ease.camera});
-	const r = interpolate(f, [on - 8, on + 16, saw, wf(92, 'crack') + 24], [0, 15, 18, 60], clamp);
+	const x = interpolate(f, [on - 6, wf(92, 'lining'), wf(92, 'crack')], [40, 58, 66], {...clamp, easing: ease.camera});
+	const y = interpolate(f, [on - 6, wf(92, 'lining'), wf(92, 'crack')], [40, 46, 51], {...clamp, easing: ease.camera});
+	const r = interpolate(f, [on - 50, on + 16, saw, wf(92, 'crack') + 24], [12, 20, 24, 150], clamp);
 	return (
-		<AbsoluteFill style={{opacity: vis(f, CUT.light, CUT.four, 12, 12)}}>
-			<Photo src={media('photos/hull1_crack.jpg')} iw={808} ih={342} from={CUT.light} to={CUT.four} focus={[0.7, 0.52]} z0={1.0} z1={1.14} credit="FIRST HULL, PHOTOGRAPHED LATER · U.S. COAST GUARD REPORT" />
-			<AbsoluteFill style={{background: `radial-gradient(circle at ${x.toFixed(1)}% ${y.toFixed(1)}%, rgba(255,226,170,0.16) 0%, rgba(4,6,9,0) ${(r * 0.55).toFixed(1)}%, rgba(4,6,9,0.93) ${r.toFixed(1)}%)`}} />
-			<Pop f={f} at={wf(92, 'month')} style={{left: 96, top: 80}}>
+		<AbsoluteFill style={{opacity: vis(f, CUT.light, CUT.told, 12, 12)}}>
+			<Photo src={media('photos/hull1_2019.jpg')} iw={1800} ih={2400} from={CUT.light} to={CUT.told} frame={[[0, 700, 1800], [420, 830, 1330]]} ring={{x: 1330, y: 1225, rx: 330, ry: 385, at: wf(92, 'crack')}} credit="" creditStyle={{display: 'none'}} />
+			<AbsoluteFill style={{background: `radial-gradient(circle at ${x.toFixed(1)}% ${y.toFixed(1)}%, rgba(255,226,170,0.10) 0%, rgba(4,6,9,0) ${(r * 0.55).toFixed(1)}%, rgba(4,6,9,0.8) ${r.toFixed(1)}%)`}} />
+			<HullTag text="THE FIRST HULL" />
+			<div style={{position: 'absolute', right: 96, bottom: 64, ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.78)', padding: '4px 12px'})}}>PHOTOGRAPHED LATER · USCG / DVIDS · CIRCLE: WHERE THE CRACK WAS GROUND OUT</div>
+			<Pop f={f} at={wf(92, 'month')} until={wf(93, 'director') - 14} style={{left: 96, bottom: 150}}>
 				<Chip text="29 MAY 2019" size={46} />
+			</Pop>
+			<Pop f={f} at={wf(93, 'director')} style={{left: 96, bottom: 214}}>
+				<Chip text="A FORMER DIRECTOR OF ENGINEERING" size={38} tone={colors.ink} />
+			</Pop>
+			<Pop f={f} at={wf(93, 'four')} style={{left: 96, bottom: 136}}>
+				<Chip text="ABOUT 4 ft · 1.2 m" size={56} />
 			</Pop>
 		</AbsoluteFill>
 	);
 };
-const ShotFour: React.FC = () => <Doc src="pages/roi_p161.jpg" from={CUT.four} to={CUT.told} pushTo={wf(93, 'said')} focus={{x: 330, y: 1590, w: 1320, h: 350}} hl={[{x: 335, y: 1665, w: 772, h: 46, start: CUT.four + 4, draw: 26}, {x: 532, y: 1847, w: 864, h: 46, start: wf(93, 'ran') - 10, draw: 52}]} label="4.22.17" source={`${ROI}P. 153`} />;
-const ShotTold: React.FC = () => <Doc src="pages/roi_p162.jpg" from={CUT.told} to={CUT.retired} pushTo={wf(94, 'found')} focus={{x: 430, y: 1850, w: 1220, h: 230}} hl={[{x: 1317, y: 1927, w: 293, h: 46, start: wf(94, 'company') - 10, draw: 24}, {x: 445, y: 1973, w: 480, h: 46, start: wf(94, 'no') - 8, draw: wf(94, 'authority') - wf(94, 'no') + 12}]} label="4.22.20.1" source={`${ROI}P. 154`} />;
+const ShotTold: React.FC = () => <Doc src="pages/roi_p163.jpg" from={CUT.told} to={CUT.retired} pushTo={wf(94, 'found')} focus={{x: 420, y: 110, w: 1260, h: 300}} hl={[{x: 448, y: 102, w: 360, h: 48, start: wf(94, 'government') - 14, draw: 24}, {x: 1155, y: 102, w: 480, h: 48, start: wf(94, 'authority') - 6, draw: 20}, {x: 448, y: 148, w: 195, h: 48, start: wf(94, 'authority') + 10, draw: 10}]} label="4.22.20 · WHO WAS NOT TOLD" source={`${ROI}P. 155`} />;
 const ShotRetired: React.FC = () => {
 	const f = useCurrentFrame();
 	return (
 		<AbsoluteFill>
-			<Photo src={media('photos/hull1_2019.jpg')} iw={1800} ih={2400} from={CUT.retired} to={CUT.ends} focus={[0.5, 0.45]} z0={1.3} z1={1.0} credit="FIRST TITAN HULL · USCG / DVIDS" />
+			<Photo src={media('photos/hull1_2019.jpg')} iw={1800} ih={2400} from={CUT.retired} to={CUT.ends} focus={[0.5, 0.45]} z0={1.3} z1={1.0} credit="USCG / DVIDS" />
 			<AbsoluteFill style={{background: colors.void, opacity: 0.55 * lead(f, wf(96, 'never') + 10, 40)}} />
+			<HullTag text="THE FIRST HULL" />
 		</AbsoluteFill>
 	);
 };
@@ -111,6 +118,7 @@ const ShotEnds: React.FC = () => {
 			<div style={{position: 'absolute', left: ax, top: ay + 20, transform: 'translateX(-50%)', opacity: 1 - 0.6 * away}}><Chip text="FIRST HULL" size={38} tone={colors.ink} /></div>
 			<div style={{position: 'absolute', left: bx, top: by + 20, transform: 'translateX(-50%)', opacity: lead(f, wf(97, 'second'), 16)}}><Chip text="SECOND HULL" size={38} /></div>
 			<Illustration />
+			<Pop f={f} at={wf(98, 'method')} style={{left: 96, bottom: 64}}><Chip text="TITANIUM ENDS REUSED" size={44} tone={colors.ink} /></Pop>
 			<div style={{position: 'absolute', right: 96, bottom: 64, ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.78)', padding: '4px 12px'})}}>{`${ROI}P. 160`}</div>
 		</AbsoluteFill>
 	);
@@ -136,8 +144,8 @@ const ShotLate: React.FC = () => {
 };
 
 const ShotLists: React.FC = () => (
-	<Doc src="pages/roi_p150.jpg" from={CUT.lists} to={CUT.john} pushTo={wf(101, 'lists')} focus={{x: 330, y: 1080, w: 1310, h: 430}} hl={[
-		{x: 553, y: 1101, w: 683, h: 46, start: wf(101, 'two') - 6, draw: 30},
+	<Doc src="pages/roi_p150.jpg" from={CUT.lists} to={CUT.john} pushTo={wf(101, 'lists')} focus={{x: 330, y: 1240, w: 1310, h: 290}} hl={[
+		{x: 1036, y: 1192, w: 414, h: 46, start: wf(101, 'two') - 6, draw: 30},
 		{x: 615, y: 1329, w: 1035, h: 46, start: wf(102, 'latest') - 10, draw: wf(102, 'marked') - wf(102, 'latest')},
 		{x: 335, y: 1374, w: 126, h: 46, start: wf(102, 'settled') - 12, draw: 14},
 		{x: 720, y: 1419, w: 919, h: 46, start: wf(102, 'guard') - 8, draw: 30},
@@ -238,7 +246,7 @@ const ShotNoproc: React.FC = () => {
 	const contact = lead(f, wf(109, 'process'), 14);
 	const cx = 1060 - 90 * tween(f, wf(109, 'reported') - 30, wf(109, 'process'), 0, 1, ease.camera);
 	return (
-		<Offices src="footage/stj_snow.mp4" from={CUT.noproc} to={CUT.thirteen} at={1} lit={[1 - 0.5 * lead(f, no, 20), 0, 0]} shown={[1, 0, lead(f, wf(109, 'ministry'), 16)]}>
+		<Offices from={CUT.noproc} to={CUT.thirteen} at={1} lit={[1 - 0.5 * lead(f, no, 20), 0, 0]} shown={[1, 0, lead(f, wf(109, 'ministry'), 16)]}>
 			<svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
 				<line x1={330} y1={350} x2={x} y2={350} stroke={colors.amber} strokeWidth={6} />
 				<line x1={690} y1={300} x2={690} y2={400} stroke={colors.red} strokeWidth={10} opacity={lead(f, no, 10)} />
@@ -318,21 +326,38 @@ const ShotApart: React.FC = () => {
 	const k = smooth((f - CUT.found) / (CUT.nothull - CUT.found));
 	return (
 		<AbsoluteFill style={{opacity: vis(f, CUT.found, CUT.nothull, 12, 14)}}>
-			<Layers width={W} height={H} cam={mixCam({pos: [-3.2, 1.8, 6.4], look: [0, 0.3, -0.6], fov: 34}, {pos: [1.5, 0.9, 3.5], look: [0, 0.42, 0], fov: 34}, k)} split={tween(f, wf(113, 'layers') - 6, wf(113, 'apart') + 8, 0, 1, ease.camera)} />
+			<Layers width={W} height={H} cam={mixCam({pos: [-3.2, 1.8, 6.4], look: [0, 0.3, -0.6], fov: 34}, {pos: [1.5, 0.9, 3.5], look: [0, 0.42, 0], fov: 34}, k)} split={tween(f, wf(113, 'layers') - 6, wf(113, 'apart') + 8, 0, 1, ease.camera)} five />
 			<Illustration />
+			<HullTag text="THE SECOND HULL · NOT TO SCALE" style={{left: 520}} />
 			<Pop f={f} at={wf(113, 'investigators')} until={sf(114) - 14} style={{left: 96, bottom: 150}}><Chip text="NTSB: LIKELY, AFTER DIVE 80" size={44} tone={colors.cyan} /></Pop>
 			<Pop f={f} at={wf(114, 'delamination')} style={{left: 96, bottom: 150}}><Chip text="DELAMINATION" size={84} tone={colors.red} /></Pop>
 		</AbsoluteFill>
 	);
 };
-/** Back to the piece he saw in 2018: another hull, the same word printed on the investigators' photograph. */
+/** Two hulls in one frame, each named from the first frame to the last; the word is the same on both. */
 const ShotSame: React.FC = () => {
 	const f = useCurrentFrame();
+	const k = smooth((f - CUT.nothull) / (CUT.down - CUT.nothull));
+	const s = 955 / (900 - 90 * k); // the photograph's left picture, its printed label always whole
+	const word = lead(f, wf(116, 'word'), 14);
+	const dimL = 0.45 * lead(f, wf(115, 'lochridge'), 20) * (1 - word);
 	return (
-		<AbsoluteFill>
-			<Photo src={media('photos/delam_hull1.jpg')} iw={1950} ih={627} from={CUT.nothull} to={CUT.down} frame={[[8, 80, 934], [8, 110, 640]]} credit="TRIMMED END OF THE FIRST HULL · NTSB MIR-25-36, FIG. 18" />
-			<Pop f={f} at={wf(115, 'lochridge')} until={wf(116, 'but')} style={{left: 96, bottom: 140}}><Chip text="THE FIRST HULL" size={48} tone={colors.cyan} /></Pop>
-			<Pop f={f} at={wf(116, 'word')} style={{left: 96, bottom: 140}}><Chip text="HIS WORD, JAN 2018" size={56} /></Pop>
+		<AbsoluteFill style={{opacity: vis(f, CUT.nothull, CUT.down, 12, 14), background: colors.void}}>
+			<div style={{position: 'absolute', left: 0, top: 0, width: 955, height: H, overflow: 'hidden', filter: `brightness(${(1 - dimL).toFixed(3)})`}}>
+				<div style={{position: 'absolute', left: -482, top: 0}}>
+					<Layers width={W} height={H} cam={mixCam({pos: [1.5, 0.9, 4.4], look: [0, 0.42, 0], fov: 34}, {pos: [0.7, 0.9, 3.7], look: [0, 0.44, 0], fov: 34}, k)} split={1} five />
+				</div>
+			</div>
+			<div style={{position: 'absolute', left: 965, top: 0, width: 955, height: H, overflow: 'hidden', background: '#10161d'}}>
+				<Img src={media('photos/delam_hull1.jpg')} style={{position: 'absolute', left: -8 * s, top: (H - 627 * s) / 2 + 20, width: 1950 * s, height: 627 * s}} />
+				<div style={{position: 'absolute', left: 28 * s, top: (H - 627 * s) / 2 + 20 + 240 * s, width: 276 * s * word, height: 10, background: colors.amber}} />
+			</div>
+			<HullTag text="SECOND HULL · JULY 2022" />
+			<HullTag text="FIRST HULL · TRIMMED END" style={{left: 1061}} />
+			<Honesty text="ILLUSTRATION" style={{left: 96, top: 134}} />
+			<Pop f={f} at={wf(114, 'delamination')} style={{left: 96, bottom: 150}}><Chip text="DELAMINATION" size={64} tone={colors.red} /></Pop>
+			<Pop f={f} at={wf(116, 'word')} style={{left: 1061, bottom: 104}}><Chip text="THE SAME WORD" size={64} /></Pop>
+			<div style={{position: 'absolute', right: 96, bottom: 64, ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.78)', padding: '4px 12px'})}}>FIRST HULL · NTSB MIR-25-36, FIG. 18</div>
 		</AbsoluteFill>
 	);
 };
@@ -349,8 +374,7 @@ const ShotDown: React.FC = () => {
 
 export const act6: SceneDef[] = [
 	{id: 'three4', from: CUT.three, to: CUT.light + 14, C: ShotThree, cues: [...hit(wf(91, 'down'), 'pressure_drop', -14), ...hit(wf(91, 'almost'), 'quartz_tick')]},
-	{id: 'light', from: CUT.light, to: CUT.four + 12, C: ShotLight, cues: [...hit(wf(92, 'light'), 'relay_click'), ...hit(wf(92, 'crack'), 'metal_snap_sub', -18)]},
-	{id: 'four', from: CUT.four, to: CUT.told + 12, C: ShotFour, cues: [...slide(CUT.four), ...mark(wf(93, 'ran'))]},
+	{id: 'light', from: CUT.light, to: CUT.told + 12, C: ShotLight, cues: [...hit(wf(92, 'light'), 'relay_click'), ...hit(wf(92, 'crack'), 'metal_snap_sub', -18)]},
 	{id: 'told', from: CUT.told, to: CUT.retired + 12, C: ShotTold, cues: [...slide(CUT.told), ...mark(wf(94, 'no'))]},
 	{id: 'retired', from: CUT.retired, to: CUT.ends + 14, C: ShotRetired},
 	{id: 'ends', from: CUT.ends, to: CUT.over + 14, C: ShotEnds, cues: [...hit(wf(97, 'second'), 'relay_click', -10)]},

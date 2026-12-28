@@ -14,7 +14,7 @@ const H = 1080;
 
 /** A record photograph on the lit mount: fills the frame, always moving (a slow push toward `focus`, 0–1 coords). `frame`
  * instead names the first and last view in image px ([left, top, width], 16:9), where a printed label must never be cut. */
-export const Photo: React.FC<{src: string; iw: number; ih: number; from: number; to: number; focus?: [number, number]; z0?: number; z1?: number; frame?: [[number, number, number], [number, number, number]]; credit: string; creditStyle?: React.CSSProperties}> = ({src, iw, ih, from, to, focus = [0.5, 0.5], z0 = 1.0, z1 = 1.12, frame, credit, creditStyle}) => {
+export const Photo: React.FC<{src: string; iw: number; ih: number; from: number; to: number; focus?: [number, number]; z0?: number; z1?: number; frame?: [[number, number, number], [number, number, number]]; credit: string; creditStyle?: React.CSSProperties; /** which thing this is, when it could be mistaken (the first hull), on screen for the whole shot */ tag?: string; /** a circle of ours, in image px, drawn on `at` */ ring?: {x: number; y: number; rx: number; ry: number; at: number}}> = ({src, iw, ih, from, to, focus = [0.5, 0.5], z0 = 1.0, z1 = 1.12, frame, credit, creditStyle, tag, ring}) => {
 	const f = useCurrentFrame();
 	const k = vis(f, from, to, 10, 10);
 	const t = tween(f, from, to, 0, 1, ease.camera);
@@ -29,8 +29,14 @@ export const Photo: React.FC<{src: string; iw: number; ih: number; from: number;
 	return (
 		<AbsoluteFill style={{opacity: k, background: colors.void, overflow: 'hidden'}}>
 			<Img src={src} style={{position: 'absolute', width: iw * s, height: ih * s, left, top}} />
+			{ring ? (
+				<svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: lead(f, ring.at, 14)}}>
+					<ellipse cx={left + ring.x * s} cy={top + ring.y * s} rx={ring.rx * s} ry={ring.ry * s} fill="none" stroke="#facc15" strokeWidth={8} />
+				</svg>
+			) : null}
 			<div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 58%, rgba(6,9,13,0.5) 100%)'}} />
 			<div style={{position: 'absolute', right: 96, bottom: 64, ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.78)', padding: '4px 12px'}), ...creditStyle}}>{credit}</div>
+			{tag ? <HullTag text={tag} /> : null}
 		</AbsoluteFill>
 	);
 };
@@ -68,6 +74,9 @@ export const photoPt = (f: number, iw: number, ih: number, from: number, to: num
 	const dy = (0.5 - focus[1]) * ih * s * t * 0.6;
 	return [(W - iw * s) / 2 + dx + px * s, (H - ih * s) / 2 + dy + py * s];
 };
+
+/** Which hull this is (PLAYBOOK §6.7: at least 36 px), top left for the whole shot. */
+export const HullTag: React.FC<{text: string; style?: React.CSSProperties}> = ({text, style}) => <div style={{position: 'absolute', left: 96, top: 64, ...T(40, {fontWeight: 700, color: colors.cyan, background: 'rgba(10,13,18,0.9)', border: `2px solid ${colors.cyan}`, padding: '4px 16px 2px'}), ...style}}>{text}</div>;
 
 export const Illustration: React.FC = () => <Honesty text="ILLUSTRATION" style={{left: 96, top: 64}} />;
 
@@ -110,7 +119,7 @@ export const Doc: React.FC<{
 	foot?: number;
 	/** at least this dark margin at the top, for labels that are not PopChips */
 	head?: number;
-}> = ({src, from, to, pushTo, focus, hl, label, source, note, page = PAGE, children, inF = 12, foot = 0, head = 92}) => {
+}> = ({src, from, to, pushTo, focus, hl, label, source, note, page = PAGE, children, inF = 12, foot = 0, head = 124}) => {
 	const f = useCurrentFrame();
 	const k = vis(f, from, to, inF, 10);
 	// each label chip gets its own row in the dark margin above the page, never on the paper
@@ -118,7 +127,7 @@ export const Doc: React.FC<{
 	const kids = React.Children.map(children, (c) => (React.isValidElement<{top?: number}>(c) && c.type === PopChip ? React.cloneElement(c, {top: 92 + 60 * rows++}) : c));
 	return (
 		<AbsoluteFill style={{opacity: k, background: colors.void}}>
-			<Exhibit bezel={{top: Math.max(head, 92 + 60 * rows), bottom: foot}} page={page} start={from} push={{from: from + 4, to: pushTo, focus}} highlights={hl.flatMap(byLine)} label={label} source={source} note={note} move="rostrum">
+			<Exhibit bezel={{top: Math.max(head, 92 + 60 * rows), bottom: foot}} page={page} start={from - 26} push={{from: from + 4, to: pushTo, focus}} highlights={hl.flatMap(byLine)} label={label} source={source} note={note} move="rostrum">
 				<Img src={media(src)} style={{width: page.w, height: page.h}} />
 			</Exhibit>
 			{kids}

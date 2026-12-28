@@ -4,9 +4,9 @@ import {colors} from '../../../../lib/remotion/brand';
 import {flash, lead} from '../../../../lib/remotion/Kinetic';
 import {ease, tween} from '../../../../lib/remotion/motion';
 import timing from '../../vo/timing.json';
-import {Chip, clamp, comma, Honesty, media, Num, Pop, T, vis} from '../kit';
+import {Chip, clamp, comma, Honesty, Num, Pop, T, vis} from '../kit';
 import {GAP, MailRack, SLOTS, slotX} from '../mailrack';
-import {Caption, Clip, Doc, Illustration, Photo} from '../shared';
+import {Caption, Clip, Doc, Illustration} from '../shared';
 import {FallingSub} from '../sub3d';
 import {Cam, clamp01, hash, mixCam, project, smooth} from '../three';
 import {sf, wef, wf} from '../timing';
@@ -108,7 +108,7 @@ const ShotDepth: React.FC = () => {
 			<Honesty text="ILLUSTRATION" style={{right: 96, top: 64}} o={1 - wreck} />
 			<div style={{position: 'absolute', right: 96, bottom: 130, textAlign: 'right', background: 'rgba(10,13,18,0.82)', padding: '10px 24px', opacity: lead(f, wf(58, 'titanic'), 14)}}>
 				<Num f={f} keys={[{frame: 0, value: Math.min(12000, Math.max(0, ft))}]} fmt={(v) => `${comma(v)}${v > 11990 ? '+' : ''} ft`} size={104} tone={colors.ink} />
-				<div style={T(32, {color: colors.ink})}>{f > wef(58, 'feet') ? 'TITANIC · 3,658+ m' : 'SAME SCALE'}</div>
+				<div style={T(32, {color: colors.ink})}>{f > wef(58, 'feet') ? 'TITANIC · ABOUT 3,800 m' : 'SAME SCALE'}</div>
 			</div>
 		</AbsoluteFill>
 	);
@@ -121,7 +121,7 @@ const ShotUnder: React.FC = () => {
 		<AbsoluteFill style={{opacity: vis(f, CUT.under, CUT.never, 14, 12)}}>
 			<FallingSub width={W} height={H} cam={mixCam({pos: [12, 0.8, 4.6], look: [1, 0, 0], fov: 32}, {pos: [6, 4.8, 18], look: [0, 0.4, 0], fov: 34}, k)} fall={f * 0.03} deep={0.4 + 0.5 * k} lamps={lead(f, wf(59, 'passengers'), 12) * 0.9} pitch={-6} />
 			<Illustration />
-			<Pop f={f} at={wf(59, 'no')} style={{left: 96, bottom: 150}}><Chip text="PAYING PASSENGERS, THIS DEEP: NOT CERTIFIABLE" size={40} tone={colors.red} /></Pop>
+			<Pop f={f} at={wf(59, 'no')} style={{left: 96, bottom: 150}}><Chip text="UNDER THAT POLICY: NOT CERTIFIABLE THIS DEEP" size={40} tone={colors.red} /></Pop>
 		</AbsoluteFill>
 	);
 };
@@ -169,7 +169,16 @@ const ShotBadge: React.FC = () => {
 	);
 };
 const ShotConceal: React.FC = () => <Doc src="pages/roi_p300.jpg" from={CUT.conceal} to={CUT.cofounder} pushTo={wf(62, 'conceal')} focus={{x: 270, y: 1160, w: 1380, h: 280}} hl={[{x: 306, y: 1277, w: 986, h: 46, start: wf(62, 'used') - 6, draw: wf(62, 'operations') - wf(62, 'used') + 14}]} label="THE BOARD'S ANALYSIS" source={`${ROI}P. 292`} />;
-const ShotCofounder: React.FC = () => <Photo src={media('photos/hearing_room.jpg')} iw={2400} ih={1600} from={CUT.cofounder} to={CUT.member} focus={[0.56, 0.5]} z0={1.3} z1={1.08} credit="COAST GUARD HEARING · SEP 2024 · USCG / DVIDS" />;
+const ShotCofounder: React.FC = () => {
+	const f = useCurrentFrame();
+	return (
+		<AbsoluteFill>
+			<Clip src="footage/everett_boats.mp4" from={CUT.cofounder} to={CUT.member} at={1} z0={1.0} z1={1.1} credit="EVERETT, WASHINGTON · BRIGHT2026 · CC BY" />
+			<Pop f={f} at={wf(63, 'founder')} style={{left: 96, bottom: 214}}><Chip text="THE OTHER FOUNDER · LEFT IN 2013" size={40} tone={colors.ink} /></Pop>
+			<Pop f={f} at={wf(63, 'open')} style={{left: 96, bottom: 136}}><Chip text="“I WAS OPEN WITH THEM”" size={48} tone={colors.cyan} /></Pop>
+		</AbsoluteFill>
+	);
+};
 
 // ── 4:50 the reservist ──────────────────────────────────────────────────────────────────────────────────────────
 const ShotMember: React.FC = () => <Clip src="footage/everett_marina.mp4" from={CUT.member} to={CUT.reservist} at={6} z0={1.1} z1={1.0} credit="EVERETT, WASHINGTON · BRIGHT2026 · CC BY" />;
@@ -221,6 +230,9 @@ const ShotAccount: React.FC = () => {
 			<Pop f={f} at={wf(69, 'one')} style={{left: 96, bottom: 130}}>
 				<Chip text="ONE MAN'S ACCOUNT · UNDER OATH" size={42} />
 			</Pop>
+			<Pop f={f} at={wf(69, 'account') + 6} style={{left: 96, bottom: 208}}>
+				<Chip text="“TRYING TO EITHER INTIMIDATE ME OR IMPRESS ME”" size={38} tone={colors.ink} />
+			</Pop>
 		</AbsoluteFill>
 	);
 };
@@ -244,7 +256,7 @@ const ShotEmpty: React.FC = () => {
 	);
 };
 const ShotResign: React.FC = () => <Clip src={RES} from={CUT.resign} to={CUT.calm} at={50} crop={WITNESS} z0={1.0} z1={1.1} credit={HEARING} />;
-const ShotCalm: React.FC = () => <Clip src="footage/everett_shore.mp4" from={CUT.calm} to={CUT.gap} at={6} z0={1.0} z1={1.08} credit="EVERETT, WASHINGTON · BRIGHT2026 · CC BY" />;
+const ShotCalm: React.FC = () => <Clip src={RES} from={CUT.calm} to={CUT.gap} at={5} crop={WITNESS} z0={1.12} z1={1.22} credit={HEARING} />;
 const ShotGap: React.FC = () => {
 	const f = useCurrentFrame();
 	const t = smooth((f - CUT.gap) / (CUT.desks - CUT.gap));
@@ -260,23 +272,28 @@ const ShotGap: React.FC = () => {
 		</AbsoluteFill>
 	);
 };
-/** Signature 2: two witnesses, one frame, each lit; both lights go down on the same word. */
+/** Signature 2: the man who was told, and the slot the other man trusted; both lights go down on the same word. No second face:
+ * nobody from the Coast Guard is ever shown beside a line about the missing email. */
 const ShotDesks: React.FC = () => {
 	const f = useCurrentFrame();
-	const two = wf(74, 'one');
 	const off = lead(f, wf(75, 'would') + 10, 26);
-	const half = (left: boolean, at: number, src: string, t0: number): React.ReactNode => (
-		<div style={{position: 'absolute', left: left ? 0 : 965, top: 0, width: 955, height: H, overflow: 'hidden', filter: `brightness(${(0.25 + 0.75 * lead(f, at, 14) - 0.7 * off).toFixed(3)})`}}>
-			<div style={{position: 'absolute', left: left ? -500 : -440, top: 0, width: W, height: H}}>
-				<Clip src={src} from={CUT.desks} to={CUT.end} at={t0} crop={WITNESS} z0={1.0} z1={1.08} credit="" />
-			</div>
-		</div>
-	);
+	const lit = (at: number): string => `brightness(${(0.25 + 0.75 * lead(f, at, 14) - 0.7 * off).toFixed(3)})`;
+	const t = smooth((f - CUT.desks) / (CUT.end - CUT.desks));
+	const cam = mixCam({pos: [1.4, 2.0, 10.4], look: [0, 1.3, 0], fov: 34}, {pos: [-0.8, 1.7, 8.2], look: [0, 1.4, 0], fov: 34}, t);
 	return (
 		<AbsoluteFill style={{background: colors.void, opacity: vis(f, CUT.desks, CUT.end, 12, 12)}}>
-			{half(true, two, LOCH.l4, 8)}
-			{half(false, wf(75, 'other'), RES, 60)}
-			<div style={{position: 'absolute', right: 96, bottom: 64, ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.78)', padding: '4px 12px'})}}>{HEARING}</div>
+			<div style={{position: 'absolute', left: 0, top: 0, width: 955, height: H, overflow: 'hidden', filter: lit(wf(74, 'one'))}}>
+				<div style={{position: 'absolute', left: -420, top: 0, width: W, height: H}}>
+					<Clip src={LOCH.l4} from={CUT.desks} to={CUT.end} at={8} crop={WITNESS} z0={1.0} z1={1.08} credit="" />
+				</div>
+			</div>
+			<div style={{position: 'absolute', left: 965, top: 0, width: 955, height: H, overflow: 'hidden', filter: lit(wf(75, 'other'))}}>
+				<div style={{position: 'absolute', left: -482, top: 0, width: W, height: H}}>
+					<MailRack width={W} height={H} cam={cam} arrive={FULL} forward={FULL} focus={0.8} />
+				</div>
+			</div>
+			<Honesty text="ILLUSTRATION" style={{right: 96, top: 64}} />
+			<div style={{position: 'absolute', left: 96, bottom: 64, ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.78)', padding: '4px 12px'})}}>{HEARING}</div>
 		</AbsoluteFill>
 	);
 };

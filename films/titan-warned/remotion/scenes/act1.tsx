@@ -67,12 +67,13 @@ const ShotOpen: React.FC = () => {
 				</div>
 			</AbsoluteFill>
 			<Honesty text="ILLUSTRATION" style={{left: 96, top: 64}} />
+			<div style={{position: 'absolute', right: 96, bottom: 118}}><Chip text="EMAIL TO THE COAST GUARD · 2018" size={44} /></div>
 			<div style={{position: 'absolute', right: 96, bottom: 64, ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.78)', padding: '4px 12px'})}}>EMAIL: U.S. COAST GUARD REPORT · FIG. 117</div>
 		</AbsoluteFill>
 	);
 };
 const ShotMan0: React.FC = () => <Clip src={LOCH.l2} from={CUT.man0} to={CUT.wrong} at={3} crop={WITNESS} z0={1.0} z1={1.14} credit={HEARING} />;
-const ShotWrong: React.FC = () => <Photo src={media('photos/hull1_crack.jpg')} iw={808} ih={342} from={CUT.wrong} to={CUT.man} focus={[0.62, 0.52]} z0={1.0} z1={1.2} credit="THE FIRST HULL, PHOTOGRAPHED LATER · U.S. COAST GUARD REPORT" />;
+const ShotWrong: React.FC = () => <Photo src={media('photos/delam_hull1.jpg')} iw={1950} ih={627} from={CUT.wrong} to={CUT.man} frame={[[1010, 20, 938], [1014, 28, 918]]} tag="THE FIRST HULL" credit="TRIMMED END OF THE FIRST HULL · NTSB MIR-25-36, FIG. 18" />;
 
 const ShotMan: React.FC = () => {
 	const f = useCurrentFrame();
@@ -83,7 +84,7 @@ const ShotMan: React.FC = () => {
 				<Chip text="DAVID LOCHRIDGE" size={46} />
 			</Pop>
 			<Pop f={f} at={wf(2, 'oceangate')} style={{left: 96, bottom: 132}}>
-				<Chip text="DIRECTOR OF MARINE OPERATIONS, OCEANGATE" size={32} tone={colors.ink} />
+				<Chip text="FORMER DIRECTOR OF MARINE OPERATIONS, OCEANGATE" size={36} tone={colors.ink} />
 			</Pop>
 		</AbsoluteFill>
 	);
@@ -100,13 +101,15 @@ const ShotWindow: React.FC = () => {
 };
 
 // ── 0:20 what he wrote, and what it cost him ────────────────────────────────────────────────────────────────────
+/** His own row for the hull (Figure 116): what he could not see, and what he did. */
 const ShotList: React.FC = () => {
 	const w = wf(3, 'wrote');
-	return <Doc src="pages/roi_p148.jpg" from={CUT.list} to={CUT.fired} pushTo={w + 30} focus={{x: 330, y: 700, w: 1290, h: 560}} hl={[{x: 335, y: 1130, w: 1275, h: 62, start: w - 8, draw: 26}, {x: 335, y: 1006, w: 1275, h: 120, start: wf(3, 'saw') - 8, draw: 30}]} label="FIG. 116" source={`${ROI}P. 140 · HIS REPORT, 18 JAN 2018`} />;
+	return <Doc src="pages/roi_p147.jpg" from={CUT.list} to={CUT.fired} pushTo={w + 10} focus={{x: 330, y: 1440, w: 1270, h: 250}} hl={[{x: 682, y: 1452, w: 338, h: 26, start: CUT.list + 26, draw: 18}, {x: 682, y: 1552, w: 338, h: 24, start: w - 8, draw: 18}, {x: 682, y: 1576, w: 338, h: 24, start: w + 8, draw: 18}, {x: 682, y: 1600, w: 180, h: 24, start: wf(3, 'saw') - 10, draw: 12}, {x: 1484, y: 1452, w: 60, h: 28, start: wf(3, 'saw'), draw: 8}]} label="FIG. 116" source={`${ROI}P. 139 · HIS REPORT, 18 JAN 2018`} />;
 };
 const ShotFired: React.FC = () => <Doc src="pages/roi_p149.jpg" from={CUT.fired} to={CUT.sign} pushTo={wf(3, 'fired')} focus={{x: 330, y: 1210, w: 1340, h: 200}} hl={[{x: 453, y: 1238, w: 1103, h: 46, start: wf(3, 'fired') - 14, draw: 26}]} label="4.20.6" source={`${ROI}P. 141`} inF={8} />;
 const ShotSign: React.FC = () => <Photo src={media('photos/dol_sign.jpg')} iw={3000} ih={2000} from={CUT.sign} to={CUT.told} focus={[0.3, 0.5]} z1={1.18} credit="U.S. DEPARTMENT OF LABOR · CC BY 2.0" />;
-const ShotTold: React.FC = () => <Photo src={media('photos/hearing_room.jpg')} iw={2400} ih={1600} from={CUT.told} to={CUT.clip} focus={[0.42, 0.42]} z0={1.02} z1={1.3} credit="COAST GUARD HEARING · SEP 2024 · USCG / DVIDS" />;
+/** The line he was sent, as read into the record: no face beside it. */
+const ShotTold: React.FC = () => <Doc src="pages/tr_notified.jpg" page={{w: 1630, h: 460}} from={CUT.told} to={CUT.clip} pushTo={wf(4, 'complaint')} focus={{x: 60, y: 60, w: 1520, h: 330}} hl={[{x: 1320, y: 164, w: 190, h: 52, start: wf(4, 'complaint') - 10, draw: 12}, {x: 150, y: 240, w: 1200, h: 52, start: wf(4, 'complaint'), draw: wf(4, 'on') - wf(4, 'complaint') + 6}]} label="HEARING TRANSCRIPT" source="MBI EXHIBIT CG-112" />;
 
 const ShotL0: React.FC = () => {
 	const a = L0.startFrame;
@@ -179,7 +182,7 @@ const ShotSearch: React.FC = () => {
 		<AbsoluteFill>
 			<Photo src={media('photos/search_sea.jpg')} iw={1600} ih={1200} from={CUT.search} to={CUT.water} focus={[0.62, 0.62]} z1={1.22} credit="SEARCH FOR TITAN · 21 JUN 2023 · USCG / DVIDS" />
 			<Pop f={f} at={wf(8, 'five')} style={{left: 96, bottom: 150}} until={CUT.water - 8}>
-				<Chip text="5 PEOPLE ON BOARD" tone={colors.red} size={44} />
+				<Chip text="5 PEOPLE ON BOARD TITAN" tone={colors.red} size={44} />
 			</Pop>
 		</AbsoluteFill>
 	);
@@ -213,7 +216,7 @@ export const act1: SceneDef[] = [
 	{id: 'list', from: CUT.list, to: CUT.fired + 12, C: ShotList, cues: [...slide(CUT.list), ...mark(wf(3, 'wrote'))]},
 	{id: 'fired', from: CUT.fired, to: CUT.sign + 12, C: ShotFired, cues: [...hit(wf(3, 'fired'), 'stamp', -12)]},
 	{id: 'sign', from: CUT.sign, to: CUT.told + 12, C: ShotSign},
-	{id: 'told', from: CUT.told, to: CUT.clip + 12, C: ShotTold},
+	{id: 'told', from: CUT.told, to: CUT.clip + 12, C: ShotTold, cues: [...slide(CUT.told)]},
 	{id: 'L0', from: CUT.clip, to: CUT.power + 12, C: ShotL0},
 	{id: 'power', from: CUT.power, to: CUT.mail + 12, C: ShotPower},
 	{id: 'mail', from: CUT.mail, to: CUT.slot + 14, C: ShotMail, cues: [...slide(CUT.mail), ...mark(wf(6, 'email'))]},

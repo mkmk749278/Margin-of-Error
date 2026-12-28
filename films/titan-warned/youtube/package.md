@@ -18,23 +18,24 @@ OceanGate Titan: The 2018 Complaint With 11 Cases Ahead of It
 
 ## Description
 ```
-In February 2018, an investigator at OSHA, America's workplace safety agency, emailed the US Coast Guard about a complaint against OceanGate, the company building the Titan submersible. The Coast Guard's own investigation found the email was not received by the person it was sent to. Five years later, on 18 June 2023, Titan imploded on its way to the Titanic, and five people died.
+Titan submersible: in February 2018, an investigator at OSHA, America's workplace safety agency, emailed the US Coast Guard about a complaint against OceanGate, the company building Titan. The Coast Guard's own investigation found the email was not received by the person it was sent to. Five years later, on 18 June 2023, Titan imploded on its way to the Titanic, and five people died.
 
-This film follows that one warning through the official record: what David Lochridge saw in Titan's first hull, how he was fired, how his complaint was passed on and where it stopped, and what the Coast Guard's inquiry and the US National Transportation Safety Board (NTSB) concluded.
+This film follows that one warning through the official record: what David Lochridge saw in Titan's first hull, how he was fired, how his complaint was passed on, what the Coast Guard found when it looked for the email, and what its inquiry and the US National Transportation Safety Board (NTSB) concluded.
 
-The hull he inspected was not the hull that failed; the company built a second one. Findings are the investigators' and are named as theirs. Testimony is one person's account under oath and is said as that. No report says the email would have prevented the loss: the Coast Guard's inquiry called it a missed opportunity. The same inquiry found no misconduct or negligence by Coast Guard employees, and OSHA has said it followed its normal process.
+The hull he warned about was not the hull that failed; the company built a second one. Findings are the investigators' and are named as theirs. Testimony is one person's account under oath and is said as that. No report says the email would have prevented the loss. The Coast Guard's inquiry found that the lack of a timely OSHA investigation, together with poor communication between the two agencies, was a missed opportunity to step in early. The same inquiry found no misconduct or negligence by Coast Guard employees that contributed to the loss, and concluded that the negligence of OceanGate's chief executive, Stockton Rush, contributed to four of the deaths. He died on board. In September 2024, before that report, OSHA said it had opened an investigation, followed its normal process and promptly passed the safety allegations to the Coast Guard.
 
 0:00 Titan: the warning in 2018
-0:57 The first hull, and what he saw in it
-2:43 The email to the Coast Guard
-4:07 What the Coast Guard could have done
-5:47 The lawsuit and the closed complaint
-7:06 The second hull
-7:49 Two countries, three facts
-8:25 The loud bang of July 2022
-8:55 18 June 2023
-9:35 Would that email have saved them?
-10:49 What has changed since
+0:56 The first hull, and what he saw in it
+2:42 The email to the Coast Guard
+4:06 What the Coast Guard could have done
+5:46 The lawsuit and the withdrawn complaint
+7:07 The crack in the first hull
+7:32 The second hull
+7:55 Canada: three facts
+8:31 The loud bang of July 2022
+9:00 18 June 2023
+9:36 Would that email have saved them?
+10:51 What has changed since
 
 SOURCES
 US Coast Guard Marine Board of Investigation, report on the loss of the submersible Titan (August 2025), with its exhibits and hearing transcripts: https://www.news.uscg.mil/News-by-Region/Headquarters/Titan-Submersible/
@@ -45,7 +46,7 @@ OceanGate's statement, August 2025, as reported by KUOW: https://www.kuow.org/na
 
 PICTURES
 Hearing video, hull and search photographs, cutters and boats: US Coast Guard and DVIDS (public domain). Titanic's bow and open water: NOAA Ocean Exploration (public domain). Hull close-up: NTSB (public domain).
-Creative Commons Attribution: North Atlantic by Real Navigation (https://www.youtube.com/watch?v=xgyUMrtV6hI) and Saga47swan Sailing (https://www.youtube.com/watch?v=5GivgpNfUvg); Everett, Washington by Bright2026 (https://www.youtube.com/watch?v=tXXvL2OPz04) and Scott Cameron (Wikimedia Commons, CC BY 3.0); St. John's, Newfoundland by Alick Tsui (https://www.youtube.com/watch?v=qLGOkaCZalA, https://www.youtube.com/watch?v=B8d5jmw0Ezs); Frances Perkins Building by the US Department of Labor (CC BY 2.0). Clips are cropped and trimmed.
+Creative Commons Attribution: North Atlantic by Real Navigation (https://www.youtube.com/watch?v=xgyUMrtV6hI) and Saga47swan Sailing (https://www.youtube.com/watch?v=5GivgpNfUvg); Everett, Washington by Bright2026 (https://www.youtube.com/watch?v=tXXvL2OPz04) and Scott Cameron (Wikimedia Commons, CC BY 3.0: https://creativecommons.org/licenses/by/3.0/); St. John's, Newfoundland by Alick Tsui (https://www.youtube.com/watch?v=qLGOkaCZalA) and Meandering Newfoundlander (https://www.youtube.com/watch?v=TImOrzteBRI); Frances Perkins Building by the US Department of Labor (CC BY 2.0: https://creativecommons.org/licenses/by/2.0/). YouTube clips: CC BY (https://creativecommons.org/licenses/by/3.0/). Clips are cropped and trimmed.
 The appearance of US Department of Defense and Coast Guard visual information does not imply or constitute endorsement.
 
 The submersible, the hull layers and the mail rack are our drawings, labelled ILLUSTRATION on screen. Corrections are pinned in the comments the day we learn of them.
@@ -60,7 +61,7 @@ Titan submersible, OceanGate, Titan implosion, David Lochridge, OceanGate whistl
 
 ## Pinned comment
 ```
-If you have ever reported a safety problem at work: did anyone tell you what happened to it afterwards, and how long did that take?
+If you have ever reported a safety problem at work: did anyone tell you what happened to it afterwards, and how long did that take? (Please leave out the names of people and companies.)
 ```
 
 ## Studio checklist

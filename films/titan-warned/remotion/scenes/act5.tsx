@@ -63,36 +63,21 @@ const ShotSued: React.FC = () => (
 const LateChip: React.FC<{at: number; text: string}> = ({at, text}) => {
 	const f = useCurrentFrame();
 	return (
-		<Pop f={f} at={at} style={{right: 110, top: 24}}>
+		<Pop f={f} at={at} style={{right: 110, top: 56}}>
 			<Chip text={text} size={40} />
 		</Pop>
 	);
 };
 const ShotWrote: React.FC = () => <Photo src={media('photos/dol_sign.jpg')} iw={3000} ih={2000} from={CUT.wrote} to={CUT.l2} focus={[0.4, 0.35]} z0={1.3} z1={1.18} credit="U.S. DEPARTMENT OF LABOR · CC BY 2.0" />;
 const NAME = 'DAVID LOCHRIDGE · READING THE AGENCY\'S REPLY';
-/** He reads the reply; on "eleven" the picture is the pile itself, his folder at the bottom. */
-const eleven = L2.startFrame + Math.round(7.14 * 60);
-const LAND2 = Array.from({length: 11}, (_, i) => eleven - 24 + i * 9);
+/** He reads the whole reply on camera; the pile comes only when he has finished. */
+const LAND2 = Array.from({length: 11}, (_, i) => sf(81) - 10 + i * 7);
 const ShotL2: React.FC = () => {
-	const f = useCurrentFrame();
 	const a = L2.startFrame;
-	const sw = eleven - 40;
-	const k = smooth((f - sw) / (CUT.pile - sw));
-	const cam = pileCam(0.25 * k);
 	return (
 		<AbsoluteFill>
-			<Clip src={LOCH.l2} from={CUT.l2} to={sw} at={L2.in - (a - CUT.l2) / 60} crop={WITNESS} z1={1.14} credit={HEARING} />
-			{f > sw - 14 ? (
-				<AbsoluteFill style={{opacity: lead(f, sw, 14)}}>
-					<Pile width={W} height={H} cam={cam} land={LAND2.map((t) => (f - (t - 20)) / 22)} />
-					<Tag cam={cam} n={0} text="HIS COMPLAINT" o={lead(f, sw + 14, 14)} tone={colors.amber} />
-					<Pop f={f} at={eleven} style={{right: 130, top: 170}}>
-						<Chip text="11 OLDER CASES" size={52} tone={colors.ink} />
-					</Pop>
-					<Illustration />
-				</AbsoluteFill>
-			) : null}
-			<Caption who={NAME} until={L2.gapEndFrame - 6} lines={[{at: a + 10, text: 'I will investigate your complaint as quickly as I can.'}, {at: a + 270, text: 'Please note that at this time, I have 11 cases that are older than yours.'}]} />
+			<Clip src={LOCH.l2} from={CUT.l2} to={CUT.pile} at={L2.in - (a - CUT.l2) / 60} crop={WITNESS} z1={1.18} credit={HEARING} />
+			<Caption who={NAME} until={CUT.pile} lines={[{at: a + 10, text: 'I will investigate your complaint as quickly as I can.'}, {at: a + 270, text: 'Please note that at this time, I have 11 cases that are older than yours.'}]} />
 		</AbsoluteFill>
 	);
 };
@@ -110,13 +95,16 @@ const DONE = Array.from({length: 11}, () => 1);
 const ShotPile: React.FC = () => {
 	const f = useCurrentFrame();
 	const k = (f - CUT.pile) / (CUT.backlog - CUT.pile);
-	const cam = pileCam(0.25 + 0.55 * smooth(k));
+	const cam = pileCam(0.8 * smooth(k));
 	return (
 		<AbsoluteFill style={{opacity: vis(f, CUT.pile, CUT.backlog, 12, 12)}}>
-			<Pile width={W} height={H} cam={cam} land={DONE} />
+			<Pile width={W} height={H} cam={cam} land={LAND2.map((t) => (f - (t - 20)) / 22)} />
 			<Tag cam={cam} n={0} text="HIS COMPLAINT" o={1} tone={colors.amber} />
 			<Pop f={f} at={wf(81, 'weeks')} style={{right: 130, top: 170}}>
 				<Chip text="7 WEEKS LATER: NOT STARTED" size={44} />
+			</Pop>
+			<Pop f={f} at={LAND2[10]} style={{right: 130, top: 250}}>
+				<Chip text="11 OLDER CASES" size={52} tone={colors.ink} />
 			</Pop>
 			<Illustration />
 		</AbsoluteFill>
@@ -135,8 +123,8 @@ const ShotL4: React.FC = () => {
 	);
 };
 const ShotSettled: React.FC = () => (
-	<Doc src="pages/tr_settle.jpg" page={{w: 1630, h: 305}} from={CUT.settled} to={CUT.pull} pushTo={wf(85, 'lochridge')} focus={{x: 60, y: 0, w: 1520, h: 300}} hl={[
-		{x: 150, y: 244, w: 1040, h: 54, start: wf(85, 'settled') - 8, draw: 50},
+	<Doc src="pages/tr_settle.jpg" page={{w: 1630, h: 460}} from={CUT.settled} to={CUT.pull} pushTo={wf(85, 'lochridge')} focus={{x: 60, y: 160, w: 1520, h: 300}} hl={[
+		{x: 150, y: 244, w: 900, h: 54, start: wf(85, 'settled') - 8, draw: 50},
 	]} label="HEARING TRANSCRIPT" source="MBI EXHIBIT CG-112 · HIS TESTIMONY">
 		<LateChip at={wf(85, 'november')} text="NOV 2018" />
 	</Doc>
@@ -150,6 +138,7 @@ const ShotPull: React.FC = () => {
 		<AbsoluteFill style={{opacity: vis(f, CUT.pull, CUT.silence, 12, 12)}}>
 			<Pile width={W} height={H} cam={cam} land={DONE} out={out} />
 			<Illustration />
+			<Pop f={f} at={wd} style={{left: 96, bottom: 130}}><Chip text="HIS STATED REASONS: THE LEGAL FIGHT'S TOLL, AND NO PROGRESS" size={42} /></Pop>
 		</AbsoluteFill>
 	);
 };
@@ -203,10 +192,13 @@ const ShotClosed: React.FC = () => {
 	const cam = mixCam({pos: [0.8, 5.6, 7.4], look: [0, 0.2, 0.4], fov: 34}, {pos: [-0.6, 4.4, 6.4], look: [0, 0.1, 0], fov: 34}, k);
 	return (
 		<AbsoluteFill style={{opacity: vis(f, CUT.closed, CUT.end, 12, 12)}}>
-			<Pile width={W} height={H} cam={cam} land={[]} open={1 - tween(f, c - 34, c + 4, 0, 1, ease.draw)} dim={0.7 * lead(f, c + 40, 40)} />
+			<Pile width={W} height={H} cam={cam} land={[]} open={1 - tween(f, c - 34, c + 4, 0, 1, ease.draw)} dim={0.6 * lead(f, c + 230, 50)} />
 			<Pop f={f} at={c + 2} style={{left: 96, bottom: 130}}>
-				<Chip text="13 DEC 2018 · CLOSED" size={52} tone={colors.red} />
+				<Chip text="13 DEC 2018 · WITHDRAWN" size={52} tone={colors.red} />
 			</Pop>
+			<Pop f={f} at={c + 62} style={{left: 96, top: 170}}><Chip text="LOCHRIDGE SAYS OSHA THEN TOLD THE COAST GUARD AGAIN" size={44} /></Pop>
+			<Pop f={f} at={c + 160} style={{left: 96, top: 250}}><Chip text="THE COAST GUARD'S SEARCH LISTS NO SUCH MESSAGE" size={44} tone={colors.ink} /></Pop>
+			<div style={{position: 'absolute', right: 96, bottom: 64, opacity: lead(f, c + 62, 12), ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.78)', padding: '4px 12px'})}}>MBI EXHIBIT CG-082 · COAST GUARD REPORT, P. 142</div>
 			<Illustration />
 		</AbsoluteFill>
 	);
@@ -215,8 +207,8 @@ export const act5: SceneDef[] = [
 	{id: 'lost', from: CUT.lost, to: CUT.sued + 12, C: ShotLost},
 	{id: 'sued', from: CUT.sued, to: CUT.wrote + 12, C: ShotSued, cues: [...slide(CUT.sued), ...mark(wf(78, 'sharing'))]},
 	{id: 'wrote', from: CUT.wrote, to: CUT.l2 + 12, C: ShotWrote},
-	{id: 'L2', from: CUT.l2, to: CUT.pile + 12, C: ShotL2, cues: [...LAND2.map((frame) => ({frame, sfx: 'paper_slide' as const, gainDb: -14}))]},
-	{id: 'pile', from: CUT.pile, to: CUT.backlog + 12, C: ShotPile},
+	{id: 'L2', from: CUT.l2, to: CUT.pile + 12, C: ShotL2},
+	{id: 'pile', from: CUT.pile, to: CUT.backlog + 12, C: ShotPile, cues: [0, 3, 6, 10].map((n) => ({frame: LAND2[n], sfx: 'paper_slide' as const, gainDb: -14}))},
 	{id: 'backlog', from: CUT.backlog, to: CUT.why + 12, C: ShotBacklog, cues: [...slide(CUT.backlog)]},
 	{id: 'why', from: CUT.why, to: CUT.l4 + 12, C: ShotWhy},
 	{id: 'L4', from: CUT.l4, to: CUT.settled + 12, C: ShotL4},

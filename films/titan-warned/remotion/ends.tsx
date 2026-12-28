@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useMemo} from 'react';
 import {ThreeCanvas} from '@remotion/three';
 import * as THREE from 'three';
 import {Cam, CameraRig, StudioEnv, smooth} from './three';
@@ -10,11 +10,40 @@ const R = 1.35;
 const L = 3.6;
 const GAPX = 4.4;
 
-const Cylinder: React.FC<{x: number; crack?: boolean; o?: number}> = ({x, crack, o = 1}) => (
+/** Dark wound fiber: fine crossed bands, no angle taken from the record. */
+const useWeave = (): THREE.DataTexture =>
+	useMemo(() => {
+		const n = 64;
+		const d = new Uint8Array(n * n * 4);
+		for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+			const over = (Math.floor(x / 16) + Math.floor(y / 16)) % 2 === 0;
+			const thread = 0.5 + 0.5 * Math.sin(((over ? x : y) * Math.PI) / 2);
+			const v = (over ? 34 : 24) + 9 * thread;
+			const i = (y * n + x) * 4;
+			d[i] = v;
+			d[i + 1] = v + 2;
+			d[i + 2] = v + 5;
+			d[i + 3] = 255;
+		}
+		const t = new THREE.DataTexture(d, n, n);
+		t.wrapS = t.wrapT = THREE.RepeatWrapping;
+		t.repeat.set(26, 12);
+		t.colorSpace = THREE.SRGBColorSpace;
+		t.magFilter = THREE.LinearFilter;
+		t.minFilter = THREE.LinearMipmapLinearFilter;
+		t.generateMipmaps = true;
+		t.anisotropy = 8;
+		t.needsUpdate = true;
+		return t;
+	}, []);
+
+const Cylinder: React.FC<{x: number; crack?: boolean; o?: number}> = ({x, crack, o = 1}) => {
+	const weave = useWeave();
+	return (
 	<group position={[x, 0, 0]}>
 		<mesh rotation={[0, 0, Math.PI / 2]} castShadow receiveShadow>
 			<cylinderGeometry args={[R, R, L, 96, 1, true]} />
-			<meshPhysicalMaterial color="#23282e" roughness={0.42} clearcoat={0.5} clearcoatRoughness={0.4} side={THREE.DoubleSide} transparent opacity={o} />
+			<meshStandardMaterial map={weave} color="#ffffff" roughness={0.86} metalness={0} side={THREE.DoubleSide} transparent opacity={o} />
 		</mesh>
 		<mesh rotation={[0, 0, Math.PI / 2]}>
 			<cylinderGeometry args={[R - 0.17, R - 0.17, L, 96, 1, true]} />
@@ -26,16 +55,20 @@ const Cylinder: React.FC<{x: number; crack?: boolean; o?: number}> = ({x, crack,
 				<meshStandardMaterial color="#59626c" roughness={0.6} side={THREE.DoubleSide} transparent opacity={o} />
 			</mesh>
 		))}
-		{crack
-			? Array.from({length: 9}, (_, i) => (
-					<mesh key={i} position={[-0.9 + i * 0.22, R * Math.sin(0.75 + 0.05 * Math.sin(i * 2.1)) + 0.03, R * Math.cos(0.75 + 0.05 * Math.sin(i * 2.1)) + 0.03]} rotation={[-0.8, 0, 0.28 * Math.sin(i * 1.9)]}>
-						<boxGeometry args={[0.27, 0.05, 0.05]} />
-						<meshBasicMaterial color="#ef4444" toneMapped={false} />
-					</mesh>
-				))
+		{crack // on the inner layer, as the report says (4.22.17), seen through the open end
+			? Array.from({length: 9}, (_, i) => {
+					const a = -0.95 + 0.05 * Math.sin(i * 2.1);
+					return (
+						<mesh key={i} position={[-L / 2 + 0.12 + i * 0.22, (R - 0.2) * Math.sin(a), (R - 0.2) * -Math.cos(a)]} rotation={[0.6, 0, 0.28 * Math.sin(i * 1.9)]}>
+							<boxGeometry args={[0.27, 0.05, 0.05]} />
+							<meshBasicMaterial color="#ef4444" toneMapped={false} />
+						</mesh>
+					);
+				})
 			: null}
 	</group>
-);
+	);
+};
 
 const End: React.FC<{x: number; y: number; dir: 1 | -1}> = ({x, y, dir}) => (
 	<group position={[x, y, 0]}>

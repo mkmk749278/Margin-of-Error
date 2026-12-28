@@ -115,19 +115,19 @@ export const Exhibit: React.FC<ExhibitProps> = ({page, children, start, push, hi
 			) : (
 				<AbsoluteFill style={stage}>{paper}</AbsoluteFill>
 			)}
-			<ExhibitTag label={label} source={source} note={note} start={start} top={bezel ? 24 : 84} />
+			<ExhibitTag label={label} source={source} note={note} start={start} top={bezel ? 56 : 84} left={bezel ? 96 : 72} />
 		</AbsoluteFill>
 	);
 };
 
-const ExhibitTag: React.FC<{label: string; source: string; note?: string; start: number; top: number}> = ({label, source, note, start, top}) => {
+const ExhibitTag: React.FC<{label: string; source: string; note?: string; start: number; top: number; left: number}> = ({label, source, note, start, top, left}) => {
 	const frame = useCurrentFrame();
 	const o = envelope(frame, start + 10, Number.MAX_SAFE_INTEGER, 18, 1);
 	return (
 		<div
 			style={{
 				position: 'absolute',
-				left: 72,
+				left,
 				top,
 				opacity: o,
 				fontFamily: fontStacks.mono,

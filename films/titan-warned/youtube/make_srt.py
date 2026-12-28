@@ -57,6 +57,7 @@ PHRASES = [
     ('twenty twenty-four', '2024'),
     ('twenty twenty-six', '2026'),
     ('twenty twenty', '2020'),
+    ('Mr. Rush', 'Mr.\u00a0Rush'),  # never split across two captions or two lines
     ('Osha', 'OSHA'),
     ('N T S B', 'NTSB'),
     ('N - T - S - B', 'NTSB'),
@@ -64,10 +65,10 @@ PHRASES = [
 ]
 # the hearing clips: (clip, frames after its start, words as said); the same words the film shows on screen
 HEARD = [
-    ("L0", 6, "The US Coast Guard has also been notified of your complaint."),
-    ("M1", 2, "That if the Coast Guard became a problem…"), ("M1", 108, "…that he would buy himself a congressman and make it go away."),
-    ("L2", 10, "I will investigate your complaint as quickly as I can."), ("L2", 270, "Please note that at this time, I have 11 cases that are older than yours."),
-    ("L4", 4, "…that we will deal with that on your behalf."), ("L4", 213, "They will pass all the information on to the Coast Guard."),
+    ("L0", 6, "LOCHRIDGE: The US Coast Guard has also been notified of your complaint."),
+    ("M1", 2, "FORMER RESERVIST: That if the Coast Guard became a problem…"), ("M1", 108, "…that he would buy himself a congressman and make it go away."),
+    ("L2", 10, "LOCHRIDGE: I will investigate your complaint as quickly as I can."), ("L2", 270, "Please note that at this time, I have 11 cases that are older than yours."),
+    ("L4", 4, "LOCHRIDGE: …that we will deal with that on your behalf."), ("L4", 213, "They will pass all the information on to the Coast Guard."),
 ]
 
 

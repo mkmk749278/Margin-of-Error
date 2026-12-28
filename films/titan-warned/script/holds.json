@@ -143,8 +143,8 @@
   },
   {
    "after": "The same week, the complaint was closed.",
-   "s": 1.0,
-   "why": "signature: the dive and the folder"
+   "s": 2.4,
+   "why": "signature: the dive and the folder; then the second notice he describes and the search that lists none"
   },
   {
    "after": "It never went to the Titanic.",
@@ -255,9 +255,19 @@
    "after": "The observer worked for the fisheries department",
    "s": 0.3,
    "why": "a breath between dense legal and factual lines (Gemini audio-audit, 28 DEC 2026)"
+  },
+  {
+   "after": "What could the Coast Guard have done?",
+   "s": 0.6,
+   "why": "the question is heard before its answer (forensic review r3, A3)"
+  },
+  {
+   "after": "And the inquiry found no misconduct or negligence",
+   "s": 2.6,
+   "why": "the same report's finding 6.5 on Mr. Rush is read on its page (forensic review r3, C1)"
   }
  ],
- "tail": 6.0,
+ "tail": 10.0,
  "open_loop": {
   "promise": "This was the first hull, not the one that failed.",
   "reveal": "But it was the same word that he had used",

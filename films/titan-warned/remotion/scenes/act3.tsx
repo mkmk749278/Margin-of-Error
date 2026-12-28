@@ -5,7 +5,7 @@ import {flash, lead} from '../../../../lib/remotion/Kinetic';
 import {ease, tween} from '../../../../lib/remotion/motion';
 import {Chip, clamp, Honesty, media, Num, Pop, T, vis} from '../kit';
 import {GAP, MailRack, RowTag, SLOTS, slotX} from '../mailrack';
-import {Clip, Doc, Illustration, Photo, TwoPlaces} from '../shared';
+import {Doc, Illustration, Photo, TwoPlaces} from '../shared';
 import {Cam, clamp01, mixCam, project, smooth} from '../three';
 import {hold, sf, wf} from '../timing';
 import {SceneDef} from './types';
@@ -53,7 +53,7 @@ const ShotSwiss: React.FC = () => {
 	const f = useCurrentFrame();
 	return (
 		<AbsoluteFill>
-			<Photo src={media('photos/delam_hull1.jpg')} iw={1950} ih={627} from={CUT.swiss} to={CUT.fire} frame={[[8, 130, 560], [8, 80, 860]]} credit="TRIMMED END OF THE FIRST HULL · NTSB MIR-25-36, FIG. 18" />
+			<Photo src={media('photos/delam_hull1.jpg')} iw={1950} ih={627} from={CUT.swiss} to={CUT.fire} frame={[[8, 130, 560], [8, 80, 860]]} tag="THE FIRST HULL" credit="TRIMMED END OF THE FIRST HULL · NTSB MIR-25-36, FIG. 18" />
 			<Pop f={f} at={wf(33, 'swiss')} style={{left: 96, bottom: 140}}><Chip text="LOCHRIDGE: “LIKE SWISS CHEESE”" size={48} /></Pop>
 		</AbsoluteFill>
 	);
@@ -79,7 +79,7 @@ const ShotWire: React.FC = () => {
 				<polyline points={pts} fill="none" stroke={colors.amber} strokeWidth={8} strokeLinecap="round" />
 				<circle cx={x0} cy={y(x0)} r={18} fill={colors.amber} opacity={lead(f, CUT.wire, 10)} />
 				<circle cx={x1} cy={y(x1)} r={18 + 26 * flash(f, wf(37, 'act'), 0)} fill={colors.amber} opacity={draw > 0.97 ? 1 : 0} />
-				<g opacity={on} transform={`translate(${dx.toFixed(1)} ${y(dx).toFixed(1)}) rotate(${(-14 + 28 * go).toFixed(1)}) scale(${(0.9 + 0.1 * on).toFixed(3)})`}>
+				<g opacity={on * (1 - clamp01((go - 0.7) / 0.2))} transform={`translate(${dx.toFixed(1)} ${y(dx).toFixed(1)}) rotate(${(-14 + 28 * go).toFixed(1)}) scale(${(0.9 + 0.1 * on).toFixed(3)})`}>
 					<rect x={-62} y={-42} width={124} height={84} rx={4} fill="#efe6d2" stroke="#0a0d12" strokeWidth={3} />
 					<path d="M -62 -42 L 0 10 L 62 -42" fill="none" stroke="#8d7f61" strokeWidth={4} />
 				</g>
@@ -115,6 +115,7 @@ const ShotDays: React.FC = () => {
 			</AbsoluteFill>
 			<div style={{position: 'absolute', left: 0, right: 0, top: 730, textAlign: 'center'}}>
 				<Num f={f} keys={[{frame: CUT.days + 4, value: 0}, {frame: wf(38, 'twentysixth'), value: 7}, {frame: went, value: 20}]} fmt={(v) => `${v} DAYS`} step size={110} tone={colors.amber} />
+				<div style={T(36, {color: colors.ink})}>AFTER HIS COMPLAINT</div>
 			</div>
 			<div style={{position: 'absolute', left: 96, top: 64, ...T(36, {color: colors.ink})}}>2018</div>
 		</AbsoluteFill>
@@ -170,23 +171,28 @@ const ShotRack: React.FC = () => {
 	return (
 		<AbsoluteFill style={{opacity: vis(f, CUT.to, CUT.after, 14, 12)}}>
 			<MailRack width={W} height={H} cam={c2} arrive={NONE} forward={NONE} />
-			<RowTag cam={c2} row="top" text="THE PERSON WHO USED TO HAVE THE JOB" o={lead(f, wf(42, 'used'), 14)} tone={colors.amber} />
-			<RowTag cam={c2} row="bottom" text="THE PERSON WHO HAD THE JOB" o={lead(f, wf(43, 'someone'), 14)} />
+			<RowTag cam={c2} row="top" text="THE OLD CONTACT" o={lead(f, wf(42, 'used'), 14)} tone={colors.amber} />
+			<RowTag cam={c2} row="bottom" text="THE NEW CONTACT" o={lead(f, wf(43, 'someone'), 14)} />
 			<Illustration />
 		</AbsoluteFill>
 	);
 };
 
 // ── 3:31 what the investigators found ───────────────────────────────────────────────────────────────────────────
+/** The search, on the rack itself: the camera goes along the slots and stops at the empty one. */
 const ShotAfter: React.FC = () => {
 	const f = useCurrentFrame();
+	const k = smooth((f - CUT.after) / (CUT.page - CUT.after));
+	const x = -5.6 + 5.8 * k;
 	return (
-		<AbsoluteFill>
-			<Clip src="footage/cg_boat.mp4" from={CUT.after} to={CUT.page} at={8} z1={1.08} credit="U.S. COAST GUARD / DVIDS" />
-			<Pop f={f} at={wf(44, 'after')} style={{left: 96, bottom: 130}}><Chip text="AFTER THE IMPLOSION" size={48} tone={colors.cyan} /></Pop>
+		<AbsoluteFill style={{opacity: vis(f, CUT.after, CUT.page, 12, 12)}}>
+			<MailRack width={W} height={H} cam={{pos: [x + 1.2, 2.1, 8.4 - 1.2 * k], look: [x, 1.4, 0], fov: 34}} arrive={AFTER} forward={NONE} focus={0.8 * lead(f, wf(44, 'records'), 40)} />
+			<Illustration />
+			<Pop f={f} at={wf(44, 'after')} style={{left: 96, bottom: 130}}><Chip text="SEARCHED AFTER THE IMPLOSION" size={48} tone={colors.cyan} /></Pop>
 		</AbsoluteFill>
 	);
 };
+const AFTER = Array.from({length: SLOTS}, (_, i) => (i === GAP ? 0 : 1));
 
 const ShotPage: React.FC = () => (
 	<Doc src="pages/roi_p150.jpg" from={CUT.page} to={CUT.log} pushTo={wf(45, 'email')} focus={{x: 330, y: 700, w: 1260, h: 340}} hl={[
@@ -222,8 +228,8 @@ const ShotLog: React.FC = () => {
 	return (
 		<AbsoluteFill style={{opacity: vis(f, CUT.log, CUT.letter, 14, 12)}}>
 			<MailRack width={W} height={H} cam={cam} arrive={arrive} forward={forward} focus={focus} />
-			<RowTag cam={cam} row="top" text="USED TO HAVE THE JOB" o={lead(f, wf(48, 'written'), 14) * (1 - focus)} tone={colors.amber} />
-			<RowTag cam={cam} row="bottom" text="HAD THE JOB" o={lead(f, go - 20, 14) * (1 - focus)} />
+			<RowTag cam={cam} row="top" text="THE OLD CONTACT" o={lead(f, wf(48, 'written'), 14) * (1 - focus)} tone={colors.amber} />
+			<RowTag cam={cam} row="bottom" text="THE NEW CONTACT" o={lead(f, go - 20, 14) * (1 - focus)} />
 			<div style={{position: 'absolute', left: gx, top: gy + 6, transform: 'translateX(-50%)', opacity: lead(f, not, 10)}}>
 				<Chip text="26 FEB 2018" tone={colors.red} size={52} />
 			</div>

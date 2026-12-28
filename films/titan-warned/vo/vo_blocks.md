@@ -122,7 +122,7 @@ But the Coast Guard's inquiry did look at the government's side. It found that O
 
 May have.
 
-Eleven months before that report, Osha had given its own account: it did open an investigation, it followed its normal process, and it promptly passed the safety allegations on. And the inquiry found no misconduct or negligence by Coast Guard employees, or any other personnel, that contributed to the loss. OceanGate, which has since shut down, offered its condolences to the families, and said it was cooperating fully with the investigation.
+Eleven months before that report, Osha had given its own account: it did open an investigation, it followed its normal process, and it promptly passed the safety allegations on. And the inquiry found no misconduct or negligence by Coast Guard employees that contributed to the loss. OceanGate, which has since shut down, offered its condolences to the families, and said it was cooperating fully with the investigation.
 
 Today, Osha sends these cases to a shared Coast Guard mailbox, watched full-time.
 
@@ -259,7 +259,7 @@ But the Coast Guard's inquiry did look at the government's side. It found that O
 
 May have.
 
-Eleven months before that report, Osha had given its own account: it did open an investigation, it followed its normal process, and it promptly passed the safety allegations on. And the inquiry found no misconduct or negligence by Coast Guard employees, or any other personnel, that contributed to the loss. OceanGate, which has since shut down, offered its condolences to the families, and said it was cooperating fully with the investigation.
+Eleven months before that report, Osha had given its own account: it did open an investigation, it followed its normal process, and it promptly passed the safety allegations on. And the inquiry found no misconduct or negligence by Coast Guard employees that contributed to the loss. OceanGate, which has since shut down, offered its condolences to the families, and said it was cooperating fully with the investigation.
 
 Today, Osha sends these cases to a shared Coast Guard mailbox, watched full-time.
 

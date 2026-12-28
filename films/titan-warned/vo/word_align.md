@@ -1,6 +1,6 @@
 # Word alignment: titan-warned
 
-1755 words measured. Shift from the old estimates: median 89 ms, 90th percentile 218 ms, max 1104 ms.
+1751 words measured. Shift from the old estimates: median 89 ms, 90th percentile 220 ms, max 1104 ms.
 
 ## Words to check by ear (score under 0.35)
 - 63.19s `twelve` score 0.268: OceanGate, in Washington State, was building Titan to take paying customers to t
@@ -22,34 +22,34 @@
 - 191.53s `twenty-sixth,` score 0.0: On February twenty-sixth, twenty eighteen, that email went out.
 - 192.48s `twenty` score 0.0: On February twenty-sixth, twenty eighteen, that email went out.
 - 192.82s `eighteen,` score 0.0: On February twenty-sixth, twenty eighteen, that email went out.
-- 258.12s `hundred` score 0.06: And its policy would certify one only down to a hundred and fifty feet.
-- 258.46s `and` score 0.324: And its policy would certify one only down to a hundred and fifty feet.
-- 258.60s `fifty` score 0.034: And its policy would certify one only down to a hundred and fifty feet.
-- 284.92s `twenty` score 0.0: OceanGate's other founder, who left in twenty thirteen, testified that he had be
-- 285.24s `thirteen,` score 0.0: OceanGate's other founder, who left in twenty thirteen, testified that he had be
-- 298.78s `twenty` score 0.001: In twenty seventeen, he testified, he asked Mr. Rush how Titan could carry payin
-- 299.10s `seventeen,` score 0.001: In twenty seventeen, he testified, he asked Mr. Rush how Titan could carry payin
-- 350.63s `twenty` score 0.001: Now, in June twenty eighteen, OceanGate sued him.
-- 350.95s `eighteen,` score 0.0: Now, in June twenty eighteen, OceanGate sued him.
-- 416.68s `thirteen` score 0.147: That December, in the Bahamas, Stockton Rush took that first hull down, alone, t
-- 426.74s `twenty` score 0.0: In April twenty nineteen, Mr. Rush took three more people down in that same hull
-- 427.88s `nineteen,` score 0.01: In April twenty nineteen, Mr. Rush took three more people down in that same hull
-- 428.19s `Mr.` score 0.0: In April twenty nineteen, Mr. Rush took three more people down in that same hull
-- 441.52s `said` score 0.331: A former director of engineering said it ran about four feet.
-- 460.58s `twenty` score 0.0: In August twenty nineteen, a year and a half after the lost email, Lochridge's c
-- 460.88s `nineteen,` score 0.0: In August twenty nineteen, a year and a half after the lost email, Lochridge's c
-- 474.59s `twenty` score 0.003: In twenty twenty-one, Titan began diving to the Titanic from Saint John's, in Ca
-- 474.89s `twenty-one,` score 0.002: In twenty twenty-one, Titan began diving to the Titanic from Saint John's, in Ca
-- 506.33s `twenty` score 0.003: By the end of twenty twenty-two, Titan had reached the Titanic thirteen times.
-- 506.65s `twenty-two,` score 0.001: By the end of twenty twenty-two, Titan had reached the Titanic thirteen times.
-- 512.47s `twenty` score 0.0: On one of those dives, in July twenty twenty-two, the people inside heard a loud
-- 512.79s `twenty-two,` score 0.0: On one of those dives, in July twenty twenty-two, the people inside heard a loud
-- 540.61s `eighteenth,` score 0.149: On June eighteenth, twenty twenty-three, about eleven thousand feet down, the hu
-- 541.29s `twenty` score 0.0: On June eighteenth, twenty twenty-three, about eleven thousand feet down, the hu
-- 541.61s `twenty-three,` score 0.0: On June eighteenth, twenty twenty-three, about eleven thousand feet down, the hu
-- 549.77s `sixty-one.` score 0.036: Stockton Rush, sixty-one.
-- 555.39s `fifty-eight.` score 0.004: Hamish Harding, fifty-eight.
-- 558.05s `forty-eight.` score 0.224: Shahzada Dawood, forty-eight.
-- 560.88s `nineteen.` score 0.018: And Suleman Dawood, nineteen.
-- 655.77s `twenty` score 0.087: In twenty eighteen, a man reported signs of layers coming apart in a hull.
-- 656.13s `eighteen,` score 0.048: In twenty eighteen, a man reported signs of layers coming apart in a hull.
+- 258.72s `hundred` score 0.06: And its policy would certify one only down to a hundred and fifty feet.
+- 259.06s `and` score 0.324: And its policy would certify one only down to a hundred and fifty feet.
+- 259.20s `fifty` score 0.034: And its policy would certify one only down to a hundred and fifty feet.
+- 285.52s `twenty` score 0.0: OceanGate's other founder, who left in twenty thirteen, testified that he had be
+- 285.84s `thirteen,` score 0.0: OceanGate's other founder, who left in twenty thirteen, testified that he had be
+- 299.38s `twenty` score 0.001: In twenty seventeen, he testified, he asked Mr. Rush how Titan could carry payin
+- 299.70s `seventeen,` score 0.001: In twenty seventeen, he testified, he asked Mr. Rush how Titan could carry payin
+- 351.23s `twenty` score 0.001: Now, in June twenty eighteen, OceanGate sued him.
+- 351.55s `eighteen,` score 0.0: Now, in June twenty eighteen, OceanGate sued him.
+- 417.28s `thirteen` score 0.147: That December, in the Bahamas, Stockton Rush took that first hull down, alone, t
+- 428.74s `twenty` score 0.0: In April twenty nineteen, Mr. Rush took three more people down in that same hull
+- 429.88s `nineteen,` score 0.01: In April twenty nineteen, Mr. Rush took three more people down in that same hull
+- 430.19s `Mr.` score 0.0: In April twenty nineteen, Mr. Rush took three more people down in that same hull
+- 443.52s `said` score 0.331: A former director of engineering said it ran about four feet.
+- 462.58s `twenty` score 0.0: In August twenty nineteen, a year and a half after the lost email, Lochridge's c
+- 462.88s `nineteen,` score 0.0: In August twenty nineteen, a year and a half after the lost email, Lochridge's c
+- 476.59s `twenty` score 0.003: In twenty twenty-one, Titan began diving to the Titanic from Saint John's, in Ca
+- 476.89s `twenty-one,` score 0.002: In twenty twenty-one, Titan began diving to the Titanic from Saint John's, in Ca
+- 508.33s `twenty` score 0.003: By the end of twenty twenty-two, Titan had reached the Titanic thirteen times.
+- 508.65s `twenty-two,` score 0.001: By the end of twenty twenty-two, Titan had reached the Titanic thirteen times.
+- 514.47s `twenty` score 0.0: On one of those dives, in July twenty twenty-two, the people inside heard a loud
+- 514.79s `twenty-two,` score 0.0: On one of those dives, in July twenty twenty-two, the people inside heard a loud
+- 542.61s `eighteenth,` score 0.149: On June eighteenth, twenty twenty-three, about eleven thousand feet down, the hu
+- 543.29s `twenty` score 0.0: On June eighteenth, twenty twenty-three, about eleven thousand feet down, the hu
+- 543.61s `twenty-three,` score 0.0: On June eighteenth, twenty twenty-three, about eleven thousand feet down, the hu
+- 551.77s `sixty-one.` score 0.036: Stockton Rush, sixty-one.
+- 557.39s `fifty-eight.` score 0.004: Hamish Harding, fifty-eight.
+- 560.05s `forty-eight.` score 0.224: Shahzada Dawood, forty-eight.
+- 562.88s `nineteen.` score 0.018: And Suleman Dawood, nineteen.
+- 658.92s `twenty` score 0.087: In twenty eighteen, a man reported signs of layers coming apart in a hull.
+- 659.29s `eighteen,` score 0.048: In twenty eighteen, a man reported signs of layers coming apart in a hull.

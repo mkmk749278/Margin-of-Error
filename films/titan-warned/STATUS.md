@@ -1,5 +1,10 @@
 # Titan, the undelivered email: status (28 DEC 2026)
 
+**29 DEC 2026, 12:30 AM IST: round 4 of the 720p cut** (`titan-warned_v6_720p_r4.mp4`, 11:39, 41,966 frames). Both reviews of round 3 are answered in `review/forensic_v6_r3_check.md`; one clause was cut out of
+sentence 139 (no re-take), about 30 shots rebuilt, the room under the witnesses at -42 dB, 127 of 127 claims confirmed, fairness `review/fairness_v6_r4.md` (nothing MUST), fresh listener PASS on the final words.
+- Next: measured review of r4, Gemini `cut-audit` round 4, then the 4K master, package (`youtube/package.md`; chapters and captions against the final cut), merge. The release date is the owner's word.
+- Enhanced voice: when Kaggle lets us download, block 2 needs the same clause cut (take seconds 255.932 to 257.379) before `enhanced_vo.py`.
+
 **28 DEC 2026, 9:00 PM IST: the voice is complete.** Block 1, then `retake_v6_A` and `retake_v6_B` (both American by `rhotic_check`: 1,796 Hz / 77% and 1,766 Hz / 89%; words 100% and 99.8%),
 then block 2 from "On June eighteenth". Joined with 0.7 s at the first joint; every piece within 0.6 dB, gain-matched. The film is 11:30 (41,423 frames), timed on this voice; 0 of 150 sentences fail the cue audit.
 - The accent slipped twice on the long re-take and held on both short pieces that opened with the film's first lines and `[American accent]` (PLAYBOOK §7.7a).
