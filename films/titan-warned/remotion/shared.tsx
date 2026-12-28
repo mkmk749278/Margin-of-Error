@@ -23,8 +23,9 @@ export const Photo: React.FC<{src: string; iw: number; ih: number; from: number;
 	const s = view ? W / view[2] : cover * (z0 + (z1 - z0) * t);
 	const dx = (0.5 - focus[0]) * iw * s * t * 0.6;
 	const dy = (0.5 - focus[1]) * ih * s * t * 0.6;
-	const left = view ? -view[0] * s : (W - iw * s) / 2 + dx;
-	const top = view ? -view[1] * s : (H - ih * s) / 2 + dy;
+	// never past the photograph's own edge
+	const left = view ? -view[0] * s : Math.min(0, Math.max(W - iw * s, (W - iw * s) / 2 + dx));
+	const top = view ? -view[1] * s : Math.min(0, Math.max(H - ih * s, (H - ih * s) / 2 + dy));
 	return (
 		<AbsoluteFill style={{opacity: k, background: colors.void, overflow: 'hidden'}}>
 			<Img src={src} style={{position: 'absolute', width: iw * s, height: ih * s, left, top}} />

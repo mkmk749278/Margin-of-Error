@@ -1,9 +1,13 @@
 # Titan, the undelivered email: status (28 DEC 2026)
 
-**28 DEC 2026, 4:20 PM IST: script v6 written and tested (`script/narration.md`, `review/first_time_viewer.md`). Gemini: APPROVED TO RECORD, 5:00 PM IST. The two recording blocks are with the owner (`vo/vo_blocks.md`). After the takes: new `holds.json`, timing, cues, scenes re-cut. Voice takes, cues and cuts from v5 are superseded.**
-
-**Why it was rewritten (28 DEC 2026):** a first-time viewer gets lost (`review/first_time_viewer.md`). Don't polish, audit or master the present cut.
-The film is made from this repo alone.
+**28 DEC 2026, 7:00 PM IST: script v6 is recorded (two blocks) and the film is re-cut to it: 11:40, seven parts (`remotion/scenes/act1-7.tsx`), timing measured on the takes.**
+- Block 1 passes every check. **Block 2 drifts to a British accent from its start to "Titan went back down."** (`rhotic_check.py` fails it; from "On June eighteenth" it passes). The owner was asked
+  for a re-take of that part, twice, with a two-paragraph lead-in that is cut off. The timing in git is therefore provisional from Act V on.
+- **When the re-take is in:** `vo_review`, `rhotic_check`, cut the lead-in, splice, then `vo_timing` > `film_timing` > `word_align` > `beats_auto` > `sync_audit` > `sound/make_mix.py` >
+  `sound/export_cues.ts` > `mix_film` > `youtube/make_srt.py`, and render only the blocks that moved.
+- Enhancement runs on Kaggle (two GPU sessions at most on the account; `tools/kaggle/enhance.py` now says when a job is refused).
+- Then: 720p, measured review, Gemini audio-audit and cut-audit, the forensic review in a fresh session, 4K, package.
+- Everything about v5 below (takes, cues, cuts, picture plan by paragraph) is superseded.
 
 **Superseded: round 4 of the v5 720p cut** (run 52275153631: four blocks, the rest reused from round 3, run 52266220677). Film 15:29.6, 55,775 frames.
 Gemini audited round 2: voice APPROVED (enhanced takes), cut CHANGES; its points are fixed (`review/gemini_cut-audit_check.md`). Next: Gemini's second look at

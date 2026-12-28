@@ -1,5 +1,5 @@
 {
- "_doc": "Mix plan for scripts/mix_film.py (PLAYBOOK §12). Times in film seconds (vo/timing.json; film 929.58 s). Music: the channel's own library, one track per duty, in a different order from West Reading. Music is silent under every hearing clip (real testimony), after 'This one was not', after 'this was not the case', from 'failed' to the last of the five names, and after 'May have'; the room tone stays, so there is never digital silence. No effect sits on the implosion.",
+ "_doc": "Mix plan for scripts/mix_film.py (PLAYBOOK §12); clips, music and silences are written by make_mix.py from vo/timing.json (film 699.98 s). Music is silent under every hearing clip (real testimony), after 'This one was not', from 'failed' to the last of the five names, and after 'May have'; the room tone stays, so there is never digital silence. No effect sits on the implosion.",
  "target_lufs": -14.0,
  "max_tp": -1.0,
  "voice": {
@@ -18,27 +18,22 @@
  "clips": [
   {
    "file": "assets/clips/L0.wav",
-   "frame": 1075,
+   "frame": 1784,
    "lufs": -14.3
   },
   {
    "file": "assets/clips/M1.wav",
-   "frame": 21075,
+   "frame": 18955,
    "lufs": -14.3
   },
   {
    "file": "assets/clips/L2.wav",
-   "frame": 24398,
-   "lufs": -14.3
-  },
-  {
-   "file": "assets/clips/L3.wav",
-   "frame": 25334,
+   "frame": 21994,
    "lufs": -14.3
   },
   {
    "file": "assets/clips/L4.wav",
-   "frame": 29112,
+   "frame": 23510,
    "lufs": -14.3
   }
  ],
@@ -46,147 +41,146 @@
   {
    "file": "assets/music/fx07_evidence.wav",
    "start": 1.0,
-   "end": 94.55,
+   "end": 59.16,
    "rms_db": -26,
    "fade_in": 3,
    "fade_out": 4,
-   "why": "open and Act I: the email, who was told"
+   "why": "open and Act I: the man, the warning, the email"
   },
   {
    "file": "assets/music/fx02_mechanism.wav",
-   "start": 90.55,
-   "end": 196.07,
+   "start": 56.16,
+   "end": 136.6,
    "rms_db": -25,
    "fade_in": 4,
    "fade_out": 4,
-   "why": "Act II: how the two agencies are joined, the email's path, the rack"
+   "why": "the seat, the depth, the layers, the first hull"
   },
   {
    "file": "assets/music/fx09_aftermath.wav",
-   "start": 195.07,
-   "end": 301.55,
+   "start": 133.6,
+   "end": 165.82,
    "rms_db": -26,
    "fade_in": 3,
    "fade_out": 4,
-   "why": "Act II close: the letter he was sent, the rule, the label, the depth"
+   "why": "what he warned of; he is fired"
   },
   {
    "file": "assets/music/fx03_boardroom.wav",
-   "start": 297.55,
-   "end": 451.23,
+   "start": 162.82,
+   "end": 239.41,
    "rms_db": -25,
    "fade_in": 4,
    "fade_out": 4,
-   "why": "Act III: the price, the reservist, the lawsuit, the pile"
-  },
-  {
-   "file": "assets/music/fx08_countdown.wav",
-   "start": 447.23,
-   "end": 502.35,
-   "rms_db": -26,
-   "fade_in": 4,
-   "fade_out": 4,
-   "why": "Act III close: the solo dive while the folder closes"
-  },
-  {
-   "file": "assets/music/fx04_cascade.wav",
-   "start": 498.35,
-   "end": 604.33,
-   "rms_db": -26,
-   "fade_in": 4,
-   "fade_out": 4,
-   "why": "Act IV: the crack, the second hull, the late email, the refusal"
-  },
-  {
-   "file": "assets/music/fx02_mechanism.wav",
-   "start": 600.33,
-   "end": 692.33,
-   "rms_db": -26,
-   "fade_in": 4,
-   "fade_out": 4,
-   "why": "Act IV: Canada, three offices"
-  },
-  {
-   "file": "assets/music/fx07_evidence.wav",
-   "start": 688.35,
-   "end": 734.33,
-   "rms_db": -26,
-   "fade_in": 4,
-   "fade_out": 4,
-   "why": "Act IV close: the letter to the court, thirteen dives"
+   "why": "the complaint and the email, up to the empty slot"
   },
   {
    "file": "assets/music/fx09_aftermath.wav",
-   "start": 739.83,
-   "end": 800.33,
+   "start": 236.41,
+   "end": 249.35,
+   "rms_db": -26,
+   "fade_in": 3,
+   "fade_out": 4,
+   "why": "the letter he was sent"
+  },
+  {
+   "file": "assets/music/fx02_mechanism.wav",
+   "start": 246.35,
+   "end": 349.22,
+   "rms_db": -26,
+   "fade_in": 4,
+   "fade_out": 4,
+   "why": "the rule, the label, the reservist"
+  },
+  {
+   "file": "assets/music/fx03_boardroom.wav",
+   "start": 346.22,
+   "end": 430.78,
+   "rms_db": -25,
+   "fade_in": 4,
+   "fade_out": 4,
+   "why": "the lawsuit, the pile, the settlement"
+  },
+  {
+   "file": "assets/music/fx04_cascade.wav",
+   "start": 427.78,
+   "end": 549.63,
+   "rms_db": -26,
+   "fade_in": 4,
+   "fade_out": 4,
+   "why": "the crack, the second hull, the loud bang"
+  },
+  {
+   "file": "assets/music/fx08_countdown.wav",
+   "start": 546.63,
+   "end": 553.35,
+   "rms_db": -27,
+   "fade_in": 3,
+   "fade_out": 4,
+   "why": "the last dive; stops at 'failed'"
+  },
+  {
+   "file": "assets/music/fx09_aftermath.wav",
+   "start": 570.12,
+   "end": 633.36,
    "rms_db": -27,
    "fade_in": 5,
    "fade_out": 4,
-   "why": "Act V: the investigator, what the reports say"
+   "why": "the investigator, what the reports say"
   },
   {
    "file": "assets/music/fx05_verdict.wav",
-   "start": 798.83,
-   "end": 912.33,
+   "start": 630.36,
+   "end": 682.9,
    "rms_db": -25,
    "fade_in": 3,
    "fade_out": 4,
-   "why": "Act V: each side, the repairs, 1:44 in the afternoon"
+   "why": "each side, the mailbox today"
   },
   {
    "file": "assets/music/fx10_signoff.wav",
-   "start": 908.33,
-   "end": 929.57,
+   "start": 679.9,
+   "end": 699.97,
    "rms_db": -25,
    "fade_in": 4,
-   "fade_out": 3,
+   "fade_out": 4,
    "why": "the bridge and the end screen"
   }
  ],
  "silences": [
   {
-   "start": 17.62,
-   "end": 22.58,
+   "start": 29.43,
+   "end": 34.09,
    "why": "real testimony, clip L0"
   },
   {
-   "start": 194.05,
-   "end": 195.74,
-   "why": "signature 1: after 'This one was not'"
+   "start": 235.8,
+   "end": 237.31,
+   "why": "signature: after 'This one was not'"
   },
   {
-   "start": 350.95,
-   "end": 356.23,
+   "start": 315.61,
+   "end": 320.49,
    "why": "real testimony, clip M1"
   },
   {
-   "start": 406.33,
-   "end": 417.53,
+   "start": 366.27,
+   "end": 377.17,
    "why": "real testimony, clip L2"
   },
   {
-   "start": 421.93,
-   "end": 430.6,
-   "why": "real testimony, clip L3"
-  },
-  {
-   "start": 484.9,
-   "end": 492.4,
+   "start": 391.53,
+   "end": 398.63,
    "why": "real testimony, clip L4"
   },
   {
-   "start": 640.75,
-   "end": 642.33,
-   "why": "after 'this was not the case'"
-  },
-  {
-   "start": 730.96,
-   "end": 739.5,
+   "start": 552.97,
+   "end": 570.62,
    "why": "the hull fails; the five names"
   },
   {
-   "start": 799.81,
-   "end": 801.08,
+   "start": 630.02,
+   "end": 631.26,
    "why": "after 'May have'"
   }
  ],

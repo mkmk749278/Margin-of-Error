@@ -8,11 +8,13 @@ import {act2} from './scenes/act2';
 import {act3} from './scenes/act3';
 import {act4} from './scenes/act4';
 import {act5} from './scenes/act5';
+import {act6} from './scenes/act6';
+import {act7} from './scenes/act7';
 import {FILM_FRAMES} from './timing';
 import {BEATS} from './beats';
 
 export {FILM_FRAMES};
-export const scenes = [...act1, ...act2, ...act3, ...act4, ...act5];
+export const scenes = [...act1, ...act2, ...act3, ...act4, ...act5, ...act6, ...act7];
 
 export const TitanWarnedFilm: React.FC = () => {
 	const f = useCurrentFrame();
