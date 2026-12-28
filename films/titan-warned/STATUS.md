@@ -1,6 +1,6 @@
 # Titan, the undelivered email: status (28 DEC 2026)
 
-**28 DEC 2026, 4:20 PM IST: script v6 written and tested (`script/narration.md`, `review/first_time_viewer.md`). With Gemini for the narration gate; then the recording blocks go to the owner (`vo/vo_blocks.md`). After the takes: new `holds.json`, timing, cues, scenes re-cut. Voice takes, cues and cuts from v5 are superseded.**
+**28 DEC 2026, 4:20 PM IST: script v6 written and tested (`script/narration.md`, `review/first_time_viewer.md`). Gemini: APPROVED TO RECORD, 5:00 PM IST. The two recording blocks are with the owner (`vo/vo_blocks.md`). After the takes: new `holds.json`, timing, cues, scenes re-cut. Voice takes, cues and cuts from v5 are superseded.**
 
 **Why it was rewritten (28 DEC 2026):** a first-time viewer gets lost (`review/first_time_viewer.md`). Don't polish, audit or master the present cut.
 The film is made from this repo alone.

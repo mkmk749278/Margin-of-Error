@@ -8,7 +8,7 @@ Voice: "Marcus - Baritone(Stoic)" (custom ElevenLabs voice) · Model: eleven_v4 
 
 Five years before the Titan submersible imploded on its way down to the Titanic, one man told an American government agency that something was wrong with its first hull.
 
-His name is David Lochridge. At OceanGate, the company that built Titan, he was responsible for the safety of the crews and the passengers. He inspected that first hull, wrote down what he saw, and was fired. So he went to the government, and he was told that his complaint had been passed on.
+His name is David Lockridge. At OceanGate, the company that built Titan, he was responsible for the safety of the crews and the passengers. He inspected that first hull, wrote down what he saw, and was fired. So he went to the government, and he was told that his complaint had been passed on.
 
 The Coast Guard had the power to step in. But its own investigation found that the email about his complaint never reached the person it was sent to.
 
@@ -22,15 +22,15 @@ At that depth, the sea presses on a hull with about three hundred and eighty tim
 
 A hull like that depends on its layers staying together. When they come apart, engineers call it delamination.
 
-In January twenty eighteen, Lochridge inspected the first Titan. He listed twenty-six parts that needed correcting, or a closer look. And he wrote about the ends that had been cut off the finished hull. They showed, in his words, very visible signs of delamination: the layers coming apart.
+In January twenty eighteen, Lockridge inspected the first Titan. He listed twenty-six parts that needed correcting, or a closer look. And he wrote about the ends that had been cut off the finished hull. They showed, in his words, very visible signs of delamination: the layers coming apart.
 
 This was the first hull, not the one that failed. But hold on to what he saw here, because it comes back.
 
 He warned what could happen next. Every dive squeezes the hull, and every return lets it go. Do that again and again, he wrote, and the bond between the layers could wear out. He asked for a full inspection of the hull.
 
-The chief executive's answer was that those pieces were scrap, and that was why they had been cut off. Five days after the report, Lochridge was fired. The company's letter said that he and Mr. Rush were at an impasse over the hull.
+The chief executive's answer was that those pieces were scrap, and that was why they had been cut off. Five days after the report, Lockridge was fired. The company's letter said that he and Mr. Rush were at an impasse over the hull.
 
-Two weeks later, Lochridge filed a complaint with Osha, America's workplace safety agency. He told its investigator that the cut pieces were like Swiss cheese.
+Two weeks later, Lockridge filed a complaint with Osha, America's workplace safety agency. He told its investigator that the cut pieces were like Swiss cheese.
 
 Osha can look into why a worker was fired. But a dangerous vessel, it says, is a matter for the Coast Guard. So when it opens a case like this, it writes to the Coast Guard. One email is meant to connect the people who heard about the danger to the people who can act on it.
 
@@ -44,7 +44,7 @@ This one was not.
 
 The report does not say why.
 
-Nine days later, Osha wrote to Lochridge. It told him that the Coast Guard had been notified.
+Nine days later, Osha wrote to Lockridge. It told him that the Coast Guard had been notified.
 
 What could the Coast Guard have done? Under American law, if even one passenger pays, the Coast Guard must inspect the submersible. And its policy would certify one only down to a hundred and fifty feet. The Titanic is more than twelve thousand feet down. Under that policy, no submersible could be certified to take paying passengers that deep.
 
@@ -56,17 +56,17 @@ And if the Coast Guard became a problem?
 
 That is one man's account, given under oath. Mr. Rush died on board Titan, and cannot answer it.
 
-The reservist resigned. He told the inquiry that he had thought about going to the Coast Guard himself, and had not. Later, he heard about Lochridge's complaint, and assumed it would get there.
+The reservist resigned. He told the inquiry that he had thought about going to the Coast Guard himself, and had not. Later, he heard about Lockridge's complaint, and assumed it would get there.
 
 One man had been told that the warning was passed on. The other assumed that it would be.
 
-Lochridge had lost his job. Now, in June twenty eighteen, OceanGate sued him. It accused him, among other things, of breaking a confidentiality agreement by sharing information with Osha. He wrote to his investigator. This was the reply, as he read it at the inquiry's hearing.
+Lockridge had lost his job. Now, in June twenty eighteen, OceanGate sued him. It accused him, among other things, of breaking a confidentiality agreement by sharing information with Osha. He wrote to his investigator. This was the reply, as he read it at the inquiry's hearing.
 
 Seven weeks later, the investigator had still not started. His office, he later said, was extremely backlogged.
 
-Lochridge confirmed that he had not called the Coast Guard himself. This is what he said Osha had told him.
+Lockridge confirmed that he had not called the Coast Guard himself. This is what he said Osha had told him.
 
-In November, after suing the company back, Lochridge settled. As part of the deal, he agreed to withdraw his complaint. And from then on, he testified, he understood that he could no longer go to the Coast Guard himself.
+In November, after suing the company back, Lockridge settled. As part of the deal, he agreed to withdraw his complaint. And from then on, he testified, he understood that he could no longer go to the Coast Guard himself.
 
 That December, in the Bahamas, Stockton Rush took that first hull down, alone, to nearly thirteen thousand feet. That is deeper than the Titanic.
 
@@ -80,7 +80,7 @@ The first hull was retired. It never went to the Titanic.
 
 OceanGate built a second one. The method was different. The material was still carbon fiber. And no government inspected that one, either.
 
-In August twenty nineteen, a year and a half after the lost email, Lochridge's case did reach the Coast Guard, in two lists of cases from Osha. On the latest list, it was marked settled, and the Coast Guard took no action.
+In August twenty nineteen, a year and a half after the lost email, Lockridge's case did reach the Coast Guard, in two lists of cases from Osha. On the latest list, it was marked settled, and the Coast Guard took no action.
 
 In twenty twenty-one, Titan began diving to the Titanic from Saint John's, in Canada. That July, a Canadian government observer went out with the company, and came back with three facts. No regulator had approved or certified Titan. It was made of a material not widely used for submersibles that carry people. And OceanGate had no insurance.
 
@@ -90,7 +90,7 @@ By the end of twenty twenty-two, Titan had reached the Titanic thirteen times.
 
 On one of those dives, in July twenty twenty-two, the people inside heard a loud bang, near the surface, at the end of the dive. The company attributed it to Titan shifting in its frame. Investigators later found that layers of the hull had likely come apart. Delamination.
 
-It was not the hull that Lochridge had inspected. But it was the same word that he had used, four years before.
+It was not the hull that Lockridge had inspected. But it was the same word that he had used, four years before.
 
 Titan went back down.
 
@@ -136,12 +136,12 @@ What it did with that data is the next film.
 
 ## Blocks
 
-### Block 1 of 2 · 5,469 characters · save as `titan-warned_vo_b01.mp3`
+### Block 1 of 2 · 5,190 characters · save as `titan-warned_vo_b01.mp3`
 
 ```
 Five years before the Titan submersible imploded on its way down to the Titanic, one man told an American government agency that something was wrong with its first hull.
 
-His name is David Lochridge. At OceanGate, the company that built Titan, he was responsible for the safety of the crews and the passengers. He inspected that first hull, wrote down what he saw, and was fired. So he went to the government, and he was told that his complaint had been passed on.
+His name is David Lockridge. At OceanGate, the company that built Titan, he was responsible for the safety of the crews and the passengers. He inspected that first hull, wrote down what he saw, and was fired. So he went to the government, and he was told that his complaint had been passed on.
 
 The Coast Guard had the power to step in. But its own investigation found that the email about his complaint never reached the person it was sent to.
 
@@ -155,15 +155,15 @@ At that depth, the sea presses on a hull with about three hundred and eighty tim
 
 A hull like that depends on its layers staying together. When they come apart, engineers call it delamination.
 
-In January twenty eighteen, Lochridge inspected the first Titan. He listed twenty-six parts that needed correcting, or a closer look. And he wrote about the ends that had been cut off the finished hull. They showed, in his words, very visible signs of delamination: the layers coming apart.
+In January twenty eighteen, Lockridge inspected the first Titan. He listed twenty-six parts that needed correcting, or a closer look. And he wrote about the ends that had been cut off the finished hull. They showed, in his words, very visible signs of delamination: the layers coming apart.
 
 This was the first hull, not the one that failed. But hold on to what he saw here, because it comes back.
 
 He warned what could happen next. Every dive squeezes the hull, and every return lets it go. Do that again and again, he wrote, and the bond between the layers could wear out. He asked for a full inspection of the hull.
 
-The chief executive's answer was that those pieces were scrap, and that was why they had been cut off. Five days after the report, Lochridge was fired. The company's letter said that he and Mr. Rush were at an impasse over the hull.
+The chief executive's answer was that those pieces were scrap, and that was why they had been cut off. Five days after the report, Lockridge was fired. The company's letter said that he and Mr. Rush were at an impasse over the hull.
 
-Two weeks later, Lochridge filed a complaint with Osha, America's workplace safety agency. He told its investigator that the cut pieces were like Swiss cheese.
+Two weeks later, Lockridge filed a complaint with Osha, America's workplace safety agency. He told its investigator that the cut pieces were like Swiss cheese.
 
 Osha can look into why a worker was fired. But a dangerous vessel, it says, is a matter for the Coast Guard. So when it opens a case like this, it writes to the Coast Guard. One email is meant to connect the people who heard about the danger to the people who can act on it.
 
@@ -177,7 +177,7 @@ This one was not.
 
 The report does not say why.
 
-Nine days later, Osha wrote to Lochridge. It told him that the Coast Guard had been notified.
+Nine days later, Osha wrote to Lockridge. It told him that the Coast Guard had been notified.
 
 What could the Coast Guard have done? Under American law, if even one passenger pays, the Coast Guard must inspect the submersible. And its policy would certify one only down to a hundred and fifty feet. The Titanic is more than twelve thousand feet down. Under that policy, no submersible could be certified to take paying passengers that deep.
 
@@ -189,21 +189,21 @@ And if the Coast Guard became a problem?
 
 That is one man's account, given under oath. Mr. Rush died on board Titan, and cannot answer it.
 
-The reservist resigned. He told the inquiry that he had thought about going to the Coast Guard himself, and had not. Later, he heard about Lochridge's complaint, and assumed it would get there.
+The reservist resigned. He told the inquiry that he had thought about going to the Coast Guard himself, and had not. Later, he heard about Lockridge's complaint, and assumed it would get there.
 
 One man had been told that the warning was passed on. The other assumed that it would be.
-
-Lochridge had lost his job. Now, in June twenty eighteen, OceanGate sued him. It accused him, among other things, of breaking a confidentiality agreement by sharing information with Osha. He wrote to his investigator. This was the reply, as he read it at the inquiry's hearing.
 ```
 
-### Block 2 of 2 · 4,645 characters · save as `titan-warned_vo_b02.mp3`
+### Block 2 of 2 · 4,924 characters · save as `titan-warned_vo_b02.mp3`
 
 ```
+Lockridge had lost his job. Now, in June twenty eighteen, OceanGate sued him. It accused him, among other things, of breaking a confidentiality agreement by sharing information with Osha. He wrote to his investigator. This was the reply, as he read it at the inquiry's hearing.
+
 Seven weeks later, the investigator had still not started. His office, he later said, was extremely backlogged.
 
-Lochridge confirmed that he had not called the Coast Guard himself. This is what he said Osha had told him.
+Lockridge confirmed that he had not called the Coast Guard himself. This is what he said Osha had told him.
 
-In November, after suing the company back, Lochridge settled. As part of the deal, he agreed to withdraw his complaint. And from then on, he testified, he understood that he could no longer go to the Coast Guard himself.
+In November, after suing the company back, Lockridge settled. As part of the deal, he agreed to withdraw his complaint. And from then on, he testified, he understood that he could no longer go to the Coast Guard himself.
 
 That December, in the Bahamas, Stockton Rush took that first hull down, alone, to nearly thirteen thousand feet. That is deeper than the Titanic.
 
@@ -217,7 +217,7 @@ The first hull was retired. It never went to the Titanic.
 
 OceanGate built a second one. The method was different. The material was still carbon fiber. And no government inspected that one, either.
 
-In August twenty nineteen, a year and a half after the lost email, Lochridge's case did reach the Coast Guard, in two lists of cases from Osha. On the latest list, it was marked settled, and the Coast Guard took no action.
+In August twenty nineteen, a year and a half after the lost email, Lockridge's case did reach the Coast Guard, in two lists of cases from Osha. On the latest list, it was marked settled, and the Coast Guard took no action.
 
 In twenty twenty-one, Titan began diving to the Titanic from Saint John's, in Canada. That July, a Canadian government observer went out with the company, and came back with three facts. No regulator had approved or certified Titan. It was made of a material not widely used for submersibles that carry people. And OceanGate had no insurance.
 
@@ -227,7 +227,7 @@ By the end of twenty twenty-two, Titan had reached the Titanic thirteen times.
 
 On one of those dives, in July twenty twenty-two, the people inside heard a loud bang, near the surface, at the end of the dive. The company attributed it to Titan shifting in its frame. Investigators later found that layers of the hull had likely come apart. Delamination.
 
-It was not the hull that Lochridge had inspected. But it was the same word that he had used, four years before.
+It was not the hull that Lockridge had inspected. But it was the same word that he had used, four years before.
 
 Titan went back down.
 
