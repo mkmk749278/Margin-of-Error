@@ -117,7 +117,7 @@ the owner decides. Two principles run through every step:
   with them in front of him, and the cold open, frame 0 and every act are built to pay that picture off. Step 14 only
   refreshes them if a fact or the film changed.
 
-**Owner gates: the treatment (3), the narration (5), the audio (6), the cut (12).** At each one the owner gets a
+**Gates: the treatment (3), the narration (5), the audio (6), the cut (12): decided by Claude and Gemini together since 26 DEC 2026 (§17.1 item 16), the owner told.** At each one the owner gets a
 finished, phone-readable piece and a short report (§1), never a draft. Between gates, Claude decides and says what it
 decided.
 
@@ -437,6 +437,10 @@ the length; some films run shorter, some longer). The act times below are Film 1
   into the next act's question. *Why:* a resolved act with no new question is where viewers leave.
 - **Name the open loop by about 0:30, at the latest 60 s** (what we will find), and end the act on the question
   *where did the margin of error run out?* (said or shown, not every film word for word).
+
+- **The first minute is story, not method (26 DEC 2026, measured).** Titan's curve: 95% at 0:14, 82% at 0:28, 72% at 0:43, 69% at 0:57, then 64% at 2:22 and 39% at the end. Two thirds
+  of the early loss came while the film explained how a chart was drawn and what it would do. So the method is one short line at most, never a paragraph, and no exhibit is explained before the
+  viewer knows whose story it is. Put a real voice or a real face from the record inside the first 20 seconds, and let it contradict sentence 1 if the record does.
 
 ### 5.2 Act II: the mechanism
 How the system was designed to work under ideal conditions: the load path, the redundancy factor, the interlock, the
@@ -1837,7 +1841,7 @@ the legal risk.
 5. Check every point (§14.3): `review/gemini_<task>_check.md`, CONFIRMED / PARTLY / NOT CONFIRMED with the evidence,
    then fix. Gemini misreads timestamps on long files (§7.6, Titan): every timed finding is confirmed by measurement.
 - **Hard stops:** no 4K master before the Gemini cut audit is checked and the owner approves the cut; Gemini never
-  writes to the repo or decides a gate. The owner's one-time Gemini setup lives in the owner's Gemini, not in git.
+  writes to the repo; since 26 DEC 2026 it decides the creative gates together with Claude (§17.1 item 16), never alone. The owner's one-time Gemini setup lives in the owner's Gemini, not in git.
 - *Tested 2026-11-26 (the email bell, retired 22 DEC 2026):* the Gmail monitor fired the minute the email arrived and the answer was right (it quoted the
   check word from the attached file). Two lessons: an unattended run stops at Gemini's "create files in Drive?"
   prompt unless Drive is set to always allowed in Gemini's app permissions (the owner set it); and a 5-hour usage
@@ -1867,6 +1871,19 @@ the legal risk.
 # Part D
 
 ## 16. Lessons log
+
+**26 DEC 2026: what Gemini's full watch of our six films changes** (`films/channel-growth/review/gemini_parts_b_f_check.md`; every film from Titan 2 on)
+1. **0:00 is a real thing** (wreck, sea, aircraft, street, a real voice), never a data panel or a schematic; the picture changes every 5-7 s for the first minute. *Why:* four of our openings started on panels;
+   three Titan films over 1M views start on the wreck, the ship or the inside of the hull.
+2. **Nothing about the film inside the film:** no method, no "we will come to it", no list of what it won't cover.
+3. **A document is 2-4 lines, large.** Crop to the lines that matter (42 px or more at 1080); never two pages in a row. *Why:* 49% of our minutes are watched on a TV.
+4. **A reference value never counts up.** The limit line, the rated number and the label stand at their final value from the first frame; only the live reading moves.
+5. **Silence is a tool.** Music leaves fully under real testimony and for 1-2 s at an act turn. This replaces "music continuous, a dip never a dropout" at those two places.
+6. **Sentence endings vary.** Measure the pitch fall at sentence ends on each take; a run of the same fall is a retake of the lines that need a turn.
+7. **The film ends on a bridge:** one spoken line into the next film, and 15-20 s of picture with room for the end screen.
+8. **Title and thumbnail say what happened,** in words a stranger knows, exact to the record; no subtraction, no part name, no rule name. The case must sit inside a live wave (a rival film of 0.5M+ views in the last 180 days).
+9. **No new Shorts for now** (4,915 views, no subscribers, 2 clicks to a film). One test later: a cliffhanger cut from a live film; it earns more only at 2% clicks to the film or 3 subscribers per 1,000 views.
+
 *(Newest first. Each: what happened, the rule, why.)*
 
 **Slides and the opening hook (owner, 2026-11-18).**
@@ -2181,6 +2198,9 @@ the legal risk.
    first, the thumbnails by Gemini** with the visible mark removed by us (§13.3; the owner: "no problem using AI for
    thumbnails"); **Resemble Enhance on every take with an A/B check** (§7.7a; this answers row 8 of the 28 NOV slate
    review); the Gemini `media-scout` names whole recordings and we cut them (§14.6).
+
+16. **2026-12-26: Claude and Gemini finalise the creative gates together** (owner; the words are in CLAUDE.md). Release dates, letters to companies, spending and anything
+   destructive stay the owner's. *Why:* the channel is not growing, and the owner wants the two of us to judge, refine and decide video by video.
 
 ### 17.2 Open (to settle before or during Film 1)
 1. **Handle (settled 2026-11-05):** `@marginoferrorfilmstv`, channel id `UCkkDvg90jWSMBRVLZrfNmHw`, read from the
