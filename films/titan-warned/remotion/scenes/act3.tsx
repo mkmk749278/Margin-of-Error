@@ -60,7 +60,7 @@ const ShotSwiss: React.FC = () => {
 };
 
 // ── 2:53 two agencies, one line between them ────────────────────────────────────────────────────────────────────
-const ShotFire: React.FC = () => <TwoPlaces from={CUT.fire} to={CUT.wire} litL={wf(34, 'osha')} litR={wf(35, 'coast')} darkL={wf(35, 'dangerous')} part={wf(35, 'but')} />;
+const ShotFire: React.FC = () => <TwoPlaces from={CUT.fire} to={CUT.wire} litL={wf(34, 'osha')} litR={wf(35, 'matter')} darkL={wf(35, 'matter')} part={wf(35, 'but')} />;
 
 const ShotWire: React.FC = () => {
 	const f = useCurrentFrame();
