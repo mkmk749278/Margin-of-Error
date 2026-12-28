@@ -67,6 +67,7 @@ def main() -> None:
     a.add_argument("--nfe", type=int, default=64)
     a.add_argument("--lambd", type=float, default=0.1)
     a.add_argument("--tau", type=float, default=0.5)
+    a.add_argument("--gpu", default="NvidiaTeslaT4", help="or NvidiaTeslaP100 when the T4 queue is long")
     o = a.parse_args()
     from kaggle.api.kaggle_api_extended import KaggleApi
 
@@ -106,13 +107,13 @@ def main() -> None:
         kid = f"{user}/{o.slug}-enhance-{stamp}"
         (kn / "kernel-metadata.json").write_text(json.dumps({
             "id": kid, "title": f"{o.slug}-enhance-{stamp}", "code_file": "run.py", "language": "python", "kernel_type": "script",
-            "is_private": True, "enable_gpu": True, "enable_internet": True, "machine_shape": "NvidiaTeslaT4",
+            "is_private": True, "enable_gpu": True, "enable_internet": True, "machine_shape": o.gpu,
             "dataset_sources": [f"{user}/{name}"], "competition_sources": [], "kernel_sources": []}))
         api.kernels_push(str(kn))
     out = pathlib.Path(o.outdir)
     out.mkdir(parents=True, exist_ok=True)
     print(f"started {kid.split('/')[1]}", flush=True)
-    for _ in range(120):
+    for _ in range(360):  # two hours: the free GPUs can queue
         time.sleep(20)
         s = str(api.kernels_status(kid).status).lower()
         if "complete" in s or "error" in s or "cancel" in s:
