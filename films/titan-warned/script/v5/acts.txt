@@ -1,0 +1,7 @@
+# act title | opening words of its first paragraph (scripts/vo_timing.py)
+Act I: The email | In February twenty eighteen, America's workplace safety agency emailed
+Act II: The handoff | In America, the agency that hears a worker's complaint
+Act III: The price of a seat | The seats already had a price.
+Act IV: The messages | In April twenty nineteen, Mr. Rush took three more people
+Act V: The verdict | On the eighteenth of June, twenty twenty-three
+Bridge | There was another warning, and no person wrote it.

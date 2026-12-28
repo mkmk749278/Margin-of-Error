@@ -18,6 +18,13 @@ export const hash = (x: number, y = 0): number => {
 	return s - Math.floor(s);
 };
 
+/** One camera move: every part of `a` blended to `b`. */
+export const mixCam = (a: Cam, b: Cam, t: number): Cam => ({
+	pos: a.pos.map((v, i) => v + (b.pos[i] - v) * t) as Vec3,
+	look: a.look.map((v, i) => v + (b.look[i] - v) * t) as Vec3,
+	fov: a.fov + (b.fov - a.fov) * t,
+});
+
 /** Screen position of a world point, so 2D labels ride on the 3D picture. */
 export const project = (cam: Cam, p: Vec3, w = 1920, h = 1080): [number, number] => {
 	const c = new THREE.PerspectiveCamera(cam.fov, w / h, 0.1, 400);

@@ -1,8 +1,14 @@
 # Titan, the undelivered email: status (28 DEC 2026)
 
-**All three voice blocks are recorded (28 DEC).** First check: `vo/audio_check.md`, nothing to re-record found so far; the full audio gate is open.
-**This needs a session on the "Full" cloud environment** (Drive, the speech model, the record sites). The built-in environment reaches GitHub only: it can dispatch
-workflows but can't read their artifacts.
+**28 DEC 2026, 4:20 PM IST: script v6 written and tested (`script/narration.md`, `review/first_time_viewer.md`). Gemini: APPROVED TO RECORD, 5:00 PM IST. The two recording blocks are with the owner (`vo/vo_blocks.md`). After the takes: new `holds.json`, timing, cues, scenes re-cut. Voice takes, cues and cuts from v5 are superseded.**
+
+**Why it was rewritten (28 DEC 2026):** a first-time viewer gets lost (`review/first_time_viewer.md`). Don't polish, audit or master the present cut.
+The film is made from this repo alone.
+
+**Superseded: round 4 of the v5 720p cut** (run 52275153631: four blocks, the rest reused from round 3, run 52266220677). Film 15:29.6, 55,775 frames.
+Gemini audited round 2: voice APPROVED (enhanced takes), cut CHANGES; its points are fixed (`review/gemini_cut-audit_check.md`). Next: Gemini's second look at
+round 4 (the request is `handoff/to_gemini.md`), then the forensic review in a fresh session, then the 4K master.
+Title: "Titan: The 2018 Email the Coast Guard Never Received" (both agreed).
 
 ## Done
 - Treatment v2, titles and thumbnails approved by the owner (25 DEC); thumbnails remade 26 DEC by Claude and Gemini (`brief.md`).
@@ -16,12 +22,14 @@ workflows but can't read their artifacts.
   **Still to check:** the submersible's outside shape against the report's own photographs (drawn without them, so ILLUSTRATION and no dimensions).
 
 ## Next, in order
-1. Takes to Drive `titan-warned/vo/raw/`; `vo_review.py` (medium.en) and `rhotic_check.py` on all three blocks; Resemble Enhance and the A/B check; Gemini `audio-audit`.
-2. `vo_timing.py`, `word_align.py`: measured words.
-3. Scenes on the measured words, from `scenes/picture_plan.md`.
+1. DONE: the enhanced voice (Kaggle) is in the mix; numbers in `vo/audio_check.md`.
+2. DONE: Gemini audio-audit (approved) and cut-audit of round 2.
+3. Gemini's second look, the forensic review (`prompts/forensic_review_v1.md`), their points checked. No 4K before the cut is approved.
 4. Release day: T75 (the Commandant's final response) and T39 read again; the first film's end screen should point here.
 
 ## Open
+- The first Titan film (public) shows `stj_aerial` credited to Alick Tsui; it is Meandering Newfoundlander's (CC BY, youtube.com/watch?v=TImOrzteBRI). The
+  owner chose on 28 DEC 2026 to leave that live page as it is: don't change it or ask again.
 - The API account is on ElevenLabs' free plan (10,000 characters, narration 13,700), so the session can't generate the voice. ElevenLabs says free-plan audio has no
   commercial licence; the owner was told on 27 DEC and may record from another account.
-- Branches are stacked: PR #216, then #218, then this one (`claude/project-thread-6adljp`). Merge in that order.
+- Branches are stacked: PR #216, #218, #219, then #220 (`claude/project-thread-eyikxa`). Merge in that order.

@@ -10,6 +10,8 @@ from pathlib import Path
 
 import yaml
 
+from listener_gate import require
+
 _V = yaml.safe_load((Path(__file__).resolve().parents[1] / "config/voice.yaml").read_text())
 _S = _V["voice_settings"]
 _STEPS = {0.0: "Creative", 0.5: "Natural", 1.0: "Robust"}  # the app's stability steps on v3/v4
@@ -31,6 +33,7 @@ def main():
     ap.add_argument("--title", default="")
     a = ap.parse_args()
     film = Path(a.film)
+    require(film)  # PLAYBOOK §7.4a: nobody records words that a fresh listener has not followed
     paras = [p.strip() for p in (film / "script/vo.txt").read_text().split("\n\n") if p.strip()]
     blocks, cur = [], []
     for p in paras:

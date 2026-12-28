@@ -57,6 +57,8 @@ mechanic, and a curious German software developer watching in English.
 3. Any line that sounds like commentary, outrage, PR or an AI voice-over script; any partisan word; any US body not
    glossed for UK viewers or UK body not glossed for US viewers.
 4. Scores 1–10 per viewer: watch to the end, trust, subscribe.
+5. Now as someone who knows nothing about the case and hears it once: retell it in five sentences and give its point
+   in one. Quote every line that lost you. If you can't retell it, the verdict is CHANGES NEEDED.
 
 ## task: audio-audit
 ## Files in Drive to inspect

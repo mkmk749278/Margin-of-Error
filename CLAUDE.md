@@ -201,7 +201,7 @@ shown, so the demand gate, Shorts as doors and the 48-hour reach read are steps,
    review (§14.5). **The owner approves the treatment, and with it the title and the thumbnails.** The same day: the
    Gemini `media-scout` handoff.
 4. **Facts** at `max` in a fresh context; `claims_check.py` passes before the narration is final.
-5. **Narration**: **the opening (0:00–0:45) first, through the promise check**, then the rest; creative pass, lean-in test, `vo_lint.py`, fairness pass, audience review → `script/narration.md`.
+5. **Narration**: **the opening (0:00–0:45) first, through the promise check**, then the rest; creative pass, lean-in test, `vo_lint.py`, fairness pass, audience review, **the cold-listener test on the final words** → `script/narration.md`.
    **The owner approves the narration.** From treatment approval, in parallel: exhibits, owner fetches, hero builds.
 6. **Audio** with the channel voice (Marcus), never before the opening is verified and the narration approved, block 1 measured first; **Resemble Enhance on Modal with the A/B check** (§7.7a) and the Gemini `audio-audit` (MP3 copies); timing chain to measured words on the chosen take. **Claude and Gemini approve the audio** (owner, 03 DEC 2026: the owner does not judge the US voice by ear): our measurements and spot passes, plus Gemini's `audio-audit` verdict `APPROVED` on the final takes, re-takes cut in; the owner is told the result, not asked.
 7. **Exhibits and footage**, the record first; recordings downloaded whole by the Termux line and cut by us (a scout's timestamps are hints); every file looked at and logged.
@@ -292,6 +292,11 @@ shown, so the demand gate, Shorts as doors and the 48-hour reach read are steps,
   `films/<slug>/vo/vo_blocks.md` sent with SendUserFile.
 - Every narration passes the lean-in test, `scripts/vo_lint.py`, a fairness pass (PLAYBOOK §9.6) and an **independent
   audience review** (`prompts/audience_review_v1.md`, a new session with no repo) before the owner hears it.
+
+- **A stranger must get it, from the first second (owner, 28 DEC 2026; PLAYBOOK §7.4a; hard gate).** "From the first second itself we need to hold audience... make it clear." Open on a person and a
+  danger, not on an agency, a part or a reading; tell it in time order; say early what the film is about. Before anyone records, three fresh listeners who know nothing hear the final words
+  (`prompts/cold_listener_v1.md`): all three retell it, give the same point and finish. `scripts/listener_gate.py` blocks the recording blocks and the voice until that is on file for those exact
+  words. No expert review, Gemini's included, replaces it: the second Titan film passed them all, was recorded and cut, and still lost its first real listener.
 
 ## Engine: Remotion (PLAYBOOK §10)
 - **One workspace for every film** at the repo root. **Remotion `4.0.534`** (every `remotion` and `@remotion/*`

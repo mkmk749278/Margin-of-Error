@@ -107,6 +107,8 @@ def main():
     print(quota(key))
     if a.dry_run:
         return
+    from listener_gate import require
+    require(film)  # PLAYBOOK §7.4a: no voice before three fresh listeners have followed these words
     voice_id = find_voice(key, str(cfg["voice_name"]))
     log = out / "tts_log.csv"
     new_log = not log.exists()

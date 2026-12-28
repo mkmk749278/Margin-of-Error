@@ -31,6 +31,7 @@ import {Act2 as BeringAct2, ACT2_TO as BERING_ACT2_TO} from '../films/bering-air
 import {Act3 as BeringAct3, ACT3_TO as BERING_ACT3_TO} from '../films/bering-air-445/remotion/scenes/act3';
 import {TeeCheck as WestTeeCheck} from '../films/west-reading/remotion/dev';
 import {RACK_CHECK_FRAMES, RackCheck, SUB_CHECK_FRAMES, SubCheck} from '../films/titan-warned/remotion/dev';
+import {TitanWarnedFilm, FILM_FRAMES as TW_FILM_FRAMES} from '../films/titan-warned/remotion/film';
 import {WestReadingFilm, FILM_FRAMES as WEST_FILM_FRAMES} from '../films/west-reading/remotion/film';
 import {Open as WestOpen, OPEN_FRAMES as WEST_OPEN_FRAMES} from '../films/west-reading/remotion/scenes/open';
 import {BeringFilm, FILM_FRAMES as BERING_FILM_FRAMES} from '../films/bering-air-445/remotion/film';
@@ -69,6 +70,7 @@ export const Root: React.FC = () => (
 			<Composition id="PotomacXCheck" component={PotomacXCheck} durationInFrames={3} fps={video.fps} width={video.width} height={video.height} />
 		</Folder>
 		<Folder name="TitanWarned">
+			<Composition id="TitanWarnedFilm" component={TitanWarnedFilm} durationInFrames={TW_FILM_FRAMES} fps={video.fps} width={video.width} height={video.height} />
 			<Composition id="TwSubCheck" component={SubCheck} durationInFrames={SUB_CHECK_FRAMES} fps={video.fps} width={video.width} height={video.height} />
 			<Composition id="TwRackCheck" component={RackCheck} durationInFrames={RACK_CHECK_FRAMES} fps={video.fps} width={video.width} height={video.height} />
 		</Folder>

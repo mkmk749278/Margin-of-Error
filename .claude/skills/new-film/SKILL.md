@@ -34,7 +34,8 @@ Only finished work goes to the owner. At session start: unmerged branches check 
 4. **Facts:** `/fact-check` on everything the treatment claims.
 5. **Narration** → `script/vo.txt`, `script/screenplay.md` (TIME | AUDIO | VISUAL | Q): **the opening (0:00–0:45)
    first, through the promise check** (§5.1: sentence 1 confirms the thumbnail), then the rest; creative pass, lean-in test,
-   `vo_lint.py`, `/fairness-pass`, audience review (§7.8) → `script/narration.md` with SendUserFile and the recording
+   `vo_lint.py`, `/fairness-pass`, audience review (§7.8), **the cold-listener test on the final words (§7.4a;
+   `listener_gate.py` refuses the recording blocks without it)** → `script/narration.md` with SendUserFile and the recording
    blocks in the chat. **[owner approves the narration]**
    In parallel from treatment approval: `/source-exhibits`, owner fetch requests, reference sheets, hero builds in stills (the hero object in 3D from the record's dimensions, and a contact sheet of every photograph and figure in the record, §6.8).
 6. **Audio** (never before the opening is verified and the narration approved): `vo_blocks.py` → recording blocks to

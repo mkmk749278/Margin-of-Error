@@ -1,12 +1,9 @@
-# Gemini narration review of 25 DEC 2026, checked
+# Gemini narration review of v6: checked (28 DEC 2026)
 
-| Point | Verdict | Done |
-|---|---|---|
-| Feet and metres switch | CONFIRMED | feet said on all three dives; metres kept on the solo dive and the implosion, on screen everywhere |
-| "A research letter" undercounts | CONFIRMED (4.7.28) | "Research letters, and a refusal" |
-| Puget Sound means nothing in the UK | CONFIRMED | "its office in Washington State" |
-| Use Transport Canada and the fisheries department | CONFIRMED | done, glossed once |
-| "six words long", the "three countries" montage, "cuts both ways" | CONFIRMED as scripted-sounding | flattened; the act now ends on a fact: 13 dives to the Titanic, no government inspection (T101, T102) |
-| Drop "where did the margin of error run out" | NOT TAKEN | the film's question by design (CLAUDE.md) |
-| Swiss cheese lines | PARTLY | shortened; both sides stay |
-| Media table | leads | licences checked before use: the Canadian board's video is Crown copyright and is not used; the ROV clips are already logged from the first film |
+Verdict was CHANGES NEEDED, 15 replacements.
+- **Applied (12):** the opening without the "not the one that failed" caveat (replaced by "a second hull, also built of carbon fiber, imploded", which fairness needs); delamination said once; the rhetorical
+  prompt cut; US dates and spelling; "the person who had taken over the job"; the reservist line; the straight-line lawsuit act with both clips; "attributed"; the shut-down line.
+- **Changed (2):** "This is the story of that warning" became a plain question, because a stranger has to know what the film is about; "not a court" kept as its own clause after the fairness pass.
+- **Not applied (1):** dropping "we read". "Nothing in the reports" would claim more than we have; the line says "the records behind this film".
+- **The next-film line:** the film it points to is already public and is the end-screen link.
+Three lines Gemini passed were wrong on the record and are fixed: "the same material" (T117), the co-founder's date (T116), "any other personnel" in the no-misconduct finding.
