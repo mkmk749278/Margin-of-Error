@@ -1427,7 +1427,7 @@
   },
   {
    "id": 119,
-   "text": "This time, it went to the person whose job it was — and this time, it arrived.",
+   "text": "This time, it went to the person whose job it was \u2014 and this time, it arrived.",
    "chapter": "Act IV: The messages",
    "start": 551.134,
    "end": 555.777,
@@ -2205,10 +2205,11 @@
    "s": 0,
    "w": "eighteen,",
    "start": 1.462,
-   "end": 2.103,
+   "end": 1.79,
    "startFrame": 88,
-   "endFrame": 126,
-   "score": 0.0
+   "endFrame": 107,
+   "score": 0.0,
+   "fixed": true
   },
   {
    "s": 0,
@@ -13481,20 +13482,22 @@
   {
    "s": 107,
    "w": "twenty",
-   "start": 502.55,
-   "end": 503.252,
-   "startFrame": 30153,
-   "endFrame": 30195,
-   "score": 0.0
+   "start": 502.52,
+   "end": 502.87,
+   "startFrame": 30151,
+   "endFrame": 30172,
+   "score": 0.0,
+   "fixed": true
   },
   {
    "s": 107,
    "w": "nineteen,",
-   "start": 503.913,
-   "end": 504.213,
-   "startFrame": 30235,
-   "endFrame": 30253,
-   "score": 0.016
+   "start": 502.88,
+   "end": 503.5,
+   "startFrame": 30173,
+   "endFrame": 30210,
+   "score": 0.016,
+   "fixed": true
   },
   {
    "s": 107,
@@ -22194,19 +22197,21 @@
    "s": 192,
    "w": "twenty",
    "start": 872.44,
-   "end": 873.484,
+   "end": 872.78,
    "startFrame": 52346,
-   "endFrame": 52409,
-   "score": 0.0
+   "endFrame": 52367,
+   "score": 0.0,
+   "fixed": true
   },
   {
    "s": 192,
    "w": "twenty-six,",
-   "start": 873.484,
-   "end": 873.704,
-   "startFrame": 52409,
-   "endFrame": 52422,
-   "score": 0.0
+   "start": 872.8,
+   "end": 873.34,
+   "startFrame": 52368,
+   "endFrame": 52400,
+   "score": 0.0,
+   "fixed": true
   },
   {
    "s": 192,

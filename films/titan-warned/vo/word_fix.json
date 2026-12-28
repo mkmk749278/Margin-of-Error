@@ -1,0 +1,42 @@
+[
+ {
+  "sentence": 0,
+  "word": "eighteen,",
+  "nth": 1,
+  "start": 1.462,
+  "end": 1.79,
+  "why": "loudness trace (40 ms RMS) and Whisper word time on film_vo.wav: the aligner pushed the year into the pause after it"
+ },
+ {
+  "sentence": 107,
+  "word": "twenty",
+  "nth": 1,
+  "start": 502.52,
+  "end": 502.87,
+  "why": "loudness trace (40 ms RMS) and Whisper word time on film_vo.wav: the aligner pushed the year into the pause after it"
+ },
+ {
+  "sentence": 107,
+  "word": "nineteen,",
+  "nth": 1,
+  "start": 502.88,
+  "end": 503.5,
+  "why": "loudness trace (40 ms RMS) and Whisper word time on film_vo.wav: the aligner pushed the year into the pause after it"
+ },
+ {
+  "sentence": 192,
+  "word": "twenty",
+  "nth": 1,
+  "start": 872.44,
+  "end": 872.78,
+  "why": "loudness trace (40 ms RMS) and Whisper word time on film_vo.wav: the aligner pushed the year into the pause after it"
+ },
+ {
+  "sentence": 192,
+  "word": "twenty-six,",
+  "nth": 1,
+  "start": 872.8,
+  "end": 873.34,
+  "why": "loudness trace (40 ms RMS) and Whisper word time on film_vo.wav: the aligner pushed the year into the pause after it"
+ }
+]
