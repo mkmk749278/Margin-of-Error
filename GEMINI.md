@@ -46,7 +46,7 @@ companies and spending stay with the owner. Say what you watched, how far, and w
 | `thumbnail` | step 1, **title and thumbnails come first** | Three images (main + 2 challengers) from the concepts in the request. Rules below. |
 | `media-scout` | the day the treatment is approved | Whole official recordings per beat and one Termux line. Rules below. |
 | `fact-check` | step 4 | Every claim against its record; a list of leads, each with the source sentence. |
-| `narration-review` | treatment and narration | As a US/UK viewer: where you would leave, what is unclear, any unfair line. |
+| `narration-review` | treatment and narration | As a stranger who hears it once: retell it in five sentences and give its point; where you would leave, what is unclear, any unfair line. A film nobody can retell is not ready, however well it is written (owner, 28 DEC 2026). |
 | `audio-audit` | step 6 | Listen in full; A/B the enhanced and raw takes. Rules below. |
 | `cut-audit` | every 720p cut | Watch as a TV viewer and a phone viewer: stills, sync, legibility, sound, the first 60 s. |
 | `fresh-facts` | 24 h before release | Anything new since the film's facts were checked (new report, ruling, statement). |

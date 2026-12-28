@@ -185,7 +185,7 @@ cold open and run through the promise check (§5.1) before a line of the rest is
 rewritten now, while it costs nothing. Then the rest, from the beat sheet, each act moving toward the promise; then:
 - a **creative pass:** sharpen the cold open and every act's first line, plant and pay off the open loop, cut every
   line the picture already says (§7.2);
-- the checks: the lean-in test, `vo_lint.py`, the fairness pass (§9.6), the independent audience review (§7.8).
+- the checks: the lean-in test, `vo_lint.py`, the fairness pass (§9.6), the independent audience review (§7.8), then the cold-listener test on the final words (§7.4a).
 Output: **`script/narration.md`** sent with SendUserFile: the locked title and thumbnail concept and the promise
 check at the top (so the owner hears sentence 1 against the package), then the full narration as it will be voiced, what changed after
 review, and what to listen for (acronyms, names, numbers). **Owner approves the narration.**
@@ -436,7 +436,7 @@ the length; some films run shorter, some longer). The act times below are Film 1
 - **Act turns in three steps:** close the act on its finding; show the contradiction that finding exposes; turn it
   into the next act's question. *Why:* a resolved act with no new question is where viewers leave.
 - **Name the open loop by about 0:30, at the latest 60 s** (what we will find), and end the act on the question
-  *where did the margin of error run out?* (said or shown, not every film word for word).
+  *where did the margin of error run out?* (said or shown, or a plainer question that asks the same: §7.4a, fault 9).
 
 - **The first minute is story, not method (26 DEC 2026, measured).** Titan's curve: 95% at 0:14, 82% at 0:28, 72% at 0:43, 69% at 0:57, then 64% at 2:22 and 39% at the end. Two thirds
   of the early loss came while the film explained how a chart was drawn and what it would do. So the method is one short line at most, never a paragraph, and no exhibit is explained before the
@@ -695,13 +695,28 @@ were missing." is stronger than any adjective. No sarcasm, no outrage, no "shock
 `script/screenplay.md` has a **Q column**: the question the viewer is holding in that paragraph. Empty Q = cut or
 rewrite.
 
-### 7.4a The cold-listener test, before anyone records (28 DEC 2026)
-At least three fresh listeners who know nothing about the case (no repo, no search, US, UK and one other) hear the script one act at a time and say after each: what it is about, what is
-unclear (quoted), where they would leave. Then they retell it in six sentences and give its point in one. It passes when all three can retell it, name the point, and none leaves for good.
-Then the fairness pass on the changed lines, then Gemini, then the recording blocks. *Why:* the second Titan film passed every expert review and Gemini, was recorded and cut, and a first-time
-viewer still did not know what it was about; the same test on the words would have caught it for nothing.
-Faults it finds: opening on agencies instead of a person and a danger; a date without its year; a jump back in time; "it" or "the board" with two possible owners; three official bodies in one
-breath; near-identical exhibits back to back; a line that sounds like the ending before the end; a second object (the first and the second hull) not told apart when it first appears.
+### 7.4a The cold-listener test, before anyone records (owner, 28 DEC 2026; hard gate)
+- **When:** on the final words, after the fairness pass and Gemini's changes, before a recording block is sent or a voice is generated. A smaller run on the opening alone, once the promise check
+  passes, is cheap and worth it.
+- **How:** `prompts/cold_listener_v1.md`, three fresh contexts that know nothing (US, UK and one other), one act at a time, no repo, no search.
+- **Pass:** all three retell it, give the same point, know what failed, and finish; no part rated 5 or below; no line that two of them call unclear. Results in `review/cold_listener.md`.
+- **Enforced:** `vo_blocks.py` and `tts_elevenlabs.py` call `scripts/listener_gate.py`, which wants a PASS for the exact words in `vo.txt`. After a change, the changed acts are heard again.
+- **Limits:** these are simulated listeners. The owner's own reaction and the retention curve outrank them; a bad curve on a film that passed is a reason to change this test.
+
+*Why:* the second Titan film passed every expert review and Gemini, was recorded and cut, and a first-time listener still did not know what it was about. On the same words this test found the exit
+at 4:04. The owner's standing order: hold the audience from the first second, and be clear, in every film.
+
+**Faults it finds, so write them out from the start:**
+1. Opening on an agency, a part, a chart or a reading before the person and the danger. (West Reading v1 named a crack, a fitting and a temperature limit before saying that a factory exploded.)
+   The exhibit still comes in the first seconds, on screen; the words say who and what is at stake.
+2. No early sentence saying what the film is about ("This is the story of that warning").
+3. A jump back in time, or a date without its year.
+4. "It", "that" or "the board" with two possible owners; one person under two job names.
+5. Three official bodies in one breath; a fact about who regulates whom before the viewer cares.
+6. Near-identical exhibits back to back.
+7. Two objects of the same kind (the first hull and the second) not told apart at the first mention.
+8. A line that sounds like the ending before the end.
+9. A slogan in place of a question: *where did the margin of error run out?* is optional; a plain question ("So how did a warning like that get lost?") held better.
 
 ### 7.5 TTS text for the narrator (owner's spec §5, voice changed 2026-11-03 and 2026-11-06)
 - **Voice (owner, 2026-11-06):** **"Marcus - Baritone(Stoic)"**, a professional voice from the ElevenLabs Voice
@@ -869,7 +884,8 @@ block of regulatory history drifted. Ask for two takes of a re-take and keep the
 3. The lean-in test and `vo_lint.py`.
 4. **Independent audience review:** a new cloud session with no repo gets `prompts/audience_review_v1.md`. Apply
    fact-safe fixes, re-check, save `films/<slug>/review/audience_vN.md`.
-5. **`script/narration.md` to the owner** (§3a step 5): the narration as it will be voiced, what changed after the
+5. **The cold-listener test (§7.4a)** on the final words, with `scripts/listener_gate.py` passing.
+6. **`script/narration.md` to the owner** (§3a step 5): the narration as it will be voiced, what changed after the
    reviews, what to listen for. No audio is generated before the owner approves it.
 
 ## 8. Visual toolkit (`lib/remotion/`)
@@ -1708,6 +1724,7 @@ and read it back once the video is public.
 - [ ] The record on screen within 5 s; open loop named by 1:00; the act-I question by 2:30; channel name only in the outro.
 - [ ] Act III names a dated, documented decision; Act V's "still in service" is sourced.
 - [ ] Lean-in test, `vo_lint.py`, audience review.
+- [ ] Cold-listener test passed on the final words (`python3 scripts/listener_gate.py films/<slug>`, §7.4a).
 
 ### 14.2 Picture gate (every cut)
 - Two frames a second with the words heard under each; every sheet read; every frame shows what is said.
@@ -1865,6 +1882,7 @@ the legal risk.
 ## 15. Tools
 - `scripts/brand_ts.py`: `config/brand.yaml` → `lib/remotion/brand.ts`.
 - `scripts/claims_check.py`: the fact gate. `scripts/vo_lint.py`: the narration text gate (new, 2026-11-02).
+- `scripts/listener_gate.py`: the cold-listener gate; no recording blocks or voice without a PASS on the exact words (§7.4a, 2026-12-28).
 - `scripts/tts_elevenlabs.py` + `config/voice.yaml`: generate the narration with the channel voice in `config/voice.yaml` (Marcus since 2026-11-06).
 - `scripts/sfx_synth.py`: the seeded foley bank and bed (new, 2026-11-03). `scripts/vo_blocks.py`: recording blocks.
 - `scripts/vo_timing.py` + `scripts/align_script.py`: VO timing. `scripts/vo_review.py`: measures each take.
