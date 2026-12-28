@@ -4,10 +4,11 @@ import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {colors} from '../../../lib/remotion/brand';
 import {act1} from './scenes/act1';
+import {act2} from './scenes/act2';
 import {FILM_FRAMES} from './timing';
 
 export {FILM_FRAMES};
-export const scenes = [...act1];
+export const scenes = [...act1, ...act2];
 
 export const TitanWarnedFilm: React.FC = () => {
 	const f = useCurrentFrame();
