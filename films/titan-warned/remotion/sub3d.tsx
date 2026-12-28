@@ -6,7 +6,7 @@ import {Cam, CameraRig, StudioEnv, Vec3, hash, smooth} from './three';
 // HERO (scenes/picture_plan.md): Titan from the OUTSIDE, falling. Film one lived inside the hull; this one never goes in.
 // ILLUSTRATION, always labelled by the scene that uses it. Generic outside shape: a white covering over the cylinder, the
 // metal front dome with its one window, a tapered tail, side thrusters, a landing frame. No size, no logo, no readout: the
-// proportions carry no number and must be compared with the report's own photograph before the picture is locked.
+// outside was compared with the Coast Guard report's photographs (ROI Figs. 181, 190, 233) on 28 DEC 2026; it carries no number.
 // The nose points +X. It sinks because the water moves UP past it: `fall` is the distance fallen, in scene units.
 
 export type SubProps = {
@@ -122,10 +122,17 @@ const Titan: React.FC<{lamps: number}> = ({lamps}) => {
 					{[-1.7, 1.4].map((x) => (
 						<Tube key={x} a={[x, -2.05, s * 1.0]} b={[x, -1.0, s * 0.95]} r={0.07} color="#737f8a" />
 					))}
-					<Thruster at={[-1.0, 0.05, s * (R + 0.52)]} />
-					<Tube a={[-1.0, 0.05, s * (R + 0.02)]} b={[-1.0, 0.05, s * (R + 0.3)]} r={0.06} color="#2b343f" />
-					<Thruster at={[0.5, 0.35, s * (R + 0.48)]} up />
-					<Tube a={[0.5, 0.35, s * (R - 0.02)]} b={[0.5, 0.35, s * (R + 0.3)]} r={0.06} color="#2b343f" />
+					{/* side pod with the vertical thruster in its mouth (ROI Figs. 181 and 233) */}
+					<mesh position={[-0.35, 0.62, s * 1.32]} rotation={[0, s * 0.05, 0.06]} scale={[2.05, 0.6, 0.62]}>
+						<sphereGeometry args={[1, 64, 40]} />
+						<meshPhysicalMaterial color="#e6eaec" metalness={0} roughness={0.38} clearcoat={0.35} clearcoatRoughness={0.35} />
+					</mesh>
+					<mesh position={[0.3, 0.7, s * 1.86]} rotation={[0, s > 0 ? 0 : Math.PI, 0]} scale={[0.62, 0.22, 0.16]}>
+						<sphereGeometry args={[1, 40, 24]} />
+						<meshStandardMaterial color="#141a20" roughness={0.8} />
+					</mesh>
+					<Thruster at={[1.15, -0.95, s * 1.62]} />
+					<Tube a={[1.15, -0.95, s * 1.05]} b={[1.15, -0.95, s * 1.4]} r={0.07} color="#2b343f" />
 					{/* lamp housings */}
 					<mesh position={[2.15, 0.95, s * 1.25]} rotation={[0, 0, Math.PI / 2]}>
 						<cylinderGeometry args={[0.13, 0.1, 0.26, 24]} />
