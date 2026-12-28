@@ -30,6 +30,7 @@ const CUT = {
 	saved: sf(170) - 16,
 	covers: sf(171) - 12,
 	cause: sf(172) - 14,
+	strong: wf(172, 'how') - 12,
 	contrib: sf(173) - 14,
 	own: sf(174) - 14,
 	missed: sf(175) - 14,
@@ -124,12 +125,23 @@ const ShotCovers: React.FC = () => {
 	);
 };
 const ShotCause: React.FC = () => (
-	<Doc src="pages/mir_p008.jpg" from={CUT.cause} to={CUT.contrib} pushTo={wf(172, 'probable')} focus={{x: 205, y: 610, w: 1460, h: 330}} hl={[
+	<Doc src="pages/mir_p008.jpg" from={CUT.cause} to={CUT.strong} pushTo={wf(172, 'probable')} focus={{x: 205, y: 610, w: 1460, h: 330}} hl={[
 		{x: 665, y: 676, w: 341, h: 46, start: wf(172, 'probable') - 10, draw: 34},
 		{x: 815, y: 724, w: 825, h: 46, start: wf(172, 'inadequate') - 8, draw: wf(172, 'never') - wf(172, 'inadequate')},
-		{x: 211, y: 772, w: 727, h: 46, start: wf(172, 'established') - 8, draw: wf(172, 'hull') - wf(172, 'established')},
+		{x: 211, y: 772, w: 727, h: 46, start: wf(172, 'established') - 8, draw: CUT.strong - wf(172, 'established') - 2},
 	]} label="NTSB MIR-25-36" source="NTSB REPORT · P. VII" />
 );
+/** The question the process never answered, asked of the hull itself: the camera closes on the cylinder. */
+const ShotStrong: React.FC = () => {
+	const f = useCurrentFrame();
+	const k = smooth(clamp01((f - CUT.strong) / (CUT.contrib - CUT.strong)));
+	return (
+		<AbsoluteFill style={{opacity: vis(f, CUT.strong, CUT.contrib, 10, 10)}}>
+			<FallingSub width={W} height={H} cam={mixCam({pos: [6, 3.6, 13], look: [0, 0, 0], fov: 34}, {pos: [2.6, 1.7, 7.4], look: [0, 0, 0], fov: 34}, k)} fall={f * 0.02} deep={0.55} lamps={0.7} pitch={-4} />
+			<Illustration />
+		</AbsoluteFill>
+	);
+};
 const ShotContrib: React.FC = () => (
 	<Doc src="pages/mir_p008.jpg" from={CUT.contrib} to={CUT.own} pushTo={wf(173, 'contributing')} focus={{x: 205, y: 900, w: 1460, h: 300}} hl={[
 		{x: 858, y: 964, w: 673, h: 46, start: wf(173, 'contributing') - 6, draw: wf(173, 'rules') - wf(173, 'contributing')},
@@ -351,7 +363,8 @@ export const act5: SceneDef[] = [
 	{id: 'waiting', from: CUT.waiting, to: CUT.saved + 14, C: ShotWaiting, cues: mark(wf(169, 'accident'))},
 	{id: 'saved', from: CUT.saved, to: CUT.covers + 12, C: ShotSaved},
 	{id: 'covers5', from: CUT.covers, to: CUT.cause + 12, C: ShotCovers, cues: slide(CUT.covers)},
-	{id: 'cause', from: CUT.cause, to: CUT.contrib + 10, C: ShotCause, cues: [...slide(CUT.cause), ...mark(wf(172, 'inadequate'))]},
+	{id: 'cause', from: CUT.cause, to: CUT.strong + 12, C: ShotCause, cues: [...slide(CUT.cause), ...mark(wf(172, 'inadequate'))]},
+	{id: 'strong', from: CUT.strong, to: CUT.contrib + 10, C: ShotStrong},
 	{id: 'contrib', from: CUT.contrib, to: CUT.own + 12, C: ShotContrib, cues: mark(wf(173, 'international'))},
 	{id: 'own', from: CUT.own, to: CUT.missed + 12, C: ShotOwn},
 	{id: 'missed', from: CUT.missed, to: CUT.may + 12, C: ShotMissed, cues: [...slide(CUT.missed), ...mark(wf(175, 'missed'))]},

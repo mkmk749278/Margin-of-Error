@@ -210,11 +210,13 @@ const Ring: React.FC<{x: number; w: number; at: number; tone: string}> = ({x, w,
 const ShotLetter: React.FC = () => {
 	const f = useCurrentFrame();
 	const cyc = wf(127, 'cyclops');
+	const page = wf(127, 'letter') - 14;
 	return (
 		<AbsoluteFill>
-			<Chart from={CUT.letter} to={CUT.refuse} at={(g) => {
+			{f < page + 14 ? <Clip src="footage/ferry.mp4" from={CUT.letter} to={page + 2} at={8} z0={1.02} z1={1.12} credit="PUGET SOUND, WASHINGTON · RY JONES · CC BY" /> : null}
+			<Chart from={page} to={CUT.refuse} at={(g) => {
 				const t = tween(g, wf(127, 'letter') - 30, cyc, 0, 1, ease.camera);
-				return {cx: 940 - 130 * t, cy: 470, s: 1.12 + 0.62 * t + 0.0001 * (g - CUT.letter)};
+				return {cx: 940 - 130 * t, cy: 470, s: 1.12 + 0.62 * t + 0.0001 * (g - page)};
 			}}>
 				<Ring x={626} w={330} at={cyc} tone="#0b7fb3" />
 			</Chart>

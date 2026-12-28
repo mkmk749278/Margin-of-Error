@@ -19,27 +19,27 @@
   {
    "file": "assets/clips/L0.wav",
    "frame": 1075,
-   "lufs": -16.0
+   "lufs": -14.3
   },
   {
    "file": "assets/clips/M1.wav",
    "frame": 21102,
-   "lufs": -16.0
+   "lufs": -14.3
   },
   {
    "file": "assets/clips/L2.wav",
    "frame": 24461,
-   "lufs": -16.0
+   "lufs": -14.3
   },
   {
    "file": "assets/clips/L3.wav",
    "frame": 25332,
-   "lufs": -16.0
+   "lufs": -14.3
   },
   {
    "file": "assets/clips/L4.wav",
    "frame": 29157,
-   "lufs": -16.0
+   "lufs": -14.3
   }
  ],
  "music": [

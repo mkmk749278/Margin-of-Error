@@ -135,9 +135,9 @@ export const Caption: React.FC<{lines: {at: number; text: string}[]; who: string
 	const f = useCurrentFrame();
 	const cur = [...lines].reverse().find((l) => f >= l.at);
 	return f > until || !cur ? null : (
-		<div style={{position: 'absolute', left: 96, bottom: 120, maxWidth: 1500}}>
+		<div style={{position: 'absolute', left: 96, bottom: 120, maxWidth: 1728}}>
 			<div style={T(28, {color: colors.amber, background: 'rgba(10,13,18,0.86)', padding: '6px 16px', display: 'inline-block'})}>{who}</div>
-			<div style={{fontFamily: 'Inter', fontWeight: 600, fontSize: 48, lineHeight: 1.25, color: colors.ink, background: 'rgba(10,13,18,0.86)', padding: '10px 18px', marginTop: 6}}>{cur.text}</div>
+			<div style={{fontFamily: 'Inter', fontWeight: 600, fontSize: 48, lineHeight: 1.25, textWrap: 'balance', width: 'fit-content', color: colors.ink, background: 'rgba(10,13,18,0.86)', padding: '10px 18px', marginTop: 6}}>{cur.text}</div>
 		</div>
 	);
 };
