@@ -6,9 +6,9 @@ import {ease, tween} from '../../../../lib/remotion/motion';
 import timing from '../../vo/timing.json';
 import {Chip, clamp, comma, Honesty, media, Num, Pop, T, vis} from '../kit';
 import {GAP, MailRack, SLOTS, slotX} from '../mailrack';
-import {Clip, Doc, Illustration, Photo} from '../shared';
+import {Clip, Doc, Illustration, Photo, TwoPlaces} from '../shared';
 import {FallingSub} from '../sub3d';
-import {Cam, clamp01, hash, project, smooth, Vec3} from '../three';
+import {Cam, clamp01, hash, mixCam, project, smooth} from '../three';
 import {hold, sf, wef, wf} from '../timing';
 import {SceneDef} from './types';
 
@@ -61,37 +61,7 @@ const CUT = {
 /** height of the rack's top row (mailrack.tsx) */
 const TOPY = 1.55;
 
-const mix = (a: Cam, b: Cam, t: number): Cam => ({
-	pos: a.pos.map((v, i) => v + (b.pos[i] - v) * t) as Vec3,
-	look: a.look.map((v, i) => v + (b.look[i] - v) * t) as Vec3,
-	fov: a.fov + (b.fov - a.fov) * t,
-});
-
 // ── 1:31 two agencies, one line between them ────────────────────────────────────────────────────────────────────
-/** Two real places side by side; each lights on its own word. The gap between them opens on `part`. */
-const TwoPlaces: React.FC<{from: number; to: number; litL: number; litR: number; part?: number; children?: React.ReactNode}> = ({from, to, litL, litR, part, children}) => {
-	const f = useCurrentFrame();
-	const k = (f - from) / (to - from);
-	const gap = part === undefined ? 90 : 10 + 80 * lead(f, part, 16);
-	const side = (src: string, iw: number, ih: number, fx: number, right: boolean, at: number): React.ReactNode => {
-		const w = W / 2 - gap / 2;
-		const s = Math.max(w / iw, H / ih) * (1.04 + 0.1 * k);
-		return (
-			<div style={{position: 'absolute', left: right ? W / 2 + gap / 2 : 0, top: 0, width: w, height: H, overflow: 'hidden', filter: `brightness(${(0.38 + 0.62 * lead(f, at, 16)).toFixed(3)})`}}>
-				<Img src={media(src)} style={{position: 'absolute', width: iw * s, height: ih * s, left: w / 2 - iw * s * (fx + (right ? -0.03 : 0.03) * k), top: (H - ih * s) / 2}} />
-			</div>
-		);
-	};
-	return (
-		<AbsoluteFill style={{background: colors.void, opacity: vis(f, from, to, 12, 12)}}>
-			{side('photos/dol_sign.jpg', 3000, 2000, 0.3, false, litL)}
-			{side('photos/cg_hq.jpg', 3000, 2002, 0.52, true, litR)}
-			<div style={{position: 'absolute', left: 96, bottom: 64, ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.78)', padding: '4px 12px'})}}>U.S. DEPARTMENT OF LABOR · CC BY 2.0</div>
-			<div style={{position: 'absolute', right: 96, bottom: 64, ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.78)', padding: '4px 12px'})}}>COAST GUARD HEADQUARTERS · USCG</div>
-			{children}
-		</AbsoluteFill>
-	);
-};
 const ShotSplit: React.FC = () => <TwoPlaces from={CUT.split} to={CUT.osha} litL={wf(18, 'hears')} litR={wf(18, 'stop')} part={wf(18, 'not')} />;
 const ShotOsha: React.FC = () => {
 	const f = useCurrentFrame();
@@ -214,8 +184,8 @@ const ShotThree: React.FC = () => {
 					{bars.flatMap((g, gi) => g.map((x, i) => mark(x, 1 - none, `${gi}${i}`)))}
 					{mark({x: 38, y: 300, w: 640, at: enc, dur: 24}, 1, 'enc')}
 					{mark({x: 688, y: 300, w: 270, at: wf(31, 'retaliation')}, 1, 'ret')}
-					{mark({x: 440, y: 380, w: 440, at: inv + 6, dur: 24}, 1, 'inv')}
-					{mark({x: 890, y: 380, w: 250, at: cur + 12, dur: 24}, 1, 'cur')}
+					{mark({x: 440, y: 380, w: 490, at: inv + 6, dur: 24}, 1, 'inv')}
+					{mark({x: 936, y: 380, w: 204, at: cur + 12, dur: 24}, 1, 'cur')}
 					{mark({x: 38, y: 420, w: 255, at: wf(31, 'conducted'), dur: 14}, 1, 'con')}
 				</div>
 			</div>
@@ -229,7 +199,7 @@ const ShotSheet: React.FC = () => {
 	const k = smooth((f - CUT.sheet) / (CUT.rack - CUT.sheet));
 	return (
 		<AbsoluteFill style={{opacity: vis(f, CUT.sheet, CUT.rack, 14, 14)}}>
-			<FallingSub width={W} height={H} cam={mix({pos: [-9, 1.6, 15], look: [0.4, 0.5, 0], fov: 34}, {pos: [6.5, 1.2, 12], look: [0.6, 0.2, 0], fov: 34}, k)} fall={f * 0.012} deep={0.08} lamps={0.4} pitch={-2 + Math.sin(f / 90)} roll={1.2 * Math.sin(f / 75)} />
+			<FallingSub width={W} height={H} cam={mixCam({pos: [-9, 1.6, 15], look: [0.4, 0.5, 0], fov: 34}, {pos: [6.5, 1.2, 12], look: [0.6, 0.2, 0], fov: 34}, k)} fall={f * 0.012} deep={0.08} lamps={0.4} pitch={-2 + Math.sin(f / 90)} roll={1.2 * Math.sin(f / 75)} />
 			<Illustration />
 			<Pop f={f} at={wf(32, 'discharged')} style={{left: 96, bottom: 190}}>
 				<Chip text="“DISCHARGED IN RETALIATION”" size={48} />
@@ -251,9 +221,9 @@ const ShotRack: React.FC = () => {
 	const f = useCurrentFrame();
 	const over = wf(34, 'taken');
 	const k = smooth((f - CUT.rack) / (over - CUT.rack));
-	const cam = mix({pos: [-3.5, 3.2, 13], look: [-0.4, 1.5, 0], fov: 34}, {pos: [2.2, -0.2, 17.5], look: [0, 0, 0], fov: 36}, k);
+	const cam = mixCam({pos: [-3.5, 3.2, 13], look: [-0.4, 1.5, 0], fov: 34}, {pos: [2.2, -0.2, 17.5], look: [0, 0, 0], fov: 36}, k);
 	const end = clamp01((f - over) / (CUT.after - over));
-	const c2 = mix(cam, {pos: [2.8, -0.6, 17], look: [0, -0.2, 0], fov: 36}, end);
+	const c2 = mixCam(cam, {pos: [2.8, -0.6, 17], look: [0, -0.2, 0], fov: 36}, end);
 	return (
 		<AbsoluteFill style={{opacity: vis(f, CUT.rack, CUT.after, 14, 12)}}>
 			<MailRack width={W} height={H} cam={c2} arrive={NONE} forward={NONE} />
@@ -293,7 +263,7 @@ const ShotLog: React.FC = () => {
 	const a = smooth((f - CUT.log) / (sf(42) - CUT.log));
 	const b = tween(f, one - 10, hold(42).from + 20, 0, 1, ease.camera);
 	const c = tween(f, sf(43) - 20, CUT.letter + 20, 0, 1, ease.camera);
-	const cam = mix(mix(wide, {pos: [2.2, 0.7, 16.4], look: [0, 0.05, 0], fov: 36}, a), mix(near, {pos: [-0.5, 1.7, 9.6], look: [0, TOPY - 0.15, 0], fov: 34}, c), b);
+	const cam = mixCam(mixCam(wide, {pos: [2.2, 0.7, 16.4], look: [0, 0.05, 0], fov: 36}, a), mixCam(near, {pos: [-0.5, 1.7, 9.6], look: [0, TOPY - 0.15, 0], fov: 34}, c), b);
 	const [gx, gy] = project(cam, [slotX(GAP), TOPY - 1.0, 0.85]);
 	return (
 		<AbsoluteFill style={{opacity: vis(f, CUT.log, CUT.letter, 14, 12)}}>
@@ -344,7 +314,7 @@ const ShotPaying: React.FC = () => {
 	const k = smooth((f - CUT.paying) / (CUT.hulls - CUT.paying));
 	return (
 		<AbsoluteFill style={{opacity: vis(f, CUT.paying, CUT.hulls, 12, 12)}}>
-			<FallingSub width={W} height={H} cam={mix({pos: [12, 0.6, 3.4], look: [1, 0, 0], fov: 32}, {pos: [9, 0.2, 1.6], look: [2.4, 0, 0], fov: 30}, k)} fall={f * 0.012} deep={0.12} lamps={0.15} pitch={0} />
+			<FallingSub width={W} height={H} cam={mixCam({pos: [12, 0.6, 3.4], look: [1, 0, 0], fov: 32}, {pos: [9, 0.2, 1.6], look: [2.4, 0, 0], fov: 30}, k)} fall={f * 0.012} deep={0.12} lamps={0.15} pitch={0} />
 			<Illustration />
 		</AbsoluteFill>
 	);

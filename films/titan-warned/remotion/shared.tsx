@@ -3,6 +3,7 @@ import {AbsoluteFill, Img, OffthreadVideo, Sequence, useCurrentFrame, useVideoCo
 import {Exhibit} from '../../../lib/remotion/Exhibit';
 import {colors} from '../../../lib/remotion/brand';
 import {ease, tween} from '../../../lib/remotion/motion';
+import {lead} from '../../../lib/remotion/Kinetic';
 import {Chip, Honesty, media, Pop, T, vis} from './kit';
 
 // Shot pieces every act uses: a record photograph on the lit mount, a point on it, the RECONSTRUCTION label, a pinned
@@ -126,5 +127,42 @@ export const PopChip: React.FC<{at: number; text: string; tone?: string; top?: n
 		<Pop f={f} at={at} style={{right: 110, top}}>
 			<Chip text={text} tone={tone} size={30} />
 		</Pop>
+	);
+};
+
+/** A witness's words under hearing footage, following the sound. */
+export const Caption: React.FC<{lines: {at: number; text: string}[]; who: string; until: number}> = ({lines, who, until}) => {
+	const f = useCurrentFrame();
+	const cur = [...lines].reverse().find((l) => f >= l.at);
+	return f > until || !cur ? null : (
+		<div style={{position: 'absolute', left: 96, bottom: 120, maxWidth: 1500}}>
+			<div style={T(28, {color: colors.amber, background: 'rgba(10,13,18,0.86)', padding: '6px 16px', display: 'inline-block'})}>{who}</div>
+			<div style={{fontFamily: 'Inter', fontWeight: 600, fontSize: 48, lineHeight: 1.25, color: colors.ink, background: 'rgba(10,13,18,0.86)', padding: '10px 18px', marginTop: 6}}>{cur.text}</div>
+		</div>
+	);
+};
+
+/** Two real places side by side; each lights on its own word. The gap between them opens on `part`. */
+export const TwoPlaces: React.FC<{from: number; to: number; litL: number; litR: number; darkL?: number; darkR?: number; part?: number; children?: React.ReactNode}> = ({from, to, litL, litR, darkL, darkR, part, children}) => {
+	const f = useCurrentFrame();
+	const k = (f - from) / (to - from);
+	const gap = part === undefined ? 90 : 10 + 80 * lead(f, part, 16);
+	const side = (src: string, iw: number, ih: number, fx: number, right: boolean, at: number, dark?: number): React.ReactNode => {
+		const w = W / 2 - gap / 2;
+		const s = Math.max(w / iw, H / ih) * (1.04 + 0.1 * k);
+		return (
+			<div style={{position: 'absolute', left: right ? W / 2 + gap / 2 : 0, top: 0, width: w, height: H, overflow: 'hidden', filter: `brightness(${(0.38 + 0.62 * lead(f, at, 16) - (dark === undefined ? 0 : 0.85 * lead(f, dark, 20))).toFixed(3)})`}}>
+				<Img src={media(src)} style={{position: 'absolute', width: iw * s, height: ih * s, left: w / 2 - iw * s * (fx + (right ? -0.03 : 0.03) * k), top: (H - ih * s) / 2}} />
+			</div>
+		);
+	};
+	return (
+		<AbsoluteFill style={{background: colors.void, opacity: vis(f, from, to, 12, 12)}}>
+			{side('photos/dol_sign.jpg', 3000, 2000, 0.3, false, litL, darkL)}
+			{side('photos/cg_hq.jpg', 3000, 2002, 0.52, true, litR, darkR)}
+			<div style={{position: 'absolute', left: 96, bottom: 64, ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.78)', padding: '4px 12px'})}}>U.S. DEPARTMENT OF LABOR · CC BY 2.0</div>
+			<div style={{position: 'absolute', right: 96, bottom: 64, ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.78)', padding: '4px 12px'})}}>COAST GUARD HEADQUARTERS · USCG</div>
+			{children}
+		</AbsoluteFill>
 	);
 };

@@ -5,9 +5,9 @@ import {lead} from '../../../../lib/remotion/Kinetic';
 import {ease, tween} from '../../../../lib/remotion/motion';
 import timing from '../../vo/timing.json';
 import {Chip, clamp, Honesty, media, Num, Pop, prog, T, vis} from '../kit';
-import {Clip, Doc, Illustration, Photo} from '../shared';
+import {Caption, Clip, Doc, Illustration, Photo} from '../shared';
 import {FallingSub} from '../sub3d';
-import {Cam, clamp01, smooth, Vec3} from '../three';
+import {clamp01, mixCam, smooth} from '../three';
 import {hold, sf, wf} from '../timing';
 import {SceneDef} from './types';
 
@@ -42,12 +42,6 @@ const CUT = {
 };
 export const ACT1_FRAMES = CUT.end;
 
-const camLerp = (a: Cam, b: Cam, t: number): Cam => ({
-	pos: a.pos.map((v, i) => v + (b.pos[i] - v) * t) as Vec3,
-	look: a.look.map((v, i) => v + (b.look[i] - v) * t) as Vec3,
-	fov: a.fov + (b.fov - a.fov) * t,
-});
-
 // ── 0:00 the email, Titan falling behind it ─────────────────────────────────────────────────────────────────────
 const MAIL = {w: 1236, h: 454};
 /** Highlight on the email image, in its own pixels. */
@@ -70,7 +64,7 @@ const ShotEmail: React.FC = () => {
 	const px = W / 2 - 245 * b;
 	const py = H * 0.5 + 190 * (1 - a) - 190 * b + 620 * c * c;
 	const dark = 1 - 0.78 * lead(f, received, 24);
-	const cam = camLerp({pos: [4, 0.2, 16], look: [-0.6, -3.1, 0], fov: 34}, {pos: [6.5, 1.6, 13.5], look: [-1.7, 1.9, 0], fov: 34}, a * 0.8 + 0.2 * smooth(f / 700));
+	const cam = mixCam({pos: [4, 0.2, 16], look: [-0.6, -3.1, 0], fov: 34}, {pos: [6.5, 1.6, 13.5], look: [-1.7, 1.9, 0], fov: 34}, a * 0.8 + 0.2 * smooth(f / 700));
 	return (
 		<AbsoluteFill style={{opacity: vis(f, -30, CUT.room, 1, 12)}}>
 			<FallingSub width={W} height={H} cam={cam} fall={f * 0.035} deep={0.25 + 0.6 * clamp01(f / 800)} lamps={lead(f, titan, 20)} pitch={-8 + 1.5 * Math.sin(f / 80)} roll={1.5 * Math.sin(f / 95)} />
@@ -97,16 +91,6 @@ const ShotEmail: React.FC = () => {
 // ── 0:14 the hearing room, then the witness ─────────────────────────────────────────────────────────────────────
 const ShotRoom: React.FC = () => <Photo src={media('photos/hearing_room.jpg')} iw={2400} ih={1600} from={CUT.room} to={CUT.clip} focus={[0.42, 0.42]} z0={1.02} z1={1.3} credit="COAST GUARD HEARING · SEP 2024 · USCG / DVIDS" />;
 
-const Caption: React.FC<{lines: {at: number; text: string}[]; who: string; until: number}> = ({lines, who, until}) => {
-	const f = useCurrentFrame();
-	const cur = [...lines].reverse().find((l) => f >= l.at);
-	return f > until || !cur ? null : (
-		<div style={{position: 'absolute', left: 96, bottom: 120, maxWidth: 1500}}>
-			<div style={T(28, {color: colors.amber, background: 'rgba(10,13,18,0.86)', padding: '6px 16px', display: 'inline-block'})}>{who}</div>
-			<div style={{fontFamily: 'Inter', fontWeight: 600, fontSize: 48, lineHeight: 1.25, color: colors.ink, background: 'rgba(10,13,18,0.86)', padding: '10px 18px', marginTop: 6}}>{cur.text}</div>
-		</div>
-	);
-};
 const ShotL0: React.FC = () => {
 	const a = L0.startFrame;
 	return (
@@ -127,7 +111,7 @@ const ShotFall: React.FC = () => {
 	const gone = lead(f, out + 6, 10);
 	return (
 		<AbsoluteFill style={{opacity: vis(f, CUT.fall, CUT.search, 12, 12)}}>
-			<FallingSub width={W} height={H} cam={camLerp({pos: [7, 5, 15], look: [0, 0.6, 0], fov: 34}, {pos: [6, 7.5, 20], look: [0, 0.8, 0], fov: 34}, smooth(k))} fall={f * 0.05} deep={0.9 + 0.1 * gone} lamps={1 - gone} pitch={-12} o={1 - gone} />
+			<FallingSub width={W} height={H} cam={mixCam({pos: [7, 5, 15], look: [0, 0.6, 0], fov: 34}, {pos: [6, 7.5, 20], look: [0, 0.8, 0], fov: 34}, smooth(k))} fall={f * 0.05} deep={0.9 + 0.1 * gone} lamps={1 - gone} pitch={-12} o={1 - gone} />
 			<Illustration />
 			<Pop f={f} at={out} style={{left: 96, bottom: 150}}>
 				<Chip text="18 JUN 2023" tone={colors.red} size={48} />
@@ -257,7 +241,7 @@ const ShotWindow: React.FC = () => {
 	const k = smooth((f - CUT.window) / (CUT.hull1 - CUT.window));
 	return (
 		<AbsoluteFill style={{opacity: vis(f, CUT.window, CUT.hull1, 12, 12)}}>
-			<FallingSub width={W} height={H} cam={camLerp({pos: [11, 1.2, 8], look: [0.6, 0, 0], fov: 34}, {pos: [10.2, 0.3, 2.8], look: [2.2, 0, 0], fov: 30}, k)} fall={f * 0.02} deep={0.6} lamps={0.25 + 0.4 * lead(f, wf(12, 'crews'), 12) + 0.35 * lead(f, wf(12, 'clients'), 12)} pitch={-3} />
+			<FallingSub width={W} height={H} cam={mixCam({pos: [11, 1.2, 8], look: [0.6, 0, 0], fov: 34}, {pos: [10.2, 0.3, 2.8], look: [2.2, 0, 0], fov: 30}, k)} fall={f * 0.02} deep={0.6} lamps={0.25 + 0.4 * lead(f, wf(12, 'crews'), 12) + 0.35 * lead(f, wf(12, 'clients'), 12)} pitch={-3} />
 			<Illustration />
 		</AbsoluteFill>
 	);

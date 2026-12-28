@@ -30,6 +30,8 @@ python3 - <<'PY'
 from PIL import Image
 P = 'public/films/titan-warned/pages/'
 for src, out, y0, y1 in (('cg112_p0303', 'tr_notified', 540, 1000), ('cg112_p0315', 'tr_eleven', 545, 775), ('cg112_p0317', 'tr_august', 1450, 1830),
-                         ('cg112_p1451', 'tr_bahamas', 465, 1300), ('cg112_p0321', 'tr_settle', 1150, 1600)):
+                         ('cg112_p1451', 'tr_bahamas', 465, 925), ('cg112_p0321', 'tr_settle', 1230, 1535)):
     Image.open(f'{P}{src}.jpg').crop((180, y0, 1810, y1)).save(f'{P}{out}.jpg', quality=93)
+# Three lines of ROI p. 143 on their own: the page also shows an office phone number, which stays off screen (trap 2).
+Image.open(f'{P}roi_p151.jpg').crop((300, 1535, 1680, 1682)).save(f'{P}roi_never.jpg', quality=93)
 PY
