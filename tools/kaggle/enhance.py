@@ -67,7 +67,7 @@ def main() -> None:
     a.add_argument("--nfe", type=int, default=64)
     a.add_argument("--lambd", type=float, default=0.1)
     a.add_argument("--tau", type=float, default=0.5)
-    a.add_argument("--gpu", default="NvidiaTeslaT4", help="or NvidiaTeslaP100 when the T4 queue is long")
+    a.add_argument("--gpu", default="NvidiaTeslaT4", help="the P100 is retired (28 DEC 2026)")
     o = a.parse_args()
     from kaggle.api.kaggle_api_extended import KaggleApi
 
