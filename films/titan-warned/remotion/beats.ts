@@ -301,7 +301,7 @@ export const BEATS: number[] = [
 	wf(172, "inside"),
 	wf(172, "company"),
 	wf(172, "process"),
-	wf(172, "how"),
+	wf(172, "hull"),
 	wf(173, "american"),
 	wf(173, "guidance"),
 	wf(173, "industry's"),
