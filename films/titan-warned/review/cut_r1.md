@@ -11,3 +11,7 @@ real image at 0:00; page frames 30% (gate 45%). Every three seconds looked at; t
 | Everett port photo credited without its author | 5:00, 7:20, 14:01 | "SCOTT CAMERON · CC BY" on screen |
 
 Kept on purpose: 16 s of dark water at 12:07 (over the 12 s card gate): the five names, one at a time, no picture of anyone.
+
+## Round 2 (titan-warned_720p_r2.mp4), measured
+Enhanced voice in the mix; picture and sound the same length; -14.0 LUFS, -1.3 dBTP; no still run; cards 11%, pages 29%, longest page run 17 s, busiest minute 57%.
+The 16 s of dark water stays. The eight re-rendered blocks were looked at. Sent to Gemini for the cut audit.

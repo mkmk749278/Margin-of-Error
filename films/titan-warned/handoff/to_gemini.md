@@ -1,41 +1,59 @@
 ---
 repo: Margin-of-Error
 slug: titan-warned
-task_type: audio-audit
-created_ist: 2026-12-28 11:44 IST
+task_type: cut-audit
+created_ist: 2026-12-28 14:04 IST
 return_path: titan-warned/handoff/from_gemini.md
 ---
 
-# Request for Gemini: audio-audit, titan-warned
+# Request for Gemini: cut-audit, titan-warned (720p review cut, round 2)
+
+A 15:31 documentary on the 2018 email about OceanGate that the US workplace safety agency sent to the Coast Guard, and that the Coast Guard's own
+report found was not received; it follows who else was told in the five years before the Titan submersible imploded. Told from the Coast
+Guard's Marine Board report and hearing, the NTSB's report and the Canadian safety board's. Audience: US and UK viewers who are not engineers.
 
 ## Files in Drive to inspect
-Everything you need is in this request and the files linked at the end. Read the project brief (GEMINI.md) first, then these.
-- **The film:** the paper trail behind the Titan submersible. In February 2018 the US workplace safety agency emailed the Coast Guard about
-  OceanGate; the Coast Guard's own report found the email was not received. Narration about 14½ minutes, voice "Marcus - Baritone (Stoic)" on
-  ElevenLabs (Eleven v4, stability Natural). Five short hearing clips are cut in later; the narrator does not read them.
-- **Takes, three MP3 files under 10 MB**, in the film's folder `Margin-of-Error/titan-warned/vo/raw/`:
-  - Block 1, 7:28: https://drive.google.com/file/d/1VulSiU19qND3DWtvi-0T5cXlcfR6LSck/view
-  - Block 2, 6:38: https://drive.google.com/file/d/18LbsUGBW8W3ZLFawCEgTneGdud8I-9k6/view
-  - Block 3, 0:45: https://drive.google.com/file/d/1aEK0QAd8m93wC8KMC4NwYUvEu3TuUtxk/view (only from 0:31, "There was another warning", is used)
-- **Script:** `vo_blocks.md`, attached, with the blocks exactly as recorded. "Lockridge" is a respelling of Lochridge for the voice.
-  "N - T - S - B" is read letter by letter; "Osha" is read as a word ("OH-shuh").
-- **What we measured already, so you can spend your time on listening:** every word and number matches the script (speech-to-text, each flag
-  re-checked). The American "r" is kept in all three. Pace is 166, 161 and 173 words a minute (162 over the used part of block 3); the pauses
-  after exhibits are lengthened in the edit, so a short pause at a sentence end is not a fault.
-- These are the raw takes. The enhanced versions don't exist yet; there is no A/B in this request.
+- The cut, in eight parts under 10 MB each (480p, 30 fps; each file name gives its start and end in the film; add the start to every
+  timestamp you report) and its full soundtrack:
+  - `tw_r2_full_audio.mp3`: https://drive.google.com/file/d/1iZ_nap5EZRiO69Yer2ow0UQS76r-MrYm/view
+  - `tw_r2_part1_00m00-01m56.mp4`: https://drive.google.com/file/d/1LVNOh17PNwLkwzNx6RRK8lBlrwvZQ_Mn/view
+  - `tw_r2_part2_01m56-03m53.mp4`: https://drive.google.com/file/d/1JkjawqXlcqhID42YQHT3GVK4yBWYyQZp/view
+  - `tw_r2_part3_03m53-05m49.mp4`: https://drive.google.com/file/d/1vJjVncgq2Icw5C1_SkLM9qse-z73nWDQ/view
+  - `tw_r2_part4_05m49-07m46.mp4`: https://drive.google.com/file/d/1VqHhqMXRcaAnBoaOUDC99ln7eHM4UBMy/view
+  - `tw_r2_part5_07m46-09m42.mp4`: https://drive.google.com/file/d/13OXNjN0K3SAiTGxMZpZWoDEvu6q1uhxG/view
+  - `tw_r2_part6_09m42-11m38.mp4`: https://drive.google.com/file/d/1u0SdRKdRumrWseXPlKvYyzrnh0vFUcsC/view
+  - `tw_r2_part7_11m38-13m35.mp4`: https://drive.google.com/file/d/1gsJbwwK_QWYwj3IFmgASaZqK3xERhxJc/view
+  - `tw_r2_part8_13m35-15m31.mp4`: https://drive.google.com/file/d/1DOgvZctor654QaK7Ccufbf-2JVKZYEsB/view
+  The 720p original is too large for your reader: judge small text as MAYBE, never as failed, and name it; we check it at full size.
+- The narration as recorded, the captions with times, every fact with its record, and what our own review found: attached below
+  (`vo_blocks.md`, `captions.en.srt`, `claims.csv`, `cut_r1.md`).
+
+Known and meant: about sixteen seconds of dark water at 12:07 with the five names; music stops under every hearing clip, after "This one was not" (3:14)
+and under the names; the submersible and the mail rack are 3D illustrations and are labelled ILLUSTRATION. The end screen sits on the last 20 seconds.
+
+## What to do
+Watch and listen to the whole cut twice: as a viewer on a TV across the room, then on a phone held sideways. Answer the checks
+below as a list of leads, each with a timestamp (MM:SS in the film), what is wrong, and the exact change. We check each one ourselves.
 
 ## Specific checks requested
-Listen to every file in full against the script. The voice is clinical, precise, understated, never dramatic.
-1. Wrong, skipped, repeated or added words; every number, date and acronym read as scripted.
-2. Names and places, with how each sounded: Lochridge, OceanGate, Osha, Stockton Rush, Paul-Henri Nargeolet, Shahzada Dawood, Suleman Dawood,
-   Hamish Harding, Newfoundland, Miami, Cyclops One.
-3. The five names of the people who died (block 2, "Stockton Rush. Paul-Henri Nargeolet..."): respectful, even, no odd stress?
-4. Delivery: uptalk, vocal fry or whisper, breathiness, swallowed endings, robotic or glitchy spots, clicks, a change of accent, loudness or room
-   between files.
-5. Block 1 is the fastest we have used. Name any sentence where a listener would lose a fact because it goes by too quickly.
-6. Any sentence that sounds like blame or sarcasm where the script is neutral.
-7. Re-take list (exact sentences, in order of importance) and a keep list (5 best moments). Scores 1-10: clarity, naturalness, authority, pace,
-   consistency. Timestamps as mm:ss within the named file.
+1. **The first 60 seconds:** does a stranger know what happened, and why this is not the Titan story they already saw? Where would you have left?
+2. **The paper trail:** the story is an email and who read it. Could you say, after one viewing, who sent it, who should have had it, and what
+   happened to the complaint? Name the first moment you were lost.
+3. **Where attention drops:** every stretch over about 15 s that feels slow or repeats a kind of shot. Which document pages would you cut
+   shorter? The Canada part (10:03-11:30) and the end (13:35-15:05) most of all.
+4. **Legibility on the phone:** any label, number or highlighted line you could not read, or that covers something else.
+5. **Picture and words:** any moment the picture does not show what the voice says, or shows it more than half a second late.
+6. **The voice:** these are the enhanced takes, new since your audio audit of the raw ones. Any dulled consonant, metallic edge, clipped word or
+   change of tone around 8:22 or at 15:11, where the takes join? Say plainly whether the voice is approved.
+7. **Sound:** music too loud under the voice, a dropout that isn't one of the meant silences, a click, an effect that distracts; the hearing
+   clips (0:18, 5:52, 6:48, 7:02, 8:06): as loud and as clear as the narrator?
+8. **Honesty labels and credits:** every illustration labelled, every photograph and clip credited, the first hull never passed off as the second.
+9. **Fairness on screen:** any frame that says more than the record. The two agencies, the company and the former reservist's account under oath:
+   does each get a fair hearing? Is the passage with the five names respectful?
+10. **The title:** which would make you click, and does the film keep that promise? (a) "Titan: The 2018 Email the Coast Guard Never Received";
+   (b) "The Titan Email Lost Between Two US Agencies in 2018"; (c) "OceanGate Titan: The 2018 Complaint With 11 Cases Ahead of It".
+11. **What would you do differently?** What do the big Titan films do better, and what would the recommendation system do with this one? You may
+   propose changes to any craft choice; facts, fairness and licences are not up for a vote.
+12. **Your verdict:** one line, APPROVED or CHANGES, with the three changes you would make first.
 
-Answer with numbered findings, then `verdict: APPROVED` (all usable as they are) or `verdict: CHANGES` (the exact re-takes). Ask first
-(`verdict: QUESTION`) if a file doesn't open.
+Do not suggest AI-generated images or video. Never name the owner or any other channel in the reply.
