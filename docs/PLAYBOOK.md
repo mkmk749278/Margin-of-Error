@@ -1765,6 +1765,12 @@ and read it back once the video is public.
   sound beat or a better visual idea make a moment unforgettable?
 - Write `review/picture_gate_rN.md` (issue → time and scene → fix), fix, render the next round, review again. One cut
   per round: collect every fix first, never re-render to fix one thing mid-review.
+- **Caught by an outside reviewer after our own gate passed (titan-warned, 29 DEC 2026), so now ours to check:**
+  - *Two versions of one object* (first and second hull): every photograph, model and page of either carries its name on screen in ≥ 38 px, and no line about one sits over a picture of the other.
+  - *A photograph taken out of a PDF* can be stretched or squashed by the page: compare its shape with the original file from the agency before it goes in.
+  - *A finding that clears people* is read to its last word against the neighbouring findings ("or any other personnel" sat beside a finding of negligence); the page on screen shows the whole sentence.
+  - *Room tone under real testimony* sits at about -42 dB; at -31 dB both reviewers heard it as music.
+  - *Colour tags:* `ffprobe` must report `bt709` for matrix, primaries and transfer (`colorSpace: 'bt709'` in `render_shards.mjs`); without the tag a TV may guess wrong.
 - Independent reviews of the cut (§14.5) and the forensic review (§14.4).
 
 ### 14.2a Catalogue distinctness, before every release (2026-11-06)
