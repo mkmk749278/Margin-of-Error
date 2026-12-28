@@ -326,9 +326,9 @@ const ShotBridge: React.FC = () => {
 	const out = lead(f, wf(201, 'next') + 90, 60);
 	return (
 		<AbsoluteFill style={{opacity: vis(f, CUT.bridge, CUT.end + 40, 24, 30)}}>
-			<FallingSub width={W} height={H} cam={{pos: [7.5, 4.4, 24], look: [-3.6, -2.6, 0], fov: 34}} fall={f * 0.03} deep={0.75} lamps={0.9} pitch={-8 + 1.5 * Math.sin(f / 80)} roll={1.5 * Math.sin(f / 95)} />
+			<FallingSub width={W} height={H} cam={{pos: [7.5, 4.4, 24], look: [-6.6, -2.2, 0], fov: 34}} fall={f * 0.03} deep={0.75} lamps={0.9} pitch={-8 + 1.5 * Math.sin(f / 80)} roll={1.5 * Math.sin(f / 95)} />
 			<Illustration />
-			<div style={{position: 'absolute', left: 96, top: 170, width: FIG.w * s, height: FIG.h * s, overflow: 'hidden', opacity: show * (1 - 0.25 * out), boxShadow: '0 30px 80px rgba(0,0,0,0.6)', transform: `scale(${(0.985 + 0.00004 * (f - CUT.trace)).toFixed(4)})`}}>
+			<div style={{position: 'absolute', left: 96, top: 170, width: FIG.w * s, height: FIG.h * s, overflow: 'hidden', opacity: show, filter: `brightness(${(1 - 0.3 * out).toFixed(3)})`, boxShadow: '0 30px 80px rgba(0,0,0,0.6)', transform: `scale(${(0.985 + 0.00004 * (f - CUT.trace)).toFixed(4)})`}}>
 				<Img src={media('pages/roi_p285.jpg')} style={{position: 'absolute', left: -FIG.x * s, top: -FIG.y * s, width: 1870 * s, height: 2420 * s}} />
 				<div style={{position: 'absolute', left: (1285 - 165 - FIG.x) * s, top: (760 - 165 - FIG.y) * s, width: 330 * s, height: 330 * s, borderRadius: '50%', border: `8px solid ${colors.red}`, opacity: bang, transform: `scale(${(1.5 - 0.5 * bang).toFixed(3)})`}} />
 			</div>
@@ -336,7 +336,7 @@ const ShotBridge: React.FC = () => {
 				<Pop f={f} at={wf(200, 'dive')} style={{left: 0, top: 0}}><Chip text="DIVE 80 · 15 JUL 2022" size={44} /></Pop>
 				<div style={{position: 'absolute', left: 0, top: 78, opacity: strain}}><Chip text="STRAIN GAUGE GROUP 4" size={32} tone={colors.ink} /></div>
 			</div>
-			<div style={{position: 'absolute', left: 520, top: 924, opacity: show, ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.78)', padding: '4px 12px'}), whiteSpace: 'nowrap'}}>{`${ROI}FIG. 261`}</div>
+			<div style={{position: 'absolute', left: 640, top: 926, opacity: show, ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.78)', padding: '4px 12px'}), whiteSpace: 'nowrap'}}>{`${ROI}FIG. 261`}</div>
 			<div style={{position: 'absolute', right: 96, top: 64, opacity: out, fontFamily: 'Inter', fontWeight: 800, fontSize: 44, letterSpacing: 10, color: colors.ink}}>MARGIN OF ERROR</div>
 		</AbsoluteFill>
 	);

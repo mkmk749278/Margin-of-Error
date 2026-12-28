@@ -138,8 +138,8 @@ const ShotDays: React.FC = () => {
 						const key = n === 6 || (n === 26 && env > 0.5);
 						return (
 							<div key={n} style={{width: cell, height: 300, borderRight: '2px solid #bdb7a8', background: key ? colors.amber : past ? '#e3d4b2' : undefined, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'}}>
-								<div style={{fontFamily: 'Inter', fontWeight: 700, fontSize: 104, color: '#1a1f26'}}>{n}</div>
-								<div style={T(28, {color: '#4a4538'})}>FEB</div>
+								<div style={{fontFamily: 'Inter', fontWeight: 700, fontSize: 104, color: colors.void}}>{n}</div>
+								<div style={T(28, {color: colors.void})}>FEB</div>
 							</div>
 						);
 					})}
@@ -408,10 +408,10 @@ const ShotBadge: React.FC = () => {
 					<div style={{position: 'absolute', left: 420, top: 26, width: 200, height: 26, borderRadius: 13, background: '#0a0d12'}} />
 					{/* the title plate turns over on each new name */}
 					<div style={{position: 'absolute', left: 50, top: 110, width: 940, height: 230, background: '#16323b', transform: `rotateX(${(turn - face).toFixed(2)}deg)`, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 10px 24px rgba(0,0,0,0.35)'}}>
-						<span style={{fontFamily: 'Inter', fontWeight: 800, fontSize: 84, letterSpacing: 2, color: '#f3f4f6', whiteSpace: 'nowrap'}}>{word}</span>
+						<span style={{fontFamily: 'Inter', fontWeight: 800, fontSize: 84, letterSpacing: 2, color: colors.ink, whiteSpace: 'nowrap'}}>{word}</span>
 					</div>
 					<div style={{position: 'absolute', left: 50, top: 400, width: 940, height: 180, border: `6px solid ${glow > 0.02 ? '#b45309' : '#8d8674'}`, background: `rgba(245,158,11,${(0.12 + 0.5 * glow).toFixed(3)})`, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: 0.25 + 0.75 * paid}}>
-						<span style={T(96, {fontWeight: 700, color: '#1a1f26'})}>PAID</span>
+						<span style={T(96, {fontWeight: 700, color: colors.void})}>PAID</span>
 					</div>
 				</div>
 			</AbsoluteFill>

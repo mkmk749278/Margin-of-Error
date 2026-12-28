@@ -309,7 +309,7 @@ export const act1: SceneDef[] = [
 	{id: 'room', from: CUT.room, to: CUT.clip + 12, C: ShotRoom},
 	{id: 'L0', from: CUT.clip, to: CUT.sea + 12, C: ShotL0},
 	{id: 'sea', from: CUT.sea, to: CUT.fall + 14, C: ShotSea},
-	{id: 'fall', from: CUT.fall, to: CUT.search + 14, C: ShotFall, cues: [{frame: wf(3, 'imploded'), sfx: 'metal_snap_sub', gainDb: -14}]},
+	{id: 'fall', from: CUT.fall, to: CUT.search + 14, C: ShotFall},
 	{id: 'search', from: CUT.search, to: CUT.line + 12, C: ShotSearch},
 	{id: 'line', from: CUT.line, to: CUT.canada + 14, C: () => <ShotLine from={CUT.line} to={CUT.canada} />, cues: [{frame: wf(6, 'list'), sfx: 'relay_click', gainDb: -12}]},
 	{id: 'canada', from: CUT.canada, to: CUT.line2 + 14, C: ShotCanada},
