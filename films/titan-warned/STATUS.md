@@ -1,7 +1,8 @@
-# Titan, the undelivered email: status (27 DEC 2026)
+# Titan, the undelivered email: status (28 DEC 2026)
 
-**Waiting for: the owner's voice recordings**, blocks 1 to 3 of `vo/vo_blocks.md`, as MP3s in the chat or Drive `titan-warned/vo/`. None there on 27 DEC, 9:40 PM IST.
-Block 3 is the version of 26 DEC (new closing lines).
+**All three voice blocks are recorded (28 DEC).** First check: `vo/audio_check.md`, nothing to re-record found so far; the full audio gate is open.
+**This needs a session on the "Full" cloud environment** (Drive, the speech model, the record sites). The built-in environment reaches GitHub only: it can dispatch
+workflows but can't read their artifacts.
 
 ## Done
 - Treatment v2, titles and thumbnails approved by the owner (25 DEC); thumbnails remade 26 DEC by Claude and Gemini (`brief.md`).
@@ -10,13 +11,17 @@ Block 3 is the version of 26 DEC (new closing lines).
 - Hearing clips cut list (`scenes/hearing_clips.md`), footage in Drive, record pages (`render_media.sh`; copy in Drive `titan-warned/render-media/pages/`).
 - Picture plan for every paragraph: `scenes/picture_plan.md`.
 
+- **3D builds, first version (28 DEC):** `remotion/sub3d.tsx` (the submersible from outside, falling) and `remotion/mailrack.tsx` (the mail log as a post rack with one
+  empty slot; originals stay, copies go down, as an email does). Checks: compositions `TwSubCheck`, `TwRackCheck`. Labels and word cues come with the scenes.
+  **Still to check:** the submersible's outside shape against the report's own photographs (drawn without them, so ILLUSTRATION and no dimensions).
+
 ## Next, in order
-1. `vo_review.py` on block 1, then 2 and 3; Resemble Enhance and the A/B check; Gemini `audio-audit`.
+1. Takes to Drive `titan-warned/vo/raw/`; `vo_review.py` (medium.en) and `rhotic_check.py` on all three blocks; Resemble Enhance and the A/B check; Gemini `audio-audit`.
 2. `vo_timing.py`, `word_align.py`: measured words.
-3. The 3D submersible and the mail log can be built before the voice; every other scene waits for measured words.
+3. Scenes on the measured words, from `scenes/picture_plan.md`.
 4. Release day: T75 (the Commandant's final response) and T39 read again; the first film's end screen should point here.
 
 ## Open
 - The API account is on ElevenLabs' free plan (10,000 characters, narration 13,700), so the session can't generate the voice. ElevenLabs says free-plan audio has no
   commercial licence; the owner was told on 27 DEC and may record from another account.
-- Work moved to branch `claude/project-thread-sh4jq5`; the earlier branch is PR #216.
+- Branches are stacked: PR #216, then #218, then this one (`claude/project-thread-6adljp`). Merge in that order.
