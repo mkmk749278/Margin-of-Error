@@ -3,6 +3,9 @@
 **28 DEC 2026, 7:00 PM IST: script v6 is recorded (two blocks) and the film is re-cut to it: 11:40, seven parts (`remotion/scenes/act1-7.tsx`), timing measured on the takes.**
 - Block 1 passes every check. **Block 2 drifts to a British accent from its start to "Titan went back down."** (`rhotic_check.py` fails it; from "On June eighteenth" it passes). The owner was asked
   for a re-take of that part, twice, with a two-paragraph lead-in that is cut off. The timing in git is therefore provisional from Act V on.
+- Re-take 1 (8:30 PM IST): 99.2% of the words, but British throughout (2,305 Hz, 12%). Not used. Asked again as `vo/retake_v6_A.txt` and `vo/retake_v6_B.txt`, each twice; everything up to "sent to."
+  is lead-in and is cut off. A runs to "the complaint was closed.", B from "In April twenty nineteen" to "Titan went back down."
+- 720p round 1: `review/r1_v6_measured.md`. Round 2 waits for the voice.
 - **When the re-take is in:** `vo_review`, `rhotic_check`, cut the lead-in, splice, then `vo_timing` > `film_timing` > `word_align` > `beats_auto` > `sync_audit` > `sound/make_mix.py` >
   `sound/export_cues.ts` > `mix_film` > `youtube/make_srt.py`, and render only the blocks that moved.
 - Enhancement runs on Kaggle (two GPU sessions at most on the account; `tools/kaggle/enhance.py` now says when a job is refused).

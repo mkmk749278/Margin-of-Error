@@ -878,6 +878,13 @@ words under 2,000 Hz; the British takes 2,150-2,210 Hz with 22-35%). A re-take i
 paragraph of lead-in that was American in the first take, and cut back to the pause at the joint; a short standalone
 block of regulatory history drifted. Ask for two takes of a re-take and keep the one the check passes.
 *Why:* the first re-take cost an audit round and a second recording because only the ear could hear the accent.
+**A lead-in is no guarantee (28 DEC 2026):** a 3-minute re-take led in by two paragraphs that were American in the
+first take came back British from its first word (2,305 Hz, 12%). The accent looks chosen when a generation starts and
+mostly stays; ElevenLabs documents no setting that locks it, and advises short pieces. So a re-take goes out as pieces
+of about 2 to 3 minutes, each generated twice, each led in by the film's own opening with `[American accent]` in front of it. The
+tag (experimental, may be spoken) is allowed only there, because the lead-in is cut off. Whether the tag helps is not
+yet known: write the result here. Run `rhotic_check.py` on every take the moment it arrives.
+
 ### 7.8 Checks before the owner hears a narration
 1. Fact gate: every factual line maps to a confirmed or attributed `claims.csv` row.
 2. Fairness pass (§9.6).
