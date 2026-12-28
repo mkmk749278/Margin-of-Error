@@ -51,7 +51,7 @@ def sentences(block: str) -> list[str]:
     out = []
     for para in block.split("\n\n"):
         para = para.strip()
-        for s in re.split(r"(?<=[.?!])(?<![ .][A-Z]\.)\s+(?=(?:\[[^\]]*\]\s*)*[A-Z0-9])", para):  # not after an initial (N. Chandrasekaran)
+        for s in re.split(r"(?<=[.?!])(?<![ .][A-Z]\.)(?<!\bMr\.)(?<!\bMs\.)(?<!\bDr\.)(?<!\bMrs\.)\s+(?=(?:\[[^\]]*\]\s*)*[A-Z0-9])", para):  # not after an initial or a title (Mr. Rush)
             if TAG.sub("", s).strip():
                 out.append(s.strip())
     return out

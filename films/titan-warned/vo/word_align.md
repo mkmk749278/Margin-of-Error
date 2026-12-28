@@ -1,0 +1,84 @@
+# Word alignment: titan-warned
+
+2352 words measured. Shift from the old estimates: median 68 ms, 90th percentile 194 ms, max 974 ms.
+
+## Words to check by ear (score under 0.35)
+- 0.84s `twenty` score 0.0: In February twenty eighteen, America's workplace safety agency emailed the Unite
+- 1.46s `eighteen,` score 0.0: In February twenty eighteen, America's workplace safety agency emailed the Unite
+- 37.75s `a` score 0.25: The next year, OceanGate's name did reach the Coast Guard, on a list of cases.
+- 66.31s `twenty` score 0.0: In January twenty eighteen, he inspected the first Titan submersible, and listed
+- 66.67s `eighteen,` score 0.0: In January twenty eighteen, he inspected the first Titan submersible, and listed
+- 70.45s `twenty-six` score 0.292: In January twenty eighteen, he inspected the first Titan submersible, and listed
+- 122.75s `sixth` score 0.115: Lochridge filed on the sixth of February.
+- 161.56s `to` score 0.183: The email was addressed to someone at the Coast Guard who used to have the job o
+- 244.91s `twenty` score 0.024: In twenty twelve, two Coast Guard offices, in Miami and in San Francisco, told t
+- 245.25s `twelve,` score 0.022: In twenty twelve, two Coast Guard offices, in Miami and in San Francisco, told t
+- 291.16s `one` score 0.006: At the time, Coast Guard policy limited certified passenger submersibles to one 
+- 291.34s `hundred` score 0.0: At the time, Coast Guard policy limited certified passenger submersibles to one 
+- 291.62s `and` score 0.002: At the time, Coast Guard policy limited certified passenger submersibles to one 
+- 291.74s `fifty` score 0.001: At the time, Coast Guard policy limited certified passenger submersibles to one 
+- 301.38s `twenty` score 0.001: In early twenty seventeen, OceanGate announced trips to the Titanic at one hundr
+- 301.70s `seventeen,` score 0.003: In early twenty seventeen, OceanGate announced trips to the Titanic at one hundr
+- 305.01s `one` score 0.001: In early twenty seventeen, OceanGate announced trips to the Titanic at one hundr
+- 305.15s `hundred` score 0.0: In early twenty seventeen, OceanGate announced trips to the Titanic at one hundr
+- 305.43s `and` score 0.0: In early twenty seventeen, OceanGate announced trips to the Titanic at one hundr
+- 305.57s `five` score 0.001: In early twenty seventeen, OceanGate announced trips to the Titanic at one hundr
+- 305.91s `thousand,` score 0.013: In early twenty seventeen, OceanGate announced trips to the Titanic at one hundr
+- 306.63s `one` score 0.0: In early twenty seventeen, OceanGate announced trips to the Titanic at one hundr
+- 306.75s `hundred` score 0.0: In early twenty seventeen, OceanGate announced trips to the Titanic at one hundr
+- 307.05s `and` score 0.001: In early twenty seventeen, OceanGate announced trips to the Titanic at one hundr
+- 307.17s `twenty-nine` score 0.0: In early twenty seventeen, OceanGate announced trips to the Titanic at one hundr
+- 458.70s `thirteen` score 0.033: In December, in the Bahamas, Stockton Rush took that first hull down, alone, to 
+- 459.41s `thousand` score 0.177: In December, in the Bahamas, Stockton Rush took that first hull down, alone, to 
+- 460.71s `three` score 0.003: In December, in the Bahamas, Stockton Rush took that first hull down, alone, to 
+- 460.97s `thousand` score 0.004: In December, in the Bahamas, Stockton Rush took that first hull down, alone, to 
+- 461.47s `nine` score 0.0: In December, in the Bahamas, Stockton Rush took that first hull down, alone, to 
+- 461.79s `hundred` score 0.0: In December, in the Bahamas, Stockton Rush took that first hull down, alone, to 
+- 462.33s `thirty-nine` score 0.001: In December, in the Bahamas, Stockton Rush took that first hull down, alone, to 
+- 502.55s `twenty` score 0.0: In April twenty nineteen, Mr. Rush took three more people down in that same hull
+- 503.91s `nineteen,` score 0.016: In April twenty nineteen, Mr. Rush took three more people down in that same hull
+- 507.94s `twelve` score 0.026: In April twenty nineteen, Mr. Rush took three more people down in that same hull
+- 508.38s `thousand` score 0.066: In April twenty nineteen, Mr. Rush took three more people down in that same hull
+- 508.92s `three` score 0.021: In April twenty nineteen, Mr. Rush took three more people down in that same hull
+- 509.22s `hundred` score 0.058: In April twenty nineteen, Mr. Rush took three more people down in that same hull
+- 531.56s `twenty` score 0.117: But in twenty eighteen, while his complaint sat in a queue, people were already 
+- 531.92s `eighteen,` score 0.067: But in twenty eighteen, while his complaint sat in a queue, people were already 
+- 533.98s `queue,` score 0.072: But in twenty eighteen, while his complaint sat in a queue, people were already 
+- 576.55s `twenty` score 0.0: In July twenty eighteen, while Lochridge was waiting, its office in Washington S
+- 576.93s `eighteen,` score 0.0: In July twenty eighteen, while Lochridge was waiting, its office in Washington S
+- 588.12s `twenty` score 0.0: In February twenty twenty, its engineers refused to certify an OceanGate submers
+- 588.47s `twenty,` score 0.0: In February twenty twenty, its engineers refused to certify an OceanGate submers
+- 603.86s `twenty` score 0.015: In twenty twenty-one, Titan began diving to the Titanic from Saint John's, Newfo
+- 604.18s `twenty-one,` score 0.013: In twenty twenty-one, Titan began diving to the Titanic from Saint John's, Newfo
+- 614.12s `twenty` score 0.008: Canada's Transportation Safety Board found that in twenty nineteen and twenty tw
+- 614.44s `nineteen` score 0.001: Canada's Transportation Safety Board found that in twenty nineteen and twenty tw
+- 615.21s `twenty` score 0.031: Canada's Transportation Safety Board found that in twenty nineteen and twenty tw
+- 615.51s `twenty,` score 0.027: Canada's Transportation Safety Board found that in twenty nineteen and twenty tw
+- 644.82s `twenty` score 0.0: In July twenty twenty-one, Canada's fisheries department sent an observer out on
+- 645.16s `twenty-one,` score 0.0: In July twenty twenty-one, Canada's fisheries department sent an observer out on
+- 692.61s `twenty` score 0.0: One more message, in May twenty twenty-one, was wrong.
+- 692.95s `twenty-one,` score 0.0: One more message, in May twenty twenty-one, was wrong.
+- 706.46s `twenty` score 0.002: The authorities there told investigators that the company had asked about it, in
+- 706.78s `nineteen,` score 0.0: The authorities there told investigators that the company had asked about it, in
+- 715.62s `twenty` score 0.002: By the end of twenty twenty-two, Titan had reached the Titanic thirteen times.
+- 715.94s `twenty-two,` score 0.001: By the end of twenty twenty-two, Titan had reached the Titanic thirteen times.
+- 724.38s `eighteenth` score 0.056: On the eighteenth of June, twenty twenty-three, about eleven thousand feet down,
+- 725.44s `twenty` score 0.0: On the eighteenth of June, twenty twenty-three, about eleven thousand feet down,
+- 725.76s `twenty-three,` score 0.0: On the eighteenth of June, twenty twenty-three, about eleven thousand feet down,
+- 727.04s `eleven` score 0.309: On the eighteenth of June, twenty twenty-three, about eleven thousand feet down,
+- 727.54s `thousand` score 0.319: On the eighteenth of June, twenty twenty-three, about eleven thousand feet down,
+- 729.24s `three` score 0.004: On the eighteenth of June, twenty twenty-three, about eleven thousand feet down,
+- 729.50s `thousand` score 0.008: On the eighteenth of June, twenty twenty-three, about eleven thousand feet down,
+- 729.99s `three` score 0.002: On the eighteenth of June, twenty twenty-three, about eleven thousand feet down,
+- 730.23s `hundred` score 0.005: On the eighteenth of June, twenty twenty-three, about eleven thousand feet down,
+- 817.58s `twenty` score 0.0: In twenty twenty-four, before the board reported, Osha said it had promptly refe
+- 817.88s `twenty-four,` score 0.0: In twenty twenty-four, before the board reported, Osha said it had promptly refe
+- 865.41s `twenty` score 0.0: As of late October twenty twenty-six, the Coast Guard's final response to that b
+- 865.79s `twenty-six,` score 0.0: As of late October twenty twenty-six, the Coast Guard's final response to that b
+- 872.44s `twenty` score 0.0: In April twenty twenty-six, Transport Canada published its requirements for pass
+- 873.48s `twenty-six,` score 0.0: In April twenty twenty-six, Transport Canada published its requirements for pass
+- 878.37s `twenty-sixth` score 0.005: On the twenty-sixth of February, twenty eighteen, at one forty-four in the after
+- 879.05s `of` score 0.18: On the twenty-sixth of February, twenty eighteen, at one forty-four in the after
+- 879.81s `twenty` score 0.0: On the twenty-sixth of February, twenty eighteen, at one forty-four in the after
+- 880.17s `eighteen,` score 0.0: On the twenty-sixth of February, twenty eighteen, at one forty-four in the after
+- 881.49s `forty-four` score 0.002: On the twenty-sixth of February, twenty eighteen, at one forty-four in the after

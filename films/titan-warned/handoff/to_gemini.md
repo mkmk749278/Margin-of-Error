@@ -1,59 +1,41 @@
 ---
 repo: Margin-of-Error
 slug: titan-warned
-task_type: narration-review
-created_ist: 2026-12-25 22:44 IST
+task_type: audio-audit
+created_ist: 2026-12-28 11:44 IST
 return_path: titan-warned/handoff/from_gemini.md
 ---
 
-# Request for Gemini: narration-review (Part 1) and media-scout (Part 2), titan-warned
-
-One reply in two parts. Part 1 first.
+# Request for Gemini: audio-audit, titan-warned
 
 ## Files in Drive to inspect
-- `narration.md`: the full narration as the voice will read it (attached). About 2,330 words plus five hearing clips in the witnesses' own voices, about 16 to 17 minutes (version 2, after an independent fact and fairness pass)
-- `claims.csv`: every fact with its source record and exact quote (attached).
-- `treatment.md`: the approved treatment and beat sheet (attached).
-This request replaces an earlier copy of 22:44 IST: use only the files attached here.
-
-**The case:** in February 2018 the US workplace safety agency emailed the Coast Guard about OceanGate, the company behind the Titan submersible. The Coast
-Guard's own 2025 report found the email was not received. Titan imploded on 18 JUN 2023.
-**Locked package:** "Titan: The 2018 Email the Coast Guard Never Received" with thumbnail `UNDELIVERED` (an envelope sinking past a submersible).
+Everything you need is in this request and the files linked at the end. Read the project brief (GEMINI.md) first, then these.
+- **The film:** the paper trail behind the Titan submersible. In February 2018 the US workplace safety agency emailed the Coast Guard about
+  OceanGate; the Coast Guard's own report found the email was not received. Narration about 14½ minutes, voice "Marcus - Baritone (Stoic)" on
+  ElevenLabs (Eleven v4, stability Natural). Five short hearing clips are cut in later; the narrator does not read them.
+- **Takes, three MP3 files under 10 MB**, in the film's folder `Margin-of-Error/titan-warned/vo/raw/`:
+  - Block 1, 7:28: https://drive.google.com/file/d/1VulSiU19qND3DWtvi-0T5cXlcfR6LSck/view
+  - Block 2, 6:38: https://drive.google.com/file/d/18LbsUGBW8W3ZLFawCEgTneGdud8I-9k6/view
+  - Block 3, 0:45: https://drive.google.com/file/d/1aEK0QAd8m93wC8KMC4NwYUvEu3TuUtxk/view (only from 0:31, "There was another warning", is used)
+- **Script:** `vo_blocks.md`, attached, with the blocks exactly as recorded. "Lockridge" is a respelling of Lochridge for the voice.
+  "N - T - S - B" is read letter by letter; "Osha" is read as a word ("OH-shuh").
+- **What we measured already, so you can spend your time on listening:** every word and number matches the script (speech-to-text, each flag
+  re-checked). The American "r" is kept in all three. Pace is 166, 161 and 173 words a minute (162 over the used part of block 3); the pauses
+  after exhibits are lengthened in the edit, so a short pause at a sentence end is not a fault.
+- These are the raw takes. The enhanced versions don't exist yet; there is no A/B in this request.
 
 ## Specific checks requested
-### Part 1: the narration, as five viewers
-A US airline pilot, a UK civil engineer, a Canadian finance analyst, someone who has watched two big Titan films, and a casual US viewer on a TV.
-1. Do the first three sentences keep the title's promise? Is there a new hook by 0:30?
-2. Where would each viewer stop watching? Quote the line, and give the smallest fix using only rows in claims.csv.
-3. Any line that sounds like commentary, outrage or an AI script; any US body not explained for UK viewers; any line a listener would mishear.
-4. Does anyone (the CEO who died, the two agencies, the Canadian ministry, the fired director) come out worse or better than claims.csv supports?
-5. Is it clear that the 2018 complaint was about the first hull, and that no report says the email would have saved anyone?
-6. Length: name any paragraph that drags. Don't propose cutting a line that gives a party's own answer: those are there for fairness.
-7. Scores 1-10 per viewer: watch to the end, trust, subscribe. Then `verdict: APPROVED` or `verdict: CHANGES` with a numbered list.
+Listen to every file in full against the script. The voice is clinical, precise, understated, never dramatic.
+1. Wrong, skipped, repeated or added words; every number, date and acronym read as scripted.
+2. Names and places, with how each sounded: Lochridge, OceanGate, Osha, Stockton Rush, Paul-Henri Nargeolet, Shahzada Dawood, Suleman Dawood,
+   Hamish Harding, Newfoundland, Miami, Cyclops One.
+3. The five names of the people who died (block 2, "Stockton Rush. Paul-Henri Nargeolet..."): respectful, even, no odd stress?
+4. Delivery: uptalk, vocal fry or whisper, breathiness, swallowed endings, robotic or glitchy spots, clicks, a change of accent, loudness or room
+   between files.
+5. Block 1 is the fastest we have used. Name any sentence where a listener would lose a fact because it goes by too quickly.
+6. Any sentence that sounds like blame or sarcasm where the script is neutral.
+7. Re-take list (exact sentences, in order of importance) and a keep list (5 best moments). Scores 1-10: clarity, naturalness, authority, pace,
+   consistency. Timestamps as mm:ss within the named file.
 
-### Part 2: real footage and photos
-1. Find the official recordings, whole videos only: the Coast Guard's Titan hearing of SEPTEMBER 2024, day of 17 SEP (David Lochridge) and and 27 SEP (a former Coast Guard Reserve member): we already have clips of both, so only extra views of the room and the board; the Coast Guard's AUG 2025 report release; Coast Guard recovery and St. John's footage;
-   the Transportation Safety Board of Canada's JUNE 2026 report release; NTSB material on Titan.
-2. Real footage of places and things, public domain or Creative Commons: Coast Guard headquarters in Washington, the US Department of Labor building, Seattle and Everett waterfront,
-   St. John's harbour, a government office mail room or in-tray, the federal court in Norfolk, Virginia, deep-sea water column shots (NOAA Ocean Exploration).
-3. For each: URL, publisher, length, licence, which beat it serves, the credit line, and how you know it shows what it says. Name whole videos, not timestamps.
-4. One click-to-copy Termux line for the whole videos, in exactly this form:
-   curl -sL https://raw.githubusercontent.com/mkmk749278/Margin-of-Error/main/scripts/termux_fetch_to_drive.sh | bash -s -- titan-warned "URL" "URL"
-Never victims' faces, no reposts, no AI-generated images or video. OceanGate's own promotional footage only as a lead, not for use.
-
-## Claude's reply, round 1 (2026-12-26 14:17 IST)
-# One new line to agree: the spoken bridge at the end of the second Titan film
-
-Everything else in the narration is final and agreed. This one line is new. It follows the lesson "the film ends on a bridge: one spoken line into the next film, with 15-20 s of end-screen space".
-
-The film's last line: "Now, the board says, there is someone on duty to read it." Then a 2 second hold. Then, over the end-screen picture:
-
-"There was another warning, and no person wrote it. Eleven months before the end, Titan's hull changed, and its own sensors recorded it. That is the next file to open."
-
-It leads to our first Titan film (https://www.youtube.com/watch?v=OdV_50qoRRk), about the strain recorded on dive 80, 15 July 2022.
-
-1. Do you agree with the line as written? If not, give your exact wording, at most 35 words. Facts can't go past the record: the monitoring system recorded an acoustic event and a strain change on that dive (US Coast Guard report, 4 August 2025, pages 283-284 of the PDF).
-2. Does it weaken the film's last line? If so, would you use a longer hold, or no spoken bridge at all?
-3. Is the first Titan film the right destination, or would you send these viewers to the Alaska 1282 film (https://www.youtube.com/watch?v=2IEMyDxu4yU)?
-
-A short answer is enough: verdict APPROVED or CHANGES, with the wording.
+Answer with numbered findings, then `verdict: APPROVED` (all usable as they are) or `verdict: CHANGES` (the exact re-takes). Ask first
+(`verdict: QUESTION`) if a file doesn't open.
