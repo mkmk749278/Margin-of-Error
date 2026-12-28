@@ -1,7 +1,8 @@
-# Voice check, blocks 1 and 2 (28 DEC 2026): FIRST PASS, the audio gate is still open
+# Voice check, blocks 1 to 3 (28 DEC 2026): FIRST PASS, the audio gate is still open
 
 Takes: the owner's uploads of 28 DEC, 128 kbps mono. Copies in the project's files, `titan-warned/vo/`; not yet in Drive `titan-warned/vo/raw/`.
-**Block 3 has not arrived** (five spare lines and the closing bridge; the bridge is always used).
+**Block 3** (five spare lines and the closing bridge): 44.6 s, every word matched in both passes (132 of 132), -24.2 LUFS, peak -4.9 dBFS, no clipping, median pitch 96 Hz.
+It is the fastest take: the bridge runs well over 160 wpm. Ask Gemini in the `audio-audit` whether the bridge needs one slower re-take; the spare lines may never be used.
 
 | | Block 1 | Block 2 |
 |---|---|---|

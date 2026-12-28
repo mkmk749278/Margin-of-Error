@@ -1,6 +1,6 @@
 # Titan, the undelivered email: status (28 DEC 2026)
 
-**Blocks 1 and 2 are recorded (28 DEC); block 3 is still to come.** First check: `vo/audio_check.md`, nothing to re-record found so far; the full audio gate is open.
+**All three voice blocks are recorded (28 DEC).** First check: `vo/audio_check.md`, nothing to re-record found so far; the full audio gate is open.
 **This needs a session on the "Full" cloud environment** (Drive, the speech model, the record sites). The built-in environment reaches GitHub only: it can dispatch
 workflows but can't read their artifacts.
 
