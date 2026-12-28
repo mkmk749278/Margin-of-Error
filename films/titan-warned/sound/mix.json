@@ -1,5 +1,5 @@
 {
- "_doc": "Mix plan for scripts/mix_film.py (PLAYBOOK §12); clips, music and silences are written by make_mix.py from vo/timing.json (film 699.98 s). Music is silent under every hearing clip (real testimony), after 'This one was not', from 'failed' to the last of the five names, and after 'May have'; the room tone stays, so there is never digital silence. No effect sits on the implosion.",
+ "_doc": "Mix plan for scripts/mix_film.py (PLAYBOOK §12); clips, music and silences are written by make_mix.py from vo/timing.json (film 690.38 s). Music is silent under every hearing clip (real testimony), after 'This one was not', from 'failed' to the last of the five names, and after 'May have'; the room tone stays, so there is never digital silence. No effect sits on the implosion.",
  "target_lufs": -14.0,
  "max_tp": -1.0,
  "voice": {
@@ -28,12 +28,12 @@
   },
   {
    "file": "assets/clips/L2.wav",
-   "frame": 21994,
+   "frame": 21887,
    "lufs": -14.3
   },
   {
    "file": "assets/clips/L4.wav",
-   "frame": 23510,
+   "frame": 23338,
    "lufs": -14.3
   }
  ],
@@ -95,7 +95,7 @@
   {
    "file": "assets/music/fx03_boardroom.wav",
    "start": 346.22,
-   "end": 430.78,
+   "end": 427.15,
    "rms_db": -25,
    "fade_in": 4,
    "fade_out": 4,
@@ -103,8 +103,8 @@
   },
   {
    "file": "assets/music/fx04_cascade.wav",
-   "start": 427.78,
-   "end": 549.63,
+   "start": 424.15,
+   "end": 540.04,
    "rms_db": -26,
    "fade_in": 4,
    "fade_out": 4,
@@ -112,8 +112,8 @@
   },
   {
    "file": "assets/music/fx08_countdown.wav",
-   "start": 546.63,
-   "end": 553.35,
+   "start": 537.04,
+   "end": 543.76,
    "rms_db": -27,
    "fade_in": 3,
    "fade_out": 4,
@@ -121,8 +121,8 @@
   },
   {
    "file": "assets/music/fx09_aftermath.wav",
-   "start": 570.12,
-   "end": 633.36,
+   "start": 560.53,
+   "end": 623.77,
    "rms_db": -27,
    "fade_in": 5,
    "fade_out": 4,
@@ -130,8 +130,8 @@
   },
   {
    "file": "assets/music/fx05_verdict.wav",
-   "start": 630.36,
-   "end": 682.9,
+   "start": 620.77,
+   "end": 673.31,
    "rms_db": -25,
    "fade_in": 3,
    "fade_out": 4,
@@ -139,8 +139,8 @@
   },
   {
    "file": "assets/music/fx10_signoff.wav",
-   "start": 679.9,
-   "end": 699.97,
+   "start": 670.31,
+   "end": 690.37,
    "rms_db": -25,
    "fade_in": 4,
    "fade_out": 4,
@@ -164,23 +164,23 @@
    "why": "real testimony, clip M1"
   },
   {
-   "start": 366.27,
-   "end": 377.17,
+   "start": 364.49,
+   "end": 375.39,
    "why": "real testimony, clip L2"
   },
   {
-   "start": 391.53,
-   "end": 398.63,
+   "start": 388.67,
+   "end": 395.77,
    "why": "real testimony, clip L4"
   },
   {
-   "start": 552.97,
-   "end": 570.62,
+   "start": 543.36,
+   "end": 561.03,
    "why": "the hull fails; the five names"
   },
   {
-   "start": 630.02,
-   "end": 631.26,
+   "start": 620.44,
+   "end": 621.67,
    "why": "after 'May have'"
   }
  ],

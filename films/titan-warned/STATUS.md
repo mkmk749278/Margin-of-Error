@@ -1,13 +1,10 @@
 # Titan, the undelivered email: status (28 DEC 2026)
 
-**28 DEC 2026, 7:00 PM IST: script v6 is recorded (two blocks) and the film is re-cut to it: 11:40, seven parts (`remotion/scenes/act1-7.tsx`), timing measured on the takes.**
-- Block 1 passes every check. **Block 2 drifts to a British accent from its start to "Titan went back down."** (`rhotic_check.py` fails it; from "On June eighteenth" it passes). The owner was asked
-  for a re-take of that part, twice, with a two-paragraph lead-in that is cut off. The timing in git is therefore provisional from Act V on.
-- Re-take 1 (8:30 PM IST): 99.2% of the words, but British throughout (2,305 Hz, 12%). Not used. Asked again as `vo/retake_v6_A.txt` and `vo/retake_v6_B.txt`, each twice; everything up to "sent to."
-  is lead-in and is cut off. A runs to "the complaint was closed.", B from "In April twenty nineteen" to "Titan went back down."
-- 720p round 1: `review/r1_v6_measured.md`. Round 2 waits for the voice.
-- **When the re-take is in:** `vo_review`, `rhotic_check`, cut the lead-in, splice, then `vo_timing` > `film_timing` > `word_align` > `beats_auto` > `sync_audit` > `sound/make_mix.py` >
-  `sound/export_cues.ts` > `mix_film` > `youtube/make_srt.py`, and render only the blocks that moved.
+**28 DEC 2026, 9:20 PM IST: the voice is complete.** Block 1, then `retake_v6_A` and `retake_v6_B` (both American by `rhotic_check`: 1,796 Hz / 77% and 1,766 Hz / 89%; words 100% and 99.8%),
+then block 2 from "On June eighteenth". Joined with 0.7 s at the first joint; every piece within 0.6 dB, gain-matched. The film is 11:30 (41,423 frames), timed on this voice; 0 of 150 sentences fail the cue audit.
+- The accent slipped twice on the long re-take and held on both short pieces that opened with the film's first lines and `[American accent]` (PLAYBOOK §7.7a).
+- Enhancement on Kaggle is pending; until then the mix uses the raw takes. `enhanced_vo.py` keeps every word on its frame, so the picture doesn't change.
+- 720p round 1: `review/r1_v6_measured.md`. Round 2: `titan-warned_v6_720p_r2.mp4`.
 - Enhancement runs on Kaggle (two GPU sessions at most on the account; `tools/kaggle/enhance.py` now says when a job is refused).
 - Then: 720p, measured review, Gemini audio-audit and cut-audit, the forensic review in a fresh session, 4K, package.
 - Everything about v5 below (takes, cues, cuts, picture plan by paragraph) is superseded.

@@ -68,15 +68,18 @@ def main() -> None:
     a.add_argument("--lambd", type=float, default=0.1)
     a.add_argument("--tau", type=float, default=0.5)
     a.add_argument("--gpu", default="NvidiaTeslaT4", help="the P100 is retired (28 DEC 2026)")
+    a.add_argument("--user", default="", help="Kaggle account name; saves the listing call, which is rate limited (429)")
     o = a.parse_args()
     from kaggle.api.kaggle_api_extended import KaggleApi
 
     api = KaggleApi()
     api.authenticate()
-    mine = api.kernels_list(mine=True, page_size=1) or api.dataset_list(mine=True)
-    if not mine:
-        sys.exit("cannot read the account name from Kaggle")
-    user = mine[0].ref.split("/")[0]
+    user = o.user
+    if not user:
+        mine = api.kernels_list(mine=True, page_size=1) or api.dataset_list(mine=True)
+        if not mine:
+            sys.exit("cannot read the account name from Kaggle")
+        user = mine[0].ref.split("/")[0]
     files = sorted(p for p in pathlib.Path(o.indir).iterdir() if p.suffix.lower() in (".mp3", ".wav", ".flac"))
     if not files:
         sys.exit(f"no audio in {o.indir}")

@@ -882,8 +882,8 @@ block of regulatory history drifted. Ask for two takes of a re-take and keep the
 first take came back British from its first word (2,305 Hz, 12%). The accent looks chosen when a generation starts and
 mostly stays; ElevenLabs documents no setting that locks it, and advises short pieces. So a re-take goes out as pieces
 of about 2 to 3 minutes, each generated twice, each led in by the film's own opening with `[American accent]` in front of it. The
-tag (experimental, may be spoken) is allowed only there, because the lead-in is cut off. Whether the tag helps is not
-yet known: write the result here. Run `rhotic_check.py` on every take the moment it arrives.
+tag (experimental, may be spoken) is allowed only there, because the lead-in is cut off. Result the
+same evening: both pieces came back American from start to end (1,796 Hz, 77%; 1,766 Hz, 89%) in one generation each. Run `rhotic_check.py` on every take the moment it arrives.
 
 ### 7.8 Checks before the owner hears a narration
 1. Fact gate: every factual line maps to a confirmed or attributed `claims.csv` row.
