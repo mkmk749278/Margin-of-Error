@@ -77,7 +77,7 @@ const ShotFall: React.FC = () => {
 	return (
 		<AbsoluteFill style={{opacity: vis(f, CUT.fall, CUT.article, 20, 16)}}>
 			<FallingSub width={W} height={H} cam={mixCam({pos: [7, 5.4, 17], look: [2.4, 0.2, 0], fov: 34}, {pos: [6, 7.5, 21], look: [2.8, 0.4, 0], fov: 34}, smooth((f - CUT.fall) / (failed - CUT.fall)))} fall={drift} deep={0.2 + 0.8 * smooth(d * 1.3)} lamps={(0.4 + 0.6 * d) * (1 - gone)} pitch={-12 + 1.2 * Math.sin(f / 70)} o={1 - gone} />
-			{f < CUT.names ? <Illustration /> : null}
+			{f < CUT.names ? <><Illustration /><HullTag text="THE SECOND HULL" style={{left: 520}} /></> : null}
 			<div style={{position: 'absolute', right: 110, bottom: 150, textAlign: 'right', background: 'rgba(10,13,18,0.84)', border: `1px solid ${colors.red}`, padding: '12px 28px', opacity: 1 - lead(f, CUT.names, 24)}}>
 				<Num f={f} keys={[{frame: 0, value: v}]} fmt={(x) => `${comma(x)} ft`} size={110} tone={colors.red} />
 				<div style={T(56, {fontWeight: 700, color: colors.ink, opacity: lead(f, wf(118, 'down'), 16)})}>3,363 m</div>
@@ -240,7 +240,7 @@ const ShotOsha: React.FC = () => <Statement {...DOL} from={CUT.osha} to={CUT.mis
 /** What a statement says, one line at a time, each on its own word. */
 const Said: React.FC<{lines: {at: number; text: string}[]}> = ({lines}) => {
 	const f = useCurrentFrame();
-	return <>{lines.map((l, i) => <Pop key={l.text} f={f} at={l.at} until={lines[i + 1] ? lines[i + 1].at - 14 : undefined} style={{left: 96, bottom: 150}}><Chip text={l.text} size={48} tone={colors.ink} /></Pop>)}</>;
+	return <>{lines.map((l, i) => <Pop key={l.text} f={f} at={l.at} until={lines[i + 1] ? lines[i + 1].at - 14 : undefined} style={{right: 96, bottom: 150}}><Chip text={l.text} size={44} tone={colors.ink} /></Pop>)}</>;
 };
 const ShotMis: React.FC = () => (
 	<Doc src="pages/roi_p329.jpg" from={CUT.mis} to={CUT.negl} pushTo={wf(139, 'found')} focus={{x: 260, y: 1230, w: 1400, h: 190}} hl={[

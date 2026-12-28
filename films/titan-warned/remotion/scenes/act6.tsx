@@ -73,7 +73,7 @@ const ShotLight: React.FC = () => {
 	const f = useCurrentFrame();
 	const on = wf(92, 'light');
 	const saw = wf(92, 'saw');
-	const x = interpolate(f, [on - 6, wf(92, 'lining'), wf(92, 'crack')], [40, 58, 66], {...clamp, easing: ease.camera});
+	const x = interpolate(f, [on - 6, wf(92, 'lining'), wf(92, 'crack')], [50, 60, 66], {...clamp, easing: ease.camera});
 	const y = interpolate(f, [on - 6, wf(92, 'lining'), wf(92, 'crack')], [40, 46, 51], {...clamp, easing: ease.camera});
 	const r = interpolate(f, [on - 50, on + 16, saw, wf(92, 'crack') + 24], [12, 20, 24, 150], clamp);
 	return (
@@ -81,7 +81,8 @@ const ShotLight: React.FC = () => {
 			<Photo src={media('photos/hull1_2019.jpg')} iw={1800} ih={2400} from={CUT.light} to={CUT.told} frame={[[0, 700, 1800], [420, 830, 1330]]} ring={{x: 1330, y: 1225, rx: 330, ry: 385, at: wf(92, 'crack')}} credit="" creditStyle={{display: 'none'}} />
 			<AbsoluteFill style={{background: `radial-gradient(circle at ${x.toFixed(1)}% ${y.toFixed(1)}%, rgba(255,226,170,0.10) 0%, rgba(4,6,9,0) ${(r * 0.55).toFixed(1)}%, rgba(4,6,9,0.8) ${r.toFixed(1)}%)`}} />
 			<HullTag text="THE FIRST HULL" />
-			<div style={{position: 'absolute', right: 96, bottom: 64, ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.78)', padding: '4px 12px'})}}>PHOTOGRAPHED LATER · USCG / DVIDS · CIRCLE: WHERE THE CRACK WAS GROUND OUT</div>
+			<div style={{position: 'absolute', right: 96, bottom: 64, ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.78)', padding: '4px 12px'})}}>PHOTOGRAPHED LATER · USCG / DVIDS</div>
+			<div style={{position: 'absolute', right: 96, bottom: 112, opacity: lead(f, wf(92, 'crack'), 12), ...T(30, {color: colors.amber, background: 'rgba(10,13,18,0.85)', padding: '4px 12px'})}}>CIRCLE: WHERE THE CRACK WAS GROUND OUT</div>
 			<Pop f={f} at={wf(92, 'month')} until={wf(93, 'director') - 14} style={{left: 96, bottom: 150}}>
 				<Chip text="29 MAY 2019" size={46} />
 			</Pop>
@@ -193,6 +194,7 @@ const ShotFacts: React.FC = () => {
 		<AbsoluteFill style={{opacity: vis(f, CUT.facts, CUT.back, 14, 12)}}>
 			<FallingSub width={W} height={H} cam={cam} fall={f * 0.012} deep={0.12} lamps={0.5} pitch={0} />
 			<Illustration />
+			<HullTag text="THE SECOND HULL" style={{left: 520}} />
 			{facts.map((x, i) => (
 				<Pop key={x.text} f={f} at={x.at} style={{left: 96, top: 720 + i * 78}}>
 					<Chip text={x.text} size={44} />
@@ -303,6 +305,7 @@ const ShotBang: React.FC = () => {
 				{d >= 0 ? <div style={{position: 'absolute', left: W / 2 - 900 * ring, top: H / 2 - 900 * ring, width: 1800 * ring, height: 1800 * ring, borderRadius: '50%', border: `${(14 * (1 - ring)).toFixed(1)}px solid ${colors.amber}`, opacity: 0.8 * (1 - ring)}} /> : null}
 			</AbsoluteFill>
 			<Illustration />
+			<HullTag text="THE SECOND HULL" style={{left: 520}} />
 			<Pop f={f} at={wf(111, 'july')} style={{left: 96, bottom: 150}}><Chip text="DIVE 80 · 15 JUL 2022" size={48} /></Pop>
 			<Pop f={f} at={bang} style={{left: 96, bottom: 236}}><Chip text="A LOUD BANG" size={72} tone={colors.red} /></Pop>
 		</AbsoluteFill>
@@ -317,6 +320,7 @@ const ShotFrame: React.FC = () => {
 		<AbsoluteFill style={{opacity: vis(f, CUT.frame, CUT.found, 12, 12)}}>
 			<FallingSub width={W} height={H} cam={mixCam({pos: [-6.4, -1.6, 12.5], look: [0, -0.1, 0], fov: 34}, {pos: [-2.2, -2.2, 11], look: [0, -0.4, 0], fov: 34}, k)} fall={-f * 0.02} deep={0.12} lamps={0.2} pitch={2 + 2.2 * tween(f, s - 4, s + 16, 0, 1, ease.camera)} />
 			<Illustration />
+			<HullTag text="THE SECOND HULL" style={{left: 520}} />
 			<Pop f={f} at={wf(112, 'company')} style={{left: 96, bottom: 150}}><Chip text="THE COMPANY: IT SHIFTED IN ITS FRAME" size={44} tone={colors.ink} /></Pop>
 		</AbsoluteFill>
 	);
@@ -349,8 +353,8 @@ const ShotSame: React.FC = () => {
 				</div>
 			</div>
 			<div style={{position: 'absolute', left: 965, top: 0, width: 955, height: H, overflow: 'hidden', background: '#10161d'}}>
-				<Img src={media('photos/delam_hull1.jpg')} style={{position: 'absolute', left: -8 * s, top: (H - 627 * s) / 2 + 20, width: 1950 * s, height: 627 * s}} />
-				<div style={{position: 'absolute', left: 28 * s, top: (H - 627 * s) / 2 + 20 + 240 * s, width: 276 * s * word, height: 10, background: colors.amber}} />
+				<Img src={media('photos/delam_hull1.jpg')} style={{position: 'absolute', left: -8 * s, top: (H - 627 * s) / 2 - 50, width: 1950 * s, height: 627 * s}} />
+				<div style={{position: 'absolute', left: 28 * s, top: (H - 627 * s) / 2 - 50 + 240 * s, width: 276 * s * word, height: 10, background: colors.amber}} />
 			</div>
 			<HullTag text="SECOND HULL · JULY 2022" />
 			<HullTag text="FIRST HULL · TRIMMED END" style={{left: 1061}} />
@@ -368,6 +372,7 @@ const ShotDown: React.FC = () => {
 		<AbsoluteFill style={{opacity: vis(f, CUT.down, CUT.end, 14, 24)}}>
 			<FallingSub width={W} height={H} cam={mixCam({pos: [5, 7, 15], look: [0, 0.2, 0], fov: 34}, {pos: [4, 13, 24], look: [0, -2.4, 0], fov: 34}, smooth(k))} fall={f * 0.09} deep={0.2 + 0.8 * k} lamps={0.4 + 0.6 * k} pitch={-14} />
 			<Illustration />
+			<HullTag text="THE SECOND HULL" style={{left: 520}} />
 		</AbsoluteFill>
 	);
 };

@@ -100,10 +100,10 @@ const ShotPile: React.FC = () => {
 		<AbsoluteFill style={{opacity: vis(f, CUT.pile, CUT.backlog, 12, 12)}}>
 			<Pile width={W} height={H} cam={cam} land={LAND2.map((t) => (f - (t - 20)) / 22)} />
 			<Tag cam={cam} n={0} text="HIS COMPLAINT" o={1} tone={colors.amber} />
-			<Pop f={f} at={wf(81, 'weeks')} style={{right: 130, top: 170}}>
+			<Pop f={f} at={wf(81, 'weeks')} style={{right: 96, top: 120}}>
 				<Chip text="7 WEEKS LATER: NOT STARTED" size={44} />
 			</Pop>
-			<Pop f={f} at={LAND2[10]} style={{right: 130, top: 250}}>
+			<Pop f={f} at={LAND2[10]} style={{right: 96, top: 200}}>
 				<Chip text="11 OLDER CASES" size={52} tone={colors.ink} />
 			</Pop>
 			<Illustration />
@@ -196,9 +196,9 @@ const ShotClosed: React.FC = () => {
 			<Pop f={f} at={c + 2} style={{left: 96, bottom: 130}}>
 				<Chip text="13 DEC 2018 · WITHDRAWN" size={52} tone={colors.red} />
 			</Pop>
-			<Pop f={f} at={c + 62} style={{left: 96, top: 170}}><Chip text="LOCHRIDGE SAYS OSHA THEN TOLD THE COAST GUARD AGAIN" size={44} /></Pop>
-			<Pop f={f} at={c + 160} style={{left: 96, top: 250}}><Chip text="THE COAST GUARD'S SEARCH LISTS NO SUCH MESSAGE" size={44} tone={colors.ink} /></Pop>
-			<div style={{position: 'absolute', right: 96, bottom: 64, opacity: lead(f, c + 62, 12), ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.78)', padding: '4px 12px'})}}>MBI EXHIBIT CG-082 · COAST GUARD REPORT, P. 142</div>
+			<Pop f={f} at={c + 36} style={{left: 96, top: 170}}><Chip text="LOCHRIDGE: OSHA TOLD THE COAST GUARD AGAIN" size={44} /></Pop>
+			<Pop f={f} at={c + 104} style={{left: 96, top: 250}}><Chip text="COAST GUARD SEARCH: NO SUCH MESSAGE LISTED" size={44} tone={colors.ink} /></Pop>
+			<div style={{position: 'absolute', right: 96, bottom: 64, opacity: lead(f, c + 2, 12), ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.78)', padding: '4px 12px'})}}>MBI EXHIBIT CG-082 · COAST GUARD REPORT, P. 142</div>
 			<Illustration />
 		</AbsoluteFill>
 	);

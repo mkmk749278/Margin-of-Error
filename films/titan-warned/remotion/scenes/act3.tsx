@@ -152,7 +152,7 @@ const ShotThree: React.FC = () => {
 				</div>
 			</div>
 			<Pop f={f} at={wf(41, 'hull')} style={{left: 96, bottom: 120}}><Chip text="NO HULL" size={52} tone={colors.red} /></Pop>
-			<Pop f={f} at={wf(41, 'titanic')} style={{left: 390, bottom: 120}}><Chip text="NO TITANIC" size={52} tone={colors.red} /></Pop>
+			<Pop f={f} at={wf(41, 'titanic') - 14} style={{left: 390, bottom: 120}}><Chip text="NO TITANIC" size={52} tone={colors.red} /></Pop>
 			<div style={{position: 'absolute', right: 96, bottom: 64, ...T(26, {color: colors.ink, background: 'rgba(10,13,18,0.78)', padding: '4px 12px'})}}>{`${ROI}FIG. 117`}</div>
 		</AbsoluteFill>
 	);
