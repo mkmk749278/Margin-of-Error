@@ -48,4 +48,4 @@ Enhanced on Kaggle, laid on the unchanged timing (`enhanced_vo.py`: 47 of 47 str
 | 100 ms windows over 8 dB off | 2 of 2,682 | 1 of 2,501 |
 
 Words (medium.en): the script, apart from spellings and numerals; the skipped stretch (9:00 to 9:25) was read again on its own and matches in both.
-The mix exists in both versions. The raw one, which Gemini approved, goes under the master; the enhanced one replaces it only if Gemini hears both and says it is at least as good.
+**Gemini heard both (29 DEC 2026): APPROVED, use the enhanced voice** (`review/gemini_audio-audit_v6enh.md`): no artefact, clearer on a TV and a phone, as even at the joints. The enhanced mix goes under the master.
