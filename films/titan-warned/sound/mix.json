@@ -1,5 +1,5 @@
 {
- "_doc": "Mix plan for scripts/mix_film.py (PLAYBOOK §12); clips, music and silences are written by make_mix.py from vo/timing.json (film 699.43 s). Music is silent under every hearing clip (real testimony), after 'This one was not', from 'failed' to the last of the five names, and after 'May have'; the room tone stays, so there is never digital silence. No effect sits on the implosion.",
+ "_doc": "Mix plan for scripts/mix_film.py (PLAYBOOK §12); clips, music and silences are written by make_mix.py from vo/timing.json (film 700.43 s). Music is silent under every hearing clip (real testimony), after 'This one was not', from 'failed' to the last of the five names, and after 'May have'; the room tone stays, so there is never digital silence. No effect sits on the implosion.",
  "target_lufs": -14.0,
  "max_tp": -1.0,
  "voice": {
@@ -131,7 +131,7 @@
   {
    "file": "assets/music/fx05_verdict.wav",
    "start": 624.67,
-   "end": 678.36,
+   "end": 679.36,
    "rms_db": -25,
    "fade_in": 3,
    "fade_out": 4,
@@ -139,8 +139,8 @@
   },
   {
    "file": "assets/music/fx10_signoff.wav",
-   "start": 675.36,
-   "end": 699.42,
+   "start": 676.36,
+   "end": 700.42,
    "rms_db": -25,
    "fade_in": 4,
    "fade_out": 4,

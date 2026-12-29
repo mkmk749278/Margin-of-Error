@@ -51,5 +51,5 @@
 - 557.39s `fifty-eight.` score 0.004: Hamish Harding, fifty-eight.
 - 560.05s `forty-eight.` score 0.224: Shahzada Dawood, forty-eight.
 - 562.88s `nineteen.` score 0.018: And Suleman Dawood, nineteen.
-- 658.92s `twenty` score 0.087: In twenty eighteen, a man reported signs of layers coming apart in a hull.
-- 659.29s `eighteen,` score 0.048: In twenty eighteen, a man reported signs of layers coming apart in a hull.
+- 659.92s `twenty` score 0.087: In twenty eighteen, a man reported signs of layers coming apart in a hull.
+- 660.29s `eighteen,` score 0.048: In twenty eighteen, a man reported signs of layers coming apart in a hull.

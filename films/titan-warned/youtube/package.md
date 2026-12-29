@@ -35,7 +35,7 @@ The hull he warned about was not the hull that failed; the company built a secon
 8:31 The loud bang of July 2022
 9:00 18 June 2023
 9:36 Would that email have saved them?
-10:51 What has changed since
+10:52 What has changed since
 
 SOURCES
 US Coast Guard Marine Board of Investigation, report on the loss of the submersible Titan (August 2025), with its exhibits and hearing transcripts: https://www.news.uscg.mil/News-by-Region/Headquarters/Titan-Submersible/
@@ -67,5 +67,5 @@ If you have ever reported a safety problem at work: did anyone tell you what hap
 ## Studio checklist
 - Captions: `titan-warned.en.srt` (English)
 - Altered or synthetic content: No. Made for kids: No. Category: Education
-- End screen: the first Titan film, Subscribe
+- End screen: one video card (the first Titan film) at right under the channel name, over the submersible; Subscribe below it, above the ILLUSTRATION label. Nothing over the chart
 - Release date: the owner's word

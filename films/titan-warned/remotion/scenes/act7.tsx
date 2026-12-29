@@ -267,6 +267,7 @@ const ShotCompany: React.FC = () => {
 		<AbsoluteFill>
 			<Clip src="footage/everett_shore.mp4" from={CUT.company} to={CUT.since} at={5} z0={1.0} z1={1.1} credit="EVERETT, WASHINGTON · BRIGHT2026 · CC BY" />
 			<Pop f={f} at={wf(140, 'oceangate')} style={{left: 96, top: 80}}><Chip text="OCEANGATE'S STATEMENT · AUG 2025" size={40} tone={colors.ink} /></Pop>
+			<Said lines={[{at: wf(140, 'condolences'), text: 'CONDOLENCES TO THE FAMILIES'}, {at: wf(140, 'cooperating'), text: 'COOPERATING WITH THE INVESTIGATION'}]} />
 		</AbsoluteFill>
 	);
 };
