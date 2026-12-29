@@ -1,107 +1,117 @@
-# West Reading: narration v2 (22 DEC 2026), APPROVED by the owner 22 DEC 2026
+# West Reading: narration v3 (29 DEC 2026)
 
-**What this is:** the full narration as Marcus will read it. It follows treatment v2 (owner-approved 22 DEC 2026), the
-locked promise and the opening (`opening.md`, promise check re-run after the fairness fixes: PASS). Since v1 it has had
-the audience review (`review/audience_review_v1_check.md`) and the fairness pass at max
-(`review/fairness_v1_check.md`: 24 narration fixes, every point checked against the record). 2504 words: about
-16:00–16:45 with the holds. Voice text: `vo.txt` (`vo_lint` passes). Every sentence sits on a confirmed
-`claims.csv` row (W01–W69, 66 confirmed). The three `claim` rows (W12 and W13, the allegations, and W18) are said as
-allegations or not used.
-
-**Length:** about 16½ minutes, up from about 14, inside the 14–18 band. The fairness fixes added what each side's record
-says for itself: UGI's answer and what it has done since, Palmer's actions, the regulator's response, and the workers who
-asked and were not told to leave. Each addition is a new fact and none is filler.
-
-**Locked promise:** a retired, still-connected 1982 gas fitting, rated for a maximum ground temperature of 100°F, cracked
-after steam from a corroded pipe 15 inches above it heated the ground. Where it is paid:
-- the crack, 100°F and 15 inches in the first 12 seconds;
-- "retired ... still full of gas" at about 0:20 and in Act II;
-- the thermometer from Act II, where the intact pipe has "limited capacity" and then the crack changes it;
-- the three witnesses to the heat in Act IV;
-- the missing temperature said plainly;
-- the sign-off on the count one utility made and federal guidance only encourages.
-
-## Signature moments, as written
-1. **The confirm:** "This crack let out the gas that killed seven people."
-2. **The turn:** "In the safety board's account, word of the pipe reached the street. It never reached the system."
-3. **The record turns on our own sum:** "without the crack, the steam pipe had limited capacity to increase the
-   temperature of its surroundings." "Then the pipe failed."
-4. **The witness:** the delivery driver, steam rising from one patch of asphalt: "Only that patch."
-5. **The control:** Building One's tee, the same year and the same plastics, with no cracking.
-6. **The empty reading:** "So there is no number for the heat at the retired tee."
-
-## Still to run
-- Gemini `narration-review`: done, 6 fixes applied (`review/gemini_narration-review_check.md`).
-- Owner approval: given 22 DEC 2026. O1 right of reply: YES (owner, 22 DEC 2026): short factual notes to UGI, R.M. Palmer and the PA PUC about 7 days before release; drafts to the owner for approval before anything is sent; "we asked" in the description.
-- Before release: re-check the docket (mediation, next session February 2027).
+Replaces v2 (kept in `v2/`), which opened on a crack, a fitting and a temperature limit. About 2,000 words, 14 to 15 minutes. Voice text `vo.txt`. Same promise: a retired, still-connected gas fitting, a hot
+steam pipe 15 inches higher, a 100F limit. What changed: it opens on a person in danger, asks one question at a time, and is held together by two people who knew something and had not been trained in what to do.
+**Cut:** the regulators' dispute over inspection reports, the second small crack, Building One's sound joint, the valve timeline, the risk-model detail.
+Fairness and fact pass: 16 corrections (`review/fairness_v3_check.md`).
 
 ## The narration
-This crack let out the gas that killed seven people. The fitting was installed in nineteen eighty-two, and its specifications gave a maximum ground temperature of one hundred degrees Fahrenheit. Fifteen inches above it ran a steam pipe.
+On a Friday afternoon, in a chocolate factory in Pennsylvania, a woman whose job was packing chocolates noticed the smell of gas.
 
-The R - M Palmer chocolate factory, West Reading, Pennsylvania. March twenty-fourth, twenty twenty-three.
+She and the people working beside her said so. A mechanic came in. He could smell it too, and he went to find out where it was coming from. She stayed where she was. She thought that was the rule: wait until a supervisor tells you what to do.
 
-Two years earlier, a utility crew had retired this fitting: capped, and left on the main, still full of gas. That was standard practice. A crewmember recalled being told about the steam pipe. The crews had no procedure for reporting it. Whether the utility knew, the federal investigators found one answer. A state complaint, not yet decided, alleges another.
+Within half an hour, the building exploded. Seven people were killed. She was inside, and she lived.
 
-We read the investigation by the N - T - S - B, America's federal accident investigators, the state's complaint, and the warnings that came before. They describe fifteen inches of soil, a collapsed marker ball, and the heat that went into it.
+That gas had come from under the street, out of a small plastic joint that had been taken out of use two years before, but was still full of gas. And something had been heating the ground around it.
 
-At four forty-two that afternoon, an employee who was off duty called the front desk to report a strong odor outside the buildings. At four forty-seven, the lead mechanic and a line technician looked at the gas meter on Cherry Street. At four fifty-three, the plant manager joined the mechanic there. At four fifty-four, the two of them went into the basement of Building Two.
+This is the story of what was down there. And of two moments when people at work knew something that mattered, and had never been trained in what to do about it.
 
-Many people inside, the N - T - S - B found, had smelled the gas for at least thirteen minutes. Some asked their supervisors what to do, and were not told to leave. No one pulled the fire alarm, and management gave no order to leave. The safety board would spend part of its report on why.
+---
 
-At four fifty-five, Building Two exploded. The plant manager, the lead mechanic and the human resources director were among the seven killed. They had been looking for the leak.
+The factory belonged to a company called R - M Palmer, in the small town of West Reading. It made chocolate candy, in two buildings that faced each other across Cherry Street. Pipes ran under the road from one building to the other. Some carried liquid chocolate. One carried steam, to heat the second building. Remember that one.
 
-Most accounts of West Reading end with that afternoon. This one goes under the street. Why was the gas there at all? Where, in fifteen inches of soil, did the margin of error run out?
+It was March twenty-fourth, twenty twenty-three. The afternoon shift had started at three. By about four thirty, people in Building Two were complaining of the smell. It was so strong that it hurt one man's eyes, and he walked out.
 
-Cherry Street was built in layers. At the bottom lies a steel gas main laid in nineteen eleven. In nineteen eighty-two, the utility, U - G - I, slid a plastic main inside it and abandoned the steel, which was common practice at the time. Off that plastic main, a fitting called a service tee fed gas to Building Two. Above it all, the factory ran private pipes of its own across the street: some carried chocolate, one carried steam. The steam pipe crossed about two feet to one side of the gas fitting, and about fifteen inches above it.
+Across the road, in Building One, people could smell it as well. Some said that they told their supervisor, who later said that she had not smelled it herself. Some remembered being told that they could go home early. But they worried that leaving would count against their attendance, and they stayed.
 
-In February twenty twenty-one, a U - G - I survey found a gas leak in the basement of Building Two, and just outside it. A crew moved the meter and replaced the service line, with a new tee about a foot away. The old one they retired: a cap screwed onto its tower, and the tee left on the main, at full gas pressure. That was U - G - I's standard practice, and common across the industry. The crew tested the capped tee for leaks, and it passed.
+Security cameras recorded what happened next. At four forty-seven, the mechanic was out in the street, looking at the gas meter. At four fifty-three, the plant manager joined him. A minute later, the two of them went down into the basement of Building Two. The human resources director went in through the front door.
 
-The tee is plastic: a material called Aldyl A, with an insert made of an engineering plastic called Delrin. Plastic under steady stress can grow cracks slowly, from the inside, and heat speeds that growth. That is why the specifications for this tee carried one number above the others: a maximum ground temperature of one hundred degrees Fahrenheit.
+They were looking for the leak. No one had pulled the fire alarm. No order to leave had been given.
 
-Hold that line. Every clue in this investigation is measured against it.
+At four fifty-five, Building Two exploded.
 
-Three things drive slow crack growth, the investigators wrote: stress, temperature, and the material itself. A capped tee keeps the full pressure of the main inside its tower, every hour of every day. Operate the plastic outside its specified environment, and its defects grow faster.
+The mechanic, the plant manager and the human resources director were all killed. The woman who packed chocolates had stayed inside with four other workers. All four of them died. She was seriously hurt. So was the man who had walked out. He had not gone far: he was near the front entrance.
 
-The warnings about this plastic were old. In nineteen ninety-eight, the N - T - S - B looked at how America rated plastic gas pipe. It concluded the method may have overstated the strength of much of the pipe made from the nineteen sixties to the early nineteen eighties. Four federal advisory bulletins followed. The one in two thousand two named early DuPont Aldyl A, the same material as the Building Two tee. An update in two thousand seven added tees with Delrin inserts.
+The gas kept feeding the fire for more than an hour. One of the valves the gas company needed to shut had been paved over. Investigators later found that the company had not properly inspected and maintained its valves, and that this delayed the shutoff.
 
-Pipeline operators are required to rank the threats to their own systems. U - G - I's risk models scored early Aldyl A the same as other polyethylene fittings, which, the N - T - S - B wrote, ran counter to federal guidance. A U - G - I study had found one history with these tees: leaking caps, which had not caused serious consequences. Most such failures had been small leaks, the safety board agreed. But the caps, it wrote, were not the only risk the program should have weighed.
+---
 
-Now go back to the day the crew dug up Cherry Street. A U - G - I crewmember later recalled a Palmer employee telling them there was a steam pipe. He did not see the pipe itself. Before digging, U - G - I had called the state's dig-safe line, but the factory's pipes were not on it. The line's own reading of state law did not require them to be. The pipe was not in U - G - I's records, and the crew had no procedure for reporting a private line they had been told about. The N - T - S - B found that had those procedures existed, the threat could have been identified and assessed.
+So where had it come from, the gas that she could smell?
 
-In the safety board's account, word of the pipe reached the street. It never reached the system.
+The job of finding out went to the N - T - S - B, America's federal accident investigators. A month after the explosion, they had Cherry Street dug up, right beside what was left of the building.
 
-There is a second record. In March twenty twenty-six, the enforcement bureau of Pennsylvania's utility regulator filed a complaint against U - G - I. It alleges the utility knew of the factory's lines in nineteen sixty-eight, and again when it installed the plastic main in nineteen eighty-two. It alleges U - G - I's design manual gave no consideration to the operating temperatures of older plastic pipe exposed to outside heat. These are allegations. U - G - I filed an answer, admitting or denying each one, and both sides agreed to mediation, where the case stands in December twenty twenty-six. After the N - T - S - B report, U - G - I said it had fully cooperated, and that it works with customers who run steam lines so both systems can operate safely together.
+About three feet down was the gas main, a plastic pipe thin enough to close your hand around. And on top of it was the joint: a piece of plastic shaped like a letter T, which had once fed gas into Building Two. A crack nearly two inches long ran down its side, and its cap was missing. Gas had been escaping there, moving through the soil, and collecting in the basement. What set it off, nobody could establish.
 
-That bureau belongs to the same state regulator, and the regulator has a record of its own here. During the investigation, it declined to give the N - T - S - B its inspection reports on U - G - I, citing state laws on confidential security information. Under its reading, the safety board was a member of the public. The N - T - S - B revoked its place as a party to the investigation, issued a subpoena, and received the reports more than nine months after it first asked for them. Apart from the reports, the safety board wrote, the regulator had been responsive and had helped the investigation, and it recognized the state's concern for the security of pipeline information. It has since asked Pennsylvania to change those laws, so they no longer apply to the safety board's investigations.
+But that joint was not supposed to be feeding anything. Two years earlier, in February twenty twenty-one, the gas company, U - G - I, had found a leak at the building. Its crew put in a new joint about a foot away, and retired the old one. In the gas business, retired does not mean removed. They had put that cap on it, and left it in the ground, still connected, at full pressure. That is common practice across the industry. And back then, the investigators reasoned, it was not damaged like this.
 
-So how hot did the ground get? Start with the steam pipe intact. According to Palmer, steam ran under Cherry Street at nine pounds per square inch of gauge pressure. At that pressure, steam is two hundred and thirty-seven degrees Fahrenheit. The N - T - S - B modeled an intact pipe, buried in ground at forty and at sixty degrees. Near the tee, the pipe raised the soil temperature by twenty-seven to forty degrees above the surrounding ground. In the safety board's words, without the crack, the steam pipe had limited capacity to increase the temperature of its surroundings.
+So in twenty twenty-one, the old joint was holding. Two years later, it was split open. What had happened to it down there?
 
-Then the pipe failed. A man who delivered chocolate to the factory every day remembered something after the twenty twenty-one job. When it was cold out, he would see steam rising from the patch of asphalt over the twenty twenty-one work. Only that patch. He did not remember it before.
+---
 
-Below the street there, near the crack, the steel steam pipe had corroded to less than a fifth of its original wall. The soil around it had moved, and a crack four inches long was letting steam into the ground. What finally broke it, the N - T - S - B could not determine. The pipe was Palmer's. Its boiler was inspected every year by a contractor and checked every day by Palmer's mechanics. For the pipe under the street, Palmer had no maintenance records, and the corrosion, the safety board wrote, indicated it had not been maintained.
+The explosion had not done this. The crack was there before it, and it had grown slowly. This kind of plastic can do that when it is under constant pressure. Federal warnings going back to two thousand two had said that the older types could crack early. And there is one thing that makes the crack grow much faster. Heat.
 
-The investigators tested the other explanations. The chocolate pipes carried heat tape, but they ran inside a larger conduit, and the N - T - S - B found the tape could not have warmed the ground enough. And Building One had its own service tee from nineteen eighty-two, made of the same plastics. It showed no cracking and no decomposition.
+The specifications for this joint set a limit. The ground around it should be no hotter than one hundred degrees Fahrenheit. That is about thirty-eight Celsius.
 
-No record we read holds a measurement of the ground at Building Two. The investigation could not determine it. But three things in the soil carried evidence of it.
+So had the ground under Cherry Street been hotter than that? The investigators could not work out exactly how hot it had been. But there was a clue, buried right beside the joint.
 
-The first was the gas main itself. Under the new tee, the one fitted in twenty twenty-one, investigators found a crack under half an inch long. Its surfaces showed start-stop bands, which they tied to the plastic expanding and contracting as steam came and went. It was too small to have contributed to the explosion.
+It was a hollow plastic ball. The gas crew had put it there in twenty twenty-one, to help the next crew find the pipe. When the investigators dug it up, its seam had burst from the inside, the way it would if it had been heated. Then it had caved in. In ordinary utility work, they wrote, that is almost never seen.
 
-The second was the retired tee, the one capped in twenty twenty-one. A crack nearly two inches long had opened down its tower. Its insert had decomposed and broken, and its cap was gone, leaving an open path for the gas.
+And one man had noticed something from above. He was a truck driver who delivered chocolate to the factory every day. He remembered the day of that job in twenty twenty-one, because he had to wait for the gas crew to finish. After that, he said, when it was cold out, he would see steam rising from the road. Not from the whole road. Only from the patch where the crew had been working. On the day of the explosion he was there again, making a delivery, and he was seriously hurt.
 
-The third was a plastic marker ball, buried in twenty twenty-one to help the next crew find the line. Its seam had ruptured from pressure inside, the kind heat builds, and the ball had collapsed. Collapsed marker balls, the N - T - S - B wrote, are rarely, if ever, encountered in routine utility work.
+Then the investigators reached the factory's steam pipe. It crossed the road close to the old joint, and a little above it. It was steel, and it was badly rusted. Near one spot, more than eighty percent of the metal was gone. And there, it had cracked. The crack was four inches long.
 
-So there is no number for the heat at the retired tee. The safety board's words for it are significantly elevated.
+The steam inside that pipe was at about two hundred and thirty-seven degrees Fahrenheit, going by the pressure the factory reported. That is hotter than boiling water. An undamaged pipe would have warmed the ground only so far, the investigators calculated. A cracked one let the steam straight into the soil.
 
-Gas left the cracked tower, moved through the soil, and entered the basement of Building Two where the chocolate-pipe conduits came in. What ignited it is unknown.
+The rust had left the pipe weak, and the soil around it had moved. What finally broke it, they could not say. The gas crew had dug close by in twenty twenty-one, but nobody found that this was the cause.
 
-Reading firefighters half a mile away heard the blast and came on their own. A deputy chief saw flames more than forty feet high, rising out of the rubble. At about five o'clock, the fire department called U - G - I. A U - G - I mechanic arrived about five nineteen, and closed his first valve at about five thirty. The next valve on his list had been paved over, and the investigation found no evidence U - G - I knew. Nearby stood a water valve that, for a reason the investigation could not determine, wore a gas cover. The gas was not isolated until about six fifteen, an hour and twenty minutes after the explosion. The delay came after the blast. The safety board found that U - G - I had not effectively inspected and maintained its valves, and that this led to the delay.
+So that, they concluded, is what happened under the street. The factory's pipe cracked. Its steam heated the ground. And the heat broke down the gas company's old plastic joint, until it let the gas out.
 
-The N - T - S - B's probable cause names the degraded tee, and the steam escaping from Palmer's corroded, unmarked and cracked pipe. Behind the crack, it names soil movement and Palmer's lack of awareness of the pipe's corrosion. Behind the leak, U - G - I's lack of awareness of the pipe itself, which left its integrity program's evaluation incomplete. And behind the severity, Palmer's insufficient emergency procedures and training: employees did not understand the hazard, and did not leave. Palmer's chief executive told investigators employees were empowered to evacuate. But some employees told the safety board they stayed because leaving would count against their attendance, and a survivor from Building Two thought they were to wait for a supervisor's instructions. Since the explosion, Palmer has put gas alarms in all its buildings, replaced its basement gas heaters, and begun yearly safety training in English and Spanish. The safety board has asked it to make its gas procedure tell everyone to leave at once. Palmer has said that not a day goes by that it does not remember the colleagues and friends it lost.
+---
 
-Osha, the federal workplace safety agency, proposed penalties of about forty-four thousand dollars against Palmer. Palmer called the citations legally and factually unsupported, and contested them. In the settlement, Palmer agreed to a gas-leak procedure and training, which the agreement says were not required of it before the accident. The state's complaint seeks about two point six million dollars from U - G - I, the federal maximum for a related series of violations. One record is an allegation, in mediation as of December twenty twenty-six. The other is a safety investigation, which finds causes, not fault. By federal law, no part of its report can be used as evidence in a civil suit for damages.
+All of this was in the ground right outside the building where she worked. Did anybody know?
 
-The N - T - S - B asked the federal pipeline regulator for an advisory bulletin, encouraging operators to take a one-time inventory of every plastic asset in ground that runs hot. The bulletin came in January twenty twenty-six, and the safety board accepted it as meeting its recommendation. It reminds operators that the integrity rules already require them to weigh threats like heat. Advisory bulletins are not rules, and they impose no new obligations.
+Go back to that day in February twenty twenty-one, with the road open and the gas crew at work. As one of the crew later remembered it, somebody from the factory came over and told them that there was a steam pipe in the ground.
 
-After the explosion, U - G - I gave the safety board an estimate of how much of this plastic remained in its system. Of more than six hundred and seventeen thousand active service lines, about one in seven, more than eighty-six thousand, may be Aldyl A. So may more than six thousand retired ones. The total number of retired lines, of any material, is listed in that table as unknown. These are service lines, counted by material and date. The table does not say which lie near heat. Since the explosion, U - G - I has begun recording where its retired tees lie, and fixing these tees when its crews uncover them. It also went looking for customers running steam lines underground. It contacted thirty-four, and found fourteen locations that needed a closer look. At five of them, older plastic was involved. By the end of June twenty twenty-five, it reported, it had fixed four of those five.
+That is the first of those two moments. Two years before the explosion, a gas worker was told about the pipe.
 
-The fitting was rated for a hundred degrees. No record we read holds a measurement of the ground around it. Since the explosion, one utility has gone looking for steam lines near its plastic, customer by customer. Federal guidance encourages every other operator to make a count like it. It does not require one.
+He never saw it himself. The crew finished the job. And the news stopped with them. U - G - I had a team whose job was to look for dangers to its gas pipes, and that team was never told. The company had never trained its crews to report a thing like that, or told them to.
+
+Before the job, the company had asked the state's dig-safe service what was buried there. The steam pipe was not on its list, and the N - T - S - B says that the factory was not required to put it there.
+
+And the factory? It had its boiler checked every day. But for the steam pipe under the road, it had no maintenance records at all. The investigators found that it did not know how badly the pipe had rusted.
+
+So the factory did not know that its pipe was failing. And at the gas company, a crew had been told that the pipe was there, but the team that looked for dangers had not.
+
+That is what the federal investigators found. But there is one thing that Pennsylvania's own gas regulator sees differently: when the gas company first knew. Its enforcement staff allege that U - G - I knew the factory's pipes were there as early as nineteen sixty-eight. Nobody has ruled on that. U - G - I has answered it, and the two sides are in mediation.
+
+About that day in twenty twenty-one, though, the finding is plain. If the crew had been given a way to report what they heard, the N - T - S - B found, the danger could have been recognized, and something could have been done.
+
+---
+
+Now go back to the second moment. The woman in the factory, and the smell.
+
+Many of the people in Building Two had known about it for at least thirteen minutes. That was probably enough time for the workers to get out, the investigators found, if somebody had pulled the fire alarm.
+
+So why did nobody pull it?
+
+The factory had an emergency handbook. It covered fire, floods and power failures. It had the gas company's phone number in it. It did not say what to do if you smelled gas. There were fire drills every year, but workers told the investigators that they had never been trained for a gas leak. The people running the company had thought that the risk of one was low.
+
+Palmer's chief executive said that employees were empowered to leave. But some had asked their supervisors what to do, and were not told to evacuate. And the woman in Building Two thought that she had to wait.
+
+With no plan for a gas leak, the N - T - S - B found, even management did not know to clear the building. The three who went to look for the leak were killed.
+
+There were no gas alarms in either building. An alarm could have warned people, the N - T - S - B found, and they would likely have left. And because Palmer had not prepared its people, the investigators concluded, the accident was worse than it had to be.
+
+---
+
+Since the explosion, Palmer has put gas alarms in all of its buildings, and it trains its workers every year, in English and in Spanish. It has a procedure for gas leaks now. Its agreement with federal workplace inspectors says that it had not been required to have one before. The N - T - S - B asked it to go further, and tell everyone simply to leave at once. Palmer has said that not a day goes by when it does not remember the colleagues and friends it lost.
+
+U - G - I now tells its crews to report steam pipes. It went looking for other customers who might have them underground, and found five places where a steam pipe was a threat to its older plastic. By the middle of twenty twenty-five, it said, four had been fixed.
+
+But that is one gas company. It alone estimates that more than eighty-six thousand of its working gas lines may be made of this older plastic. In January twenty twenty-six, as the N - T - S - B had asked, the government encouraged every gas company in America to make a list of its plastic pipes in hot ground. It is advice. It is not an order.
+
+In twenty twenty-one, somebody from the factory told a gas crew that there was a steam pipe in the ground. The crew had never been trained in what to do with that.
+
+Two years later, a woman smelled gas at work, and said so. She had never been trained in what to do, either.
+
+So she waited.
