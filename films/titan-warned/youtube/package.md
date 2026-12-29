@@ -66,6 +66,6 @@ If you have ever reported a safety problem at work: did anyone tell you what hap
 
 ## Studio checklist
 - Captions: `titan-warned.en.srt` (English)
-- Altered or synthetic content: No. Made for kids: No. Category: Education
+- Altered or synthetic content: No. Made for kids: No. Category: Science & Technology
 - End screen: one video card (the first Titan film) at right under the channel name, over the submersible; Subscribe below it, above the ILLUSTRATION label. Nothing over the chart
-- Release date: the owner's word
+- Release: scheduled for 31 DEC 2026, 2 PM US Eastern (12:30 AM IST, 1 JAN 2027), https://youtu.be/fMBsZo8cvIA
