@@ -100,7 +100,7 @@ Palmer's chief executive said that employees were empowered to leave. But some h
 
 With no plan for a gas leak, the N - T - S - B found, even management did not know to clear the building. The three who went to look for the leak were killed.
 
-There were no gas alarms in either building. An alarm could have warned people, the N - T - S - B found, and they would likely have left. And because Palmer had not prepared its people, it concluded, the accident was worse than it had to be.
+There were no gas alarms in either building. An alarm could have warned people, the N - T - S - B found, and they would likely have left. And because Palmer had not prepared its people, the investigators concluded, the accident was worse than it had to be.
 
 ---
 

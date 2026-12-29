@@ -2,7 +2,7 @@
 
 Voice: "Marcus - Baritone(Stoic)" · Model: Eleven v4 · Stability Natural (0.50) · Similarity 0.80
 
-Four blocks, each its own take, cut at the act turns. Blocks 2 to 4 start with the film's first two paragraphs again, which keep the voice American; that lead-in is cut off afterwards. `West Redding` is a respelling for the voice only. Save each as `west-reading_vo_bNN.mp3`.
+Four blocks, each its own take, cut at the act turns. Blocks 2 to 4 start with the film's first two paragraphs again, which keep the voice American; that lead-in is cut off afterwards. If the voice says the words "American accent" aloud, leave it: we cut that too. `West Redding` is a respelling for the voice only. Save each as `west-reading_vo_bNN.mp3`.
 
 ## Block 1 of 4 · 2,738 characters · save as `west-reading_vo_b01.mp3`
 
@@ -70,7 +70,7 @@ The rust had left the pipe weak, and the soil around it had moved. What finally 
 So that, they concluded, is what happened under the street. The factory's pipe cracked. Its steam heated the ground. And the heat broke down the gas company's old plastic joint, until it let the gas out.
 ```
 
-## Block 3 of 4 · 3,568 characters · save as `west-reading_vo_b03.mp3`
+## Block 3 of 4 · 3,583 characters · save as `west-reading_vo_b03.mp3`
 
 ```
 [American accent] On a Friday afternoon, in a chocolate factory in Pennsylvania, a woman whose job was packing chocolates noticed the smell of gas.
@@ -107,7 +107,7 @@ Palmer's chief executive said that employees were empowered to leave. But some h
 
 With no plan for a gas leak, the N - T - S - B found, even management did not know to clear the building. The three who went to look for the leak were killed.
 
-There were no gas alarms in either building. An alarm could have warned people, the N - T - S - B found, and they would likely have left. And because Palmer had not prepared its people, it concluded, the accident was worse than it had to be.
+There were no gas alarms in either building. An alarm could have warned people, the N - T - S - B found, and they would likely have left. And because Palmer had not prepared its people, the investigators concluded, the accident was worse than it had to be.
 ```
 
 ## Block 4 of 4 · 1,759 characters · save as `west-reading_vo_b04.mp3`
