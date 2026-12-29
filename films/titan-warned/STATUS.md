@@ -1,6 +1,6 @@
 # Titan, the undelivered email: status (28 DEC 2026)
 
-**29 DEC 2026, 7:30 AM IST: cut approved by Gemini and Claude; 4K master rendering** (11:40, 42,026 frames), `titan-warned_v6_4k.mp4`. Checks: `review/gemini_cut-audit_r4_check.md`, `review/fallback_cut_r4.md`.
+**29 DEC 2026, 7:30 AM IST: cut approved by Gemini and Claude; 4K master DONE and measured** (`review/master_v6_4k.md`), `titan-warned_v6_4k.mp4`, 11:40. Left: the release date (the owner), then upload and the Shorts plan. Checks: `review/gemini_cut-audit_r4_check.md`, `review/fallback_cut_r4.md`.
 
 **29 DEC 2026, 12:05 AM IST: round 4 of the 720p cut** (`titan-warned_v6_720p_r4.mp4`, 11:39, 41,966 frames). Both reviews of round 3 are answered in `review/forensic_v6_r3_check.md`; one clause was cut out of
 sentence 139 (no re-take), about 30 shots rebuilt, the room under the witnesses at -42 dB, 127 of 127 claims confirmed, fairness `review/fairness_v6_r4.md` (nothing MUST), fresh listener PASS on the final words.

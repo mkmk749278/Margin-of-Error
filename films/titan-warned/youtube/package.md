@@ -1,6 +1,6 @@
 # YouTube package: Titan, the undelivered email
 
-Made from script v6 on 28 DEC 2026. **Before upload:** check the chapters against the uploaded cut, read T75 and T39 again (STATUS.md), and send the description through the fairness check with the cut's forensic review.
+Made from script v6, checked against the 4K master on 29 DEC 2026 (11:40). **On release day:** read T75 and T39 again (STATUS.md).
 
 ## Titles for Test & Compare, each with its thumbnail
 1. `thumbnails/thumb_main_5years.jpg`
