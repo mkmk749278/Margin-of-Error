@@ -16,6 +16,19 @@ MAXC, MAXDUR = 78, 6.5
 
 # (spoken words, caption text): longest first
 PHRASES = [
+    ('three hundred and eighty', '380'),
+    ('twenty thirteen', '2013'),
+    ('sixty-one', '61'),
+    ('seventy-seven', '77'),
+    ('fifty-eight', '58'),
+    ('forty-eight', '48'),
+    ('And Suleman Dawood, nineteen', 'And Suleman Dawood, 19'),
+    ('about a hundred and five thousand dollars', 'about $105,000'),
+    ('about eleven thousand feet', 'about 11,000 feet'),
+    ('a hundred and fifty feet', '150 feet'),
+    ('February twenty-sixth, twenty eighteen', 'February 26, 2018'),
+    ('June eighteenth, twenty twenty-three', 'June 18, 2023'),
+    ('twenty eighteen', '2018'),
     ('one hundred and five thousand one hundred and twenty-nine dollars', '$105,129'),
     ('three thousand nine hundred and thirty-nine metres', '3,939 metres'),
     ('more than three thousand three hundred metres', 'more than 3,300 metres'),
@@ -37,7 +50,6 @@ PHRASES = [
     ('Eleven months', '11 months'),
     ('twenty twelve', '2012'),
     ('twenty seventeen', '2017'),
-    ('twenty eighteen', '2018'),
     ('twenty nineteen', '2019'),
     ('twenty twenty-one', '2021'),
     ('twenty twenty-two', '2022'),
@@ -45,6 +57,7 @@ PHRASES = [
     ('twenty twenty-four', '2024'),
     ('twenty twenty-six', '2026'),
     ('twenty twenty', '2020'),
+    ('Mr. Rush', 'Mr.\u00a0Rush'),  # never split across two captions or two lines
     ('Osha', 'OSHA'),
     ('N T S B', 'NTSB'),
     ('N - T - S - B', 'NTSB'),
@@ -52,11 +65,10 @@ PHRASES = [
 ]
 # the hearing clips: (clip, frames after its start, words as said); the same words the film shows on screen
 HEARD = [
-    ("L0", 6, "The US Coast Guard has also been notified of your complaint."),
-    ("M1", 2, "That if the Coast Guard became a problem…"), ("M1", 108, "…that he would buy himself a congressman and make it go away."),
-    ("L2", 10, "I will investigate your complaint as quickly as I can."), ("L2", 270, "Please note that at this time, I have 11 cases that are older than yours."),
-    ("L3", 12, "I have not started actively investigating your complaint."), ("L3", 240, "I still have several other older complaints that I'm trying to finish up."),
-    ("L4", 4, "…that we will deal with that on your behalf."), ("L4", 213, "They will pass all the information on to the Coast Guard."),
+    ("L0", 6, "LOCHRIDGE: The US Coast Guard has also been notified of your complaint."),
+    ("M1", 2, "FORMER RESERVIST: That if the Coast Guard became a problem…"), ("M1", 108, "…that he would buy himself a congressman and make it go away."),
+    ("L2", 10, "LOCHRIDGE: I will investigate your complaint as quickly as I can."), ("L2", 270, "Please note that at this time, I have 11 cases that are older than yours."),
+    ("L4", 4, "LOCHRIDGE: …that we will deal with that on your behalf."), ("L4", 213, "They will pass all the information on to the Coast Guard."),
 ]
 
 

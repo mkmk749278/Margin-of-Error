@@ -80,6 +80,14 @@ def main() -> None:
         got = enh[max(0, at + shift): at + shift + len(seg)]
         got = np.pad(got, (0, len(seg) - len(got)))
         rest = lag(ref, got, pad) / SR * 1000
+        if abs(rest) > 2:
+            # the enhancer changed the phase of a short stretch, so its waveform has no clear best lag: lay it where the take has it
+            # and prove the place on the loudness envelope instead (5 ms steps)
+            shift, got = 0, enh[at: at + len(seg)]
+            got = np.pad(got, (0, len(seg) - len(got)))
+            step = SR // 200
+            ea, eb = (np.sqrt((x[: len(seg) // step * step].reshape(-1, step) ** 2).mean(1)) for x in (ref, got))
+            rest = lag((ea - ea.mean()).astype(np.float32), (eb - eb.mean()).astype(np.float32), 8) * 5.0
         ramp = np.ones(len(seg), np.float32)
         k = min(240, len(seg) // 4)
         ramp[:k], ramp[-k:] = np.linspace(0, 1, k), np.linspace(1, 0, k)

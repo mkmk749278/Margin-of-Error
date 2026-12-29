@@ -1,9 +1,20 @@
 # Titan, the undelivered email: status (28 DEC 2026)
 
-**28 DEC 2026, 4:20 PM IST: script v6 written and tested (`script/narration.md`, `review/first_time_viewer.md`). Gemini: APPROVED TO RECORD, 5:00 PM IST. The two recording blocks are with the owner (`vo/vo_blocks.md`). After the takes: new `holds.json`, timing, cues, scenes re-cut. Voice takes, cues and cuts from v5 are superseded.**
+**29 DEC 2026, 7:30 AM IST: cut approved by Gemini and Claude; 4K master DONE and measured** (`review/master_v6_4k.md`), `titan-warned_v6_4k.mp4`, 11:40. Left: the release date (the owner), then upload and the Shorts plan. Checks: `review/gemini_cut-audit_r4_check.md`, `review/fallback_cut_r4.md`.
 
-**Why it was rewritten (28 DEC 2026):** a first-time viewer gets lost (`review/first_time_viewer.md`). Don't polish, audit or master the present cut.
-The film is made from this repo alone.
+**29 DEC 2026, 12:05 AM IST: round 4 of the 720p cut** (`titan-warned_v6_720p_r4.mp4`, 11:39, 41,966 frames). Both reviews of round 3 are answered in `review/forensic_v6_r3_check.md`; one clause was cut out of
+sentence 139 (no re-take), about 30 shots rebuilt, the room under the witnesses at -42 dB, 127 of 127 claims confirmed, fairness `review/fairness_v6_r4.md` (nothing MUST), fresh listener PASS on the final words.
+- Next: measured review of r4, Gemini `cut-audit` round 4, then the 4K master, package (`youtube/package.md`; chapters and captions against the final cut), merge. The release date is the owner's word.
+- Enhanced voice in the master mix since 29 DEC (Gemini heard both; `vo/audio_check.md`).
+
+**28 DEC 2026, 9:00 PM IST: the voice is complete.** Block 1, then `retake_v6_A` and `retake_v6_B` (both American by `rhotic_check`: 1,796 Hz / 77% and 1,766 Hz / 89%; words 100% and 99.8%),
+then block 2 from "On June eighteenth". Joined with 0.7 s at the first joint; every piece within 0.6 dB, gain-matched. The film is 11:30 (41,423 frames), timed on this voice; 0 of 150 sentences fail the cue audit.
+- The accent slipped twice on the long re-take and held on both short pieces that opened with the film's first lines and `[American accent]` (PLAYBOOK §7.7a).
+- Enhancement on Kaggle is pending; until then the mix uses the raw takes. `enhanced_vo.py` keeps every word on its frame, so the picture doesn't change.
+- 720p round 1: `review/r1_v6_measured.md`. Round 2: `titan-warned_v6_720p_r2.mp4`.
+- Enhancement runs on Kaggle (two GPU sessions at most on the account; `tools/kaggle/enhance.py` now says when a job is refused).
+- Then: 720p, measured review, Gemini audio-audit and cut-audit, the forensic review in a fresh session, 4K, package.
+- Everything about v5 below (takes, cues, cuts, picture plan by paragraph) is superseded.
 
 **Superseded: round 4 of the v5 720p cut** (run 52275153631: four blocks, the rest reused from round 3, run 52266220677). Film 15:29.6, 55,775 frames.
 Gemini audited round 2: voice APPROVED (enhanced takes), cut CHANGES; its points are fixed (`review/gemini_cut-audit_check.md`). Next: Gemini's second look at

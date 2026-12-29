@@ -36,3 +36,16 @@ Resemble Enhance on Kaggle (`tools/kaggle/enhance.py`), laid on the unchanged ti
 The four largest differences in block 2 are pauses and breath made quieter just before a word; the word itself keeps its level. The number at 289 s
 ("one hundred and five thousand...") is written as "lakh" on both takes by the recogniser: a spelling, not a misreading.
 Still to hear: Gemini listens to the enhanced voice in the cut audit.
+
+## Script v6: enhanced against raw (29 DEC 2026)
+Enhanced on Kaggle, laid on the unchanged timing (`enhanced_vo.py`: 47 of 47 stretches; one 2.5 s stretch placed by its loudness envelope, because the enhancer had changed its phase).
+
+| | Block 1 raw / enhanced | Block 2 raw / enhanced |
+|---|---|---|
+| Loudness | -25.4 / -25.9 LUFS | -25.4 / -25.6 LUFS |
+| Above 6 kHz | -47.6 / -45.1 dB | -47.8 / -44.7 dB |
+| Pauses | -61 / -72 dB | -61 / -71 dB |
+| 100 ms windows over 8 dB off | 2 of 2,682 | 1 of 2,501 |
+
+Words (medium.en): the script, apart from spellings and numerals; the skipped stretch (9:00 to 9:25) was read again on its own and matches in both.
+**Gemini heard both (29 DEC 2026): APPROVED, use the enhanced voice** (`review/gemini_audio-audit_v6enh.md`): no artefact, clearer on a TV and a phone, as even at the joints. The enhanced mix goes under the master.

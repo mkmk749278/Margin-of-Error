@@ -2,48 +2,277 @@
  "_doc": "Edit holds (PLAYBOOK §10.4): seconds of picture time after a sentence, matched by its opening words. Over 0.8 s only at act turns and signature beats. The voice leaves no pause over 0.92 s, so the beats after an exhibit are cut in here. tail = the end-screen picture after the bridge.",
  "clips_dir": "films/titan-warned/assets/hearing",
  "clips": [
-  {"clip": "L0", "file": "h_lochridge_13565-13605", "in": 20.3, "out": 24.36, "after": "The man whose complaint it carried was told something else.", "pre": 0.3, "post": 0.6, "caption": "The US Coast Guard has also been notified of your complaint.", "lower_third": "David Lochridge, reading OSHA's message", "credit": "U.S. Coast Guard Marine Board hearing, SEP 2024", "why": "the witness reads the message himself"},
-  {"clip": "M1", "file": "h_mccoy_1990-2100", "in": 72.02, "out": 76.3, "after": "And if the Coast Guard became a problem?", "pre": 0.3, "post": 0.7, "caption": "that if the Coast Guard became a problem ... make it go away.", "lower_third": "Former Coast Guard reservist, under oath", "credit": "U.S. Coast Guard Marine Board hearing, SEP 2024", "why": "one man's account in his own voice; no name on screen"},
-  {"clip": "L2", "file": "h_lochridge_20900-20945", "in": 21.6, "out": 31.9, "after": "This was the reply, as he read it at the hearing.", "pre": 0.3, "post": 0.6, "caption": "", "lower_third": "David Lochridge, reading OSHA's reply", "credit": "U.S. Coast Guard Marine Board hearing, SEP 2024", "why": "eleven cases older than yours"},
-  {"clip": "L3", "file": "h_lochridge_21165-21210", "in": 21.2, "out": 28.96, "after": "The answer came the same day.", "pre": 0.3, "post": 0.6, "caption": "", "lower_third": "David Lochridge, reading OSHA's reply", "credit": "U.S. Coast Guard Marine Board hearing, SEP 2024", "why": "the stack has not moved"},
-  {"clip": "L4", "file": "h_lochridge_21250-21290", "in": 20.92, "out": 27.42, "after": "This is what he said his caseworker had told him.", "pre": 0.3, "post": 0.7, "caption": "", "lower_third": "David Lochridge, under oath", "credit": "U.S. Coast Guard Marine Board hearing, SEP 2024", "why": "why he did not call the Coast Guard himself"}
+  {
+   "clip": "L0",
+   "file": "h_lochridge_13565-13605",
+   "in": 20.3,
+   "out": 24.36,
+   "after": "So he went to the government, and he was told that his complaint had been passed on.",
+   "pre": 0.3,
+   "post": 0.6,
+   "caption": "The US Coast Guard has also been notified of your complaint.",
+   "lower_third": "David Lochridge, reading OSHA's message",
+   "credit": "U.S. Coast Guard Marine Board hearing, SEP 2024",
+   "why": "the witness reads the message himself"
+  },
+  {
+   "clip": "M1",
+   "file": "h_mccoy_1990-2100",
+   "in": 72.02,
+   "out": 76.3,
+   "after": "And if the Coast Guard became a problem?",
+   "pre": 0.3,
+   "post": 0.7,
+   "caption": "that if the Coast Guard became a problem ... make it go away.",
+   "lower_third": "Former Coast Guard reservist, under oath",
+   "credit": "U.S. Coast Guard Marine Board hearing, SEP 2024",
+   "why": "one man's account in his own voice; no name on screen"
+  },
+  {
+   "clip": "L2",
+   "file": "h_lochridge_20900-20945",
+   "in": 21.6,
+   "out": 31.9,
+   "after": "This was the reply, as he read it at the inquiry's hearing.",
+   "pre": 0.3,
+   "post": 0.6,
+   "caption": "",
+   "lower_third": "David Lochridge, reading OSHA's reply",
+   "credit": "U.S. Coast Guard Marine Board hearing, SEP 2024",
+   "why": "eleven cases older than yours"
+  },
+  {
+   "clip": "L4",
+   "file": "h_lochridge_21250-21290",
+   "in": 20.92,
+   "out": 27.42,
+   "after": "This is what he said Osha had told him.",
+   "pre": 0.3,
+   "post": 0.7,
+   "caption": "",
+   "lower_third": "David Lochridge, under oath",
+   "credit": "U.S. Coast Guard Marine Board hearing, SEP 2024",
+   "why": "why he did not call the Coast Guard himself"
+  }
  ],
  "holds": [
-  {"after": "The Coast Guard's own investigation found that the email was never received.", "s": 0.5, "why": "the promise lands on the email"},
-  {"after": "All five people on board were killed.", "s": 0.5, "why": "respect: a breath after the toll"},
-  {"after": "It is the story of who was told, and where each message stopped.", "s": 0.4, "why": "the film's question set"},
-  {"after": "Its letter said that he and the chief executive were at an impasse over the hull.", "s": 0.4, "why": "the letter's line is read"},
-  {"after": "So where did the margin of error run out?", "s": 0.8, "why": "act I to II turn: the open question on empty water"},
-  {"after": "One message connects the people who heard the danger to the people who can act.", "s": 0.6, "why": "the drawn line completes"},
-  {"after": "Twenty days after he filed, the email went out.", "s": 0.4, "why": "the day count lands"},
-  {"after": "An agency worksheet on the case gave his allegation in one line:", "s": 0.4, "why": "the worksheet line is read"},
-  {"after": "Someone else had since taken over.", "s": 0.4, "why": "the route bends to the second desk"},
-  {"after": "Those were forwarded.", "s": 0.5, "why": "signature 1: the rows pass on"},
-  {"after": "This one was not.", "s": 1.2, "why": "signature 1: silence on the dark slot"},
-  {"after": "The payment did not.", "s": 0.5, "why": "the label has flipped, the payment line has not moved"},
-  {"after": "The Titanic is more than twelve thousand feet down.", "s": 0.8, "why": "act II's depth scale: the camera needs to finish falling"},
-  {"after": "In early twenty seventeen, OceanGate announced trips", "s": 0.4, "why": "the price is read"},
-  {"after": "So now, two people thought it was being handled.", "s": 1.0, "why": "signature 2: two lit desks"},
-  {"after": "But the settlement required him to withdraw his complaint.", "s": 0.4, "why": "the marker fades"},
-  {"after": "The same week, the complaint was closed.", "s": 1.0, "why": "signature 4: the folder closes at depth"},
-  {"after": "The board found there was no independent oversight of Titan.", "s": 0.4, "why": "the finding stands"},
-  {"after": "On the newer one, it was marked settled.", "s": 0.6, "why": "signature 3: OPEN to SETTLED"},
-  {"after": "The board's next sentence reads:", "s": 1.0, "why": "the board's own sentence"},
-  {"after": "No government had inspected it.", "s": 0.6, "why": "act IV's finding"},
-  {"after": "Paul-Henri Nargeolet.", "s": 0.4, "why": "each name alone"},
-  {"after": "Shahzada Dawood.", "s": 0.4, "why": "each name alone"},
-  {"after": "Suleman Dawood.", "s": 0.4, "why": "each name alone"},
-  {"after": "Hamish Harding.", "s": 1.4, "why": "the five names: silence"},
-  {"after": "May have.", "s": 0.6, "why": "the two words stay lit"},
-  {"after": "It also shows that it was not received.", "s": 0.8, "why": "both facts stand"},
-  {"after": "Now, the board says, there is someone on duty to read it.", "s": 2.2, "why": "the last line; with the 1.4 s chapter gap a 3.6 s hold before the bridge"}
+  {
+   "after": "Five years before the Titan submersible imploded",
+   "s": 0.3,
+   "why": "the warning lands before the man is named"
+  },
+  {
+   "after": "But its own investigation found that the email about",
+   "s": 0.5,
+   "why": "the promise lands on the email"
+  },
+  {
+   "after": "All five people on board were killed.",
+   "s": 0.6,
+   "why": "respect: a breath after the toll"
+  },
+  {
+   "after": "So what happened to his warning?",
+   "s": 0.8,
+   "why": "act I turn: the film's one question"
+  },
+  {
+   "after": "Titan was a tube, and its walls were carbon fiber",
+   "s": 0.4,
+   "why": "the tube is seen before the word for its failure"
+  },
+  {
+   "after": "They showed, in his words, very visible signs",
+   "s": 0.6,
+   "why": "signature: the word he used"
+  },
+  {
+   "after": "Do that again and again, he wrote",
+   "s": 0.4,
+   "why": "the squeeze repeats"
+  },
+  {
+   "after": "The company's letter said that he and Mr. Rush",
+   "s": 0.8,
+   "why": "act turn: he is out"
+  },
+  {
+   "after": "One email is meant to connect",
+   "s": 0.5,
+   "why": "the line between the two agencies completes"
+  },
+  {
+   "after": "It is three sentences long.",
+   "s": 0.4,
+   "why": "the page is read"
+  },
+  {
+   "after": "By then, someone else had that job.",
+   "s": 0.5,
+   "why": "the route bends"
+  },
+  {
+   "after": "Those were forwarded.",
+   "s": 0.5,
+   "why": "the rows pass on"
+  },
+  {
+   "after": "This one was not.",
+   "s": 1.2,
+   "why": "signature: silence on the empty slot"
+  },
+  {
+   "after": "It told him that the Coast Guard had been notified.",
+   "s": 0.8,
+   "why": "act turn: both facts stand"
+  },
+  {
+   "after": "The Titanic is more than twelve thousand feet down.",
+   "s": 0.6,
+   "why": "the fall from the policy's depth to the wreck"
+  },
+  {
+   "after": "Mr. Rush died on board Titan",
+   "s": 0.5,
+   "why": "fairness: he cannot answer"
+  },
+  {
+   "after": "The other assumed that it would be.",
+   "s": 1.0,
+   "why": "act turn: two people, one message"
+  },
+  {
+   "after": "The same week, the complaint was closed.",
+   "s": 2.4,
+   "why": "signature: the dive and the folder; then the second notice he describes and the search that lists none"
+  },
+  {
+   "after": "It never went to the Titanic.",
+   "s": 0.4,
+   "why": "the first hull leaves the story"
+  },
+  {
+   "after": "And no government inspected that one, either.",
+   "s": 0.5,
+   "why": "the second hull is alone"
+  },
+  {
+   "after": "On the latest list, it was marked settled",
+   "s": 0.5,
+   "why": "arrived, and nothing followed"
+  },
+  {
+   "after": "And OceanGate had no insurance.",
+   "s": 0.5,
+   "why": "three facts stand"
+  },
+  {
+   "after": "Delamination.",
+   "s": 0.8,
+   "why": "signature: the same word"
+  },
+  {
+   "after": "But it was the same word that he had used",
+   "s": 0.5,
+   "why": "four years"
+  },
+  {
+   "after": "Titan went back down.",
+   "s": 1.0,
+   "why": "act turn: the descent"
+  },
+  {
+   "after": "Five people were inside.",
+   "s": 0.6,
+   "why": "before the names"
+  },
+  {
+   "after": "Stockton Rush, sixty-one.",
+   "s": 0.4,
+   "why": "each name alone"
+  },
+  {
+   "after": "Paul-Henri Nargeolet",
+   "s": 0.4,
+   "why": "each name alone"
+  },
+  {
+   "after": "Hamish Harding",
+   "s": 0.4,
+   "why": "each name alone"
+  },
+  {
+   "after": "Shahzada Dawood",
+   "s": 0.4,
+   "why": "each name alone"
+  },
+  {
+   "after": "And Suleman Dawood",
+   "s": 1.6,
+   "why": "the five names: silence"
+  },
+  {
+   "after": "Looking back, he called it an accident",
+   "s": 0.8,
+   "why": "act turn"
+  },
+  {
+   "after": "Would that email have saved them?",
+   "s": 0.5,
+   "why": "the question on open water"
+  },
+  {
+   "after": "May have.",
+   "s": 0.7,
+   "why": "the two words stay lit"
+  },
+  {
+   "after": "Now, there is someone on duty to read it.",
+   "s": 1.8,
+   "why": "the last line of this story"
+  },
+  {
+   "after": "Now, in June twenty eighteen, OceanGate sued him",
+   "s": 0.35,
+   "why": "a breath between dense legal and factual lines (Gemini audio-audit, 28 DEC 2026)"
+  },
+  {
+   "after": "In November, after suing the company back",
+   "s": 0.3,
+   "why": "a breath between dense legal and factual lines (Gemini audio-audit, 28 DEC 2026)"
+  },
+  {
+   "after": "As part of the deal, he agreed to withdraw",
+   "s": 0.4,
+   "why": "a breath between dense legal and factual lines (Gemini audio-audit, 28 DEC 2026)"
+  },
+  {
+   "after": "In August twenty nineteen, a year and a half",
+   "s": 0.45,
+   "why": "a breath between dense legal and factual lines (Gemini audio-audit, 28 DEC 2026)"
+  },
+  {
+   "after": "The observer worked for the fisheries department",
+   "s": 0.3,
+   "why": "a breath between dense legal and factual lines (Gemini audio-audit, 28 DEC 2026)"
+  },
+  {
+   "after": "What could the Coast Guard have done?",
+   "s": 0.6,
+   "why": "the question is heard before its answer (forensic review r3, A3)"
+  },
+  {
+   "after": "And the inquiry found no misconduct or negligence",
+   "s": 3.6,
+   "why": "the same report's finding 6.5 on Mr. Rush is read on its page (forensic review r3, C1)"
+  }
  ],
- "tail": 6.0,
+ "tail": 10.0,
  "open_loop": {
-  "promise": "The next year, OceanGate's name did reach the Coast Guard, on a list of cases.",
-  "reveal": "Attached were two lists of cases.",
+  "promise": "This was the first hull, not the one that failed.",
+  "reveal": "But it was the same word that he had used",
   "min": 90,
   "max": 600,
-  "_why": "opened at about 0:35, paid in Act IV: the other message did arrive, and nothing followed"
+  "_why": "'hold on to what he saw here, because it comes back': paid when the second hull delaminates"
  }
 }

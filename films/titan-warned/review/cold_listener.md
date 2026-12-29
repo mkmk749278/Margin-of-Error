@@ -14,6 +14,11 @@ All eleven retold it correctly, gave the same point (everyone assumed someone el
 **Still the weakest:** the lawsuit, the Canadian department, the two agencies' accounts at the end. They stay for fairness: the picture has to carry them (documents short, the dive and the sea long).
 The last round heard the final words except the co-founder phrase in round 5's row, so the panel of three is rounds 3 to 5 taken together, not three people on one frozen text.
 
-Script: 9300f1c659e33647
+**28 DEC, final words (one clause cut, nothing added; §7.4a: changed acts are heard again).** One more fresh listener (UK, tired, on a phone) heard the whole film. Holds: 8, 6, 6, 7, 6, 7, 8, 5. Retold it
+correctly, gave the same point ("a safety warning was raised early, but it fell between two agencies and nobody checked it had landed"), told the hulls apart, would "probably" finish, and wants the next film.
+The verdict is a 5 again, for the length of the two agencies' and the company's accounts. They stay: each is a side's own answer. The picture was changed there instead (one page a finding, moving Everett, one
+line of OSHA's statement at a time). Not fixed in the words, so watch 9:36 to 10:51 in the retention read.
+
+Script: 14a72430150a8d15
 Listeners: 3
 Result: PASS

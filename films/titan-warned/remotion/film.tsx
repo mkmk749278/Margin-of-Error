@@ -8,11 +8,13 @@ import {act2} from './scenes/act2';
 import {act3} from './scenes/act3';
 import {act4} from './scenes/act4';
 import {act5} from './scenes/act5';
+import {act6} from './scenes/act6';
+import {act7} from './scenes/act7';
 import {FILM_FRAMES} from './timing';
 import {BEATS} from './beats';
 
 export {FILM_FRAMES};
-export const scenes = [...act1, ...act2, ...act3, ...act4, ...act5];
+export const scenes = [...act1, ...act2, ...act3, ...act4, ...act5, ...act6, ...act7];
 
 export const TitanWarnedFilm: React.FC = () => {
 	const f = useCurrentFrame();
@@ -23,7 +25,7 @@ export const TitanWarnedFilm: React.FC = () => {
 			{scenes
 				.filter((s) => f >= s.from && f < s.to)
 				.map((s) => (
-					<AbsoluteFill key={s.id}>
+					<AbsoluteFill key={s.id} style={{transform: `scale(${(1 + (0.035 * (f - s.from)) / (s.to - s.from)).toFixed(5)})`, transformOrigin: '50% 50%'}}>
 						<s.C />
 					</AbsoluteFill>
 				))}
@@ -32,6 +34,7 @@ export const TitanWarnedFilm: React.FC = () => {
 	);
 };
 
+/** Every shot also creeps in by 3.5% over its whole length, so a finished move never leaves a frozen picture (round 1: 11 holds). */
 /** The word-beat camera: on each beat the picture pushes in about 1.6% and slides 6 px (alternating sides), landing on
  * the word's first frame, then settles over about 1.6 s. A pure function of the frame; overlaps sum, capped at 2.2%. */
 export const beatCamera = (f: number): {scale: number; x: number} => {

@@ -96,7 +96,7 @@ for (const [a, b] of rest.includes('--join-only') ? [] : shards) {
 			// 3D scenes (Three.js under software GL) can take far longer than the 30 s default for their first frame;
 			// at 4K a cold hull frame passed 240 s (Titan master, block 18000, 20 NOV 2026)
 			timeoutInMilliseconds: 900000,
-			muted: true, chromiumOptions, browserExecutable, x264Preset: 'medium', pixelFormat: 'yuv420p',
+			muted: true, colorSpace: 'bt709', chromiumOptions, browserExecutable, x264Preset: 'medium', pixelFormat: 'yuv420p',
 			encodingMaxRate: maxrate, encodingBufferSize: `${parseInt(maxrate) * 2}M`,
 		});
 		const bad = flashes(tmp);
