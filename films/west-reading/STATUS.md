@@ -3,6 +3,8 @@
 **28 DEC 2026, owner's decision: REWRITE THE NARRATION BEFORE RELEASE, after the second Titan film.** Don't publish the finished 4K master. One new full recording; picture and master are rebuilt to it.
 Why: it opens on a crack, a fitting and a limit before saying a factory exploded; the middle loses a first-time listener. Test the new script first (PLAYBOOK §7.4a).
 
+**29 DEC 2026: narration v3 written, checked and in listener tests** (`script/narration.md`, `review/fairness_v3_check.md`). Everything timed to v2 (vo/, scenes/, remotion beats, the 4K) is superseded once v3 is recorded.
+
 ## RESUMED by the owner, 23 DEC 2026 (late evening IST): full production
 - **Round 7 (720p) was approved by the owner, 24 DEC 2026: no more edits to the cut**, 14:51.4 (run 51471590529, three blocks over round 6): Drive `west-reading/renders/west-reading_r7_720p.mp4`. It carries every
   confirmed point of the independent forensic review (`review/forensic_review_r5_720p_check.md`); round 5 passed every measurement.
